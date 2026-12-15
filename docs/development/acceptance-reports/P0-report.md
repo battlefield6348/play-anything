@@ -97,4 +97,4 @@ Reviewer 與 Validator 皆為同模型的 subagent，限制見 `quality-gates.md
 
 判定依據：P0 的 4 項量化驗收標準與 DoD 全部達成，皆有 CI 連結或 Validator 報告佐證；§11–§13 的項目都不屬於 P0 的必要條件。
 
-簽核：Validator（各 Task 報告）✅　PM ✅　專案負責人＿＿＿
+簽核：Validator（各 Task 報告）✅　PM ✅　專案負責人 ✅（2026-12-15）

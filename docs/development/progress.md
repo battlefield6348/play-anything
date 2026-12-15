@@ -16,14 +16,14 @@
 
 ## 2. 目前階段
 
-**M0 Planning：D1–D6、D8 已決定（2026-12-15）；P0 進行中。**
+**P0 完成；P1 進行中。**
 
 ## 3. Phase 狀態
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_VALIDATION | `acceptance-reports/P0-report.md`（PASS，待負責人簽核） | 9 / 9 Task COMPLETED；main CI 綠 |
-| P1 | NOT_STARTED | — | |
+| P0 | COMPLETED | `acceptance-reports/P0-report.md`（PASS，負責人 2026-12-15 簽核） | |
+| P1 | IN_PROGRESS | — | GT 分工：合成 fixture 由 Claude 標註；真實 repo 以隨機抽樣標註；負責人抽查 ≥ 20% |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
 | P4 | NOT_STARTED | — | |
@@ -55,12 +55,13 @@
 
 ## 6. 下一個 Task
 
-**負責人簽核 P0 報告**後，P0 標為 COMPLETED，開始 P1（Ground Truth 語料，已在 D8 授權範圍內）的第一個 READY Task。
+**T-P1-01 GT 格式 schema**，之後 T-P1-02～05、07、08 可平行。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | 負責人簽核 P0 報告（PASS）並同意合併 PR #3；同意 P1 分工：合成 fixture GT 由 Claude 標註，真實 repo 隨機抽樣標註，負責人抽查 ≥ 20% | 見本 commit |
 | 2026-12-15 | 規劃 Session | 負責人同意後 squash 合併 PR #1（main 45d785b），main CI 綠（actions/runs/49510510681）。撰寫 P0 驗收報告，結論 PASS，待負責人簽核。`docs/planning` 分支保留（backlog 引用的 SHA 在其上） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-06 COMPLETED（PR #1 綠、GPL 測試 PR #2 預期失敗後關閉並刪分支；Reviewer 小問題已修：授權檢查 fail closed；Validator PASS）。負責人同意合併 PR #1 | 見本 commit |
 | 2026-12-15 | 規劃 Session | 負責人決定 D15：以 `npx play-anything` 為唯一官方使用方式；同意 push `docs/planning` 並開 draft PR 驗收 T-P0-06 | 見本 commit |
