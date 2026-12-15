@@ -22,7 +22,7 @@
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_PROGRESS | — | 全部 9 個 Task COMPLETED；P0 報告待 main 上 CI 結果 |
+| P0 | IN_VALIDATION | `acceptance-reports/P0-report.md`（PASS，待負責人簽核） | 9 / 9 Task COMPLETED；main CI 綠 |
 | P1 | NOT_STARTED | — | |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
@@ -55,12 +55,13 @@
 
 ## 6. 下一個 Task
 
-**P0 Gate**：PR #1 合併後確認 main 上 CI 全綠，撰寫 `acceptance-reports/P0-report.md`。
+**負責人簽核 P0 報告**後，P0 標為 COMPLETED，開始 P1（Ground Truth 語料，已在 D8 授權範圍內）的第一個 READY Task。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | 負責人同意後 squash 合併 PR #1（main 45d785b），main CI 綠（actions/runs/49510510681）。撰寫 P0 驗收報告，結論 PASS，待負責人簽核。`docs/planning` 分支保留（backlog 引用的 SHA 在其上） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-06 COMPLETED（PR #1 綠、GPL 測試 PR #2 預期失敗後關閉並刪分支；Reviewer 小問題已修：授權檢查 fail closed；Validator PASS）。負責人同意合併 PR #1 | 見本 commit |
 | 2026-12-15 | 規劃 Session | 負責人決定 D15：以 `npx play-anything` 為唯一官方使用方式；同意 push `docs/planning` 並開 draft PR 驗收 T-P0-06 | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-09 COMPLETED（Reviewer 第一輪補 window./self. 測試；Validator PASS）。T-P0-06 CI workflow 已 commit（58771fe），所有步驟本機通過；驗收需 push 與 PR，等待負責人同意 | 見本 commit |
