@@ -24,3 +24,4 @@ $ mutation: removing loaderSyntax -> 3 failed | 6 passed; restored -> 9 passed
 $ pnpm install --frozen-lockfile (release-age policy, no exclusions)
 ✓ Lockfile passes supply-chain policies
 Done in 18ms using pnpm v12.29.0
+$ re-review 2: network-globals rule removed (out of scope; viewer exemption is an owner decision, see D14 / CR-002). lint ok, test:lint-rules 7 passed, typecheck 0

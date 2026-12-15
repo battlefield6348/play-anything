@@ -24,10 +24,6 @@ describe('security lint rules flag deliberate violations', () => {
     expect(await count('tests/lint-fixtures/child-process-violation.ts', 'git.ts')).toBe(2);
   });
 
-  test('network globals outside ai', async () => {
-    expect(await count('tests/lint-fixtures/network-violation.ts', 'security rule 6')).toBe(2);
-  });
-
   test('viewer HTML rendering', async () => {
     const file = 'tests/lint-fixtures/viewer/inner-html-violation.tsx';
     expect(await count(file, 'security rule 5')).toBe(6);
@@ -40,7 +36,6 @@ describe('exceptions apply only to their own file', () => {
     return {
       imports: JSON.stringify(r['no-restricted-imports']),
       syntax: JSON.stringify(r['no-restricted-syntax']),
-      globals: JSON.stringify(r['no-restricted-globals']),
     };
   };
   const FS_SYNTAX = 'node:fs';
@@ -70,11 +65,5 @@ describe('exceptions apply only to their own file', () => {
     expect(r.imports).toContain('"node:child_process"');
     expect(r.syntax).toContain(FS_SYNTAX);
     expect(r.syntax).toContain(CHILD_SYNTAX);
-  });
-
-  test('network globals allowed only in ai and viewer', async () => {
-    expect((await rules('packages/ai/src/index.ts')).globals).toContain('0');
-    expect((await rules('packages/viewer/src/index.ts')).globals).toContain('0');
-    expect((await rules('packages/layout/src/index.ts')).globals).toContain('fetch');
   });
 });

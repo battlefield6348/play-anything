@@ -67,15 +67,6 @@ const rulesFor = ({ fs, child, viewer }) => ({
   ],
 });
 
-// Security rule 6: only ai sends network requests. The viewer may fetch from the local
-// serve API / static export (same origin, limited by CSP connect-src 'self').
-const NET_MSG = 'Network requests are only allowed in packages/ai (security rule 6).';
-const NET_GLOBALS = ['fetch', 'WebSocket', 'EventSource', 'XMLHttpRequest'].map((name) => ({
-  name,
-  message: NET_MSG,
-}));
-const NET_ALLOWED = ['packages/ai/**', 'packages/viewer/**'];
-
 const CODE = ['**/*.{ts,tsx,js,mjs,cjs}'];
 const VIEWER = ['packages/viewer/**', 'tests/lint-fixtures/viewer/**'];
 
@@ -99,12 +90,8 @@ export default tseslint.config(
   {
     files: CODE,
     languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
-    rules: {
-      ...rulesFor({ fs: true, child: true }),
-      'no-restricted-globals': ['error', ...NET_GLOBALS],
-    },
+    rules: rulesFor({ fs: true, child: true }),
   },
-  { files: NET_ALLOWED, rules: { 'no-restricted-globals': 'off' } },
   { files: [SAFE_FS], rules: rulesFor({ fs: false, child: true }) },
   { files: [GIT], rules: rulesFor({ fs: true, child: false }) },
   { files: VIEWER, rules: rulesFor({ fs: true, child: true, viewer: true }) },
