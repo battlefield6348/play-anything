@@ -1,0 +1,55 @@
+T-P0-08 validation 2026-12-15T09:02:55Z
+HEAD: b06d82cb700a95c254d2fd9f2ca0e0428b8d79b8  branch: docs/planning
+OS: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 npm: 11.6.2
+
+$ git status --porcelain
+?? reports/validation/T-P0-08-2026-12-15.txt
+(empty = clean)
+
+$ grep -n "T-P0-08" docs/development/backlog.md
+38:| T-P0-08 | 套件名稱與 README 狀態 ∥ | 查詢 npm 名稱（D12）；README 中英加上 `docs/` 連結 | T-P0-01 | P2 | 查詢結果、README 修改 | open-questions D12 有結果；兩份 README 都有 docs 連結且內容對等 | `npm view play-anything`（記錄輸出）；Reviewer | 0.25 | IN_REVIEW | |
+
+$ grep -n "| D12 " docs/planning/open-questions.md
+19:| D12 | 🟢 | npm 套件名稱（`play-anything` 是否可用） | — | P0 查詢 | | 發布 | 查詢結果（2026-12-15）：`play-anything`、`playanything`、`@play-anything/cli` 在 npm registry 皆為 404（未被佔用）。npm 名稱無法預留；scope `@play-anything` 需建立 npm org 才能確保。是否建立由負責人於 P8 前決定 |
+
+$ grep -n "](docs/README.md)" README.md README.zh-TW.md
+README.md:204:Research, architecture and the development plan are in [`docs/`](docs/README.md) (Traditional Chinese with English technical terms); current progress is in [`docs/development/progress.md`](docs/development/progress.md). We will update this README with development instructions and a working demo as the implementation takes shape.
+README.zh-TW.md:201:研究、架構與開發規劃見 [`docs/`](docs/README.md)；目前進度見 [`docs/development/progress.md`](docs/development/progress.md)。隨著實作進展，將逐步補充開發說明與可運作的展示範例。
+
+$ test -f docs/README.md && test -f docs/development/progress.md
+both link targets exist
+
+$ npm view play-anything name version
+npm error code E404
+npm error 404 Not Found - GET https://registry.npmjs.org/play-anything - Not found
+npm error 404
+npm error 404  The requested resource 'play-anything@*' could not be found or you do not have permission to access it.
+npm error 404
+npm error 404 Note that you can also install from a
+npm error 404 tarball, folder, http url, or git url.
+npm error A complete log of this run can be found in: /home/ryan/.npm/_logs/2026-12-15T09_02_55_343Z-debug-0.log
+exit=1
+
+$ npm view playanything name version
+npm error code E404
+npm error 404 Not Found - GET https://registry.npmjs.org/playanything - Not found
+npm error 404
+npm error 404  The requested resource 'playanything@*' could not be found or you do not have permission to access it.
+npm error 404
+npm error 404 Note that you can also install from a
+npm error 404 tarball, folder, http url, or git url.
+npm error A complete log of this run can be found in: /home/ryan/.npm/_logs/2026-12-15T09_02_55_546Z-debug-0.log
+exit=1
+
+$ npm view @play-anything/cli name version
+npm error code E404
+npm error 404 Not Found - GET https://registry.npmjs.org/@play-anything%2fcli - Not found
+npm error 404
+npm error 404  The requested resource '@play-anything/cli@*' could not be found or you do not have permission to access it.
+npm error 404
+npm error 404 Note that you can also install from a
+npm error 404 tarball, folder, http url, or git url.
+npm error A complete log of this run can be found in: /home/ryan/.npm/_logs/2026-12-15T09_02_55_714Z-debug-0.log
+exit=1
+

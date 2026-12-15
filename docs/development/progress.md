@@ -22,7 +22,7 @@
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_PROGRESS | — | T-P0-01、T-P0-02 COMPLETED；T-P0-08 IN_REVIEW |
+| P0 | IN_PROGRESS | — | T-P0-01、T-P0-02、T-P0-08 COMPLETED |
 | P1 | NOT_STARTED | — | |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
@@ -56,6 +56,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | T-P0-08 COMPLETED（Reviewer APPROVE，Validator PASS） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-02 COMPLETED（Reviewer APPROVE，3 項 minor 已處理；CR-001 澄清 LICENSE 驗證方式；Validator PASS）。T-P0-08 已提交待審。T-P0-03 等待 pnpm 安裝方式決定 | d49a611 |
 | 2026-12-15 | 規劃 Session | T-P0-01 COMPLETED：Reviewer 兩輪（第一輪 4 項修正）後 APPROVE，Validator PASS | da64553 |
 | 2026-12-15 | 規劃 Session | 負責人決定 D5 Apache-2.0、D6 TypeScript、D8 授權 P0–P2；ADR-0004、0010 改 Accepted；T-P0-01 進入 IN_REVIEW。規劃文件 commit 於分支 docs/planning（不含 .claude/） | 見分支 |
