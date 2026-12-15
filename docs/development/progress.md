@@ -1,0 +1,57 @@
+# 專案進度
+
+> SSOT：目前階段、Phase 狀態、授權狀態、阻塞、下一個 Task、交接紀錄。Task 狀態以 `backlog.md` 為準，本文件不重複列出。
+> 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
+> **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
+
+最後更新：2026-12-15
+
+## 1. 授權狀態
+
+| 範圍 | 狀態 | 授權者 / 日期 |
+|---|---|---|
+| 前期研究與規劃 | 完成，負責人已確認 D1–D6、D8 | 負責人 / 2026-12-15 |
+| P0–P2 開發 | **已授權**（D8）；P3 以後須待 P2 Gate G-A | 負責人 / 2026-12-15 |
+| P3 以後 | 未授權（建議在 G-A 後再授權） | — |
+
+## 2. 目前階段
+
+**M0 Planning：D1–D6、D8 已決定（2026-12-15）；P0 進行中。**
+
+## 3. Phase 狀態
+
+| Phase | 狀態 | 驗收報告 | 備註 |
+|---|---|---|---|
+| P0 | IN_PROGRESS | — | T-P0-01 待 Reviewer |
+| P1 | NOT_STARTED | — | |
+| P2 | NOT_STARTED | — | Gate G-A |
+| P3 | NOT_STARTED | — | |
+| P4 | NOT_STARTED | — | |
+| P5 | NOT_STARTED | — | |
+| P6 | NOT_STARTED | — | Gate G-B |
+| P7 | NOT_STARTED | — | 可選（D11） |
+| P8 | NOT_STARTED | — | |
+
+## 4. 阻塞事項
+
+| ID | 阻塞 | 影響 | 負責人 | 解除條件 |
+|---|---|---|---|---|
+| — | 無 | | | |
+
+## 5. 已知問題 / 技術債
+
+（尚無程式碼）
+
+- `.claude/agents/`（reviewer、validator）被負責人的全域 gitignore 排除，依負責人決定不納入版本控制；其他 clone 需自行建立，定義內容見 `docs/development/quality-gates.md` §4。
+
+## 6. 下一個 Task
+
+**T-P0-01**：決策已寫入，待 Reviewer 比對 open-questions 與 ADR 狀態後標 COMPLETED。之後 T-P0-02（LICENSE 等）、T-P0-03（monorepo 骨架）。
+
+## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
+
+| 日期 | Session / Agent | 內容 | Commit |
+|---|---|---|---|
+| 2026-12-15 | 規劃 Session | 負責人決定 D5 Apache-2.0、D6 TypeScript、D8 授權 P0–P2；ADR-0004、0010 改 Accepted；T-P0-01 進入 IN_REVIEW。規劃文件 commit 於分支 docs/planning（不含 .claude/） | 見分支 |
+| 2026-12-15 | 規劃 Session | 負責人確定核心：D1 本機 CLI、D2 MVP 先 2D 互動圖、D3 遊戲世界為核心（新增 P9 遊戲世界層，v0.2 目標）、D4 TS + Express；已更新相關文件 | 未提交 |
+| 2026-12-15 | 規劃 Session | 完成 Phase 0–10 研究與規劃文件、開發管理機制、AGENTS.md / CLAUDE.md、reviewer / validator subagent 定義。尚未提交；等待負責人審閱與 D1–D6、D8 決策 | 未提交 |
