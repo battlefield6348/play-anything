@@ -17,7 +17,8 @@
     "check:deps": "depcruise packages --config .dependency-cruiser.cjs",
     "test:dep-rules": "vitest run tests/dep-rules.test.ts",
     "check:licenses": "pnpm licenses list --prod --json -r | node tools/check-licenses.mjs",
-    "test:tools": "vitest run tests/check-licenses.test.ts"
+    "test:tools": "vitest run tests/check-licenses.test.ts",
+    "gt:validate": "pnpm --filter @play-anything/eval gt:validate"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

@@ -114,6 +114,8 @@ export default tseslint.config(
     rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
   },
   { files: [SAFE_FS], rules: rulesFor({ fs: false, child: true }) },
+  // eval/ is unpublished dev tooling that reads this repository's own ground-truth files (CR-003).
+  { files: ['eval/**'], rules: rulesFor({ fs: false, child: true }) },
   { files: [GIT], rules: rulesFor({ fs: true, child: false }) },
   { files: VIEWER, rules: rulesFor({ fs: true, child: true, viewer: true }) },
 );
