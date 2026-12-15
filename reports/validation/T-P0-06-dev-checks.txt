@@ -1,0 +1,14 @@
+# T-P0-06 developer evidence 2026-12-15T17:37:05+08:00
+Green CI on PR #1 (docs/planning @ 8873ea3): https://github.com/battlefield6348/play-anything/actions/runs/49509377601
+Check (Node 24)	success
+Licenses and audit	success
+Check (Node 22)	success
+
+Expected failure on PR #2 (ci/gpl-license-test, adds @wordpress/warning GPL-2.0-or-later): https://github.com/battlefield6348/play-anything/actions/runs/49509145891
+Licenses and audit	failure
+Check (Node 24)	success
+Check (Node 22)	success
+Disallowed licenses in production dependencies:
+  @wordpress/warning@4.3.0: GPL-2.0-or-later
+
+Note: PR #1's first open did not trigger CI (workflow first introduced by that push); closed/reopened to trigger.
