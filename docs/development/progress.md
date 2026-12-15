@@ -22,7 +22,7 @@
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_PROGRESS | — | T-P0-01、02、03、07、08 COMPLETED |
+| P0 | IN_PROGRESS | — | T-P0-01、02、03、04、07、08 COMPLETED；T-P0-05 驗證中；T-P0-09 新增 |
 | P1 | NOT_STARTED | — | |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
@@ -61,6 +61,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | T-P0-04 COMPLETED（Reviewer 三輪：補強繞過寫法、還原 pnpm release-age 政策、移除超出範圍的網路規則；Validator PASS）。負責人決定 D14 (a)，新增 T-P0-09 | 見本 commit |
 | 2026-12-15 | 規劃 Session | 以 corepack 啟用 pnpm 12.29.0（負責人同意）。T-P0-03 COMPLETED（Reviewer 第一輪 1 major 已修；Validator PASS）。TypeScript 鎖 ~6.0.3（A-11 新證據） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-07 COMPLETED（Reviewer APPROVE，PR 範本安全清單已釐清；label 與 branch protection 交由負責人；Validator PASS） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-08 COMPLETED（Reviewer APPROVE，Validator PASS） | 見本 commit |
