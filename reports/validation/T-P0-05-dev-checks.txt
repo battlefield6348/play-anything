@@ -18,3 +18,25 @@ $ mutation: removing viewer-only-model rule -> 2 failed | 6 passed; restored -> 
 $ pnpm lint && pnpm format:check
 $ eslint .
 All matched files use Prettier code style!
+
+## Re-run after review fixes 2026-12-15T17:23:54+08:00
+$ pnpm check:deps && pnpm test:dep-rules
+✔ no dependency violations found (14 modules, 7 dependencies cruised)
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+$ depcruise tests/dep-fixtures (expected 12 violations; allowed fixtures add none)
+  error viewer-only-model: tests/dep-fixtures/packages/viewer/src/rule2.ts → tests/dep-fixtures/packages/layout/src/index.ts
+  error viewer-only-model: tests/dep-fixtures/packages/viewer/src/rule2-by-name.ts → tests/dep-fixtures/packages/layout/src/index.ts
+  error nothing-depends-on-cli: tests/dep-fixtures/packages/layout/src/rule4.ts → tests/dep-fixtures/packages/cli/src/index.ts
+  error no-unresolvable: tests/dep-fixtures/packages/model/src/rule-unresolvable.ts → ./does-not-exist.js
+  error network-only-in-ai: tests/dep-fixtures/packages/model/src/rule6.ts → https
+  error network-only-in-ai: tests/dep-fixtures/packages/layout/src/rule6-npm.ts → tests/dep-fixtures/packages/layout/node_modules/axios/index.js
+  error model-no-internal-deps: tests/dep-fixtures/packages/model/src/rule1.ts → tests/dep-fixtures/packages/analyzer-core/src/index.ts
+  error lang-no-cross-deps: tests/dep-fixtures/packages/lang-typescript/src/rule3.ts → tests/dep-fixtures/packages/lang-python/src/index.ts
+  error fs-only-in-safe-fs: tests/dep-fixtures/packages/layout/src/rule5.ts → fs
+  error fs-only-in-safe-fs: tests/dep-fixtures/packages/layout/src/rule5-npm.ts → tests/dep-fixtures/packages/layout/node_modules/fs-extra/index.js
+  error cli-no-outbound-network: tests/dep-fixtures/packages/cli/src/rule6-cli.ts → net
+  error cli-http-only-in-serve: tests/dep-fixtures/packages/cli/src/rule6-http.ts → http
+x 12 dependency violations (12 errors, 0 warnings). 31 modules, 18 dependencies cruised.
+$ mutations: drop source condition -> 1 failed; drop ai exemption -> 1 failed; restored -> 13 passed
