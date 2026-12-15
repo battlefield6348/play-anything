@@ -19,3 +19,4 @@ Note: PR #1's first open did not trigger CI (workflow first introduced by that p
 - MPL-2.0 moved to conditional (empty list), matching §2
 - corepack pinned to 0.37.0
 - pnpm test:tools: 6 passed; pnpm check:licenses: pass
+- Green CI after fixes (b4e6441): https://github.com/battlefield6348/play-anything/actions/runs/49509966190
