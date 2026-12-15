@@ -66,7 +66,7 @@ flowchart TB
 3. `lang-*` 之間不得互相依賴。
 4. 任何 package 不得依賴 `cli`。
 5. 只有 `analyzer-core` 的 `SafeFs` 可以 import `node:fs`（安全規則 3）；`cli` 的 serve 只能經 SafeFs 讀原始碼。
-6. 只有 `ai` 可以發出網路請求（cli 的 git clone 以子程序呼叫除外）。
+6. 只有 `ai` 可以對外發出網路請求（cli 的 git clone 以子程序呼叫除外）。例外（D14）：`viewer` 可 fetch 同源資源（本機 serve API、匯出站內檔案），由 CSP `connect-src 'self'` 限制；`cli` 的 serve 模組可用 `node:http` 提供本機伺服器。
 
 ```mermaid
 flowchart BT

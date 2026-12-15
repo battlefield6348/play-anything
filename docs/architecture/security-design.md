@@ -56,7 +56,7 @@ SSRF 與多租戶隔離：MVP 沒有伺服器端服務，**不適用**。若未�
 3. 所有檔案存取經過 `SafeFs`（集中實作 realpath 檢查、symlink 政策、大小上限）。禁止在其他模組直接使用 `fs`。以 lint 規則強制執行。
 4. IR 不存原始碼本文（例外：route path 等用於識別的短字面值，上限 200 字元）。
 5. Viewer 不得使用 `innerHTML` / `dangerouslySetInnerHTML` 渲染 repo 衍生資料（lint 規則）。
-6. 任何對外網路請求只能在 `ai` 模組，且需使用者 opt-in。
+6. 任何對外網路請求只能在 `ai` 模組，且需使用者 opt-in。`viewer` 只能 fetch 同源資源（D14）：serve 與 export 頁面都必須送出 CSP `connect-src 'self'`，不得放寬。
 7. 所有資源限制都有預設值，且觸發時寫 diagnostic，而不是 crash。
 
 ## 5. Runtime Analysis（未來）

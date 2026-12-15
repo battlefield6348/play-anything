@@ -26,4 +26,4 @@
 |---|---|---|---|---|---|---|---|---|---|
 | CR-000 | 2026-12-15 | — | — | 初始規劃建立 | — | — | — | — | 待負責人確認規劃 |
 | CR-001 | 2026-12-15 | L1 | T-P0-02 驗證寫「`diff` LICENSE 與 SPDX 官方文字」 | SPDX 文字不換行，直接 diff 必然失敗（Reviewer 發現）；改為與 apache.org 官方檔逐位元組比對 + 與 SPDX 空白正規化逐字比對 | 只做逐字比對 | T-P0-02 驗證方式 | 澄清，未放寬：仍要求全文逐字一致 | 否 | 主 Session（L1） |
-| CR-002 | 2026-12-15 | L2 | T-P0-04 只涵蓋 fs、child_process、innerHTML | 安全規則 6（只有 ai 可連網）目前只有 dependency-cruiser 檢查 import，全域 `fetch` / `WebSocket` 與 `globalThis.fetch` 無人檢查；viewer 是否可連本機 serve 待 D14 | 不處理，只靠 Reviewer | 新增 lint 規則（network globals）與規則測試 | 新增任務，不改既有門檻 | 否 | 待 D14 決定後排入 P1 |
+| CR-002 | 2026-12-15 | L2 | T-P0-04 只涵蓋 fs、child_process、innerHTML | 安全規則 6（只有 ai 可連網）目前只有 dependency-cruiser 檢查 import，全域 `fetch` / `WebSocket` 與 `globalThis.fetch` 無人檢查；viewer 是否可連本機 serve 待 D14 | 不處理，只靠 Reviewer | 新增 lint 規則（network globals）與規則測試 | 新增任務，不改既有門檻 | 否 | D14 已決定 (a)（負責人，2026-12-15）；排為 T-P0-09 |
