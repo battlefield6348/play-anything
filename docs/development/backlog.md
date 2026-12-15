@@ -36,7 +36,7 @@
 | T-P0-06 | CI | GitHub Actions：install、lint、typecheck、test、check:deps、授權白名單、`pnpm audit --prod` | T-P0-04, T-P0-05 | P0 | `.github/workflows/ci.yml` | 在 PR 上 CI 全綠；故意加入一個 GPL 依賴的測試分支 → 授權檢查 job fail | CI 連結 ×2（綠 / 預期失敗） | 1 | NOT_STARTED | |
 | T-P0-07 | Templates 與發布設定 ∥ | Issue / PR template、CODEOWNERS、release-please 設定（不發布） | T-P0-01 | P1 | `.github/` 檔案 | PR template 含 Task ID、驗收證據、安全影響、schema 變更欄位；CODEOWNERS 涵蓋 `schemas/`、`docs/development/acceptance-criteria.md` | Reviewer 檢查 | 0.5 | COMPLETED | d0e0a7f、e40461c；Reviewer APPROVE；`reports/validation/T-P0-07-2026-12-15.txt` PASS |
 | T-P0-08 | 套件名稱與 README 狀態 ∥ | 查詢 npm 名稱（D12）；README 中英加上 `docs/` 連結 | T-P0-01 | P2 | 查詢結果、README 修改 | open-questions D12 有結果；兩份 README 都有 docs 連結且內容對等 | `npm view play-anything`（記錄輸出）；Reviewer | 0.25 | COMPLETED | d49a611；Reviewer APPROVE；`reports/validation/T-P0-08-2026-12-15.txt` PASS |
-| T-P0-09 | 網路請求 lint 規則（CR-002、D14） | `fetch`、`WebSocket`、`EventSource`、`XMLHttpRequest` 及 `globalThis.` / `window.` 形式，在 `ai`、`viewer` 以外禁止；viewer 允許但 CSP 規範寫入 security-design | T-P0-04 | P0 | eslint 規則、`tests/lint-fixtures/network-violation.ts`、規則測試 | `pnpm lint` 零錯誤；違規 fixture 每種寫法各回報 ≥ 1 個錯誤；`ai`、`viewer` 的設定中規則為 off（以 `toBe` 精確比對） | `pnpm lint && pnpm test:lint-rules` | 0.25 | NOT_STARTED | |
+| T-P0-09 | 網路請求 lint 規則（CR-002、D14） | `fetch`、`WebSocket`、`EventSource`、`XMLHttpRequest` 及 `globalThis.` / `window.` 形式，在 `ai`、`viewer` 以外禁止；viewer 允許但 CSP 規範寫入 security-design | T-P0-04 | P0 | eslint 規則、`tests/lint-fixtures/network-violation.ts`、規則測試 | `pnpm lint` 零錯誤；違規 fixture 每種寫法各回報 ≥ 1 個錯誤；`ai`、`viewer` 的設定中規則為 off（以 `toBe` 精確比對） | `pnpm lint && pnpm test:lint-rules` | 0.25 | IN_REVIEW | |
 
 ## P1 Ground Truth 語料與 Eval Harness
 

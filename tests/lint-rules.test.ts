@@ -24,6 +24,10 @@ describe('security lint rules flag deliberate violations', () => {
     expect(await count('tests/lint-fixtures/child-process-violation.ts', 'git.ts')).toBe(2);
   });
 
+  test('network requests outside ai', async () => {
+    expect(await count('tests/lint-fixtures/network-violation.ts', 'security rule 6')).toBe(6);
+  });
+
   test('viewer HTML rendering', async () => {
     const file = 'tests/lint-fixtures/viewer/inner-html-violation.tsx';
     expect(await count(file, 'security rule 5')).toBe(6);
@@ -36,6 +40,8 @@ describe('exceptions apply only to their own file', () => {
     return {
       imports: JSON.stringify(r['no-restricted-imports']),
       syntax: JSON.stringify(r['no-restricted-syntax']),
+      globals: JSON.stringify(r['no-restricted-globals']),
+      properties: JSON.stringify(r['no-restricted-properties']),
     };
   };
   const FS_SYNTAX = 'node:fs';
@@ -65,5 +71,19 @@ describe('exceptions apply only to their own file', () => {
     expect(r.imports).toContain('"node:child_process"');
     expect(r.syntax).toContain(FS_SYNTAX);
     expect(r.syntax).toContain(CHILD_SYNTAX);
+  });
+
+  test('network rules are off only in ai and viewer', async () => {
+    for (const file of ['packages/ai/src/index.ts', 'packages/viewer/src/index.ts']) {
+      const r = await rules(file);
+      // ESLint keeps the options when a rule is turned off; severity 0 is what matters.
+      expect(JSON.parse(r.globals)[0]).toBe(0);
+      expect(JSON.parse(r.properties)[0]).toBe(0);
+    }
+    const r = await rules('packages/layout/src/index.ts');
+    expect(JSON.parse(r.globals)[0]).toBe(2);
+    expect(JSON.parse(r.properties)[0]).toBe(2);
+    expect(r.globals).toContain('"fetch"');
+    expect(r.properties).toContain('"sendBeacon"');
   });
 });
