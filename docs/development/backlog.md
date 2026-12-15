@@ -34,7 +34,7 @@
 | T-P0-04 | Lint 與安全 lint 規則 | ESLint + typescript-eslint + Prettier；自訂規則：禁止 `fs`（SafeFs 例外）、禁止 `child_process`（git.ts 例外）、viewer 禁 `innerHTML` | T-P0-03 | P0 | eslint 設定、`tests/lint-fixtures/` | `pnpm lint` 對 repo 零錯誤；**對 3 個刻意違規的 fixture 檔各回報至少 1 個錯誤**（測試會檢查 lint 結果） | `pnpm lint && pnpm test:lint-rules` | 1（含規則測試） | NOT_STARTED | |
 | T-P0-05 | 依賴方向檢查 ∥ | dependency-cruiser 規則對應 `system-design.md` §5 的 6 條 | T-P0-03 | P0 | `.dependency-cruiser.cjs`、違規範例測試 | `pnpm check:deps` 在 repo 上通過；對每條規則的違規範例都回報錯誤 | `pnpm check:deps && pnpm test:dep-rules` | 0.5 | NOT_STARTED | |
 | T-P0-06 | CI | GitHub Actions：install、lint、typecheck、test、check:deps、授權白名單、`pnpm audit --prod` | T-P0-04, T-P0-05 | P0 | `.github/workflows/ci.yml` | 在 PR 上 CI 全綠；故意加入一個 GPL 依賴的測試分支 → 授權檢查 job fail | CI 連結 ×2（綠 / 預期失敗） | 1 | NOT_STARTED | |
-| T-P0-07 | Templates 與發布設定 ∥ | Issue / PR template、CODEOWNERS、release-please 設定（不發布） | T-P0-01 | P1 | `.github/` 檔案 | PR template 含 Task ID、驗收證據、安全影響、schema 變更欄位；CODEOWNERS 涵蓋 `schemas/`、`docs/development/acceptance-criteria.md` | Reviewer 檢查 | 0.5 | NOT_STARTED | |
+| T-P0-07 | Templates 與發布設定 ∥ | Issue / PR template、CODEOWNERS、release-please 設定（不發布） | T-P0-01 | P1 | `.github/` 檔案 | PR template 含 Task ID、驗收證據、安全影響、schema 變更欄位；CODEOWNERS 涵蓋 `schemas/`、`docs/development/acceptance-criteria.md` | Reviewer 檢查 | 0.5 | IN_REVIEW | |
 | T-P0-08 | 套件名稱與 README 狀態 ∥ | 查詢 npm 名稱（D12）；README 中英加上 `docs/` 連結 | T-P0-01 | P2 | 查詢結果、README 修改 | open-questions D12 有結果；兩份 README 都有 docs 連結且內容對等 | `npm view play-anything`（記錄輸出）；Reviewer | 0.25 | COMPLETED | d49a611；Reviewer APPROVE；`reports/validation/T-P0-08-2026-12-15.txt` PASS |
 
 ## P1 Ground Truth 語料與 Eval Harness
