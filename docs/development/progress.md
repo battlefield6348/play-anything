@@ -22,7 +22,7 @@
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_PROGRESS | — | T-P0-01 COMPLETED |
+| P0 | IN_PROGRESS | — | T-P0-01、T-P0-02 COMPLETED；T-P0-08 IN_REVIEW |
 | P1 | NOT_STARTED | — | |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
@@ -50,12 +50,13 @@
 
 ## 6. 下一個 Task
 
-**T-P0-02 授權與社群文件**（可與 T-P0-03、T-P0-07、T-P0-08 平行）。
+**T-P0-03 monorepo 骨架**（需先安裝 pnpm，待負責人決定方式）；T-P0-07 可平行。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | T-P0-02 COMPLETED（Reviewer APPROVE，3 項 minor 已處理；CR-001 澄清 LICENSE 驗證方式；Validator PASS）。T-P0-08 已提交待審。T-P0-03 等待 pnpm 安裝方式決定 | d49a611 |
 | 2026-12-15 | 規劃 Session | T-P0-01 COMPLETED：Reviewer 兩輪（第一輪 4 項修正）後 APPROVE，Validator PASS | da64553 |
 | 2026-12-15 | 規劃 Session | 負責人決定 D5 Apache-2.0、D6 TypeScript、D8 授權 P0–P2；ADR-0004、0010 改 Accepted；T-P0-01 進入 IN_REVIEW。規劃文件 commit 於分支 docs/planning（不含 .claude/） | 見分支 |
 | 2026-12-15 | 規劃 Session | 負責人確定核心：D1 本機 CLI、D2 MVP 先 2D 互動圖、D3 遊戲世界為核心（新增 P9 遊戲世界層，v0.2 目標）、D4 TS + Express；已更新相關文件 | 未提交 |

@@ -1,0 +1,95 @@
+== T-P0-02 validation ==
+date: 2026-12-15T09:02:00Z
+commit: d5f5342318e9aed122f508d13471510707c1a4a5
+branch: docs/planning
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+$ git status --porcelain
+?? reports/validation/T-P0-02-2026-12-15.txt
+(empty = clean)
+
+== AC1: files exist ==
+OK LICENSE (11358 bytes)
+OK NOTICE (134 bytes)
+OK CODE_OF_CONDUCT.md (5652 bytes)
+OK CODE_OF_CONDUCT.zh-TW.md (4409 bytes)
+OK SECURITY.md (1259 bytes)
+OK SECURITY.zh-TW.md (1169 bytes)
+OK CONTRIBUTING.md (1929 bytes)
+OK CONTRIBUTING.zh-TW.md (1813 bytes)
+
+== AC2: LICENSE ==
+$ curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o $D/apache.txt
+curl exit 0
+$ curl -fsSL https://raw.githubusercontent.com/spdx/license-list-data/main/text/Apache-2.0.txt -o $D/spdx.txt
+curl exit 0
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  $D/apache.txt
+074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff  $D/spdx.txt
+$ diff LICENSE $D/apache.txt
+diff exit 0
+$ diff <(tr -s '[:space:]' '
+' <LICENSE) <(tr -s '[:space:]' '
+' <$D/spdx.txt)
+1d0
+< 
+diff exit 1
+word counts: LICENSE=1581 spdx=1581
+
+== AC3: CONTRIBUTING links ==
+$ grep -n -e 'AGENTS.md' -e 'docs/engineering/development-standards.md' CONTRIBUTING.md
+23:Git, commit, code, dependency and license rules are in [`docs/engineering/development-standards.md`](docs/engineering/development-standards.md). In short:
+31:AI agents (Claude Code, Codex, Cursor, etc.) must follow [`AGENTS.md`](AGENTS.md).
+$ grep -n -e 'AGENTS.md' -e 'docs/engineering/development-standards.md' CONTRIBUTING.zh-TW.md
+23:Git、commit、程式碼、依賴與授權規範見 [`docs/engineering/development-standards.md`](docs/engineering/development-standards.md)。重點：
+31:AI Agent（Claude Code、Codex、Cursor 等）必須遵守 [`AGENTS.md`](AGENTS.md)。
+
+== AC4: SECURITY reporting channel ==
+$ grep -n -i -E 'security/advisories|report|回報|mailto|@' SECURITY.md
+13:## Reporting a Vulnerability
+17:Report privately through GitHub's private vulnerability reporting:
+18:<https://github.com/battlefield6348/play-anything/security/advisories/new>
+24:- Acknowledge the report within 7 days.
+25:- Fix or publicly disclose within 90 days, coordinated with the reporter.
+$ grep -n -i -E 'security/advisories|report|回報|mailto|@' SECURITY.zh-TW.md
+15:## 回報漏洞
+17:**請勿以公開 Issue 回報安全問題。**
+19:請透過 GitHub 的 private vulnerability reporting 私下回報：
+20:<https://github.com/battlefield6348/play-anything/security/advisories/new>
+26:- 7 天內確認收到回報。
+27:- 90 天內修補或公開揭露，並與回報者協調。
+
+== AC5: bilingual cross-links and heading counts ==
+$ grep -n 'CODE_OF_CONDUCT.zh-TW.md' CODE_OF_CONDUCT.md
+1:English | [繁體中文](CODE_OF_CONDUCT.zh-TW.md)
+$ grep -n 'CODE_OF_CONDUCT.md' CODE_OF_CONDUCT.zh-TW.md
+1:[English](CODE_OF_CONDUCT.md) | 繁體中文
+$ grep -c '^#' CODE_OF_CONDUCT.md CODE_OF_CONDUCT.zh-TW.md
+CODE_OF_CONDUCT.md:12
+CODE_OF_CONDUCT.zh-TW.md:12
+$ grep -n 'SECURITY.zh-TW.md' SECURITY.md
+1:English | [繁體中文](SECURITY.zh-TW.md)
+$ grep -n 'SECURITY.md' SECURITY.zh-TW.md
+1:[English](SECURITY.md) | 繁體中文
+$ grep -c '^#' SECURITY.md SECURITY.zh-TW.md
+SECURITY.md:5
+SECURITY.zh-TW.md:5
+$ grep -n 'CONTRIBUTING.zh-TW.md' CONTRIBUTING.md
+1:English | [繁體中文](CONTRIBUTING.zh-TW.md)
+$ grep -n 'CONTRIBUTING.md' CONTRIBUTING.zh-TW.md
+1:[English](CONTRIBUTING.md) | 繁體中文
+$ grep -c '^#' CONTRIBUTING.md CONTRIBUTING.zh-TW.md
+CONTRIBUTING.md:7
+CONTRIBUTING.zh-TW.md:7
+
+== AC2 addendum: SPDX normalized word diff, dropping empty tokens ==
+note: diff above shows only '1d0 <' (empty line) = artifact of LICENSE's leading whitespace becoming an empty first token, not a text difference.
+$ head -c 60 LICENSE | od -c | head -3
+0000000  \n                                                            
+0000020                                                                
+0000040           A   p   a   c   h   e       L   i   c   e   n   s   e
+$ diff <(tr -s '[:space:]' '
+' <LICENSE | grep -v '^$') <(tr -s '[:space:]' '
+' <$D/spdx.txt | grep -v '^$')
+diff exit 0
+
+note: git status line above shows the report file itself as untracked because the shell redirect created it before git status ran. Pre-run check (git status --porcelain at HEAD d5f5342) was empty/clean.
