@@ -1,0 +1,83 @@
+# T-P0-07 validation  date=2026-12-15T17:05:02+08:00  sha=e40461c82604631a202a93bcf900244154acec11  os=Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+$ git status --porcelain
+?? reports/validation/T-P0-07-2026-12-15.txt
+(exit 0)
+$ grep -n T-P0-07 docs/development/backlog.md
+37:| T-P0-07 | Templates 與發布設定 ∥ | Issue / PR template、CODEOWNERS、release-please 設定（不發布） | T-P0-01 | P1 | `.github/` 檔案 | PR template 含 Task ID、驗收證據、安全影響、schema 變更欄位；CODEOWNERS 涵蓋 `schemas/`、`docs/development/acceptance-criteria.md` | Reviewer 檢查 | 0.5 | IN_VALIDATION | |
+$ ls -R .github
+.github:
+CODEOWNERS
+ISSUE_TEMPLATE
+pull_request_template.md
+
+.github/ISSUE_TEMPLATE:
+analysis_error.md
+analyzer_request.md
+bug_report.md
+config.yml
+feature_request.md
+$ cat .github/pull_request_template.md
+<!-- PR title = squash commit message: Conventional Commits, English summary. -->
+
+## Task
+
+Refs: T-<!-- e.g. T-P1-03 -->
+
+## Summary
+
+<!-- What changed and why, in a few lines. -->
+
+## Acceptance Criteria and Evidence
+
+<!-- Copy each criterion from docs/development/backlog.md and attach evidence: command output, report path or CI link. -->
+
+- [ ] Criterion 1 — evidence:
+- [ ] Criterion 2 — evidence:
+
+## Security Impact
+
+<!-- See docs/architecture/security-design.md §4. Tick a box only after confirming the statement is true; if one cannot be ticked, explain below. -->
+
+- [ ] Executes, imports or evaluates nothing from an analyzed repository
+- [ ] Adds no file access outside `SafeFs` and no new subprocess
+- [ ] Adds no network access and sends no source code to an external service
+- [ ] Renders no repository-derived data as HTML
+- [ ] Stores no source text in the IR beyond short identifiers (≤ 200 characters)
+- [ ] Any new resource limit writes a diagnostic instead of crashing
+
+## Schema Change
+
+- [ ] No change to `schemas/` or the IR
+- [ ] Changes the IR — `schemaVersion` bumped per SemVer, `schemas/graph.schema.json` regenerated, migration noted below
+
+## Checklist
+
+- [ ] Tests added or updated, and they fail when the feature is broken
+- [ ] No tests skipped, deleted or weakened; no acceptance threshold lowered
+- [ ] New dependencies are on the license allowlist (docs/engineering/development-standards.md §2)
+$ grep -niE 'task id|task-id|驗收|acceptance|安全|security|schema' .github/pull_request_template.md
+11:## Acceptance Criteria and Evidence
+18:## Security Impact
+20:<!-- See docs/architecture/security-design.md §4. Tick a box only after confirming the statement is true; if one cannot be ticked, explain below. -->
+29:## Schema Change
+31:- [ ] No change to `schemas/` or the IR
+32:- [ ] Changes the IR — `schemaVersion` bumped per SemVer, `schemas/graph.schema.json` regenerated, migration noted below
+37:- [ ] No tests skipped, deleted or weakened; no acceptance threshold lowered
+$ cat .github/CODEOWNERS
+# Changes here need review by the project owner (docs/engineering/development-standards.md §5).
+* @battlefield6348
+
+/schemas/ @battlefield6348
+/docs/development/acceptance-criteria.md @battlefield6348
+/docs/architecture/security-design.md @battlefield6348
+$ grep -nE '^/?schemas/?|acceptance-criteria\.md' .github/CODEOWNERS
+4:/schemas/ @battlefield6348
+5:/docs/development/acceptance-criteria.md @battlefield6348
+$ python3 -I -c json.load x2
+release-please-config.json OK {"$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json", "release-type": "node", "bump-minor-pre-major": true, "packages": {"packages/cli": {"package-name": "play-anything"}}}
+.release-please-manifest.json OK {"packages/cli": "0.0.0"}
+(exit 0)
+$ grep -nE '^## Task|Refs: T-' .github/pull_request_template.md
+3:## Task
+5:Refs: T-<!-- e.g. T-P1-03 -->
+NOTE: only untracked file in git status is this report itself (written by validator); tree otherwise clean at HEAD.

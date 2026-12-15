@@ -22,7 +22,7 @@
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_PROGRESS | — | T-P0-01、T-P0-02、T-P0-08 COMPLETED |
+| P0 | IN_PROGRESS | — | T-P0-01、02、07、08 COMPLETED；T-P0-03 待 pnpm |
 | P1 | NOT_STARTED | — | |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
@@ -52,12 +52,13 @@
 
 ## 6. 下一個 Task
 
-**T-P0-03 monorepo 骨架**（需先安裝 pnpm，待負責人決定方式）；T-P0-07 可平行。
+**T-P0-03 monorepo 骨架**（需先安裝 pnpm，待負責人決定方式）。之後 T-P0-04 ∥ T-P0-05 → T-P0-06。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | T-P0-07 COMPLETED（Reviewer APPROVE，PR 範本安全清單已釐清；label 與 branch protection 交由負責人；Validator PASS） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-08 COMPLETED（Reviewer APPROVE，Validator PASS） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-02 COMPLETED（Reviewer APPROVE，3 項 minor 已處理；CR-001 澄清 LICENSE 驗證方式；Validator PASS）。T-P0-08 已提交待審。T-P0-03 等待 pnpm 安裝方式決定 | d49a611 |
 | 2026-12-15 | 規劃 Session | T-P0-01 COMPLETED：Reviewer 兩輪（第一輪 4 項修正）後 APPROVE，Validator PASS | da64553 |
