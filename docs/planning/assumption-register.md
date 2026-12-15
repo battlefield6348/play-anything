@@ -17,8 +17,8 @@
 | A-09 | Cytoscape.js 在 5k 節點下達到效能門檻 | 函式庫成熟；語意縮放限制同時顯示節點數 | 低：有 Sigma.js 備援 | P5 前置 Spike | P5 | UNVERIFIED |
 | A-10 | 佈局可確定性地重現 | ELK 為確定性演算法（固定輸入排序時） | 低 | 測試：同輸入兩次座標相同 | P3/P5 | UNVERIFIED |
 | A-11 | TS Compiler API（5.x）在可預見的未來仍可用 | Microsoft 的 TS 原生移植（TS 7）改變 API 型態，5.x/6.x API 的長期支援方式**未查證** | 中：可能需要遷移 | P2 任務 T-P2-06 調查 | P2 | UNVERIFIED |
-
-> A-11 新證據（2026-12-15，T-P0-03 執行時觀察）：npm `typescript` 的 `latest` 已是 7.0.2，其套件只提供 `tsc` bin、沒有 `main`（無 JS Compiler API 進入點）；`typescript@6.0.3` 仍可用。骨架暫用 `typescript@~6.0.3`。對分析器的影響由 T-P2-06 調查。
 | A-12 | 能招募 8–12 位受測者 | 需專案負責人的人脈或社群 | 中：P6 無法執行 | D9 | P5 前 | UNVERIFIED |
 | A-13 | 開源社群會貢獻新的語言分析器 | 擴充介面 + GT 流程 | 中：長期維護全落在維護者身上 | 公開後觀察 | MVP 後 | UNVERIFIED |
 | A-14 | 100k LOC 在 5 分鐘內可完成分析 | TS 編譯大型專案的經驗值；未量測 | 中：首次體驗變差 | P2 粗量測、P8 正式量測 | P2/P8 | UNVERIFIED |
+
+> A-11 新證據（2026-12-15，T-P0-03 執行時觀察）：npm `typescript` 的 `latest` 已是 7.0.2，其套件只提供 `tsc` bin、沒有 `main`（無 JS Compiler API 進入點）；`typescript@6.0.3` 仍可用。骨架暫用 `typescript@~6.0.3`。對分析器的影響由 T-P2-06 調查。

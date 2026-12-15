@@ -48,6 +48,7 @@
 - `CODE_OF_CONDUCT` 的回報聯絡方式為待辦佔位符；正式公開（P8）前須由負責人決定。
 - `SECURITY` 指向 GitHub private vulnerability reporting（Reviewer 於 2026-12-15 確認已開啟）。
 - Issue 範本使用的 label `analysis`、`analyzer` 尚未在 GitHub 建立（未建立時 GitHub 會略過）；負責人可自行建立。
+- 測試檔目前不做型別檢查（build 排除測試、vitest 不檢查型別）；T-P0-06 加 `typecheck` 時須涵蓋測試檔。
 - CODEOWNERS 需開啟 branch protection 的「Require review from Code Owners」才生效；單一維護者自己的 PR 需管理員略過。
 
 ## 6. 下一個 Task
