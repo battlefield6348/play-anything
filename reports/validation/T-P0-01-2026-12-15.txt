@@ -1,0 +1,51 @@
+T-P0-01 validation  date: 2026-12-15T16:52:37+08:00  commit: da64553509c66a129cb03feff12fe35e74de13dd  branch: docs/planning  os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+$ git status --porcelain
+?? reports/
+(empty = clean)
+
+$ grep -n 'T-P0-01' docs/development/backlog.md | head -1
+31:| T-P0-01 | 記錄負責人決策 | 將 D1–D6、D8 的決定寫入 `open-questions.md`（已寫入，2026-12-15），對應 ADR 改狀態 | M0 | P0 | 更新後的 open-questions、ADR | 每個 🔴 決策有「決定 / 日期 / 決定者」；對應 ADR 狀態為 Accepted 或依決定修改 | Reviewer 比對 open-questions 與 ADR 狀態一致 | 0.5（文件修改） | IN_VALIDATION | |
+
+$ grep -n -E '^\| D(1|2|3|4|5|6|8) ' docs/planning/open-questions.md
+8:| D1 | ✅ | 產品形態 | (a) 本機 CLI + 本機 Viewer + 靜態匯出；(b) Hosted Web Service；(c) IDE Extension | **(a)** | 不需託管不可信程式碼與私有程式碼；零營運成本；可離線；之後可加 (b)(c) | 安全邊界、架構 | **已決定 (a)**（負責人，2026-12-15） |
+9:| D2 | ✅ | MVP 的呈現方式與 README 願景的關係 | (a) 2D 互動地圖 + Flow + Quest，遊戲元素只保留承載資訊的部分，角色移動由 P6 後決定；(b) 一開始就做 2D 遊戲世界（角色行走） | **(a)** | 沒有證據支持遊戲世界優於 2D 互動圖，且裝飾性元素有負面證據；(b) 的成本高且無法驗證核心價值 | 產品方向 | **已決定 (a)**：MVP 先做 2D 互動圖（負責人，2026-12-15）；遊戲世界為確定的下一階段，見 D3 |
+10:| D3 | ✅ | 核心定位 | (a) 可驗證的流程導覽為核心；(b) 遊戲世界本身為核心；(c) AI 解說為主 | (a) | 見 `product/product-requirements.md` §1 | 產品方向、路線圖 | **已決定 (b)**（負責人，2026-12-15）：遊戲世界是核心與差異化；2D 互動圖是 MVP 的基礎層（D2）；「證據優先」仍是不可違反的約束 |
+11:| D4 | ✅ | 第一個支援的語言與框架 | (a) TypeScript + Express；(b) Python + FastAPI；(c) Go + net/http | **(a)** | 語意分析可行性最高（官方 compiler API，不需執行）；與實作語言一致；使用者多 | 分析器、GT 語料 | **已決定 (a)**（負責人，2026-12-15） |
+12:| D5 | ✅ | 開源授權 | Apache-2.0 / MIT | **Apache-2.0** | 專利條款；企業採用 | LICENSE、依賴白名單 | 已決定 Apache-2.0（負責人，2026-12-15） |
+13:| D6 | ✅ | 主要實作語言 | TypeScript / Go / Rust / Python | **TypeScript** | 見 `research/technology-evaluation.md` §1 | 全部 | 已決定 TypeScript（負責人，2026-12-15） |
+15:| D8 | ✅ | **開發授權範圍** | (a) 授權 P0–P2（治理、GT 語料、可行性 Spike），P2 Go/No-Go 後再授權下一段；(b) 授權到 MVP；(c) 暫不授權 | **(a)** | P2 是第一個可能改變方向的關卡 | 是否可開始寫程式 | 已決定 (a)（負責人，2026-12-15） |
+
+$ grep -n '狀態' docs/adr/*.md
+docs/adr/0001-modular-monolith-pipeline.md:3:- 狀態：Proposed
+docs/adr/0002-local-first-product-form.md:3:- 狀態：Accepted（負責人 2026-12-15，D1）
+docs/adr/0003-2d-interactive-graph-first.md:3:- 狀態：Accepted（呈現順序，負責人 2026-12-15，D2/D3）；渲染函式庫仍為 Proposed，待 T-P5-01
+docs/adr/0004-typescript-implementation.md:3:- 狀態：Accepted（負責人 2026-12-15，D6）；效能於 P2 驗證
+docs/adr/0005-json-ir-with-evidence.md:3:- 狀態：Proposed
+docs/adr/0006-static-analysis-ts-express-first.md:3:- 狀態：Accepted 方向（負責人 2026-12-15，D4）；技術可行性待 P2 驗證
+docs/adr/0007-untrusted-repo-security-boundary.md:3:- 狀態：Proposed
+docs/adr/0008-ai-optional-narration-only.md:3:- 狀態：Proposed
+docs/adr/0009-gt-first-stage-gated-process.md:3:- 狀態：Proposed
+docs/adr/0010-apache-2-license.md:3:- 狀態：Accepted（負責人 2026-12-15，D5）
+docs/adr/README.md:4:> 狀態：`Proposed` → `Accepted`（負責人確認；若狀態行註明「待 P2 驗證」等字樣，表示方向已確定但驗證條件尚未滿足，驗證失敗時依 change-management 重新決策，不自動退回 Proposed）→ `Superseded by ADR-xxxx` / `Rejected`。
+docs/adr/README.md:9:| ADR | 標題 | 狀態 | 驗證於 |
+docs/adr/README.md:27:- 狀態：Proposed
+
+$ grep -n -E '^\| \[00' docs/adr/README.md
+11:| [0001](0001-modular-monolith-pipeline.md) | Modular Monolith + Pipeline 架構 | Proposed | P3 |
+12:| [0002](0002-local-first-product-form.md) | 本機優先產品形態：CLI + 本機 Viewer + 靜態匯出 | Accepted（D1） | P5/P6 |
+13:| [0003](0003-2d-interactive-graph-first.md) | MVP 先交付 2D 互動圖，遊戲世界為下一階段（P9） | Accepted（D2/D3；渲染庫 Proposed） | P5/P6 |
+14:| [0004](0004-typescript-implementation.md) | 以 TypeScript / Node.js 實作 | Accepted（D6）；效能待 P2 | P2 |
+15:| [0005](0005-json-ir-with-evidence.md) | 統一 IR：JSON + JSON Schema，帶 Evidence 與 Confidence | Proposed | P3 |
+16:| [0006](0006-static-analysis-ts-express-first.md) | 純靜態分析，第一個目標為 TypeScript + Express | Accepted 方向（D4），待 P2 驗證 | P2 |
+17:| [0007](0007-untrusted-repo-security-boundary.md) | Repository 為不可信輸入，預設不執行任何程式碼 | Proposed | P3 |
+18:| [0008](0008-ai-optional-narration-only.md) | AI 為可選敘述層，不產生結構事實 | Proposed | P7 |
+19:| [0009](0009-gt-first-stage-gated-process.md) | GT 優先、Stage Gate、開發與驗收分離的流程 | Proposed | P0/P1 |
+20:| [0010](0010-apache-2-license.md) | Apache-2.0 授權 | Accepted（D5） | P0 |
+
+$ grep -n -E 'D3' docs/adr/0003-2d-interactive-graph-first.md
+3:- 狀態：Accepted（呈現順序，負責人 2026-12-15，D2/D3）；渲染函式庫仍為 Proposed，待 T-P5-01
+22:負責人決定遊戲世界是專案核心（D3），但 MVP 先交付 2D 互動圖（D2）：先以最低成本驗證分析正確性與流程導覽的價值，遊戲世界（P9）建構在同一份 IR 與佈局座標上，避免在分析基礎未驗證前投入遊戲開發。遊戲元素的設計以 RQ3 比較研究驗證效益。
+
+Mapping check: D1->0002 Accepted(D1) / README Accepted（D1）; D2,D3->0003 Accepted(D2/D3; render lib Proposed) / README same; D4->0006 Accepted 方向(D4) / README same; D5->0010 Accepted(D5) / README same; D6->0004 Accepted(D6) / README same; D8 -> no ADR (authorization scope).
+Each of D1-D6,D8 row: status ✅, 決定 text, 決定者=負責人, 日期=2026-12-15.
+RESULT: PASS
