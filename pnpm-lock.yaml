@@ -211,7 +211,11 @@ importers:
 
   packages/analyzer-core: {}
 
-  packages/cli: {}
+  packages/cli:
+    dependencies:
+      '@wordpress/warning':
+        specifier: 4.3.0
+        version: 4.3.0
 
   packages/lang-typescript: {}
 
@@ -499,6 +503,10 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
+
+  '@wordpress/warning@4.3.0':
+    resolution: {integrity: sha512-yWvlYyq7npJ+rRFCBYpKDVgBsWE9h1he0ZrhLCZDW3GEIw9kYrKNPuGqRdDlcQ0WAaFyeAdj0w2cTJcwBricMw==}
+    engines: {node: '>=22.13.0'}
 
   acorn-jsx-walk@2.0.0:
     resolution: {integrity: sha512-uuo6iJj4D4ygkdzd6jPtcxs8vZgDX9YFIkqczGImoypX2fQ4dVImmu3UzA4ynixCIMTrEOWW+95M2HuBaCEOVA==}
@@ -1417,6 +1425,8 @@ snapshots:
       vite: 8.4.2(@types/node@24.19.5)
 
   '@vitest/spy@5.1.2': {}
+
+  '@wordpress/warning@4.3.0': {}
 
   acorn-jsx-walk@2.0.0: {}
 
