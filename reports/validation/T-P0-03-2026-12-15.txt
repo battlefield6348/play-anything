@@ -1,0 +1,313 @@
+# T-P0-03 validation 2026-12-15
+HEAD: 41c675ac342794fcbaa40d028075c5c738fd6a54 branch: docs/planning
+OS: Linux PC-1A01-251001 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+Start: 2026-12-15T17:14:38+08:00
+node: v24.13.0 pnpm: 12.29.0
+
+## git status --porcelain (pre)
+?? reports/validation/T-P0-03-2026-12-15.txt
+
+## clean: rm -rf node_modules packages/*/node_modules packages/*/dist
+(eval):4: no matches found: packages/*/node_modules
+
+## pnpm install --frozen-lockfile && pnpm -r build && pnpm -r test
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/ryan/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 38, reused 38, downloaded 0, added 38, done
+Packages: +38 (100% reused)
+++++++++++++++++++++++++++++++++++++++
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 58ms using pnpm v12.29.0
+packages/ai build$ tsc -p tsconfig.json
+packages/analyzer-core build$ tsc -p tsconfig.json
+packages/lang-typescript build$ tsc -p tsconfig.json
+packages/cli build$ tsc -p tsconfig.json
+packages/cli build: Done
+packages/layout build$ tsc -p tsconfig.json
+packages/lang-typescript build: Done
+packages/model build$ tsc -p tsconfig.json
+packages/analyzer-core build: Done
+packages/viewer build$ tsc -p tsconfig.json
+packages/ai build: Done
+packages/viewer build: Done
+packages/layout build: Done
+packages/model build: Done
+Scope: 7 of 8 workspace projects
+packages/analyzer-core test$ vitest run
+packages/lang-typescript test$ vitest run
+packages/ai test$ vitest run
+packages/cli test$ vitest run
+packages/ai test: 
+packages/ai test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/ai
+packages/ai test: 
+packages/cli test: 
+packages/cli test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/cli
+packages/cli test: 
+packages/lang-typescript test: 
+packages/analyzer-core test: 
+packages/lang-typescript test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/lang-typescript
+packages/analyzer-core test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/analyzer-core
+packages/lang-typescript test: 
+packages/analyzer-core test: 
+packages/ai test: 
+packages/ai test:  Test Files  1 passed (1)
+packages/ai test:       Tests  1 passed (1)
+packages/ai test:    Start at  17:14:41
+packages/ai test:    Duration  174ms (transform 65%, import 20%, worker 9%, tests 5%)
+packages/cli test: 
+packages/analyzer-core test: 
+packages/ai test: 
+packages/analyzer-core test:  Test Files  1 passed (1)
+packages/cli test:  Test Files  1 passed (1)
+packages/cli test:       Tests  1 passed (1)
+packages/lang-typescript test: 
+packages/analyzer-core test:       Tests  1 passed (1)
+packages/analyzer-core test:    Start at  17:14:41
+packages/cli test:    Start at  17:14:41
+packages/lang-typescript test:  Test Files  1 passed (1)
+packages/lang-typescript test:       Tests  1 passed (1)
+packages/lang-typescript test:    Start at  17:14:41
+packages/analyzer-core test:    Duration  175ms (transform 67%, import 22%, worker 7%, tests 4%)
+packages/cli test:    Duration  176ms (transform 68%, import 20%, worker 7%, tests 5%, environment 1%)
+packages/lang-typescript test:    Duration  175ms (transform 68%, import 21%, worker 7%, tests 4%)
+packages/cli test: 
+packages/analyzer-core test: 
+packages/lang-typescript test: 
+packages/ai test: Done
+packages/layout test$ vitest run
+packages/lang-typescript test: Done
+packages/analyzer-core test: Done
+packages/model test$ vitest run
+packages/viewer test$ vitest run
+packages/cli test: Done
+packages/model test: 
+packages/model test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/model
+packages/model test: 
+packages/layout test: 
+packages/layout test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/layout
+packages/layout test: 
+packages/viewer test: 
+packages/viewer test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/viewer
+packages/viewer test: 
+packages/model test: 
+packages/layout test: 
+packages/model test:  Test Files  1 passed (1)
+packages/layout test:  Test Files  1 passed (1)
+packages/model test:       Tests  1 passed (1)
+packages/model test:    Start at  17:14:41
+packages/layout test:       Tests  1 passed (1)
+packages/layout test:    Start at  17:14:41
+packages/model test:    Duration  145ms (transform 64%, import 22%, worker 7%, tests 6%)
+packages/layout test:    Duration  143ms (transform 66%, import 21%, worker 7%, tests 6%)
+packages/model test: 
+packages/layout test: 
+packages/viewer test: 
+packages/viewer test:  Test Files  1 passed (1)
+packages/viewer test:       Tests  1 passed (1)
+packages/viewer test:    Start at  17:14:41
+packages/viewer test:    Duration  148ms (transform 66%, import 21%, worker 7%, tests 6%)
+packages/viewer test: 
+packages/model test: Done
+packages/layout test: Done
+packages/viewer test: Done
+EXIT: 0
+
+## packages
+ai
+analyzer-core
+cli
+lang-typescript
+layout
+model
+viewer
+@play-anything/ai
+@play-anything/analyzer-core
+play-anything
+@play-anything/lang-typescript
+@play-anything/layout
+@play-anything/model
+@play-anything/viewer
+packages:
+  - "packages/*"
+
+## tsconfig.base.json strict
+6:    "strict": true,
+
+## engines
+{"node":">=22.12.0"}
+
+## .nvmrc
+24
+
+## system-design §13 packages
+174:## 13. Repository 目錄結構（提案，P0 建立）
+175-
+176-```text
+177-play-anything/
+178-├── AGENTS.md / CLAUDE.md
+179-├── README.md / README.zh-TW.md / LICENSE / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md
+180-├── docs/                         # 規劃與設計文件（本資料夾）
+181-├── packages/
+182-│   ├── model/                    # IR 型別 + schema
+183-│   ├── analyzer-core/
+184-│   ├── lang-typescript/
+185-│   ├── layout/
+186-│   ├── viewer/
+187-│   ├── ai/                       # P7
+188-│   └── cli/                      # 發布為 npm 套件 play-anything
+189-├── schemas/graph.schema.json     # 由 model 產生，CI 檢查一致
+190-├── fixtures/                     # 合成測試 repo + ground-truth.json
+191-├── eval/                         # GT 比對、benchmark、真實 repo 清單（鎖定 commit）
+192-├── reports/                      # CI 產出的評估報告（不提交大型檔案）
+193-└── .github/                      # workflows、issue / PR template
+194-```
+195-
+196-## 14. 資料模型版本管理
+197-
+198-見 `codebase-model.md` §5。`schemaVersion` 的 major 變更必須同時：更新 schema、更新所有 golden file、在 CHANGELOG 中說明、Viewer 顯示重新分析提示。
+End: 2026-12-15T17:14:41+08:00
+
+######## RUN 2 (bash; run 1 cleanup aborted by zsh no-match glob error, so rm did not execute) ########
+Start: 2026-12-15T17:14:49+08:00
+## pre-clean existing:
+node_modules
+packages/ai/dist
+packages/ai/node_modules
+packages/analyzer-core/dist
+packages/analyzer-core/node_modules
+packages/cli/dist
+packages/cli/node_modules
+packages/lang-typescript/dist
+packages/lang-typescript/node_modules
+packages/layout/dist
+packages/layout/node_modules
+packages/model/dist
+packages/model/node_modules
+packages/viewer/dist
+packages/viewer/node_modules
+## post-clean existing (expect none):
+ls: cannot access 'node_modules': No such file or directory
+ls: cannot access 'packages/*/node_modules': No such file or directory
+ls: cannot access 'packages/*/dist': No such file or directory
+## git status --porcelain
+?? reports/validation/T-P0-03-2026-12-15.txt
+## pnpm install --frozen-lockfile && pnpm -r build && pnpm -r test
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/ryan/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 38, reused 38, downloaded 0, added 38, done
+Packages: +38 (100% reused)
+++++++++++++++++++++++++++++++++++++++
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 89ms using pnpm v12.29.0
+packages/ai build$ tsc -p tsconfig.json
+packages/analyzer-core build$ tsc -p tsconfig.json
+packages/cli build$ tsc -p tsconfig.json
+packages/lang-typescript build$ tsc -p tsconfig.json
+packages/ai build: Done
+packages/layout build$ tsc -p tsconfig.json
+packages/analyzer-core build: Done
+packages/model build$ tsc -p tsconfig.json
+packages/lang-typescript build: Done
+packages/viewer build$ tsc -p tsconfig.json
+packages/cli build: Done
+packages/viewer build: Done
+packages/layout build: Done
+packages/model build: Done
+Scope: 7 of 8 workspace projects
+packages/analyzer-core test$ vitest run
+packages/ai test$ vitest run
+packages/lang-typescript test$ vitest run
+packages/cli test$ vitest run
+packages/ai test: 
+packages/lang-typescript test: 
+packages/lang-typescript test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/lang-typescript
+packages/lang-typescript test: 
+packages/ai test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/ai
+packages/ai test: 
+packages/cli test: 
+packages/cli test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/cli
+packages/cli test: 
+packages/analyzer-core test: 
+packages/analyzer-core test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/analyzer-core
+packages/analyzer-core test: 
+packages/lang-typescript test: 
+packages/lang-typescript test:  Test Files  1 passed (1)
+packages/lang-typescript test:       Tests  1 passed (1)
+packages/lang-typescript test:    Start at  17:14:51
+packages/lang-typescript test:    Duration  158ms (transform 66%, import 22%, worker 7%, tests 5%)
+packages/lang-typescript test: 
+packages/ai test: 
+packages/ai test:  Test Files  1 passed (1)
+packages/ai test:       Tests  1 passed (1)
+packages/ai test:    Start at  17:14:51
+packages/ai test:    Duration  160ms (transform 66%, import 22%, worker 7%, tests 5%)
+packages/ai test: 
+packages/cli test: 
+packages/cli test:  Test Files  1 passed (1)
+packages/cli test:       Tests  1 passed (1)
+packages/cli test:    Start at  17:14:51
+packages/cli test:    Duration  163ms (transform 67%, import 21%, worker 7%, tests 6%)
+packages/analyzer-core test: 
+packages/analyzer-core test:  Test Files  1 passed (1)
+packages/analyzer-core test:       Tests  1 passed (1)
+packages/analyzer-core test:    Start at  17:14:51
+packages/analyzer-core test:    Duration  161ms (transform 66%, import 20%, tests 8%, worker 6%)
+packages/cli test: 
+packages/analyzer-core test: 
+packages/lang-typescript test: Done
+packages/layout test$ vitest run
+packages/ai test: Done
+packages/model test$ vitest run
+packages/analyzer-core test: Done
+packages/viewer test$ vitest run
+packages/cli test: Done
+packages/model test: 
+packages/model test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/model
+packages/model test: 
+packages/viewer test: 
+packages/layout test: 
+packages/layout test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/layout
+packages/layout test: 
+packages/viewer test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/viewer
+packages/viewer test: 
+packages/layout test: 
+packages/layout test:  Test Files  1 passed (1)
+packages/layout test:       Tests  1 passed (1)
+packages/layout test:    Start at  17:14:52
+packages/layout test:    Duration  188ms (transform 67%, import 21%, worker 7%, tests 5%)
+packages/viewer test: 
+packages/viewer test:  Test Files  1 passed (1)
+packages/viewer test:       Tests  1 passed (1)
+packages/viewer test:    Start at  17:14:52
+packages/layout test: 
+packages/viewer test:    Duration  189ms (transform 66%, import 21%, worker 7%, tests 5%)
+packages/viewer test: 
+packages/model test: 
+packages/model test:  Test Files  1 passed (1)
+packages/model test:       Tests  1 passed (1)
+packages/model test:    Start at  17:14:52
+packages/model test:    Duration  192ms (transform 61%, import 26%, worker 7%, tests 5%)
+packages/model test: 
+packages/layout test: Done
+packages/viewer test: Done
+packages/model test: Done
+EXIT: 0
+## dist outputs
+packages/ai/dist
+packages/analyzer-core/dist
+packages/cli/dist
+packages/lang-typescript/dist
+packages/layout/dist
+packages/model/dist
+packages/viewer/dist
+End: 2026-12-15T17:14:52+08:00
