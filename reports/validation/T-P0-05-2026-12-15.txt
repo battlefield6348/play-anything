@@ -1,0 +1,54 @@
+Validation T-P0-05  date: 2026-12-15T17:25:56+08:00
+commit: 505bab9b51719451fe3f65d1d670554df7c66934  branch: docs/planning
+os: Linux PC-1A01-251001 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+node: v24.13.0 pnpm: 12.29.0
+--- git status --porcelain (pre-run)
+?? reports/validation/T-P0-05-2026-12-15.txt
+--- $ pnpm check:deps && pnpm test:dep-rules
+$ depcruise packages --config .dependency-cruiser.cjs
+
+✔ no dependency violations found (14 modules, 7 dependencies cruised)
+
+$ vitest run tests/dep-rules.test.ts
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  17:25:57
+   Duration  797ms (import 96%, transform 2%, tests 1%, worker 1%)
+
+exit: 0
+--- $ pnpm exec depcruise tests/dep-fixtures --config .dependency-cruiser.cjs
+
+  error viewer-only-model: tests/dep-fixtures/packages/viewer/src/rule2.ts → tests/dep-fixtures/packages/layout/src/index.ts
+  error viewer-only-model: tests/dep-fixtures/packages/viewer/src/rule2-by-name.ts → tests/dep-fixtures/packages/layout/src/index.ts
+  error nothing-depends-on-cli: tests/dep-fixtures/packages/layout/src/rule4.ts → tests/dep-fixtures/packages/cli/src/index.ts
+  error no-unresolvable: tests/dep-fixtures/packages/model/src/rule-unresolvable.ts → ./does-not-exist.js
+  error network-only-in-ai: tests/dep-fixtures/packages/model/src/rule6.ts → https
+  error network-only-in-ai: tests/dep-fixtures/packages/layout/src/rule6-npm.ts → tests/dep-fixtures/packages/layout/node_modules/axios/index.js
+  error model-no-internal-deps: tests/dep-fixtures/packages/model/src/rule1.ts → tests/dep-fixtures/packages/analyzer-core/src/index.ts
+  error lang-no-cross-deps: tests/dep-fixtures/packages/lang-typescript/src/rule3.ts → tests/dep-fixtures/packages/lang-python/src/index.ts
+  error fs-only-in-safe-fs: tests/dep-fixtures/packages/layout/src/rule5.ts → fs
+  error fs-only-in-safe-fs: tests/dep-fixtures/packages/layout/src/rule5-npm.ts → tests/dep-fixtures/packages/layout/node_modules/fs-extra/index.js
+  error cli-no-outbound-network: tests/dep-fixtures/packages/cli/src/rule6-cli.ts → net
+  error cli-http-only-in-serve: tests/dep-fixtures/packages/cli/src/rule6-http.ts → http
+
+x 12 dependency violations (12 errors, 0 warnings). 31 modules, 18 dependencies cruised.
+
+exit: 12
+--- Note: HEAD moved beb4eef -> 505bab9 (docs-only: backlog.md, progress.md, T-P0-04 report) between task dispatch and run; no code/config/test changes. Pre-run untracked file is this report only (created by output redirection).
+--- Mapping of fixture violations to system-design.md §5
+Rule 1 (model no internal deps): model-no-internal-deps  model/src/rule1.ts -> analyzer-core
+Rule 2 (viewer only model):      viewer-only-model       viewer/src/rule2.ts, rule2-by-name.ts -> layout
+Rule 3 (lang-* no cross deps):   lang-no-cross-deps      lang-typescript/src/rule3.ts -> lang-python
+Rule 4 (nothing depends on cli): nothing-depends-on-cli  layout/src/rule4.ts -> cli
+Rule 5 (only SafeFs uses fs):    fs-only-in-safe-fs      layout/src/rule5.ts -> fs; rule5-npm.ts -> fs-extra
+Rule 6 (only ai networks):       network-only-in-ai      model/src/rule6.ts -> https; layout/src/rule6-npm.ts -> axios
+                                 cli-no-outbound-network cli/src/rule6-cli.ts -> net
+                                 cli-http-only-in-serve  cli/src/rule6-http.ts -> http
+Extra (not a §5 rule):           no-unresolvable         model/src/rule-unresolvable.ts
+Negative controls not reported (allowed cases): analyzer-core/src/safe-fs.ts (node:fs), cli/src/serve/allowed.ts (node:http), lang-typescript/src/self.ts.
+Result: every rule 1-6 has >=1 reported violation; check:deps on packages clean; test:dep-rules 13/13 passed.
+RESULT: PASS
