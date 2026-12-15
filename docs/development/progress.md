@@ -46,7 +46,9 @@
 - `.claude/agents/`（reviewer、validator）被負責人的全域 gitignore 排除，依負責人決定不納入版本控制；其他 clone 需自行建立，定義內容見 `docs/development/quality-gates.md` §4。
 - `CONTRIBUTING` 尚缺開發環境設定與新增 analyzer 的說明（development-standards §10），待 T-P0-03 與 analyzer 工作完成後補上。
 - `CODE_OF_CONDUCT` 的回報聯絡方式為待辦佔位符；正式公開（P8）前須由負責人決定。
-- `SECURITY` 指向 GitHub private vulnerability reporting，負責人需在 repo 設定中開啟。
+- `SECURITY` 指向 GitHub private vulnerability reporting（Reviewer 於 2026-12-15 確認已開啟）。
+- Issue 範本使用的 label `analysis`、`analyzer` 尚未在 GitHub 建立（未建立時 GitHub 會略過）；負責人可自行建立。
+- CODEOWNERS 需開啟 branch protection 的「Require review from Code Owners」才生效；單一維護者自己的 PR 需管理員略過。
 
 ## 6. 下一個 Task
 

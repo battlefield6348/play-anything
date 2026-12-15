@@ -17,12 +17,14 @@ Refs: T-<!-- e.g. T-P1-03 -->
 
 ## Security Impact
 
-<!-- See docs/architecture/security-design.md §4. Answer each; explain any "yes". -->
+<!-- See docs/architecture/security-design.md §4. Tick a box only after confirming the statement is true; if one cannot be ticked, explain below. -->
 
-- [ ] Executes, imports or evaluates anything from an analyzed repository: no
-- [ ] Adds file access outside `SafeFs` or a new subprocess: no
-- [ ] Adds network access or sends source code to an external service: no
-- [ ] Renders repository-derived data as HTML: no
+- [ ] Executes, imports or evaluates nothing from an analyzed repository
+- [ ] Adds no file access outside `SafeFs` and no new subprocess
+- [ ] Adds no network access and sends no source code to an external service
+- [ ] Renders no repository-derived data as HTML
+- [ ] Stores no source text in the IR beyond short identifiers (≤ 200 characters)
+- [ ] Any new resource limit writes a diagnostic instead of crashing
 
 ## Schema Change
 
