@@ -15,7 +15,9 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck && tsc -p tests/tsconfig.json",
     "check:deps": "depcruise packages --config .dependency-cruiser.cjs",
-    "test:dep-rules": "vitest run tests/dep-rules.test.ts"
+    "test:dep-rules": "vitest run tests/dep-rules.test.ts",
+    "check:licenses": "pnpm licenses list --prod --json -r | node tools/check-licenses.mjs",
+    "test:tools": "vitest run tests/check-licenses.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
