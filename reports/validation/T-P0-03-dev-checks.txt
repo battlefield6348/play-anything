@@ -1,0 +1,94 @@
+# T-P0-03 developer checks 2026-12-15T17:12:16+08:00
+node v24.13.0, pnpm 12.29.0
+$ pnpm install --frozen-lockfile && pnpm -r build && pnpm -r test
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 79ms using pnpm v12.29.0
+packages/layout build$ tsc -p tsconfig.json
+packages/lang-typescript build: Done
+packages/model build$ tsc -p tsconfig.json
+packages/ai build: Done
+packages/viewer build$ tsc -p tsconfig.json
+packages/cli build: Done
+packages/layout build: Done
+packages/model build: Done
+packages/viewer build: Done
+packages/lang-typescript test$ vitest run
+packages/analyzer-core test$ vitest run
+packages/ai test$ vitest run
+packages/cli test$ vitest run
+packages/analyzer-core test: 
+packages/analyzer-core test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/analyzer-core
+packages/analyzer-core test: 
+packages/cli test: 
+packages/cli test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/cli
+packages/cli test: 
+packages/lang-typescript test: 
+packages/lang-typescript test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/lang-typescript
+packages/lang-typescript test: 
+packages/ai test: 
+packages/ai test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/ai
+packages/ai test: 
+packages/cli test: 
+packages/cli test:  Test Files  1 passed (1)
+packages/cli test:       Tests  1 passed (1)
+packages/cli test:    Start at  17:12:20
+packages/cli test:    Duration  201ms (transform 69%, import 19%, tests 6%, worker 5%)
+packages/lang-typescript test: 
+packages/lang-typescript test:  Test Files  1 passed (1)
+packages/lang-typescript test:       Tests  1 passed (1)
+packages/lang-typescript test:    Start at  17:12:20
+packages/cli test: 
+packages/lang-typescript test:    Duration  202ms (transform 70%, import 19%, worker 6%, tests 5%)
+packages/analyzer-core test: 
+packages/ai test: 
+packages/analyzer-core test:  Test Files  1 passed (1)
+packages/analyzer-core test:       Tests  1 passed (1)
+packages/analyzer-core test:    Start at  17:12:20
+packages/ai test:  Test Files  1 passed (1)
+packages/ai test:       Tests  1 passed (1)
+packages/ai test:    Start at  17:12:20
+packages/analyzer-core test:    Duration  205ms (transform 69%, import 20%, worker 6%, tests 5%)
+packages/lang-typescript test: 
+packages/ai test:    Duration  200ms (transform 73%, import 16%, worker 6%, tests 5%)
+packages/analyzer-core test: 
+packages/ai test: 
+packages/cli test: Done
+packages/layout test$ vitest run
+packages/analyzer-core test: Done
+packages/lang-typescript test: Done
+packages/model test$ vitest run
+packages/viewer test$ vitest run
+packages/ai test: Done
+packages/model test: 
+packages/model test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/model
+packages/model test: 
+packages/layout test: 
+packages/layout test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/layout
+packages/layout test: 
+packages/viewer test: 
+packages/viewer test:  RUN  v5.1.2 /home/ryan/projects/play-anything/packages/viewer
+packages/viewer test: 
+packages/model test: 
+packages/model test:  Test Files  1 passed (1)
+packages/model test:       Tests  1 passed (1)
+packages/model test:    Start at  17:12:21
+packages/model test:    Duration  168ms (transform 65%, import 22%, worker 7%, tests 5%)
+packages/model test: 
+packages/viewer test: 
+packages/viewer test:  Test Files  1 passed (1)
+packages/viewer test:       Tests  1 passed (1)
+packages/viewer test:    Start at  17:12:21
+packages/viewer test:    Duration  170ms (transform 64%, import 24%, worker 7%, tests 5%)
+packages/viewer test: 
+packages/layout test: 
+packages/layout test:  Test Files  1 passed (1)
+packages/layout test:       Tests  1 passed (1)
+packages/layout test:    Start at  17:12:21
+packages/layout test:    Duration  176ms (transform 67%, import 21%, worker 7%, tests 5%)
+packages/layout test: 
+packages/viewer test: Done
+packages/model test: Done
+packages/layout test: Done
+pipeline exit=0
