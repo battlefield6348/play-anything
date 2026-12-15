@@ -22,7 +22,7 @@
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_PROGRESS | — | T-P0-01–05、07–09 COMPLETED；T-P0-06 已提交，待負責人同意 push 後在 GitHub 驗收 |
+| P0 | IN_PROGRESS | — | 全部 9 個 Task COMPLETED；P0 報告待 main 上 CI 結果 |
 | P1 | NOT_STARTED | — | |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
@@ -55,12 +55,13 @@
 
 ## 6. 下一個 Task
 
-**T-P0-06 CI**：等待負責人同意 push `docs/planning`、開 draft PR，並以 GPL 測試分支驗證授權檢查。
+**P0 Gate**：PR #1 合併後確認 main 上 CI 全綠，撰寫 `acceptance-reports/P0-report.md`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | T-P0-06 COMPLETED（PR #1 綠、GPL 測試 PR #2 預期失敗後關閉並刪分支；Reviewer 小問題已修：授權檢查 fail closed；Validator PASS）。負責人同意合併 PR #1 | 見本 commit |
 | 2026-12-15 | 規劃 Session | 負責人決定 D15：以 `npx play-anything` 為唯一官方使用方式；同意 push `docs/planning` 並開 draft PR 驗收 T-P0-06 | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-09 COMPLETED（Reviewer 第一輪補 window./self. 測試；Validator PASS）。T-P0-06 CI workflow 已 commit（58771fe），所有步驟本機通過；驗收需 push 與 PR，等待負責人同意 | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-05 COMPLETED（Reviewer 第一輪 3 blocker：套件名稱解析、dist 排除、npm 網路套件，已修；Validator PASS） | 見本 commit |
