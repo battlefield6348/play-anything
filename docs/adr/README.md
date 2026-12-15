@@ -1,7 +1,7 @@
 # Architecture Decision Records
 
 > 重要的技術與產品決策以 ADR 記錄。未經驗證或負責人確認的決策為 **Proposed**。
-> 狀態：`Proposed` → `Accepted`（負責人確認且驗證條件已滿足或不需驗證）→ `Superseded by ADR-xxxx` / `Rejected`。
+> 狀態：`Proposed` → `Accepted`（負責人確認；若狀態行註明「待 P2 驗證」等字樣，表示方向已確定但驗證條件尚未滿足，驗證失敗時依 change-management 重新決策，不自動退回 Proposed）→ `Superseded by ADR-xxxx` / `Rejected`。
 > 已 Accepted 的 ADR 不改寫內容；改變決策時新增 ADR 並標示取代關係。
 
 ## 索引

@@ -22,7 +22,7 @@
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
-| P0 | IN_PROGRESS | — | T-P0-01 待 Reviewer |
+| P0 | IN_PROGRESS | — | T-P0-01 Reviewer APPROVE，待 Validator |
 | P1 | NOT_STARTED | — | |
 | P2 | NOT_STARTED | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
@@ -31,6 +31,7 @@
 | P6 | NOT_STARTED | — | Gate G-B |
 | P7 | NOT_STARTED | — | 可選（D11） |
 | P8 | NOT_STARTED | — | |
+| P9 | NOT_STARTED | — | 遊戲世界層（D3，v0.2）；規格於 P8 結束時撰寫 |
 
 ## 4. 阻塞事項
 

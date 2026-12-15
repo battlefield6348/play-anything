@@ -1,7 +1,7 @@
 # Executive Summary：前期研究與規劃
 
 > 日期：2026-12-15｜狀態：D1–D6、D8 已決定；P0–P2 已授權
-> 已確定：遊戲世界為核心（D3）、MVP 先交付 2D 互動圖（D2）、本機 CLI + 檢視器（D1）、TypeScript + Express（D4）。其餘決策為 Proposed；外部資訊的查證日期為 2026-12-15。
+> 已確定：遊戲世界為核心（D3）、MVP 先交付 2D 互動圖（D2）、本機 CLI + 檢視器（D1）、TypeScript + Express（D4）、Apache-2.0（D5）、以 TypeScript 實作（D6）、授權 P0–P2（D8）。其餘決策為 Proposed；外部資訊的查證日期為 2026-12-15。
 
 ## Readiness Assessment：**Conditionally Ready（僅限 P0–P2）**
 
@@ -51,7 +51,7 @@ TS Compiler API 的正確性與效能（P2）、TS 7 原生版對 Compiler API �
 P0 → P1 → P2。最先處理的是 Ground Truth 與可行性 Spike，不是畫面。P2 是第一個 Go/No-Go 關卡，估計開工後約 12–18 人日到達。
 
 **12. 是否已具備正式開發條件？**
-**尚未。** 負責人做出決策後，P0–P2 即可開始；正式產品開發（P3 以後）應等到 P2 通過後再授權。
+**尚未。** P0–P2 已授權（D8，2026-12-15）；正式產品開發（P3 以後）應等到 P2 通過後再授權。
 
 ## 對原始構想的主要修正
 

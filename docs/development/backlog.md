@@ -28,7 +28,7 @@
 
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort（依據） | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T-P0-01 | 記錄負責人決策 | 將 D1–D6、D8 的決定寫入 `open-questions.md`（已寫入，2026-12-15），對應 ADR 改狀態 | M0 | P0 | 更新後的 open-questions、ADR | 每個 🔴 決策有「決定 / 日期 / 決定者」；對應 ADR 狀態為 Accepted 或依決定修改 | Reviewer 比對 open-questions 與 ADR 狀態一致 | 0.5（文件修改） | IN_REVIEW | |
+| T-P0-01 | 記錄負責人決策 | 將 D1–D6、D8 的決定寫入 `open-questions.md`（已寫入，2026-12-15），對應 ADR 改狀態 | M0 | P0 | 更新後的 open-questions、ADR | 每個 🔴 決策有「決定 / 日期 / 決定者」；對應 ADR 狀態為 Accepted 或依決定修改 | Reviewer 比對 open-questions 與 ADR 狀態一致 | 0.5（文件修改） | IN_VALIDATION | |
 | T-P0-02 | 授權與社群文件 ∥ | LICENSE（依 D5）、NOTICE；CODE_OF_CONDUCT、SECURITY、CONTRIBUTING 各有英文 `.md` 與 `.zh-TW.md`（見 development-standards §10.1） | T-P0-01 | P0 | 8 個檔案 | 檔案存在；LICENSE 全文與 SPDX 官方文字一致；CONTRIBUTING 連到 AGENTS.md 與 development-standards；SECURITY 有回報管道；每份雙語文件的兩版互相連結且章節標題數相同 | `diff` LICENSE 與 SPDX 官方文字；比對兩版標題數（`grep -c '^#'`）；Reviewer 檢查連結與譯文一致 | 1（範本為主） | NOT_STARTED | |
 | T-P0-03 | pnpm monorepo 骨架 | 建立 `system-design.md` §13 的 package 目錄、`tsconfig.base.json`（strict）、`engines` 與 `.nvmrc`、每個 package 一個 smoke test | T-P0-01 | P0 | workspace 與 7 個 package | `pnpm install --frozen-lockfile && pnpm -r build && pnpm -r test` 成功；每個 package 有 1 個通過的測試 | 命令輸出 | 0.5（標準設定） | NOT_STARTED | |
 | T-P0-04 | Lint 與安全 lint 規則 | ESLint + typescript-eslint + Prettier；自訂規則：禁止 `fs`（SafeFs 例外）、禁止 `child_process`（git.ts 例外）、viewer 禁 `innerHTML` | T-P0-03 | P0 | eslint 設定、`tests/lint-fixtures/` | `pnpm lint` 對 repo 零錯誤；**對 3 個刻意違規的 fixture 檔各回報至少 1 個錯誤**（測試會檢查 lint 結果） | `pnpm lint && pnpm test:lint-rules` | 1（含規則測試） | NOT_STARTED | |
