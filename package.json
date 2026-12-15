@@ -13,10 +13,13 @@
     "test:lint-rules": "vitest run tests/lint-rules.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "check:deps": "depcruise packages --config .dependency-cruiser.cjs",
+    "test:dep-rules": "vitest run tests/dep-rules.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",

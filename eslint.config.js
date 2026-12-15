@@ -49,7 +49,15 @@ const CODE = ['**/*.{ts,tsx,js,mjs,cjs}'];
 const VIEWER = ['packages/viewer/**', 'tests/lint-fixtures/viewer/**'];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', 'coverage/**', 'tests/lint-fixtures/**'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      'coverage/**',
+      'tests/lint-fixtures/**',
+      'tests/dep-fixtures/**',
+    ],
+  },
   {
     files: ['packages/*/src/**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommendedTypeChecked],
