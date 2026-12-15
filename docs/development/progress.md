@@ -51,6 +51,7 @@
 - 每個 package 的 `tsconfig.json` 涵蓋測試檔（lint / `pnpm typecheck` 用），`tsconfig.build.json` 排除測試檔（build 用）；T-P0-06 的 CI 須執行 `pnpm typecheck`。
 - 依賴規則的 npm 網路／檔案系統套件是 denylist，無法完整（如 `cross-fetch`、`isomorphic-ws` 不在清單）；packages 有 runtime 依賴後改為逐 package 的 allowlist。全域 `fetch` 由 T-P0-09 處理（3b9fb4c 的 commit 訊息說已由 557e5cb 涵蓋，該規則後來移除，以 CR-002 / T-P0-09 為準）。
 - `exports` 的 `source` 條件指向 `src/`，不在 `files: ["dist"]` 內；packages 目前皆為 private，P8 發布前需重新檢查。
+- `pnpm gt:validate` 在找不到任何 GT 檔時回報 0/0 並通過；T-P1-02 加入第一個 fixture 時改為找不到檔案即失敗。
 - CODEOWNERS 需開啟 branch protection 的「Require review from Code Owners」才生效；單一維護者自己的 PR 需管理員略過。
 
 ## 6. 下一個 Task

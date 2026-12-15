@@ -11,3 +11,11 @@ $ why each invalid example fails:
   missing-commit.json -> /repo must have required property 'commit'
   path-escapes-repo.json -> /imports/0/to must match pattern "^(?!/)(?!.*(^|/)\.\.(/|$))[^\\]+$"
   unknown-call-with-target.json -> /calls/1/to boolean schema is false; /calls/1 must match "then" schema
+
+## Review fixes 2026-12-15T17:59:23+08:00
+- CR-003 narrowed to eval/src/gt-*.ts, relabelled L3, pending owner approval
+- schema: normalized filePath and symbol path, dynamic-route flow entries, range start<=end (code check)
+- tests assert each invalid example fails at its intended path (9 invalid, 2 valid)
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+      Tests  10 passed (10)
