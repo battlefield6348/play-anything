@@ -8,6 +8,8 @@
 
 *A playable approach to understanding software architecture, data flows, and the decisions hidden inside a repository.*
 
+English | [繁體中文](README.zh-TW.md)
+
 [![Status: Concept](https://img.shields.io/badge/status-concept-blue)](#project-status)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen)](#contributing)
 
