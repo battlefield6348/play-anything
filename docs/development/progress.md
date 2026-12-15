@@ -44,6 +44,9 @@
 （尚無程式碼）
 
 - `.claude/agents/`（reviewer、validator）被負責人的全域 gitignore 排除，依負責人決定不納入版本控制；其他 clone 需自行建立，定義內容見 `docs/development/quality-gates.md` §4。
+- `CONTRIBUTING` 尚缺開發環境設定與新增 analyzer 的說明（development-standards §10），待 T-P0-03 與 analyzer 工作完成後補上。
+- `CODE_OF_CONDUCT` 的回報聯絡方式為待辦佔位符；正式公開（P8）前須由負責人決定。
+- `SECURITY` 指向 GitHub private vulnerability reporting，負責人需在 repo 設定中開啟。
 
 ## 6. 下一個 Task
 

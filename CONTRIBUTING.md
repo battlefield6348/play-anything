@@ -17,7 +17,7 @@ Thanks for your interest. Play Anything is in its **planning stage**: there is n
 1. Create a feature branch from `main`. Never push directly to `main`.
 2. Make the change together with its tests.
 3. Run the commands listed in the task's verification method and keep their output.
-4. Open a pull request using the template and include the task ID and the evidence.
+4. Open a pull request (using the template once it exists, task T-P0-07) and include the task ID and the evidence.
 5. Pull requests are squash-merged; the PR title becomes the commit message.
 
 Git, commit, code, dependency and license rules are in [`docs/engineering/development-standards.md`](docs/engineering/development-standards.md). In short:

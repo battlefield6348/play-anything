@@ -17,7 +17,7 @@
 1. 從 `main` 建立 feature branch。不得直接 push 至 `main`。
 2. 變更與測試一起完成。
 3. 執行 Task 驗證方式中列出的命令，保留輸出。
-4. 使用範本開 Pull Request，附上 Task ID 與證據。
+4. 開 Pull Request（範本由 T-P0-07 建立後請使用），附上 Task ID 與證據。
 5. Pull Request 以 squash merge 合併；PR 標題即 commit 訊息。
 
 Git、commit、程式碼、依賴與授權規範見 [`docs/engineering/development-standards.md`](docs/engineering/development-standards.md)。重點：
