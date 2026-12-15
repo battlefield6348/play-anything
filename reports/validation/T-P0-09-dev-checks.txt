@@ -12,3 +12,4 @@ $ pnpm exec eslint --no-ignore tests/lint-fixtures/network-violation.ts
   7:18  error  'navigator.sendBeacon' is restricted from being used. Network requests are only allowed in packages/ai (security rule 6)  no-restricted-properties
 ✖ 6 problems (6 errors, 0 warnings)
 $ mutation: removing netRules from code block -> 2 failed | 7 passed; restored -> 9 passed
+$ review fix: window./self. lines added; per-line assertion [2..9]; mutation dropping window -> 1 failed | 8 passed; restored -> 9 passed

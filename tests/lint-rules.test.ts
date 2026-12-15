@@ -24,8 +24,13 @@ describe('security lint rules flag deliberate violations', () => {
     expect(await count('tests/lint-fixtures/child-process-violation.ts', 'git.ts')).toBe(2);
   });
 
-  test('network requests outside ai', async () => {
-    expect(await count('tests/lint-fixtures/network-violation.ts', 'security rule 6')).toBe(6);
+  test('network requests outside ai: every form on its own line', async () => {
+    const [result] = await eslint.lintFiles(['tests/lint-fixtures/network-violation.ts']);
+    const lines = result!.messages
+      .filter((m) => m.message.includes('security rule 6'))
+      .map((m) => m.line);
+    // fetch, WebSocket, EventSource, XMLHttpRequest, globalThis., navigator.sendBeacon, window., self.
+    expect(lines).toEqual([2, 3, 4, 5, 6, 7, 8, 9]);
   });
 
   test('viewer HTML rendering', async () => {

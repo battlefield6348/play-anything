@@ -108,6 +108,7 @@ export default tseslint.config(
     languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
     rules: { ...rulesFor({ fs: true, child: true }), ...netRules },
   },
+  // Turns off the whole rules: today they hold only network entries. Split them if that changes.
   {
     files: NET_ALLOWED,
     rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
