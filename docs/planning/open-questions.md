@@ -16,6 +16,7 @@
 | D9 | 🟡 | P6 Pilot 受測者來源（8–12 位未接觸過目標 repo 的 TS 開發者） | 同事 / 社群招募 / 線上平台 | 視負責人資源 | 沒有受測者就無法驗證核心價值 | P6 可行性 | 待決（P4 結束前） |
 | D10 | 🟡 | 是否接受 elkjs（EPL-2.0，未修改依賴使用） | 接受 / 只用 dagre（MIT） | 接受 | ELK 的 layered + compound 佈局品質明顯較好；EPL-2.0 為檔案層級 weak copyleft | 佈局品質 | 待決（P3 前） |
 | D11 | 🟢 | AI 摘要是否納入 v0.1.0 | 納入（P7）/ 延後至 v0.2 | 依 P6 結果決定 | 若 P6 顯示無 AI 也達標，延後可縮短上市時間 | 範圍 | 待決（P6 後） |
+| D15 | ✅ | 使用者取得方式 | (a) npm 發布，`npx play-anything` 執行；(b) `git clone` 後從原始碼執行 | **(a)** | 本機執行、免 clone 與 build | P8 發布、README 安裝說明 | 已決定 (a)（負責人，2026-12-15）；不提供 clone 執行的官方支援 |
 | D14 | ✅ | Viewer 能否發出網路請求 | (a) 只能 fetch 本機 serve API 與匯出站內檔案，以 CSP `connect-src 'self'` 限制，並修訂 system-design §5 規則 6 與 security-design §4 規則 6 的文字；(b) 維持「只有 ai 可連網」，viewer 資料改由 serve 注入頁面 | **(a)** | 目前文件寫只有 ai 可連網，但 serve API（system-design §7）需要 viewer 取資料；兩者矛盾。T-P0-04 Reviewer 發現 | lint / 依賴規則、CSP、viewer 架構 | 已決定 (a)（負責人，2026-12-15） |
 | D12 | 🟢 | npm 套件名稱（`play-anything` 是否可用） | — | P0 查詢 | | 發布 | 查詢結果（2026-12-15）：`play-anything`、`playanything`、`@play-anything/cli` 在 npm registry 皆為 404（未被佔用）。npm 名稱無法預留；scope `@play-anything` 需建立 npm org 才能確保。是否建立由負責人於 P8 前決定 |
 | D13 | 🟢 | 第二支援語言 | Python+FastAPI / NestJS / Go | MVP 後依社群需求 | | 路線圖 | 待決（MVP 後） |

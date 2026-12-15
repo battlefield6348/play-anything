@@ -61,6 +61,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-15 | 規劃 Session | 負責人決定 D15：以 `npx play-anything` 為唯一官方使用方式；同意 push `docs/planning` 並開 draft PR 驗收 T-P0-06 | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-09 COMPLETED（Reviewer 第一輪補 window./self. 測試；Validator PASS）。T-P0-06 CI workflow 已 commit（58771fe），所有步驟本機通過；驗收需 push 與 PR，等待負責人同意 | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-05 COMPLETED（Reviewer 第一輪 3 blocker：套件名稱解析、dist 排除、npm 網路套件，已修；Validator PASS） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-04 COMPLETED（Reviewer 三輪：補強繞過寫法、還原 pnpm release-age 政策、移除超出範圍的網路規則；Validator PASS）。負責人決定 D14 (a)，新增 T-P0-09 | 見本 commit |
