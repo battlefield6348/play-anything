@@ -198,7 +198,7 @@ POST /orders
 
 Play Anything 目前仍是專案願景，而非可運作的應用程式。上述功能皆為規劃中的能力，目前尚無可遊玩的 Demo 或正式安裝流程。
 
-隨著實作進展，將逐步補充架構決策、開發說明與可運作的展示範例。
+研究、架構與開發規劃見 [`docs/`](docs/README.md)；目前進度見 [`docs/development/progress.md`](docs/development/progress.md)。隨著實作進展，將逐步補充開發說明與可運作的展示範例。
 
 ## 適合哪些使用者？
 
@@ -220,7 +220,7 @@ Play Anything 目前仍是專案願景，而非可運作的應用程式。上述
 4. 哪些遊戲機制能真正提升理解效率，而不是拖慢速度？
 5. 如何與傳統程式碼閱讀方式比較學習成效？
 
-如果你對這個構想有興趣，歡迎建立 Issue 分享想法。
+如果你對這個構想有興趣，歡迎建立 Issue 分享想法。工作流程見 [CONTRIBUTING.zh-TW.md](CONTRIBUTING.zh-TW.md)。
 
 ---
 

@@ -1,0 +1,83 @@
+T-P0-09 validation  2026-12-15T17:30:23+08:00
+HEAD: a6bab3641f29127aaecd9d7639ee9a87f4895e28
+OS: Linux PC-1A01-251001 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+node v24.13.0 pnpm 12.29.0
+git status:
+?? reports/validation/T-P0-09-2026-12-15.txt
+(empty = clean)
+
+=== $ pnpm lint && pnpm test:lint-rules
+$ eslint .
+$ vitest run tests/lint-rules.test.ts
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  17:30:28
+   Duration  920ms (tests 81%, import 15%, transform 2%, worker 1%)
+
+exit=0
+
+=== $ pnpm exec eslint --no-ignore tests/lint-fixtures/network-violation.ts
+
+/home/ryan/projects/play-anything/tests/lint-fixtures/network-violation.ts
+  2:18  error  Unexpected use of 'fetch'. Network requests are only allowed in packages/ai (security rule 6)                             no-restricted-globals
+  3:22  error  Unexpected use of 'WebSocket'. Network requests are only allowed in packages/ai (security rule 6)                         no-restricted-globals
+  4:22  error  Unexpected use of 'EventSource'. Network requests are only allowed in packages/ai (security rule 6)                       no-restricted-globals
+  5:22  error  Unexpected use of 'XMLHttpRequest'. Network requests are only allowed in packages/ai (security rule 6)                    no-restricted-globals
+  6:18  error  'globalThis.fetch' is restricted from being used. Network requests are only allowed in packages/ai (security rule 6)      no-restricted-properties
+  7:18  error  'navigator.sendBeacon' is restricted from being used. Network requests are only allowed in packages/ai (security rule 6)  no-restricted-properties
+  8:18  error  'window.fetch' is restricted from being used. Network requests are only allowed in packages/ai (security rule 6)          no-restricted-properties
+  9:22  error  'self.WebSocket' is restricted from being used. Network requests are only allowed in packages/ai (security rule 6)        no-restricted-properties
+
+✖ 8 problems (8 errors, 0 warnings)
+
+exit=1
+
+=== fixture source
+     1	// Deliberate violation: network requests outside packages/ai.
+     2	export const a = fetch('https://example.com');
+     3	export const b = new WebSocket('wss://example.com');
+     4	export const c = new EventSource('https://example.com');
+     5	export const d = new XMLHttpRequest();
+     6	export const e = globalThis.fetch('https://example.com');
+     7	export const f = navigator.sendBeacon('https://example.com');
+     8	export const g = window.fetch('https://example.com');
+     9	export const h = new self.WebSocket('wss://example.com');
+
+=== $ pnpm exec eslint --print-config packages/ai/src/index.ts (filtered)
+no-restricted-globals [0,{"name":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."}]
+no-restricted-properties [0,{"object":"globalThis","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"navigator","property":"sendBeacon","message":"Network requests are only allowed in packages/ai (security rule 6)."}]
+exit=0
+
+=== $ pnpm exec eslint --print-config packages/viewer/src/index.ts (filtered)
+no-restricted-globals [0,{"name":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."}]
+no-restricted-properties [0,{"object":"globalThis","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"navigator","property":"sendBeacon","message":"Network requests are only allowed in packages/ai (security rule 6)."}]
+exit=0
+
+=== $ pnpm exec eslint --print-config packages/layout/src/index.ts (filtered)
+no-restricted-globals [2,{"name":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"name":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."}]
+no-restricted-properties [2,{"object":"globalThis","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"globalThis","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"window","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"fetch","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"WebSocket","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"EventSource","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"self","property":"XMLHttpRequest","message":"Network requests are only allowed in packages/ai (security rule 6)."},{"object":"navigator","property":"sendBeacon","message":"Network requests are only allowed in packages/ai (security rule 6)."}]
+exit=0
+
+=== $ grep -n "toBe\|it(\|test(" tests/lint-rules.test.ts
+13:  test('direct fs access: static, dynamic and getBuiltinModule', async () => {
+14:    expect(await count('tests/lint-fixtures/fs-violation.ts', 'SafeFs')).toBe(3);
+17:  test('module loaders that bypass import rules', async () => {
+19:    expect(await count('tests/lint-fixtures/fs-violation.ts', 'static import')).toBe(3);
+20:    expect(await count('tests/lint-fixtures/child-process-violation.ts', 'static import')).toBe(1);
+23:  test('child_process, static and dynamic', async () => {
+24:    expect(await count('tests/lint-fixtures/child-process-violation.ts', 'git.ts')).toBe(2);
+27:  test('network requests outside ai: every form on its own line', async () => {
+36:  test('viewer HTML rendering', async () => {
+38:    expect(await count(file, 'security rule 5')).toBe(6);
+55:  test('SafeFs may load fs but not child_process; loader bans stay', async () => {
+64:  test('git.ts may load child_process but not fs; loader bans stay', async () => {
+73:  test('other files may load neither', async () => {
+81:  test('network rules are off only in ai and viewer', async () => {
+85:      expect(JSON.parse(r.globals)[0]).toBe(0);
+86:      expect(JSON.parse(r.properties)[0]).toBe(0);
+89:    expect(JSON.parse(r.globals)[0]).toBe(2);
+90:    expect(JSON.parse(r.properties)[0]).toBe(2);

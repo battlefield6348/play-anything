@@ -1,0 +1,27 @@
+# T-P0-04 developer checks 2026-12-15T17:16:21+08:00
+$ pnpm lint && pnpm test:lint-rules
+$ eslint .
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+exit=0
+$ pnpm format:check
+Checking formatting...
+All matched files use Prettier code style!
+$ pnpm -r build && pnpm -r typecheck && pnpm -r test (regression)
+7
+index.d.ts
+index.js
+index.js.map
+$ mutation: removing viewer rules makes "viewer HTML rendering" test fail (1 failed | 5 passed); restored -> 6 passed
+
+## Re-run after review fixes 2026-12-15T17:22:31+08:00
+$ pnpm lint && pnpm test:lint-rules && pnpm typecheck
+$ eslint .
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+typecheck exit=0
+$ mutation: removing loaderSyntax -> 3 failed | 6 passed; restored -> 9 passed
+$ pnpm install --frozen-lockfile (release-age policy, no exclusions)
+✓ Lockfile passes supply-chain policies
+Done in 18ms using pnpm v12.29.0
+$ re-review 2: network-globals rule removed (out of scope; viewer exemption is an owner decision, see D14 / CR-002). lint ok, test:lint-rules 7 passed, typecheck 0

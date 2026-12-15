@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# dependency-cruiser fixtures need stub packages under node_modules
+!tests/dep-fixtures/**/node_modules/

@@ -1,0 +1,7 @@
+# T-P0-02 developer checks 2026-12-15
+$ word-diff LICENSE vs SPDX Apache-2.0
+identical (whitespace-normalized)
+$ heading counts
+SECURITY en=5 zh=5
+CONTRIBUTING en=7 zh=7
+CODE_OF_CONDUCT en=12 zh=12

@@ -1,0 +1,106 @@
+T-P0-06 validation  2026-12-15T17:40:31+08:00
+HEAD: 95fbdfbf97d2912a21488b52c406f8fe8bda4716  branch: docs/planning
+Linux PC-1A01-251001 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+git status --porcelain: [?? reports/validation/T-P0-06-2026-12-15.txt]
+
+===== $ gh run view 49509966190 --json event,headBranch,headSha,conclusion,jobs
+{"conclusion":"success","event":"pull_request","headBranch":"docs/planning","headSha":"b4e6441d3693ce8aee145c2a0ef2a4fbdc06d0db","jobs":[{"completedAt":"2026-12-15T09:39:40Z","conclusion":"success","databaseId":152421863534,"name":"Licenses and audit","startedAt":"2026-12-15T09:39:20Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":2,"status":"completed"},{"conclusion":"success","name":"Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":3,"status":"completed"},{"conclusion":"success","name":"Run npm install -g corepack@0.37.0 && corepack enable","number":4,"status":"completed"},{"conclusion":"success","name":"Run pnpm install --frozen-lockfile","number":5,"status":"completed"},{"conclusion":"success","name":"License allowlist (production dependencies)","number":6,"status":"completed"},{"conclusion":"success","name":"Audit production dependencies","number":7,"status":"completed"},{"conclusion":"success","name":"Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":13,"status":"completed"},{"conclusion":"success","name":"Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":14,"status":"completed"},{"conclusion":"success","name":"Complete job","number":15,"status":"completed"}],"url":"https://github.com/battlefield6348/play-anything/actions/runs/49509966190/job/152421863534"},{"completedAt":"2026-12-15T09:39:51Z","conclusion":"success","databaseId":152421864174,"name":"Check (Node 22)","startedAt":"2026-12-15T09:39:19Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":2,"status":"completed"},{"conclusion":"success","name":"Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":3,"status":"completed"},{"conclusion":"success","name":"Run npm install -g corepack@0.37.0 && corepack enable","number":4,"status":"completed"},{"conclusion":"success","name":"Run pnpm install --frozen-lockfile","number":5,"status":"completed"},{"conclusion":"success","name":"Run pnpm format:check","number":6,"status":"completed"},{"conclusion":"success","name":"Run pnpm lint","number":7,"status":"completed"},{"conclusion":"success","name":"Run pnpm typecheck","number":8,"status":"completed"},{"conclusion":"success","name":"Run pnpm build","number":9,"status":"completed"},{"conclusion":"success","name":"Run pnpm test","number":10,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:lint-rules","number":11,"status":"completed"},{"conclusion":"success","name":"Run pnpm check:deps","number":12,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:dep-rules","number":13,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:tools","number":14,"status":"completed"},{"conclusion":"success","name":"Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":27,"status":"completed"},{"conclusion":"success","name":"Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":28,"status":"completed"},{"conclusion":"success","name":"Complete job","number":29,"status":"completed"}],"url":"https://github.com/battlefield6348/play-anything/actions/runs/49509966190/job/152421864174"},{"completedAt":"2026-12-15T09:39:59Z","conclusion":"success","databaseId":152421864200,"name":"Check (Node 24)","startedAt":"2026-12-15T09:39:20Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":2,"status":"completed"},{"conclusion":"success","name":"Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":3,"status":"completed"},{"conclusion":"success","name":"Run npm install -g corepack@0.37.0 && corepack enable","number":4,"status":"completed"},{"conclusion":"success","name":"Run pnpm install --frozen-lockfile","number":5,"status":"completed"},{"conclusion":"success","name":"Run pnpm format:check","number":6,"status":"completed"},{"conclusion":"success","name":"Run pnpm lint","number":7,"status":"completed"},{"conclusion":"success","name":"Run pnpm typecheck","number":8,"status":"completed"},{"conclusion":"success","name":"Run pnpm build","number":9,"status":"completed"},{"conclusion":"success","name":"Run pnpm test","number":10,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:lint-rules","number":11,"status":"completed"},{"conclusion":"success","name":"Run pnpm check:deps","number":12,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:dep-rules","number":13,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:tools","number":14,"status":"completed"},{"conclusion":"success","name":"Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":27,"status":"completed"},{"conclusion":"success","name":"Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":28,"status":"completed"},{"conclusion":"success","name":"Complete job","number":29,"status":"completed"}],"url":"https://github.com/battlefield6348/play-anything/actions/runs/49509966190/job/152421864200"}]}
+[exit 0]
+
+===== $ git show --stat --oneline b4e6441
+b4e6441 fix: make the license check fail closed on bad input
+ .github/workflows/ci.yml                  |  4 ++--
+ reports/validation/T-P0-06-dev-checks.txt |  7 ++++++
+ tests/check-licenses.test.ts              | 23 ++++++++++++++++---
+ tools/check-licenses.mjs                  | 37 ++++++++++++++++++++++++-------
+ 4 files changed, 58 insertions(+), 13 deletions(-)
+[exit 0]
+
+===== $ git ls-tree b4e6441 .github/workflows/
+100644 blob 391a4ba8a95dc5ce1bb2704a1517b0960c479bf1	.github/workflows/ci.yml
+[exit 0]
+
+===== $ git show b4e6441:.github/workflows/ci.yml
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install -g corepack@0.37.0 && corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:lint-rules
+      - run: pnpm check:deps
+      - run: pnpm test:dep-rules
+      - run: pnpm test:tools
+
+  licenses:
+    name: Licenses and audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install -g corepack@0.37.0 && corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: License allowlist (production dependencies)
+        run: pnpm check:licenses
+      - name: Audit production dependencies
+        run: pnpm audit --prod
+[exit 0]
+
+===== $ gh pr view 1 --json state,isDraft,headRefName,headRefOid
+{"headRefName":"docs/planning","headRefOid":"b4e6441d3693ce8aee145c2a0ef2a4fbdc06d0db","isDraft":true,"state":"OPEN"}
+[exit 0]
+
+===== $ gh run view 49509145891 --json event,headBranch,conclusion,jobs
+{"conclusion":"failure","event":"pull_request","headBranch":"ci/gpl-license-test","jobs":[{"completedAt":"2026-12-15T09:34:49Z","conclusion":"failure","databaseId":152419017460,"name":"Licenses and audit","startedAt":"2026-12-15T09:34:41Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":2,"status":"completed"},{"conclusion":"success","name":"Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":3,"status":"completed"},{"conclusion":"success","name":"Run npm install -g corepack@latest && corepack enable","number":4,"status":"completed"},{"conclusion":"success","name":"Run pnpm install --frozen-lockfile","number":5,"status":"completed"},{"conclusion":"failure","name":"License allowlist (production dependencies)","number":6,"status":"completed"},{"conclusion":"skipped","name":"Audit production dependencies","number":7,"status":"completed"},{"conclusion":"skipped","name":"Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":13,"status":"completed"},{"conclusion":"success","name":"Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":14,"status":"completed"},{"conclusion":"success","name":"Complete job","number":15,"status":"completed"}],"url":"https://github.com/battlefield6348/play-anything/actions/runs/49509145891/job/152419017460"},{"completedAt":"2026-12-15T09:35:17Z","conclusion":"success","databaseId":152419017677,"name":"Check (Node 24)","startedAt":"2026-12-15T09:34:42Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":2,"status":"completed"},{"conclusion":"success","name":"Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":3,"status":"completed"},{"conclusion":"success","name":"Run npm install -g corepack@latest && corepack enable","number":4,"status":"completed"},{"conclusion":"success","name":"Run pnpm install --frozen-lockfile","number":5,"status":"completed"},{"conclusion":"success","name":"Run pnpm format:check","number":6,"status":"completed"},{"conclusion":"success","name":"Run pnpm lint","number":7,"status":"completed"},{"conclusion":"success","name":"Run pnpm typecheck","number":8,"status":"completed"},{"conclusion":"success","name":"Run pnpm build","number":9,"status":"completed"},{"conclusion":"success","name":"Run pnpm test","number":10,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:lint-rules","number":11,"status":"completed"},{"conclusion":"success","name":"Run pnpm check:deps","number":12,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:dep-rules","number":13,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:tools","number":14,"status":"completed"},{"conclusion":"success","name":"Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":27,"status":"completed"},{"conclusion":"success","name":"Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":28,"status":"completed"},{"conclusion":"success","name":"Complete job","number":29,"status":"completed"}],"url":"https://github.com/battlefield6348/play-anything/actions/runs/49509145891/job/152419017677"},{"completedAt":"2026-12-15T09:35:16Z","conclusion":"success","databaseId":152419017705,"name":"Check (Node 22)","startedAt":"2026-12-15T09:34:42Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":2,"status":"completed"},{"conclusion":"success","name":"Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":3,"status":"completed"},{"conclusion":"success","name":"Run npm install -g corepack@latest && corepack enable","number":4,"status":"completed"},{"conclusion":"success","name":"Run pnpm install --frozen-lockfile","number":5,"status":"completed"},{"conclusion":"success","name":"Run pnpm format:check","number":6,"status":"completed"},{"conclusion":"success","name":"Run pnpm lint","number":7,"status":"completed"},{"conclusion":"success","name":"Run pnpm typecheck","number":8,"status":"completed"},{"conclusion":"success","name":"Run pnpm build","number":9,"status":"completed"},{"conclusion":"success","name":"Run pnpm test","number":10,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:lint-rules","number":11,"status":"completed"},{"conclusion":"success","name":"Run pnpm check:deps","number":12,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:dep-rules","number":13,"status":"completed"},{"conclusion":"success","name":"Run pnpm test:tools","number":14,"status":"completed"},{"conclusion":"success","name":"Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","number":27,"status":"completed"},{"conclusion":"success","name":"Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","number":28,"status":"completed"},{"conclusion":"success","name":"Complete job","number":29,"status":"completed"}],"url":"https://github.com/battlefield6348/play-anything/actions/runs/49509145891/job/152419017705"}]}
+[exit 0]
+
+===== $ gh run view 49509145891 --log-failed
+Licenses and audit	License allowlist (production dependencies)	﻿2026-12-15T09:34:47.4536926Z ##[group]Run pnpm check:licenses
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.4537213Z [36;1mpnpm check:licenses[0m
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.4567877Z shell: /usr/bin/bash -e {0}
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.4568067Z ##[endgroup]
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.5270000Z $ pnpm licenses list --prod --json -r | node tools/check-licenses.mjs
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.6057018Z Disallowed licenses in production dependencies:
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.6058602Z   @wordpress/warning@4.3.0: GPL-2.0-or-later
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.6095232Z [ELIFECYCLE] Command failed with exit code 1.
+Licenses and audit	License allowlist (production dependencies)	2026-12-15T09:34:47.6127367Z ##[error]Process completed with exit code 1.
+[exit 0]
+
+===== $ gh pr view 2 --json state,headRefName
+{"headRefName":"ci/gpl-license-test","state":"CLOSED"}
+[exit 0]
+

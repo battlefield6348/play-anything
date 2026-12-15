@@ -1,0 +1,76 @@
+# 專案進度
+
+> SSOT：目前階段、Phase 狀態、授權狀態、阻塞、下一個 Task、交接紀錄。Task 狀態以 `backlog.md` 為準，本文件不重複列出。
+> 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
+> **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
+
+最後更新：2026-12-15
+
+## 1. 授權狀態
+
+| 範圍 | 狀態 | 授權者 / 日期 |
+|---|---|---|
+| 前期研究與規劃 | 完成，負責人已確認 D1–D6、D8 | 負責人 / 2026-12-15 |
+| P0–P2 開發 | **已授權**（D8）；P3 以後須待 P2 Gate G-A | 負責人 / 2026-12-15 |
+| P3 以後 | 未授權（建議在 G-A 後再授權） | — |
+
+## 2. 目前階段
+
+**M0 Planning：D1–D6、D8 已決定（2026-12-15）；P0 進行中。**
+
+## 3. Phase 狀態
+
+| Phase | 狀態 | 驗收報告 | 備註 |
+|---|---|---|---|
+| P0 | IN_PROGRESS | — | 全部 9 個 Task COMPLETED；P0 報告待 main 上 CI 結果 |
+| P1 | NOT_STARTED | — | |
+| P2 | NOT_STARTED | — | Gate G-A |
+| P3 | NOT_STARTED | — | |
+| P4 | NOT_STARTED | — | |
+| P5 | NOT_STARTED | — | |
+| P6 | NOT_STARTED | — | Gate G-B |
+| P7 | NOT_STARTED | — | 可選（D11） |
+| P8 | NOT_STARTED | — | |
+| P9 | NOT_STARTED | — | 遊戲世界層（D3，v0.2）；規格於 P8 結束時撰寫 |
+
+## 4. 阻塞事項
+
+| ID | 阻塞 | 影響 | 負責人 | 解除條件 |
+|---|---|---|---|---|
+| — | 無 | | | |
+
+## 5. 已知問題 / 技術債
+
+（尚無程式碼）
+
+- `.claude/agents/`（reviewer、validator）被負責人的全域 gitignore 排除，依負責人決定不納入版本控制；其他 clone 需自行建立，定義內容見 `docs/development/quality-gates.md` §4。
+- `CONTRIBUTING` 尚缺開發環境設定與新增 analyzer 的說明（development-standards §10），待 T-P0-03 與 analyzer 工作完成後補上。
+- `CODE_OF_CONDUCT` 的回報聯絡方式為待辦佔位符；正式公開（P8）前須由負責人決定。
+- `SECURITY` 指向 GitHub private vulnerability reporting（Reviewer 於 2026-12-15 確認已開啟）。
+- Issue 範本使用的 label `analysis`、`analyzer` 尚未在 GitHub 建立（未建立時 GitHub 會略過）；負責人可自行建立。
+- 每個 package 的 `tsconfig.json` 涵蓋測試檔（lint / `pnpm typecheck` 用），`tsconfig.build.json` 排除測試檔（build 用）；T-P0-06 的 CI 須執行 `pnpm typecheck`。
+- 依賴規則的 npm 網路／檔案系統套件是 denylist，無法完整（如 `cross-fetch`、`isomorphic-ws` 不在清單）；packages 有 runtime 依賴後改為逐 package 的 allowlist。全域 `fetch` 由 T-P0-09 處理（3b9fb4c 的 commit 訊息說已由 557e5cb 涵蓋，該規則後來移除，以 CR-002 / T-P0-09 為準）。
+- `exports` 的 `source` 條件指向 `src/`，不在 `files: ["dist"]` 內；packages 目前皆為 private，P8 發布前需重新檢查。
+- CODEOWNERS 需開啟 branch protection 的「Require review from Code Owners」才生效；單一維護者自己的 PR 需管理員略過。
+
+## 6. 下一個 Task
+
+**P0 Gate**：PR #1 合併後確認 main 上 CI 全綠，撰寫 `acceptance-reports/P0-report.md`。
+
+## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
+
+| 日期 | Session / Agent | 內容 | Commit |
+|---|---|---|---|
+| 2026-12-15 | 規劃 Session | T-P0-06 COMPLETED（PR #1 綠、GPL 測試 PR #2 預期失敗後關閉並刪分支；Reviewer 小問題已修：授權檢查 fail closed；Validator PASS）。負責人同意合併 PR #1 | 見本 commit |
+| 2026-12-15 | 規劃 Session | 負責人決定 D15：以 `npx play-anything` 為唯一官方使用方式；同意 push `docs/planning` 並開 draft PR 驗收 T-P0-06 | 見本 commit |
+| 2026-12-15 | 規劃 Session | T-P0-09 COMPLETED（Reviewer 第一輪補 window./self. 測試；Validator PASS）。T-P0-06 CI workflow 已 commit（58771fe），所有步驟本機通過；驗收需 push 與 PR，等待負責人同意 | 見本 commit |
+| 2026-12-15 | 規劃 Session | T-P0-05 COMPLETED（Reviewer 第一輪 3 blocker：套件名稱解析、dist 排除、npm 網路套件，已修；Validator PASS） | 見本 commit |
+| 2026-12-15 | 規劃 Session | T-P0-04 COMPLETED（Reviewer 三輪：補強繞過寫法、還原 pnpm release-age 政策、移除超出範圍的網路規則；Validator PASS）。負責人決定 D14 (a)，新增 T-P0-09 | 見本 commit |
+| 2026-12-15 | 規劃 Session | 以 corepack 啟用 pnpm 12.29.0（負責人同意）。T-P0-03 COMPLETED（Reviewer 第一輪 1 major 已修；Validator PASS）。TypeScript 鎖 ~6.0.3（A-11 新證據） | 見本 commit |
+| 2026-12-15 | 規劃 Session | T-P0-07 COMPLETED（Reviewer APPROVE，PR 範本安全清單已釐清；label 與 branch protection 交由負責人；Validator PASS） | 見本 commit |
+| 2026-12-15 | 規劃 Session | T-P0-08 COMPLETED（Reviewer APPROVE，Validator PASS） | 見本 commit |
+| 2026-12-15 | 規劃 Session | T-P0-02 COMPLETED（Reviewer APPROVE，3 項 minor 已處理；CR-001 澄清 LICENSE 驗證方式；Validator PASS）。T-P0-08 已提交待審。T-P0-03 等待 pnpm 安裝方式決定 | d49a611 |
+| 2026-12-15 | 規劃 Session | T-P0-01 COMPLETED：Reviewer 兩輪（第一輪 4 項修正）後 APPROVE，Validator PASS | da64553 |
+| 2026-12-15 | 規劃 Session | 負責人決定 D5 Apache-2.0、D6 TypeScript、D8 授權 P0–P2；ADR-0004、0010 改 Accepted；T-P0-01 進入 IN_REVIEW。規劃文件 commit 於分支 docs/planning（不含 .claude/） | 見分支 |
+| 2026-12-15 | 規劃 Session | 負責人確定核心：D1 本機 CLI、D2 MVP 先 2D 互動圖、D3 遊戲世界為核心（新增 P9 遊戲世界層，v0.2 目標）、D4 TS + Express；已更新相關文件 | 未提交 |
+| 2026-12-15 | 規劃 Session | 完成 Phase 0–10 研究與規劃文件、開發管理機制、AGENTS.md / CLAUDE.md、reviewer / validator subagent 定義。尚未提交；等待負責人審閱與 D1–D6、D8 決策 | 未提交 |

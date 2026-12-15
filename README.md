@@ -201,7 +201,7 @@ The first milestone should validate one core hypothesis:
 
 Play Anything is currently a project vision, not a working application. The features described above are proposed capabilities, and there is no playable demo or supported installation flow yet.
 
-We will update this README with architecture decisions, development instructions, and a working demo as the implementation takes shape.
+Research, architecture and the development plan are in [`docs/`](docs/README.md) (Traditional Chinese with English technical terms); current progress is in [`docs/development/progress.md`](docs/development/progress.md). We will update this README with development instructions and a working demo as the implementation takes shape.
 
 ## Who Is This For?
 
@@ -223,7 +223,7 @@ Some open questions:
 4. What gameplay mechanics actually improve understanding instead of slowing it down?
 5. How should we evaluate learning outcomes against conventional code browsing?
 
-If this idea interests you, feel free to open an issue and share your thoughts.
+If this idea interests you, feel free to open an issue and share your thoughts. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 
 ---
 
