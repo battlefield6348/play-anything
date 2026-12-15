@@ -20,10 +20,30 @@ const dynamicLoad = (names, message) => {
   ];
 };
 
+// Loaders that take a computed specifier or skip `import` entirely: banned everywhere,
+// including the SafeFs / git.ts exceptions, because they defeat the rules above.
+const LOADER_MSG = 'Load modules with a static import (security rules 1–3).';
+const LOADERS = ['module', 'node:module'];
+const loaderSyntax = [
+  { selector: "ImportExpression[source.type!='Literal']", message: LOADER_MSG },
+  {
+    selector: 'MemberExpression[property.name=/^(getBuiltinModule|binding)$/]',
+    message: LOADER_MSG,
+  },
+];
+
 const HTML_MSG = 'Do not render HTML strings in the viewer (security rule 5).';
 const viewerSyntax = [
   { selector: 'MemberExpression[property.name=/^(innerHTML|outerHTML)$/]', message: HTML_MSG },
-  { selector: "CallExpression[callee.property.name='insertAdjacentHTML']", message: HTML_MSG },
+  { selector: 'MemberExpression[property.value=/^(innerHTML|outerHTML)$/]', message: HTML_MSG },
+  {
+    selector: 'CallExpression[callee.property.name=/^(insertAdjacentHTML|setHTMLUnsafe)$/]',
+    message: HTML_MSG,
+  },
+  {
+    selector: "CallExpression[callee.object.name='document'][callee.property.name=/^write(ln)?$/]",
+    message: HTML_MSG,
+  },
   { selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']", message: HTML_MSG },
 ];
 
@@ -34,6 +54,7 @@ const rulesFor = ({ fs, child, viewer }) => ({
       paths: [
         ...(fs ? restrictImports(FS, FS_MSG) : []),
         ...(child ? restrictImports(CHILD, CHILD_MSG) : []),
+        ...restrictImports(LOADERS, LOADER_MSG),
       ],
     },
   ],
@@ -41,9 +62,19 @@ const rulesFor = ({ fs, child, viewer }) => ({
     'error',
     ...(fs ? dynamicLoad(FS, FS_MSG) : []),
     ...(child ? dynamicLoad(CHILD, CHILD_MSG) : []),
+    ...loaderSyntax,
     ...(viewer ? viewerSyntax : []),
   ],
 });
+
+// Security rule 6: only ai sends network requests. The viewer may fetch from the local
+// serve API / static export (same origin, limited by CSP connect-src 'self').
+const NET_MSG = 'Network requests are only allowed in packages/ai (security rule 6).';
+const NET_GLOBALS = ['fetch', 'WebSocket', 'EventSource', 'XMLHttpRequest'].map((name) => ({
+  name,
+  message: NET_MSG,
+}));
+const NET_ALLOWED = ['packages/ai/**', 'packages/viewer/**'];
 
 const CODE = ['**/*.{ts,tsx,js,mjs,cjs}'];
 const VIEWER = ['packages/viewer/**', 'tests/lint-fixtures/viewer/**'];
@@ -68,8 +99,12 @@ export default tseslint.config(
   {
     files: CODE,
     languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
-    rules: rulesFor({ fs: true, child: true }),
+    rules: {
+      ...rulesFor({ fs: true, child: true }),
+      'no-restricted-globals': ['error', ...NET_GLOBALS],
+    },
   },
+  { files: NET_ALLOWED, rules: { 'no-restricted-globals': 'off' } },
   { files: [SAFE_FS], rules: rulesFor({ fs: false, child: true }) },
   { files: [GIT], rules: rulesFor({ fs: true, child: false }) },
   { files: VIEWER, rules: rulesFor({ fs: true, child: true, viewer: true }) },

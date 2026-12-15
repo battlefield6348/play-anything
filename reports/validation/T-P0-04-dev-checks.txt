@@ -13,3 +13,14 @@ index.d.ts
 index.js
 index.js.map
 $ mutation: removing viewer rules makes "viewer HTML rendering" test fail (1 failed | 5 passed); restored -> 6 passed
+
+## Re-run after review fixes 2026-12-15T17:22:31+08:00
+$ pnpm lint && pnpm test:lint-rules && pnpm typecheck
+$ eslint .
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+typecheck exit=0
+$ mutation: removing loaderSyntax -> 3 failed | 6 passed; restored -> 9 passed
+$ pnpm install --frozen-lockfile (release-age policy, no exclusions)
+✓ Lockfile passes supply-chain policies
+Done in 18ms using pnpm v12.29.0

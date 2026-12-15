@@ -4,47 +4,77 @@ import { describe, expect, test } from 'vitest';
 // ignore: false — fixtures are excluded from `pnpm lint` but must be linted here.
 const eslint = new ESLint({ ignore: false });
 
-async function messages(file: string) {
+async function count(file: string, text: string) {
   const [result] = await eslint.lintFiles([file]);
-  return result!.messages;
+  return result!.messages.filter((m) => m.message.includes(text)).length;
 }
 
 describe('security lint rules flag deliberate violations', () => {
-  test('direct fs access, static and dynamic', async () => {
-    const m = await messages('tests/lint-fixtures/fs-violation.ts');
-    expect(m.filter((x) => x.message.includes('SafeFs'))).toHaveLength(3);
+  test('direct fs access: static, dynamic and getBuiltinModule', async () => {
+    expect(await count('tests/lint-fixtures/fs-violation.ts', 'SafeFs')).toBe(3);
+  });
+
+  test('module loaders that bypass import rules', async () => {
+    // template-literal import(), node:module (createRequire), getBuiltinModule
+    expect(await count('tests/lint-fixtures/fs-violation.ts', 'static import')).toBe(3);
+    expect(await count('tests/lint-fixtures/child-process-violation.ts', 'static import')).toBe(1);
   });
 
   test('child_process, static and dynamic', async () => {
-    const m = await messages('tests/lint-fixtures/child-process-violation.ts');
-    expect(m.filter((x) => x.message.includes('git.ts'))).toHaveLength(2);
+    expect(await count('tests/lint-fixtures/child-process-violation.ts', 'git.ts')).toBe(2);
+  });
+
+  test('network globals outside ai', async () => {
+    expect(await count('tests/lint-fixtures/network-violation.ts', 'security rule 6')).toBe(2);
   });
 
   test('viewer HTML rendering', async () => {
-    const m = await messages('tests/lint-fixtures/viewer/inner-html-violation.tsx');
-    expect(m.filter((x) => x.message.includes('security rule 5'))).toHaveLength(3);
+    const file = 'tests/lint-fixtures/viewer/inner-html-violation.tsx';
+    expect(await count(file, 'security rule 5')).toBe(6);
   });
 });
 
 describe('exceptions apply only to their own file', () => {
-  const restricted = async (file: string) =>
-    JSON.stringify((await eslint.calculateConfigForFile(file)).rules?.['no-restricted-imports']);
+  const rules = async (file: string) => {
+    const r = (await eslint.calculateConfigForFile(file))?.rules ?? {};
+    return {
+      imports: JSON.stringify(r['no-restricted-imports']),
+      syntax: JSON.stringify(r['no-restricted-syntax']),
+      globals: JSON.stringify(r['no-restricted-globals']),
+    };
+  };
+  const FS_SYNTAX = 'node:fs';
+  const CHILD_SYNTAX = 'child_process';
 
-  test('SafeFs may import fs but not child_process', async () => {
-    const r = await restricted('packages/analyzer-core/src/safe-fs.ts');
-    expect(r).not.toContain('"node:fs"');
-    expect(r).toContain('"node:child_process"');
+  test('SafeFs may load fs but not child_process; loader bans stay', async () => {
+    const r = await rules('packages/analyzer-core/src/safe-fs.ts');
+    expect(r.imports).not.toContain('"node:fs"');
+    expect(r.syntax).not.toContain(FS_SYNTAX);
+    expect(r.imports).toContain('"node:child_process"');
+    expect(r.syntax).toContain(CHILD_SYNTAX);
+    expect(r.syntax).toContain('getBuiltinModule');
   });
 
-  test('git.ts may import child_process but not fs', async () => {
-    const r = await restricted('packages/cli/src/git.ts');
-    expect(r).toContain('"node:fs"');
-    expect(r).not.toContain('"node:child_process"');
+  test('git.ts may load child_process but not fs; loader bans stay', async () => {
+    const r = await rules('packages/cli/src/git.ts');
+    expect(r.imports).toContain('"node:fs"');
+    expect(r.syntax).toContain(FS_SYNTAX);
+    expect(r.imports).not.toContain('"node:child_process"');
+    expect(r.syntax).not.toContain(CHILD_SYNTAX);
+    expect(r.syntax).toContain('getBuiltinModule');
   });
 
-  test('other files may import neither', async () => {
-    const r = await restricted('packages/cli/src/index.ts');
-    expect(r).toContain('"node:fs"');
-    expect(r).toContain('"node:child_process"');
+  test('other files may load neither', async () => {
+    const r = await rules('packages/cli/src/index.ts');
+    expect(r.imports).toContain('"node:fs"');
+    expect(r.imports).toContain('"node:child_process"');
+    expect(r.syntax).toContain(FS_SYNTAX);
+    expect(r.syntax).toContain(CHILD_SYNTAX);
+  });
+
+  test('network globals allowed only in ai and viewer', async () => {
+    expect((await rules('packages/ai/src/index.ts')).globals).toContain('0');
+    expect((await rules('packages/viewer/src/index.ts')).globals).toContain('0');
+    expect((await rules('packages/layout/src/index.ts')).globals).toContain('fetch');
   });
 });

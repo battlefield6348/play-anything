@@ -13,7 +13,7 @@
     "test:lint-rules": "vitest run tests/lint-rules.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm -r typecheck && tsc -p tests/tsconfig.json",
     "check:deps": "depcruise packages --config .dependency-cruiser.cjs",
     "test:dep-rules": "vitest run tests/dep-rules.test.ts"
   },
@@ -23,7 +23,7 @@
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "~8.75.0",
     "vitest": "^5.1.2"
   }
 }

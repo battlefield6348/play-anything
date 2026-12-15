@@ -1,8 +1,6 @@
 import { cruise } from 'dependency-cruiser';
-import { createRequire } from 'node:module';
+import config from '../.dependency-cruiser.cjs';
 import { expect, test } from 'vitest';
-
-const config = createRequire(import.meta.url)('../.dependency-cruiser.cjs');
 
 const result = await cruise(['tests/dep-fixtures'], {
   ...config.options,
