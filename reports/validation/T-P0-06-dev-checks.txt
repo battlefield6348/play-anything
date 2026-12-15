@@ -12,3 +12,10 @@ Disallowed licenses in production dependencies:
   @wordpress/warning@4.3.0: GPL-2.0-or-later
 
 Note: PR #1's first open did not trigger CI (workflow first introduced by that push); closed/reopened to trigger.
+
+## Review fixes 2026-12-15T17:39:08+08:00
+- main guard via pathToFileURL: GPL report under a path with a space -> exit 1 (was silent exit 0)
+- checkOutput rejects empty input, pnpm error JSON, non-object and malformed entries (unit tests)
+- MPL-2.0 moved to conditional (empty list), matching §2
+- corepack pinned to 0.37.0
+- pnpm test:tools: 6 passed; pnpm check:licenses: pass
