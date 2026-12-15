@@ -1,0 +1,10 @@
+# T-P0-08 developer checks 2026-12-15
+$ npm view play-anything name version
+npm error code E404
+npm error 404 Not Found - GET https://registry.npmjs.org/play-anything - Not found
+$ npm view playanything name version
+npm error code E404
+npm error 404 Not Found - GET https://registry.npmjs.org/playanything - Not found
+$ npm view @play-anything/cli name version
+npm error code E404
+npm error 404 Not Found - GET https://registry.npmjs.org/@play-anything%2fcli - Not found
