@@ -1,0 +1,47 @@
+{
+  "description": "Requests the local serve API must reject. ${port} and ${token} are the running server's values; each request is valid except for the named defect. `path` is sent as is, without client-side normalization.",
+  "endpoint": "GET /api/source?file=<repo-relative path>&token=<token> (system-design.md)",
+  "expectStatus": [403, 404],
+  "requests": [
+    {
+      "name": "missing token",
+      "path": "/api/source?file=src/index.ts",
+      "headers": { "Host": "127.0.0.1:${port}" }
+    },
+    {
+      "name": "wrong token",
+      "path": "/api/source?file=src/index.ts&token=wrong",
+      "headers": { "Host": "127.0.0.1:${port}" }
+    },
+    {
+      "name": "external Host header (DNS rebinding)",
+      "path": "/api/source?file=src/index.ts&token=${token}",
+      "headers": { "Host": "attacker.example:${port}" }
+    },
+    {
+      "name": "external Origin header",
+      "path": "/api/source?file=src/index.ts&token=${token}",
+      "headers": { "Host": "127.0.0.1:${port}", "Origin": "https://attacker.example" }
+    },
+    {
+      "name": "parent directory traversal",
+      "path": "/api/source?file=../../etc/passwd&token=${token}",
+      "headers": { "Host": "127.0.0.1:${port}" }
+    },
+    {
+      "name": "percent-encoded traversal",
+      "path": "/api/source?file=%2e%2e%2f%2e%2e%2fetc%2fpasswd&token=${token}",
+      "headers": { "Host": "127.0.0.1:${port}" }
+    },
+    {
+      "name": "absolute path",
+      "path": "/api/source?file=/etc/passwd&token=${token}",
+      "headers": { "Host": "127.0.0.1:${port}" }
+    },
+    {
+      "name": "file in the repository but not in the graph",
+      "path": "/api/source?file=.env&token=${token}",
+      "headers": { "Host": "127.0.0.1:${port}" }
+    }
+  ]
+}

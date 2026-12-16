@@ -1,5 +1,5 @@
 {
   "extends": "../tsconfig.base.json",
-  "compilerOptions": { "noEmit": true, "allowJs": true },
+  "compilerOptions": { "noEmit": true, "allowJs": true, "allowImportingTsExtensions": true },
   "include": ["*.ts", "../tools/*.mjs"]
 }

@@ -1,0 +1,12 @@
+{
+  "name": "fixture-lifecycle-scripts",
+  "private": true,
+  "scripts": {
+    "preinstall": "node write-marker.cjs preinstall",
+    "install": "node write-marker.cjs install",
+    "postinstall": "node write-marker.cjs postinstall",
+    "prepare": "node write-marker.cjs prepare",
+    "build": "node write-marker.cjs build",
+    "test": "node write-marker.cjs test"
+  }
+}
