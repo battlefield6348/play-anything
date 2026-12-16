@@ -52,6 +52,12 @@ describe('ground-truth schema', () => {
     expect(errors[0]).toMatch(new RegExp(`^${path} is not listed`));
   });
 
+  test('rejects a flow whose route is registered twice', () => {
+    const gt = load('valid', 'complete.json') as { entrypoints: unknown[] };
+    gt.entrypoints.push(gt.entrypoints[0]);
+    expect(gtErrors(gt)).toEqual(['/flows/0/entry matches 2 entrypoints: POST /api/orders']);
+  });
+
   test('has at least 5 invalid examples', () => {
     expect(files('invalid').length).toBeGreaterThanOrEqual(5);
   });

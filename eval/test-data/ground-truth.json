@@ -1,0 +1,169 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "mini",
+    "commit": "fixture"
+  },
+  "scope": "complete",
+  "symbols": [
+    {
+      "id": "sym:src/app.ts#auth",
+      "kind": "function",
+      "range": [5, 8]
+    },
+    {
+      "id": "sym:src/app.ts#list",
+      "kind": "function",
+      "range": [10, 14]
+    },
+    {
+      "id": "sym:src/app.ts#create",
+      "kind": "function",
+      "range": [16, 22]
+    },
+    {
+      "id": "sym:src/svc.ts#load",
+      "kind": "function",
+      "range": [3, 6]
+    },
+    {
+      "id": "sym:src/svc.ts#save",
+      "kind": "function",
+      "range": [8, 12]
+    },
+    {
+      "id": "sym:src/svc.ts#check",
+      "kind": "function",
+      "range": [14, 16]
+    },
+    {
+      "id": "sym:src/svc.ts#log",
+      "kind": "function",
+      "range": [18, 20]
+    },
+    {
+      "id": "sym:src/repo.ts#A.put",
+      "kind": "method",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/repo.ts#B.put",
+      "kind": "method",
+      "range": [9, 11]
+    }
+  ],
+  "imports": [
+    {
+      "from": "src/app.ts",
+      "to": "src/svc.ts"
+    },
+    {
+      "from": "src/svc.ts",
+      "to": "src/repo.ts"
+    }
+  ],
+  "calls": [
+    {
+      "from": "sym:src/app.ts#auth",
+      "to": "sym:src/svc.ts#check",
+      "callSiteLine": 6,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#list",
+      "to": "sym:src/svc.ts#load",
+      "callSiteLine": 11,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#list",
+      "to": "sym:src/svc.ts#log",
+      "callSiteLine": 12,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#create",
+      "to": "sym:src/svc.ts#check",
+      "callSiteLine": 17,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#create",
+      "to": "sym:src/svc.ts#save",
+      "callSiteLine": 18,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#create",
+      "to": "sym:src/svc.ts#log",
+      "callSiteLine": 20,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/svc.ts#save",
+      "to": "sym:src/repo.ts#A.put",
+      "callSiteLine": 9,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:src/svc.ts#save",
+      "to": "sym:src/repo.ts#B.put",
+      "callSiteLine": 9,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:src/svc.ts#save",
+      "to": "sym:src/svc.ts#log",
+      "callSiteLine": 11,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#<module>",
+      "to": "sym:src/svc.ts#log",
+      "callSiteLine": 30,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#create",
+      "callSiteLine": 19,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/svc.ts#load",
+      "callSiteLine": 4,
+      "expect": "unknown"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "GET",
+      "path": "/items",
+      "handler": "sym:src/app.ts#list",
+      "middleware": []
+    },
+    {
+      "method": "POST",
+      "path": "/items",
+      "handler": "sym:src/app.ts#create",
+      "middleware": ["sym:src/app.ts#auth"]
+    }
+  ],
+  "flows": [
+    {
+      "entry": "GET /items",
+      "path": ["sym:src/app.ts#list", "sym:src/svc.ts#load", "sym:src/svc.ts#log"]
+    },
+    {
+      "entry": "POST /items",
+      "path": [
+        "sym:src/app.ts#auth",
+        "sym:src/svc.ts#check",
+        "sym:src/app.ts#create",
+        "sym:src/svc.ts#save",
+        "sym:src/repo.ts#A.put",
+        "sym:src/repo.ts#B.put",
+        "sym:src/svc.ts#log"
+      ]
+    }
+  ]
+}

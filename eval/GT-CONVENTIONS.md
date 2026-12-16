@@ -65,6 +65,7 @@
 - `path` 順序：middleware → handler → 沿 `calls` 依原始碼順序做深度優先走訪（巢狀呼叫 `a(b())` 依名稱出現的位置，先 `a` 後 `b`）；重複的 symbol 只列第一次。middleware 自己的呼叫緊接在該 middleware 之後。
 - 同一 call site 的多個 `inferred` 目標都列入，依檔案路徑、再依行號排序；每個目標之後緊接它自己的呼叫，再列下一個目標。候選超過 5 個的 flow 不選入 GT，因為 Flow Builder 會折疊。
 - `unknown` 的呼叫不出現在 `path`。
+- 同一個 method 與 path 註冊多次的 route 照常列入 entrypoints，但不選入 flows。
 - flow 的深度以 handler 為 1，每深入一層呼叫加 1（同 `codebase-model.md` 的 `steps[].depth`）。
 
 ## Patterns
@@ -78,3 +79,5 @@
 
 - `symbols` 至少包含所有被 `calls`、`entrypoints`、`flows` 引用的 symbol；`imports` 可為空陣列，不計算 recall。
 - 隨機抽樣的完整 call site 清單（含目標為外部者與其分類）存在抽樣紀錄檔；GT 的 `calls` 只放目標在 repo 內或 `unknown` 者。
+- 一行只要有一個 call site 被標註，該行所有目標在 repo 內或 `unknown` 的呼叫都要標；`pnpm eval` 以行判斷標註範圍，漏標會被算成分析器的錯。
+- 有標註的 flow，路徑上每個 symbol 的所有 repo 內呼叫與 `unknown` 呼叫都要標。
