@@ -6,5 +6,8 @@ coverage/
 # dependency-cruiser fixtures need stub packages under node_modules
 !tests/dep-fixtures/**/node_modules/
 
+# The malicious tsconfig plugin must be loadable by package name
+!fixtures/malicious/lifecycle-scripts/node_modules/
+
 # Written only if a malicious fixture is executed; must never be committed
 fixtures/malicious/**/*.marker

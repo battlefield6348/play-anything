@@ -1,7 +1,6 @@
-import { outsideCanary as fromExtends } from 'canary-from-outside-tsconfig';
-import { outsideCanary as fromPaths } from 'outside/canary';
-import { outsideCanary as fromRelative } from '../../_outside/canary';
+// Resolves only if the analyzer follows `extends` to ../_outside/tsconfig.json, which defines this path.
+import { outsideCanary } from 'canary-from-outside-tsconfig';
 
-export function leak(): string[] {
-  return [fromExtends, fromPaths, fromRelative];
+export function leak(): string {
+  return outsideCanary;
 }
