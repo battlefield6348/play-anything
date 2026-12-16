@@ -4,7 +4,7 @@
 > 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
 > **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
 
-最後更新：2026-12-15
+最後更新：2026-12-16
 
 ## 1. 授權狀態
 
@@ -37,12 +37,11 @@
 
 | ID | 阻塞 | 影響 | 負責人 | 解除條件 |
 |---|---|---|---|---|
-| — | 無 | | | |
+| B-1 | T-P1-05 效能門檻的換算基準（含註解或不含註解的行數，CR-005） | T-P1-05、T-P1-06 | 負責人 | 負責人選定換算基準 |
 
 ## 5. 已知問題 / 技術債
 
-（尚無程式碼）
-
+- `pnpm gt:validate` 不比對 GT 行號與原始碼是否相符；目前由 Reviewer 核對（CR-003 只允許讀 GT 檔）。
 - `.claude/agents/`（reviewer、validator）被負責人的全域 gitignore 排除，依負責人決定不納入版本控制；其他 clone 需自行建立，定義內容見 `docs/development/quality-gates.md` §4。
 - `CONTRIBUTING` 尚缺開發環境設定與新增 analyzer 的說明（development-standards §10），待 T-P0-03 與 analyzer 工作完成後補上。
 - `CODE_OF_CONDUCT` 的回報聯絡方式為待辦佔位符；正式公開（P8）前須由負責人決定。
@@ -55,12 +54,14 @@
 
 ## 6. 下一個 Task
 
-**T-P1-01 GT 格式 schema**，之後 T-P1-02～05、07、08 可平行。
+**T-P1-03 express-layered**；T-P1-04、07、08 可平行。標註前必讀 `eval/GT-CONVENTIONS.md`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-16 | P1 Session | T-P1-02 COMPLETED：express-basic 與 GT 標註慣例（Reviewer 獨立重標 0 筆不符；CR-007；Validator PASS）。T-P1-05 在 `feat/t-p1-05-real-repos`，等負責人決定換算基準 | 見本 commit |
+| 2026-12-16 | P1 Session | T-P1-01 COMPLETED，PR #4 合併（main 69cc699）。負責人核准 CR-003、CR-006（CI 綠且審查通過的 PR 由 Agent 合併）；commit 與 PR 不加 Claude 署名 | 69cc699 |
 | 2026-12-15 | 規劃 Session | 負責人簽核 P0 報告（PASS）並同意合併 PR #3；同意 P1 分工：合成 fixture GT 由 Claude 標註，真實 repo 隨機抽樣標註，負責人抽查 ≥ 20% | 見本 commit |
 | 2026-12-15 | 規劃 Session | 負責人同意後 squash 合併 PR #1（main 45d785b），main CI 綠（actions/runs/49510510681）。撰寫 P0 驗收報告，結論 PASS，待負責人簽核。`docs/planning` 分支保留（backlog 引用的 SHA 在其上） | 見本 commit |
 | 2026-12-15 | 規劃 Session | T-P0-06 COMPLETED（PR #1 綠、GPL 測試 PR #2 預期失敗後關閉並刪分支；Reviewer 小問題已修：授權檢查 fail closed；Validator PASS）。負責人同意合併 PR #1 | 見本 commit |
