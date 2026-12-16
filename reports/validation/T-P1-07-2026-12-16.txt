@@ -1,0 +1,653 @@
+# T-P1-07 validation
+commit: dbdab3ef7423988f6498b83970c48558761388a5
+branch: feat/t-p1-07-eval-harness
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 pnpm: 12.29.0
+started: 2026-12-16T11:10:19+08:00
+git status --porcelain before run: [] (empty = clean)
+
+$ NO_COLOR=1 pnpm --filter eval test --reporter=verbose
+$ vitest run --reporter=verbose
+
+ RUN  v5.1.2 /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+ ✓ src/gt-patterns.test.ts > counts patterns and reports the required ones that are missing 2ms
+ ✓ src/gt-patterns.test.ts > treats ground truth without patterns as covering nothing 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > accepts valid/complete.json 4ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > accepts valid/dynamic-route.json 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/bad-expect.json for its intended defect 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/call-to-missing-symbol.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/confirmed-call-without-target.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/duplicate-symbol.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/flow-without-entrypoint.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/missing-calls.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/missing-commit.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/path-escapes-repo.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/path-not-normalized.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/range-reversed.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/symbol-path-escapes-repo.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/unknown-call-with-target.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /calls/0/from 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /entrypoints/0/handler 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /entrypoints/0/middleware/0 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /flows/0/path/0 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a flow whose route is registered twice 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > has at least 5 invalid examples 0ms
+ ✓ src/score.test.ts > test data is valid 4ms
+ ✓ src/score.test.ts > hand-computed scores > perfect prediction 2ms
+ ✓ src/score.test.ts > hand-computed scores > 2 false positives and 3 false negatives 1ms
+ ✓ src/score.test.ts > hand-computed scores > empty prediction 1ms
+ ✓ src/score.test.ts > a partial ground truth is scored only at its annotated call sites 1ms
+ ✓ src/score.test.ts > a route with the wrong handler is missed, and a truncated flow is a prefix 1ms
+ ✓ src/score.test.ts > calls on one line are told apart and ordered by column 0ms
+ ✓ src/score.test.ts > rejects malformed predictions 1ms
+ ✓ src/score.test.ts > the Markdown report shows the numbers and lists every miss 1ms
+ ✓ src/score.test.ts > cases that would skew a score > edge order does not matter 1ms
+ ✓ src/score.test.ts > cases that would skew a score > a wrong target at another call site is a false positive, not a wrong line 0ms
+ ✓ src/score.test.ts > cases that would skew a score > partial ground truth gives no credit for a right edge at an unannotated line 0ms
+ ✓ src/score.test.ts > cases that would skew a score > a wrong file or start line is a source reference error 0ms
+ ✓ src/score.test.ts > cases that would skew a score > imports of external packages are ignored, wrong files are false positives 0ms
+ ✓ src/score.test.ts > cases that would skew a score > an edge reported with both confidences counts once, as confirmed 0ms
+ ✓ src/score.test.ts > cases that would skew a score > an inferred edge is not excused when the same line also misses a known call 0ms
+ ✓ src/score.test.ts > cases that would skew a score > a second handler for one route is reported and changes the flow 0ms
+ ✓ src/score.test.ts > cases that would skew a score > flows follow middleware order, order candidates by line and stop at cycles 0ms
+
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+   Start at  11:10:20
+   Duration  239ms (import 68%, transform 16%, tests 12%, worker 4%)
+
+[exit 0]
+
+$ NO_COLOR=1 pnpm --filter eval test
+$ vitest run
+
+ RUN  v5.1.2 /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+   Start at  11:10:20
+   Duration  222ms (import 70%, transform 14%, tests 12%, worker 4%)
+
+[exit 0]
+
+== Hand computation (done from the JSON files before running the scorer)
+GT known calls (10; C=confirmed I=inferred): auth->check@6 C, list->load@11 C, list->log@12 C, create->check@17 C,
+ create->save@18 C, create->log@20 C, save->A.put@9 I, save->B.put@9 I, save->log@11 C, <module>->log@30 C  => 8 C + 2 I
+GT unknown: create@19, load@4. Symbols 9, imports 2, routes 2, flows 2.
+PERFECT: TP = all 10 (8 C, 2 I), FP none, FN none. Precision C 8/8, I 2/2; recall 10/10, 8/8, 2/2. Imports 2/2. Routes 2/2.
+ GET: list,load,log = GT. POST: auth,check,create,save,A.put,B.put,log = GT. Flows 2/2. Source refs 9 symbols + 10 calls = 19/19.
+FLAWED: TP 7 = auth->check@6, list->load(@10, GT 11), create->check@17, create->save@18, create->log@20, save->A.put@9 (reported C, GT I), <module>->log@30
+ FP 2 = create->load@19 (C at unknown), list->save@13 (no call in GT)
+ FN 3 = list->log@12 (C), save->B.put@9 (I), save->log@11 (C)
+ not scored = load->check@4 (I at unknown)
+ Precision C 7/9=0.778, I 0/0; recall all 7/10, C 6/8, I 1/2. Imports 2/2, routes 2/2.
+ GET: list,load,save,A.put vs list,load,log: wrong. POST: auth,check,create,save,A.put,load,log vs ...A.put,B.put,log: wrong. Exact 0/2, prefix 0/2.
+ Source refs 9 + 7 = 16 checked, 2 wrong (load range 3-7 vs 3-6; list->load line 10 vs 11) = 14/16.
+EMPTY: TP 0, FP 0, FN all 10. Precision 0/0 (n/a); recall 0/10, 0/8, 0/2; imports recall 0/2; routes 0/2; flows 0/2; source refs 0/0 (n/a).
+
+$ node /tmp/claude-1000/s/933137647062/scratchpad/val-p1-07/check.mjs
+== Criterion 2: scorer output vs hand-computed constants
+perfect
+  MATCH pc {"hits":8,"total":8,"value":1}
+  MATCH pi {"hits":2,"total":2,"value":1}
+  MATCH ra {"hits":10,"total":10,"value":1}
+  MATCH rc {"hits":8,"total":8,"value":1}
+  MATCH ri {"hits":2,"total":2,"value":1}
+  MATCH ipc {"hits":2,"total":2,"value":1}
+  MATCH ipi {"hits":0,"total":0,"value":null}
+  MATCH ir {"hits":2,"total":2,"value":1}
+  MATCH route {"hits":2,"total":2,"value":1}
+  MATCH exact {"hits":2,"total":2,"value":1}
+  MATCH prefix {"hits":2,"total":2,"value":1}
+  MATCH src {"hits":19,"total":19,"value":1}
+  FP []
+  FN []
+  flow mismatches []
+  src errors []
+  MATCH Markdown lists every FP/FN/missing route
+flawed
+  MATCH pc {"hits":7,"total":9,"value":0.7777777777777778}
+  MATCH pi {"hits":0,"total":0,"value":null}
+  MATCH ra {"hits":7,"total":10,"value":0.7}
+  MATCH rc {"hits":6,"total":8,"value":0.75}
+  MATCH ri {"hits":1,"total":2,"value":0.5}
+  MATCH ipc {"hits":2,"total":2,"value":1}
+  MATCH ipi {"hits":0,"total":0,"value":null}
+  MATCH ir {"hits":2,"total":2,"value":1}
+  MATCH route {"hits":2,"total":2,"value":1}
+  MATCH exact {"hits":0,"total":2,"value":0}
+  MATCH prefix {"hits":0,"total":2,"value":0}
+  MATCH src {"hits":14,"total":16,"value":0.875}
+  FP [
+ "src/app.ts:19 sym:src/app.ts#create -> sym:src/svc.ts#load (confirmed)",
+ "src/app.ts:13 sym:src/app.ts#list -> sym:src/svc.ts#save (confirmed)"
+]
+  FN [
+ "src/app.ts:12 sym:src/app.ts#list -> sym:src/svc.ts#log (confirmed)",
+ "src/svc.ts:9 sym:src/svc.ts#save -> sym:src/repo.ts#B.put (inferred)",
+ "src/svc.ts:11 sym:src/svc.ts#save -> sym:src/svc.ts#log (confirmed)"
+]
+  flow mismatches [{"entry":"GET /items","expected":["sym:src/app.ts#list","sym:src/svc.ts#load","sym:src/svc.ts#log"],"actual":["sym:src/app.ts#list","sym:src/svc.ts#load","sym:src/svc.ts#save","sym:src/repo.ts#A.put"]},{"entry":"POST /items","expected":["sym:src/app.ts#auth","sym:src/svc.ts#check","sym:src/app.ts#create","sym:src/svc.ts#save","sym:src/repo.ts#A.put","sym:src/repo.ts#B.put","sym:src/svc.ts#log"],"actual":["sym:src/app.ts#auth","sym:src/svc.ts#check","sym:src/app.ts#create","sym:src/svc.ts#save","sym:src/repo.ts#A.put","sym:src/svc.ts#load","sym:src/svc.ts#log"]}]
+  src errors ["sym:src/svc.ts#load is at 3-6, reported src/svc.ts:3-7","src/app.ts:11 sym:src/app.ts#list -> sym:src/svc.ts#load, reported src/app.ts:10"]
+  MATCH Markdown lists every FP/FN/missing route
+# Eval: mini
+
+Ground truth: complete
+
+| Metric | Value |
+|---|---|
+| Call precision, confirmed | 0.778 (7/9) |
+| Call precision, inferred | n/a (0/0) |
+| Call recall, all | 0.700 (7/10) |
+| Call recall, confirmed | 0.750 (6/8) |
+| Call recall, inferred | 0.500 (1/2) |
+| Import precision, confirmed | 1.000 (2/2) |
+| Import precision, inferred | n/a (0/0) |
+| Import recall | 1.000 (2/2) |
+| Route recall | 1.000 (2/2) |
+| Flow path, exact | 0.000 (0/2) |
+| Flow path, prefix or exact | 0.000 (0/2) |
+| Source reference accuracy | 0.875 (14/16) |
+
+## Call false positives
+
+- `src/app.ts:19 sym:src/app.ts#create -> sym:src/svc.ts#load (confirmed)`
+- `src/app.ts:13 sym:src/app.ts#list -> sym:src/svc.ts#save (confirmed)`
+
+## Call false negatives
+
+- `src/app.ts:12 sym:src/app.ts#list -> sym:src/svc.ts#log (confirmed)`
+- `src/svc.ts:9 sym:src/svc.ts#save -> sym:src/repo.ts#B.put (inferred)`
+- `src/svc.ts:11 sym:src/svc.ts#save -> sym:src/svc.ts#log (confirmed)`
+
+## Confirmed, but only inferred in the ground truth
+
+- `src/svc.ts:9 sym:src/svc.ts#save -> sym:src/repo.ts#A.put`
+
+## Inferred at unknown call sites (not scored)
+
+- `src/svc.ts:4 sym:src/svc.ts#load -> sym:src/svc.ts#check`
+
+## Flow mismatches
+
+- `GET /items`
+  - expected: `sym:src/app.ts#list > sym:src/svc.ts#load > sym:src/svc.ts#log`
+  - actual: `sym:src/app.ts#list > sym:src/svc.ts#load > sym:src/svc.ts#save > sym:src/repo.ts#A.put`
+- `POST /items`
+  - expected: `sym:src/app.ts#auth > sym:src/svc.ts#check > sym:src/app.ts#create > sym:src/svc.ts#save > sym:src/repo.ts#A.put > sym:src/repo.ts#B.put > sym:src/svc.ts#log`
+  - actual: `sym:src/app.ts#auth > sym:src/svc.ts#check > sym:src/app.ts#create > sym:src/svc.ts#save > sym:src/repo.ts#A.put > sym:src/svc.ts#load > sym:src/svc.ts#log`
+
+## Source reference errors
+
+- `sym:src/svc.ts#load is at 3-6, reported src/svc.ts:3-7`
+- `src/app.ts:11 sym:src/app.ts#list -> sym:src/svc.ts#load, reported src/app.ts:10`
+
+empty
+  MATCH pc {"hits":0,"total":0,"value":null}
+  MATCH pi {"hits":0,"total":0,"value":null}
+  MATCH ra {"hits":0,"total":10,"value":0}
+  MATCH rc {"hits":0,"total":8,"value":0}
+  MATCH ri {"hits":0,"total":2,"value":0}
+  MATCH ipc {"hits":0,"total":0,"value":null}
+  MATCH ipi {"hits":0,"total":0,"value":null}
+  MATCH ir {"hits":0,"total":2,"value":0}
+  MATCH route {"hits":0,"total":2,"value":0}
+  MATCH exact {"hits":0,"total":2,"value":0}
+  MATCH prefix {"hits":0,"total":2,"value":0}
+  MATCH src {"hits":0,"total":0,"value":null}
+  FP []
+  FN [
+ "src/app.ts:6 sym:src/app.ts#auth -> sym:src/svc.ts#check (confirmed)",
+ "src/app.ts:11 sym:src/app.ts#list -> sym:src/svc.ts#load (confirmed)",
+ "src/app.ts:12 sym:src/app.ts#list -> sym:src/svc.ts#log (confirmed)",
+ "src/app.ts:17 sym:src/app.ts#create -> sym:src/svc.ts#check (confirmed)",
+ "src/app.ts:18 sym:src/app.ts#create -> sym:src/svc.ts#save (confirmed)",
+ "src/app.ts:20 sym:src/app.ts#create -> sym:src/svc.ts#log (confirmed)",
+ "src/svc.ts:9 sym:src/svc.ts#save -> sym:src/repo.ts#A.put (inferred)",
+ "src/svc.ts:9 sym:src/svc.ts#save -> sym:src/repo.ts#B.put (inferred)",
+ "src/svc.ts:11 sym:src/svc.ts#save -> sym:src/svc.ts#log (confirmed)",
+ "src/app.ts:30 sym:src/app.ts#<module> -> sym:src/svc.ts#log (confirmed)"
+]
+  flow mismatches [{"entry":"GET /items","expected":["sym:src/app.ts#list","sym:src/svc.ts#load","sym:src/svc.ts#log"],"actual":[]},{"entry":"POST /items","expected":["sym:src/app.ts#auth","sym:src/svc.ts#check","sym:src/app.ts#create","sym:src/svc.ts#save","sym:src/repo.ts#A.put","sym:src/repo.ts#B.put","sym:src/svc.ts#log"],"actual":[]}]
+  src errors []
+  MATCH Markdown lists every FP/FN/missing route
+== Criterion 3: own partial run. GT annotates create only (3 known calls + 1 unknown); prediction misses create->log@20
+  MATCH partial recall all = 2 of 3 in scope (not /10) {"hits":2,"total":3,"value":0.6666666666666666}
+  MATCH partial precision confirmed, out-of-scope edges not FP {"hits":2,"total":2,"value":1}
+  MATCH outOfScope = 9 predicted - 2 in scope 7
+  MATCH imports not scored null
+  MATCH FN ["src/app.ts:20 sym:src/app.ts#create -> sym:src/svc.ts#log (confirmed)"]
+  contrast, same GT as complete: precision {"confirmed":{"hits":2,"total":7,"value":0.2857142857142857},"inferred":{"hits":0,"total":2,"value":0}}
+== Criterion 4: GT marks load@4 unknown. Perfect prediction + one load->check edge @4
+complete confirmed
+  MATCH counted FP {"hits":8,"total":9,"value":0.8888888888888888}
+  MATCH FP list ["src/svc.ts:4 sym:src/svc.ts#load -> sym:src/svc.ts#check (confirmed)"]
+  MATCH not listed as inferred []
+  MATCH edge stays in flow: GET /items breaks {"hits":1,"total":2,"value":0.5}
+  actual flow ["sym:src/app.ts#list","sym:src/svc.ts#load","sym:src/svc.ts#check","sym:src/svc.ts#log"]
+complete inferred
+  MATCH precision confirmed unchanged {"hits":8,"total":8,"value":1}
+  MATCH precision inferred unchanged {"hits":2,"total":2,"value":1}
+  MATCH recall unchanged {"hits":10,"total":10,"value":1}
+  MATCH no FP []
+  MATCH listed separately ["src/svc.ts:4 sym:src/svc.ts#load -> sym:src/svc.ts#check"]
+  MATCH removed before flow comparison {"hits":2,"total":2,"value":1}
+  MATCH Markdown section
+partial confirmed
+  MATCH counted FP {"hits":8,"total":9,"value":0.8888888888888888}
+  MATCH FP list ["src/svc.ts:4 sym:src/svc.ts#load -> sym:src/svc.ts#check (confirmed)"]
+  MATCH not listed as inferred []
+  MATCH edge stays in flow: GET /items breaks {"hits":1,"total":2,"value":0.5}
+  actual flow ["sym:src/app.ts#list","sym:src/svc.ts#load","sym:src/svc.ts#check","sym:src/svc.ts#log"]
+partial inferred
+  MATCH precision confirmed unchanged {"hits":8,"total":8,"value":1}
+  MATCH precision inferred unchanged {"hits":2,"total":2,"value":1}
+  MATCH recall unchanged {"hits":10,"total":10,"value":1}
+  MATCH no FP []
+  MATCH listed separately ["src/svc.ts:4 sym:src/svc.ts#load -> sym:src/svc.ts#check"]
+  MATCH removed before flow comparison {"hits":2,"total":2,"value":1}
+  MATCH Markdown section
+ALL CHECKS PASSED
+[exit 0]
+
+$ echo '{"nodes":[],"edges":[]}' | pnpm eval express-basic
+$ pnpm --filter @play-anything/eval eval express-basic
+$ node src/gt-eval.ts express-basic
+# Eval: express-basic
+
+Ground truth: complete
+
+| Metric | Value |
+|---|---|
+| Call precision, confirmed | n/a (0/0) |
+| Call precision, inferred | n/a (0/0) |
+| Call recall, all | 0.000 (0/9) |
+| Call recall, confirmed | 0.000 (0/9) |
+| Call recall, inferred | n/a (0/0) |
+| Import precision, confirmed | n/a (0/0) |
+| Import precision, inferred | n/a (0/0) |
+| Import recall | 0.000 (0/14) |
+| Route recall | 0.000 (0/7) |
+| Flow path, exact | 0.000 (0/7) |
+| Flow path, prefix or exact | 0.000 (0/7) |
+| Source reference accuracy | n/a (0/0) |
+
+## Call false negatives
+
+- `src/routes/authors.ts:10 sym:src/routes/authors.ts#<anonymous>@9 -> sym:src/data/store.ts#findBooks (confirmed)`
+- `src/handlers/books.ts:5 sym:src/handlers/books.ts#listBooks -> sym:src/data/store.ts#findBooks (confirmed)`
+- `src/handlers/books.ts:9 sym:src/handlers/books.ts#getBook -> sym:src/data/store.ts#loadBook (confirmed)`
+- `src/handlers/books.ts:13 sym:src/handlers/books.ts#createBook -> sym:src/data/store.ts#insertBook (confirmed)`
+- `src/handlers/books.ts:18 sym:src/handlers/books.ts#removeBook -> sym:src/data/store.ts#loadBook (confirmed)`
+- `src/handlers/books.ts:19 sym:src/handlers/books.ts#removeBook -> sym:src/data/store.ts#deleteBook (confirmed)`
+- `src/middleware/logger.ts:8 sym:src/middleware/logger.ts#requestLogger -> sym:src/middleware/logger.ts#formatLine (confirmed)`
+- `src/middleware/validate.ts:6 sym:src/middleware/validate.ts#validateBook -> sym:src/middleware/errors.ts#HttpError.constructor (confirmed)`
+- `src/data/store.ts:17 sym:src/data/store.ts#loadBook -> sym:src/middleware/errors.ts#HttpError.constructor (confirmed)`
+
+## Import false negatives
+
+- `src/server.ts -> src/app.ts`
+- `src/app.ts -> src/handlers/system.ts`
+- `src/app.ts -> src/middleware/errors.ts`
+- `src/app.ts -> src/middleware/logger.ts`
+- `src/app.ts -> src/routes/authors.ts`
+- `src/app.ts -> src/routes/books.ts`
+- `src/routes/books.ts -> src/handlers/books.ts`
+- `src/routes/books.ts -> src/middleware/auth.ts`
+- `src/routes/books.ts -> src/middleware/validate.ts`
+- `src/routes/authors.ts -> src/data/store.ts`
+- `src/routes/authors.ts -> src/middleware/auth.ts`
+- `src/handlers/books.ts -> src/data/store.ts`
+- `src/middleware/validate.ts -> src/middleware/errors.ts`
+- `src/data/store.ts -> src/middleware/errors.ts`
+
+## Missing routes
+
+- `GET /health -> sym:src/app.ts#<anonymous>@11`
+- `ALL /echo -> sym:src/handlers/system.ts#echo`
+- `GET /books -> sym:src/handlers/books.ts#listBooks`
+- `POST /books -> sym:src/handlers/books.ts#createBook`
+- `GET /books/:id -> sym:src/handlers/books.ts#getBook`
+- `DELETE /books/:id -> sym:src/handlers/books.ts#removeBook`
+- `GET /authors/:name/books -> sym:src/routes/authors.ts#<anonymous>@9`
+
+## Flow mismatches
+
+- `GET /health`
+  - expected: `sym:src/app.ts#<anonymous>@11`
+  - actual: (none)
+- `ALL /echo`
+  - expected: `sym:src/middleware/logger.ts#requestLogger > sym:src/middleware/logger.ts#formatLine > sym:src/handlers/system.ts#echo`
+  - actual: (none)
+- `GET /books`
+  - expected: `sym:src/middleware/logger.ts#requestLogger > sym:src/middleware/logger.ts#formatLine > sym:src/handlers/books.ts#listBooks > sym:src/data/store.ts#findBooks`
+  - actual: (none)
+- `POST /books`
+  - expected: `sym:src/middleware/logger.ts#requestLogger > sym:src/middleware/logger.ts#formatLine > sym:src/middleware/auth.ts#requireApiKey > sym:src/middleware/validate.ts#validateBook > sym:src/middleware/errors.ts#HttpError.constructor > sym:src/handlers/books.ts#createBook > sym:src/data/store.ts#insertBook`
+  - actual: (none)
+- `GET /books/:id`
+  - expected: `sym:src/middleware/logger.ts#requestLogger > sym:src/middleware/logger.ts#formatLine > sym:src/handlers/books.ts#getBook > sym:src/data/store.ts#loadBook > sym:src/middleware/errors.ts#HttpError.constructor`
+  - actual: (none)
+- `DELETE /books/:id`
+  - expected: `sym:src/middleware/logger.ts#requestLogger > sym:src/middleware/logger.ts#formatLine > sym:src/middleware/auth.ts#requireApiKey > sym:src/handlers/books.ts#removeBook > sym:src/data/store.ts#loadBook > sym:src/middleware/errors.ts#HttpError.constructor > sym:src/data/store.ts#deleteBook`
+  - actual: (none)
+- `GET /authors/:name/books`
+  - expected: `sym:src/middleware/logger.ts#requestLogger > sym:src/middleware/logger.ts#formatLine > sym:src/middleware/auth.ts#requireApiKey > sym:src/routes/authors.ts#<anonymous>@9 > sym:src/data/store.ts#findBooks`
+  - actual: (none)
+
+[exit 0]
+
+$ echo '{"nodes":[],"edges":[]}' | pnpm eval express-basic --json
+$ pnpm --filter @play-anything/eval eval express-basic --json
+$ node src/gt-eval.ts express-basic --json
+{
+  "repo": "express-basic",
+  "scope": "complete",
+  "calls": {
+    "precision": {
+      "confirmed": {
+        "hits": 0,
+        "total": 0,
+        "value": null
+      },
+      "inferred": {
+        "hits": 0,
+        "total": 0,
+        "value": null
+      }
+    },
+    "recall": {
+      "all": {
+        "hits": 0,
+        "total": 9,
+        "value": 0
+      },
+      "confirmed": {
+        "hits": 0,
+        "total": 9,
+        "value": 0
+      },
+      "inferred": {
+        "hits": 0,
+        "total": 0,
+        "value": null
+      }
+    },
+    "falsePositives": [],
+    "falseNegatives": [
+      "src/routes/authors.ts:10 sym:src/routes/authors.ts#<anonymous>@9 -> sym:src/data/store.ts#findBooks (confirmed)",
+      "src/handlers/books.ts:5 sym:src/handlers/books.ts#listBooks -> sym:src/data/store.ts#findBooks (confirmed)",
+      "src/handlers/books.ts:9 sym:src/handlers/books.ts#getBook -> sym:src/data/store.ts#loadBook (confirmed)",
+      "src/handlers/books.ts:13 sym:src/handlers/books.ts#createBook -> sym:src/data/store.ts#insertBook (confirmed)",
+      "src/handlers/books.ts:18 sym:src/handlers/books.ts#removeBook -> sym:src/data/store.ts#loadBook (confirmed)",
+      "src/handlers/books.ts:19 sym:src/handlers/books.ts#removeBook -> sym:src/data/store.ts#deleteBook (confirmed)",
+      "src/middleware/logger.ts:8 sym:src/middleware/logger.ts#requestLogger -> sym:src/middleware/logger.ts#formatLine (confirmed)",
+      "src/middleware/validate.ts:6 sym:src/middleware/validate.ts#validateBook -> sym:src/middleware/errors.ts#HttpError.constructor (confirmed)",
+      "src/data/store.ts:17 sym:src/data/store.ts#loadBook -> sym:src/middleware/errors.ts#HttpError.constructor (confirmed)"
+    ],
+    "inferredAtUnknown": [],
+    "overconfident": [],
+    "outOfScope": 0
+  },
+  "imports": {
+    "precision": {
+      "confirmed": {
+        "hits": 0,
+        "total": 0,
+        "value": null
+      },
+      "inferred": {
+        "hits": 0,
+        "total": 0,
+        "value": null
+      }
+    },
+    "recall": {
+      "hits": 0,
+      "total": 14,
+      "value": 0
+    },
+    "falsePositives": [],
+    "falseNegatives": [
+      "src/server.ts -> src/app.ts",
+      "src/app.ts -> src/handlers/system.ts",
+      "src/app.ts -> src/middleware/errors.ts",
+      "src/app.ts -> src/middleware/logger.ts",
+      "src/app.ts -> src/routes/authors.ts",
+      "src/app.ts -> src/routes/books.ts",
+      "src/routes/books.ts -> src/handlers/books.ts",
+      "src/routes/books.ts -> src/middleware/auth.ts",
+      "src/routes/books.ts -> src/middleware/validate.ts",
+      "src/routes/authors.ts -> src/data/store.ts",
+      "src/routes/authors.ts -> src/middleware/auth.ts",
+      "src/handlers/books.ts -> src/data/store.ts",
+      "src/middleware/validate.ts -> src/middleware/errors.ts",
+      "src/data/store.ts -> src/middleware/errors.ts"
+    ]
+  },
+  "routes": {
+    "recall": {
+      "hits": 0,
+      "total": 7,
+      "value": 0
+    },
+    "missing": [
+      "GET /health -> sym:src/app.ts#<anonymous>@11",
+      "ALL /echo -> sym:src/handlers/system.ts#echo",
+      "GET /books -> sym:src/handlers/books.ts#listBooks",
+      "POST /books -> sym:src/handlers/books.ts#createBook",
+      "GET /books/:id -> sym:src/handlers/books.ts#getBook",
+      "DELETE /books/:id -> sym:src/handlers/books.ts#removeBook",
+      "GET /authors/:name/books -> sym:src/routes/authors.ts#<anonymous>@9"
+    ],
+    "unexpected": []
+  },
+  "flows": {
+    "exact": {
+      "hits": 0,
+      "total": 7,
+      "value": 0
+    },
+    "prefix": {
+      "hits": 0,
+      "total": 7,
+      "value": 0
+    },
+    "mismatches": [
+      {
+        "entry": "GET /health",
+        "expected": [
+          "sym:src/app.ts#<anonymous>@11"
+        ],
+        "actual": []
+      },
+      {
+        "entry": "ALL /echo",
+        "expected": [
+          "sym:src/middleware/logger.ts#requestLogger",
+          "sym:src/middleware/logger.ts#formatLine",
+          "sym:src/handlers/system.ts#echo"
+        ],
+        "actual": []
+      },
+      {
+        "entry": "GET /books",
+        "expected": [
+          "sym:src/middleware/logger.ts#requestLogger",
+          "sym:src/middleware/logger.ts#formatLine",
+          "sym:src/handlers/books.ts#listBooks",
+          "sym:src/data/store.ts#findBooks"
+        ],
+        "actual": []
+      },
+      {
+        "entry": "POST /books",
+        "expected": [
+          "sym:src/middleware/logger.ts#requestLogger",
+          "sym:src/middleware/logger.ts#formatLine",
+          "sym:src/middleware/auth.ts#requireApiKey",
+          "sym:src/middleware/validate.ts#validateBook",
+          "sym:src/middleware/errors.ts#HttpError.constructor",
+          "sym:src/handlers/books.ts#createBook",
+          "sym:src/data/store.ts#insertBook"
+        ],
+        "actual": []
+      },
+      {
+        "entry": "GET /books/:id",
+        "expected": [
+          "sym:src/middleware/logger.ts#requestLogger",
+          "sym:src/middleware/logger.ts#formatLine",
+          "sym:src/handlers/books.ts#getBook",
+          "sym:src/data/store.ts#loadBook",
+          "sym:src/middleware/errors.ts#HttpError.constructor"
+        ],
+        "actual": []
+      },
+      {
+        "entry": "DELETE /books/:id",
+        "expected": [
+          "sym:src/middleware/logger.ts#requestLogger",
+          "sym:src/middleware/logger.ts#formatLine",
+          "sym:src/middleware/auth.ts#requireApiKey",
+          "sym:src/handlers/books.ts#removeBook",
+          "sym:src/data/store.ts#loadBook",
+          "sym:src/middleware/errors.ts#HttpError.constructor",
+          "sym:src/data/store.ts#deleteBook"
+        ],
+        "actual": []
+      },
+      {
+        "entry": "GET /authors/:name/books",
+        "expected": [
+          "sym:src/middleware/logger.ts#requestLogger",
+          "sym:src/middleware/logger.ts#formatLine",
+          "sym:src/middleware/auth.ts#requireApiKey",
+          "sym:src/routes/authors.ts#<anonymous>@9",
+          "sym:src/data/store.ts#findBooks"
+        ],
+        "actual": []
+      }
+    ]
+  },
+  "sourceRefs": {
+    "accuracy": {
+      "hits": 0,
+      "total": 0,
+      "value": null
+    },
+    "errors": []
+  }
+}
+[exit 0]
+
+$ echo '{"nodes":[],"edges":[]}' | pnpm --silent eval express-basic --json | node -e 'const s=JSON.parse(require("fs").readFileSync(0));console.log("valid JSON; keys:",Object.keys(s).join(),"FN:",s.calls.falseNegatives.length,s.calls.recall.all)'
+$ node src/gt-eval.ts express-basic --json
+valid JSON; keys: repo,scope,calls,imports,routes,flows,sourceRefs FN: 9 { hits: 0, total: 9, value: 0 }
+[exit 0]
+
+$ node -e "const g=require(\"./fixtures/express-basic/ground-truth.json\");console.log(\"GT known calls\",g.calls.filter(c=>c.expect!==\"unknown\").length,\"imports\",g.imports.length,\"routes\",g.entrypoints.length,\"flows\",g.flows.length)"
+GT known calls 9 imports 14 routes 7 flows 7
+[exit 0]
+
+$ echo 'not json' | pnpm eval express-basic
+$ pnpm --filter @play-anything/eval eval express-basic
+$ node src/gt-eval.ts express-basic
+Prediction is not JSON: Unexpected token 'o', "not json
+" is not valid JSON
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+[ELIFECYCLE] Command failed with exit code 1.
+[exit 1]
+
+$ echo '{"nodes":[]}' | pnpm eval express-basic
+$ pnpm --filter @play-anything/eval eval express-basic
+$ node src/gt-eval.ts express-basic
+Prediction is invalid:
+  / must have required property 'edges'
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+[ELIFECYCLE] Command failed with exit code 1.
+[exit 1]
+
+$ pnpm eval express-basic </dev/null
+$ pnpm --filter @play-anything/eval eval express-basic
+$ node src/gt-eval.ts express-basic
+Prediction is not JSON: Unexpected end of JSON input
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+[ELIFECYCLE] Command failed with exit code 1.
+[exit 1]
+
+$ echo '{"nodes":[],"edges":[{"kind":"calls","from":"sym:a.ts#a","to":"sym:a.ts#b","confidence":"maybe"}]}' | pnpm eval express-basic --json
+$ pnpm --filter @play-anything/eval eval express-basic --json
+$ node src/gt-eval.ts express-basic --json
+Prediction is invalid:
+  /edges/0 must have required property 'evidence'
+  /edges/0/confidence must be equal to one of the allowed values
+  /edges/0 must match "then" schema
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+[ELIFECYCLE] Command failed with exit code 1.
+[exit 1]
+
+$ echo '{"nodes":[],"edges":[]}' | pnpm eval no-such-repo
+$ pnpm --filter @play-anything/eval eval no-such-repo
+$ node src/gt-eval.ts no-such-repo
+No ground truth named no-such-repo.
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+[ELIFECYCLE] Command failed with exit code 1.
+[exit 1]
+
+$ echo '{"nodes":[],"edges":[]}' | pnpm eval ../x
+$ pnpm --filter @play-anything/eval eval ../x
+$ node src/gt-eval.ts ../x
+Usage: pnpm eval <ground-truth name> [--json] < prediction.json
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+[ELIFECYCLE] Command failed with exit code 1.
+[exit 1]
+
+$ echo '{"nodes":[],"edges":[]}' | pnpm eval
+$ pnpm --filter @play-anything/eval eval
+$ node src/gt-eval.ts
+Usage: pnpm eval <ground-truth name> [--json] < prediction.json
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-07/eval
+
+[ELIFECYCLE] Command failed with exit code 1.
+[exit 1]
+
+finished: 2026-12-16T11:10:23+08:00
+git status --porcelain after run:
+
+== Results
+1 PASS  deliverables, metrics in Markdown and JSON, every FP/FN listed
+2 PASS  hand values = test expectations = scorer output (12 metrics x 3 predictions)
+3 PASS  partial GT recall 2/3 within scope; test "a partial ground truth is scored only at its annotated call sites"
+4 PASS  confirmed at unknown: FP (8/9); inferred at unknown: listed, not scored, removed before flows (2/2)
+Verification command: exit 0, 40/40 tests. Invalid input: 7/7 exit 1.
+RESULT: PASS
