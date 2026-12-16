@@ -5,8 +5,11 @@ import schema from '../gt.schema.json' with { type: 'json' };
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
 const validate = ajv.compile(schema);
 
-interface WithSymbols {
-  symbols: { range: [number, number] }[];
+interface GroundTruth {
+  symbols: { id: string; range: [number, number] }[];
+  calls: { from: string; to?: string }[];
+  entrypoints: { method: string; path: string; handler: string; middleware: string[] }[];
+  flows: { entry: string; path: string[] }[];
 }
 
 /** Returns human-readable errors as `<instancePath> <message>`; empty means the ground truth is valid. */
@@ -14,8 +17,34 @@ export function gtErrors(data: unknown): string[] {
   if (!validate(data)) {
     return (validate.errors ?? []).map((e) => `${e.instancePath || '/'} ${e.message ?? 'invalid'}`);
   }
-  // Checks JSON Schema cannot express.
-  return (data as unknown as WithSymbols).symbols.flatMap(({ range: [start, end] }, i) =>
-    start > end ? [`/symbols/${i}/range start ${start} is after end ${end}`] : [],
-  );
+  return consistencyErrors(data as unknown as GroundTruth);
+}
+
+/** Checks JSON Schema cannot express: line order, duplicate symbols and dangling references. */
+function consistencyErrors(gt: GroundTruth): string[] {
+  const errors: string[] = [];
+  const ids = new Set<string>();
+  const checkRef = (path: string, id: string) => {
+    if (!ids.has(id)) errors.push(`${path} is not listed in symbols: ${id}`);
+  };
+
+  gt.symbols.forEach(({ id, range: [start, end] }, i) => {
+    if (start > end) errors.push(`/symbols/${i}/range start ${start} is after end ${end}`);
+    if (ids.has(id)) errors.push(`/symbols/${i}/id is a duplicate: ${id}`);
+    ids.add(id);
+  });
+  gt.calls.forEach(({ from, to }, i) => {
+    if (!from.endsWith('#<module>')) checkRef(`/calls/${i}/from`, from);
+    if (to !== undefined) checkRef(`/calls/${i}/to`, to);
+  });
+  gt.entrypoints.forEach(({ handler, middleware }, i) => {
+    checkRef(`/entrypoints/${i}/handler`, handler);
+    middleware.forEach((id, j) => checkRef(`/entrypoints/${i}/middleware/${j}`, id));
+  });
+  const entries = new Set(gt.entrypoints.map(({ method, path }) => `${method} ${path}`));
+  gt.flows.forEach(({ entry, path }, i) => {
+    if (!entries.has(entry)) errors.push(`/flows/${i}/entry matches no entrypoint: ${entry}`);
+    path.forEach((id, j) => checkRef(`/flows/${i}/path/${j}`, id));
+  });
+  return errors;
 }

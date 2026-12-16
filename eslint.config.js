@@ -94,6 +94,7 @@ export default tseslint.config(
       'coverage/**',
       'tests/lint-fixtures/**',
       'tests/dep-fixtures/**',
+      'fixtures/**',
     ],
   },
   {

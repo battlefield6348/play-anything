@@ -1,0 +1,71 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "example",
+    "commit": "fixture"
+  },
+  "scope": "complete",
+  "symbols": [
+    {
+      "id": "sym:src/orders/service.ts#OrderService.create",
+      "kind": "method",
+      "range": [12, 30]
+    },
+    {
+      "id": "sym:src/routes/orders.ts#createOrder",
+      "kind": "function",
+      "range": [16, 20]
+    },
+    {
+      "id": "sym:src/plugins.ts#load",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/middleware/auth.ts#auth",
+      "kind": "function",
+      "range": [3, 8]
+    }
+  ],
+  "imports": [
+    {
+      "from": "src/app.ts",
+      "to": "src/routes/orders.ts"
+    }
+  ],
+  "calls": [
+    {
+      "from": "sym:src/routes/orders.ts#createOrder",
+      "to": "sym:src/orders/service.ts#OrderService.create",
+      "callSiteLine": 18,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/plugins.ts#load",
+      "callSiteLine": 5,
+      "expect": "unknown"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "handler": "sym:src/routes/orders.ts#createOrder",
+      "middleware": ["sym:src/middleware/auth.ts#auth"]
+    }
+  ],
+  "flows": [
+    {
+      "entry": "POST /api/order",
+      "path": ["sym:src/middleware/auth.ts#auth", "sym:src/routes/orders.ts#createOrder"]
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "route-register",
+      "file": "src/routes/orders.ts",
+      "line": 7
+    }
+  ],
+  "notes": ["src/plugins.ts:5 dynamic require is expected to be unknown"]
+}

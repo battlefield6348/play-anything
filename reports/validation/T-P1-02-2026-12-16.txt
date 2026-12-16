@@ -1,0 +1,98 @@
+Validation T-P1-02
+start: 2026-12-16T10:35:20+08:00
+commit: c17a0358db4f10641046b70d858f9962b7a4898b  branch: feat/t-p1-02-express-basic
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64  node: v24.13.0  pnpm: 12.29.0
+git status --porcelain before run: []
+
+$ pnpm gt:validate && pnpm gt:coverage
+$ pnpm --filter @play-anything/eval gt:validate
+$ node src/gt-validate.ts
+✓ fixtures/express-basic/ground-truth.json
+1/1 ground-truth files valid.
+$ pnpm --filter @play-anything/eval gt:coverage
+$ node src/gt-coverage.ts
+✓ fixtures/express-basic/ground-truth.json: app-create=1 router-create=2 route-register=7 router-mount=2 global-middleware=4 handler-form=7
+[exit 0]
+
+$ pnpm --filter eval test
+$ vitest run
+
+ RUN  v5.1.2 /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-02/eval
+
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  10:35:21
+   Duration  164ms (import 69%, transform 14%, tests 12%, worker 5%)
+
+[exit 0]
+
+$ pnpm --filter @play-anything/eval test
+$ vitest run
+
+ RUN  v5.1.2 /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-02/eval
+
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  10:35:21
+   Duration  164ms (import 70%, tests 13%, transform 12%, worker 6%)
+
+[exit 0]
+
+$ git ls-files fixtures/express-basic/src | wc -l
+11
+[exit 0]
+
+## GT patterns entries vs. source line
+app-create         src/app.ts:8               | export const app = express();
+router-create      src/routes/books.ts:6      | export const booksRouter = express.Router();
+router-create      src/routes/authors.ts:5    | const router = Router();
+route-register     src/app.ts:11              | app.get('/health', (_req, res) => {
+route-register     src/app.ts:18              | app.all('/echo', echo);
+route-register     src/routes/books.ts:8      | booksRouter.get('/', listBooks);
+route-register     src/routes/books.ts:9      | booksRouter.post('/', requireApiKey, validateBook, createBook);
+route-register     src/routes/books.ts:10     | booksRouter.route('/:id').get(getBook).delete(requireApiKey, removeBook);
+route-register     src/routes/books.ts:10     | booksRouter.route('/:id').get(getBook).delete(requireApiKey, removeBook);
+route-register     src/routes/authors.ts:9    | router.get('/:name/books', (req, res) => {
+router-mount       src/app.ts:19              | app.use('/books', booksRouter);
+router-mount       src/app.ts:20              | app.use('/authors', authorsRouter);
+global-middleware  src/app.ts:15              | app.use(express.json());
+global-middleware  src/app.ts:16              | app.use(requestLogger);
+global-middleware  src/app.ts:22              | app.use(errorHandler);
+global-middleware  src/routes/authors.ts:7    | router.use(requireApiKey);
+handler-form       src/app.ts:11              | app.get('/health', (_req, res) => {
+handler-form       src/app.ts:18              | app.all('/echo', echo);
+handler-form       src/routes/books.ts:8      | booksRouter.get('/', listBooks);
+handler-form       src/routes/books.ts:9      | booksRouter.post('/', requireApiKey, validateBook, createBook);
+handler-form       src/routes/books.ts:10     | booksRouter.route('/:id').get(getBook).delete(requireApiKey, removeBook);
+handler-form       src/routes/books.ts:10     | booksRouter.route('/:id').get(getBook).delete(requireApiKey, removeBook);
+handler-form       src/routes/authors.ts:9    | router.get('/:name/books', (req, res) => {
+{"app-create":1,"router-create":2,"route-register":7,"router-mount":2,"global-middleware":4,"handler-form":7}
+
+## Constructs found in source, independent of GT
+
+$ grep -nE 'express\(\)|Router\(\)|\.(get|post|put|patch|delete|all|route|use)\(' -r fixtures/express-basic/src
+fixtures/express-basic/src/middleware/auth.ts:4:  if (!req.get('x-api-key')) {
+fixtures/express-basic/src/routes/authors.ts:5:const router = Router();
+fixtures/express-basic/src/routes/authors.ts:7:router.use(requireApiKey);
+fixtures/express-basic/src/routes/authors.ts:9:router.get('/:name/books', (req, res) => {
+fixtures/express-basic/src/data/store.ts:16:  const book = books.get(id);
+fixtures/express-basic/src/data/store.ts:28:  books.delete(id);
+fixtures/express-basic/src/app.ts:8:export const app = express();
+fixtures/express-basic/src/app.ts:11:app.get('/health', (_req, res) => {
+fixtures/express-basic/src/app.ts:15:app.use(express.json());
+fixtures/express-basic/src/app.ts:16:app.use(requestLogger);
+fixtures/express-basic/src/app.ts:18:app.all('/echo', echo);
+fixtures/express-basic/src/app.ts:19:app.use('/books', booksRouter);
+fixtures/express-basic/src/app.ts:20:app.use('/authors', authorsRouter);
+fixtures/express-basic/src/app.ts:22:app.use(errorHandler);
+fixtures/express-basic/src/routes/books.ts:6:export const booksRouter = express.Router();
+fixtures/express-basic/src/routes/books.ts:8:booksRouter.get('/', listBooks);
+fixtures/express-basic/src/routes/books.ts:9:booksRouter.post('/', requireApiKey, validateBook, createBook);
+fixtures/express-basic/src/routes/books.ts:10:booksRouter.route('/:id').get(getBook).delete(requireApiKey, removeBook);
+[exit 0]
+
+git status --porcelain after run:
+?? reports/validation/T-P1-02-2026-12-16.txt
+end: 2026-12-16T10:35:22+08:00

@@ -28,6 +28,7 @@
 | 威脅模型與安全規則 | `architecture/security-design.md` | Architect | 新攻擊面、P8 審查 |
 | 工程規範、授權、Git | `engineering/development-standards.md` | Architect | 規範變更 |
 | 測試與 GT | `engineering/testing-strategy.md` | Architect | 測試策略變更 |
+| GT 標註慣例 | `../eval/GT-CONVENTIONS.md` | Architect | 新增標註規則 |
 | 產品成效評估 | `engineering/evaluation-strategy.md` | PM | P6 前 |
 | 假設 | `planning/assumption-register.md` | PM | 每個 Gate |
 | 風險 | `planning/risk-register.md` | PM | 每個 Gate |
