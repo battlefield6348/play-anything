@@ -35,6 +35,7 @@
 | 路徑非字面值的 `require(x)`、`import(x)` | `unknown` | 不填 |
 | `emitter.emit(…)`，且 repo 內有對應的 listener | `unknown` | 不填 |
 | 呼叫以參數傳入的函式（`cb()`），route handler / middleware 的 `next()` 除外 | `unknown` | 不填 |
+| 呼叫從集合或容器取出的函式值（`map.get(k)` 後的 `f()`） | `unknown` | 不填 |
 | receiver 為 `any`、`unknown` 轉型或動態屬性（`obj[key]()`），且來源不是外部套件 | `unknown` | 不填 |
 | 外部套件或語言內建 | 不標 | — |
 
@@ -61,7 +62,7 @@
 
 ## Flows
 
-- `path` 順序：middleware → handler → 沿 `calls` 依原始碼順序做深度優先走訪；重複的 symbol 只列第一次。middleware 自己的呼叫緊接在該 middleware 之後。
+- `path` 順序：middleware → handler → 沿 `calls` 依原始碼順序做深度優先走訪（巢狀呼叫 `a(b())` 依名稱出現的位置，先 `a` 後 `b`）；重複的 symbol 只列第一次。middleware 自己的呼叫緊接在該 middleware 之後。
 - 同一 call site 的多個 `inferred` 目標都列入，依檔案路徑、再依行號排序；每個目標之後緊接它自己的呼叫，再列下一個目標。候選超過 5 個的 flow 不選入 GT，因為 Flow Builder 會折疊。
 - `unknown` 的呼叫不出現在 `path`。
 - flow 的深度以 handler 為 1，每深入一層呼叫加 1（同 `codebase-model.md` 的 `steps[].depth`）。

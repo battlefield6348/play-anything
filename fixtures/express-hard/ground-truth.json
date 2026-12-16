@@ -1,0 +1,699 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "express-hard",
+    "commit": "fixture"
+  },
+  "scope": "complete",
+  "symbols": [
+    {
+      "id": "sym:src/app.ts#app",
+      "kind": "variable",
+      "range": [9, 9]
+    },
+    {
+      "id": "sym:src/config.ts#config",
+      "kind": "variable",
+      "range": [1, 4]
+    },
+    {
+      "id": "sym:src/container.ts#Container",
+      "kind": "class",
+      "range": [5, 17]
+    },
+    {
+      "id": "sym:src/container.ts#Container.register",
+      "kind": "method",
+      "range": [8, 10]
+    },
+    {
+      "id": "sym:src/container.ts#Container.resolve",
+      "kind": "method",
+      "range": [12, 16]
+    },
+    {
+      "id": "sym:src/container.ts#container",
+      "kind": "variable",
+      "range": [19, 19]
+    },
+    {
+      "id": "sym:src/controllers/jobs.ts#actions",
+      "kind": "variable",
+      "range": [5, 12]
+    },
+    {
+      "id": "sym:src/controllers/jobs.ts#actions.pause",
+      "kind": "method",
+      "range": [6, 8]
+    },
+    {
+      "id": "sym:src/controllers/jobs.ts#actions.resume",
+      "kind": "method",
+      "range": [9, 11]
+    },
+    {
+      "id": "sym:src/controllers/jobs.ts#jobs",
+      "kind": "variable",
+      "range": [14, 31]
+    },
+    {
+      "id": "sym:src/controllers/jobs.ts#jobs.act",
+      "kind": "method",
+      "range": [15, 18]
+    },
+    {
+      "id": "sym:src/controllers/jobs.ts#jobs.status",
+      "kind": "method",
+      "range": [20, 26]
+    },
+    {
+      "id": "sym:src/controllers/jobs.ts#jobs.outline",
+      "kind": "method",
+      "range": [28, 30]
+    },
+    {
+      "id": "sym:src/domain/groups.ts#describeGroup",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/domain/steps.ts#describeStep",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/domain/types.ts#Step",
+      "kind": "interface",
+      "range": [3, 6]
+    },
+    {
+      "id": "sym:src/domain/types.ts#JobInput",
+      "kind": "interface",
+      "range": [8, 10]
+    },
+    {
+      "id": "sym:src/domain/types.ts#Job",
+      "kind": "interface",
+      "range": [12, 15]
+    },
+    {
+      "id": "sym:src/events.ts#bus",
+      "kind": "variable",
+      "range": [3, 3]
+    },
+    {
+      "id": "sym:src/lib/async-handler.ts#asyncHandler",
+      "kind": "function",
+      "range": [5, 9]
+    },
+    {
+      "id": "sym:src/lib/request-counter.ts#total",
+      "kind": "variable",
+      "range": [3, 3]
+    },
+    {
+      "id": "sym:src/lib/request-counter.ts#countRequest",
+      "kind": "function",
+      "range": [5, 9]
+    },
+    {
+      "id": "sym:src/lib/retry.ts#withRetry",
+      "kind": "function",
+      "range": [1, 8]
+    },
+    {
+      "id": "sym:src/listeners.ts#logJob",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/listeners.ts#onQueued",
+      "kind": "function",
+      "range": [8, 10]
+    },
+    {
+      "id": "sym:src/listeners.ts#registerListeners",
+      "kind": "function",
+      "range": [12, 15]
+    },
+    {
+      "id": "sym:src/plugins/audit.ts#install",
+      "kind": "function",
+      "range": [3, 5]
+    },
+    {
+      "id": "sym:src/plugins/index.ts#loadPlugin",
+      "kind": "function",
+      "range": [1, 4]
+    },
+    {
+      "id": "sym:src/routes/jobs.ts#jobsRouter",
+      "kind": "variable",
+      "range": [7, 7]
+    },
+    {
+      "id": "sym:src/routes/jobs.ts#<anonymous>@12",
+      "kind": "function",
+      "range": [12, 15]
+    },
+    {
+      "id": "sym:src/services/notifier.ts#Notifier",
+      "kind": "interface",
+      "range": [1, 3]
+    },
+    {
+      "id": "sym:src/services/notifier.ts#Notifier.notify",
+      "kind": "method",
+      "range": [2, 2]
+    },
+    {
+      "id": "sym:src/services/notifier.ts#EmailNotifier",
+      "kind": "class",
+      "range": [5, 9]
+    },
+    {
+      "id": "sym:src/services/notifier.ts#EmailNotifier.notify",
+      "kind": "method",
+      "range": [6, 8]
+    },
+    {
+      "id": "sym:src/services/queue.ts#JobQueue",
+      "kind": "class",
+      "range": [4, 29]
+    },
+    {
+      "id": "sym:src/services/queue.ts#JobQueue.push",
+      "kind": "method",
+      "range": [7, 11]
+    },
+    {
+      "id": "sym:src/services/queue.ts#JobQueue.find",
+      "kind": "method",
+      "range": [13, 17]
+    },
+    {
+      "id": "sym:src/services/queue.ts#JobQueue.setState",
+      "kind": "method",
+      "range": [19, 24]
+    },
+    {
+      "id": "sym:src/services/queue.ts#JobQueue.eachState",
+      "kind": "method",
+      "range": [26, 28]
+    },
+    {
+      "id": "sym:src/services/queue.ts#queue",
+      "kind": "variable",
+      "range": [31, 31]
+    },
+    {
+      "id": "sym:src/services/runner.ts#JobRunner",
+      "kind": "class",
+      "range": [7, 19]
+    },
+    {
+      "id": "sym:src/services/runner.ts#JobRunner.constructor",
+      "kind": "method",
+      "range": [8, 11]
+    },
+    {
+      "id": "sym:src/services/runner.ts#JobRunner.run",
+      "kind": "method",
+      "range": [13, 18]
+    }
+  ],
+  "imports": [
+    {
+      "from": "src/app.ts",
+      "to": "src/config.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/controllers/jobs.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/lib/async-handler.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/listeners.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/plugins/index.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/routes/jobs.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/services/notifier.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/services/queue.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/services/runner.ts"
+    },
+    {
+      "from": "src/controllers/jobs.ts",
+      "to": "src/domain/steps.ts"
+    },
+    {
+      "from": "src/controllers/jobs.ts",
+      "to": "src/services/queue.ts"
+    },
+    {
+      "from": "src/domain/groups.ts",
+      "to": "src/domain/steps.ts"
+    },
+    {
+      "from": "src/domain/groups.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/domain/steps.ts",
+      "to": "src/domain/groups.ts"
+    },
+    {
+      "from": "src/domain/steps.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/listeners.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/listeners.ts",
+      "to": "src/events.ts"
+    },
+    {
+      "from": "src/plugins/audit.ts",
+      "to": "src/events.ts"
+    },
+    {
+      "from": "src/routes/jobs.ts",
+      "to": "src/container.ts"
+    },
+    {
+      "from": "src/routes/jobs.ts",
+      "to": "src/controllers/jobs.ts"
+    },
+    {
+      "from": "src/routes/jobs.ts",
+      "to": "src/lib/async-handler.ts"
+    },
+    {
+      "from": "src/routes/jobs.ts",
+      "to": "src/lib/request-counter.ts"
+    },
+    {
+      "from": "src/services/queue.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/services/queue.ts",
+      "to": "src/events.ts"
+    },
+    {
+      "from": "src/services/runner.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/services/runner.ts",
+      "to": "src/events.ts"
+    },
+    {
+      "from": "src/services/runner.ts",
+      "to": "src/lib/retry.ts"
+    },
+    {
+      "from": "src/services/runner.ts",
+      "to": "src/services/notifier.ts"
+    },
+    {
+      "from": "src/services/runner.ts",
+      "to": "src/services/queue.ts"
+    }
+  ],
+  "calls": [
+    {
+      "from": "sym:src/app.ts#<module>",
+      "to": "sym:src/listeners.ts#registerListeners",
+      "callSiteLine": 11,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#<module>",
+      "to": "sym:src/plugins/index.ts#loadPlugin",
+      "callSiteLine": 12,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/app.ts#<module>",
+      "to": "sym:src/lib/async-handler.ts#asyncHandler",
+      "callSiteLine": 15,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/container.ts#Container",
+      "callSiteLine": 19,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/container.ts#Container.register",
+      "callSiteLine": 21,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/services/notifier.ts#EmailNotifier",
+      "callSiteLine": 21,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/container.ts#Container.register",
+      "callSiteLine": 22,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/services/runner.ts#JobRunner.constructor",
+      "callSiteLine": 22,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/container.ts#Container.resolve",
+      "callSiteLine": 22,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#Container.resolve",
+      "callSiteLine": 15,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/controllers/jobs.ts#actions.pause",
+      "to": "sym:src/services/queue.ts#JobQueue.setState",
+      "callSiteLine": 7,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/jobs.ts#actions.resume",
+      "to": "sym:src/services/queue.ts#JobQueue.setState",
+      "callSiteLine": 10,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/jobs.ts#jobs.act",
+      "callSiteLine": 17,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/controllers/jobs.ts#jobs.status",
+      "to": "sym:src/services/queue.ts#JobQueue.eachState",
+      "callSiteLine": 22,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/jobs.ts#jobs.outline",
+      "to": "sym:src/domain/steps.ts#describeStep",
+      "callSiteLine": 29,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/jobs.ts#jobs.outline",
+      "to": "sym:src/services/queue.ts#JobQueue.find",
+      "callSiteLine": 29,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/domain/groups.ts#describeGroup",
+      "to": "sym:src/domain/steps.ts#describeStep",
+      "callSiteLine": 5,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/domain/steps.ts#describeStep",
+      "to": "sym:src/domain/groups.ts#describeGroup",
+      "callSiteLine": 5,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/lib/async-handler.ts#asyncHandler",
+      "callSiteLine": 7,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/lib/retry.ts#withRetry",
+      "callSiteLine": 3,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/lib/retry.ts#withRetry",
+      "to": "sym:src/lib/retry.ts#withRetry",
+      "callSiteLine": 6,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/listeners.ts#onQueued",
+      "to": "sym:src/listeners.ts#logJob",
+      "callSiteLine": 9,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/listeners.ts#registerListeners",
+      "to": "sym:src/listeners.ts#logJob",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/plugins/index.ts#loadPlugin",
+      "callSiteLine": 2,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/plugins/index.ts#loadPlugin",
+      "callSiteLine": 3,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/routes/jobs.ts#<module>",
+      "to": "sym:src/lib/async-handler.ts#asyncHandler",
+      "callSiteLine": 12,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/routes/jobs.ts#<anonymous>@12",
+      "to": "sym:src/container.ts#Container.resolve",
+      "callSiteLine": 13,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/routes/jobs.ts#<anonymous>@12",
+      "callSiteLine": 14,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/services/queue.ts#<module>",
+      "to": "sym:src/services/queue.ts#JobQueue",
+      "callSiteLine": 31,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/queue.ts#JobQueue.setState",
+      "to": "sym:src/services/queue.ts#JobQueue.find",
+      "callSiteLine": 20,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/queue.ts#JobQueue.setState",
+      "callSiteLine": 22,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/services/queue.ts#JobQueue.eachState",
+      "callSiteLine": 27,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:src/services/runner.ts#JobRunner.run",
+      "to": "sym:src/lib/retry.ts#withRetry",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/runner.ts#JobRunner.run",
+      "to": "sym:src/services/queue.ts#JobQueue.push",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/runner.ts#JobRunner.run",
+      "to": "sym:src/services/notifier.ts#EmailNotifier.notify",
+      "callSiteLine": 15,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:src/services/runner.ts#JobRunner.run",
+      "callSiteLine": 16,
+      "expect": "unknown"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "GET",
+      "path": "${config.base + '/status'}",
+      "dynamic": true,
+      "handler": "sym:src/controllers/jobs.ts#jobs.status",
+      "middleware": []
+    },
+    {
+      "method": "GET",
+      "path": "${config.base}/outline/:id",
+      "dynamic": true,
+      "handler": "sym:src/controllers/jobs.ts#jobs.outline",
+      "middleware": []
+    },
+    {
+      "method": "POST",
+      "path": "/queue",
+      "handler": "sym:src/routes/jobs.ts#<anonymous>@12",
+      "middleware": ["sym:src/lib/request-counter.ts#countRequest"]
+    },
+    {
+      "method": "POST",
+      "path": "/queue/:id/:action",
+      "handler": "sym:src/controllers/jobs.ts#jobs.act",
+      "middleware": ["sym:src/lib/request-counter.ts#countRequest"]
+    }
+  ],
+  "flows": [
+    {
+      "entry": "GET ${config.base + '/status'}",
+      "path": [
+        "sym:src/controllers/jobs.ts#jobs.status",
+        "sym:src/services/queue.ts#JobQueue.eachState"
+      ]
+    },
+    {
+      "entry": "GET ${config.base}/outline/:id",
+      "path": [
+        "sym:src/controllers/jobs.ts#jobs.outline",
+        "sym:src/domain/steps.ts#describeStep",
+        "sym:src/domain/groups.ts#describeGroup",
+        "sym:src/services/queue.ts#JobQueue.find"
+      ]
+    },
+    {
+      "entry": "POST /queue",
+      "path": [
+        "sym:src/lib/request-counter.ts#countRequest",
+        "sym:src/routes/jobs.ts#<anonymous>@12",
+        "sym:src/container.ts#Container.resolve"
+      ]
+    },
+    {
+      "entry": "POST /queue/:id/:action",
+      "path": [
+        "sym:src/lib/request-counter.ts#countRequest",
+        "sym:src/controllers/jobs.ts#jobs.act"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "app-create",
+      "file": "src/app.ts",
+      "line": 9
+    },
+    {
+      "pattern": "router-create",
+      "file": "src/routes/jobs.ts",
+      "line": 7
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/app.ts",
+      "line": 15
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/app.ts",
+      "line": 16
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/jobs.ts",
+      "line": 10
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/jobs.ts",
+      "line": 17
+    },
+    {
+      "pattern": "router-mount",
+      "file": "src/app.ts",
+      "line": 17
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/app.ts",
+      "line": 14
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/routes/jobs.ts",
+      "line": 9
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/app.ts",
+      "line": 15
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/app.ts",
+      "line": 16
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/jobs.ts",
+      "line": 12
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/jobs.ts",
+      "line": 17
+    },
+    {
+      "pattern": "dynamic",
+      "file": "src/app.ts",
+      "line": 15
+    },
+    {
+      "pattern": "dynamic",
+      "file": "src/app.ts",
+      "line": 16
+    }
+  ],
+  "notes": [
+    "Callbacks: src/lib/retry.ts:3 task(), src/services/queue.ts:27 visit() and src/lib/async-handler.ts:7 fn() call a function parameter; each is unknown, never an edge to a guessed caller argument.",
+    "Dynamic require: src/plugins/index.ts:2 is unknown, and so is plugin.install() on line 3, whose receiver is any. No import edge to src/plugins/audit.ts may be reported.",
+    "Dynamic route paths: src/app.ts:15 and :16 are entrypoints with dynamic: true that keep the source expression; config.base must not be evaluated to '/v1'.",
+    "Event emitter: src/services/queue.ts:22 and src/services/runner.ts:16 emit to listeners registered in src/listeners.ts and src/plugins/audit.ts; both are unknown, with no edge to a listener.",
+    "String-keyed container: src/container.ts:15 calls a function taken from a Map (unknown). src/routes/jobs.ts:13 resolves to Container.resolve (confirmed), but runner.run() on line 14 has an any receiver (unknown), so the POST /queue flow stops there.",
+    "Constructor injection: src/services/runner.ts:14 this.queue.push() is confirmed because the parameter type is a concrete class; line 15 this.notifier.notify() is inferred because the type is an interface, even with one implementation.",
+    "Dynamic property: src/controllers/jobs.ts:17 actions[action]() is unknown; actions.pause and actions.resume must not be reported as targets.",
+    "Circular calls: describeStep and describeGroup call each other across files that import each other, and src/lib/retry.ts:6 is direct recursion; flows list each symbol once and must terminate."
+  ]
+}
