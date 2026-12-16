@@ -54,12 +54,13 @@
 
 ## 6. 下一個 Task
 
-**T-P1-08 安全 fixture**；T-P1-06 等 T-P1-05（B-1）。標註前必讀 `eval/GT-CONVENTIONS.md`。
+**T-P1-05 選定真實 repo**（等負責人確認效能門檻換算基準，B-1）；之後依序為 T-P1-06、T-P1-09。標註前必讀 `eval/GT-CONVENTIONS.md`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-16 | P1 Session | T-P1-08 COMPLETED：`fixtures/malicious/` 涵蓋 §6 全部 8 列（Reviewer 兩輪，修正 3 個測不出防護缺失的 fixture）。P3 的 serve 測試必須先跑 `serve-requests.json` 的 `control` 請求 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-07 COMPLETED：`pnpm eval`（Reviewer 三輪，修正 4 個 major 計分問題；Validator 手算一致）。真實 repo 的 C1 / C2 須等 T-P1-06 支援隨機樣本單獨計分後才能判定 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-04 COMPLETED：express-hard，11 個 `unknown` call（Reviewer 獨立重標，GT 無誤；Validator PASS）。CR-008：DI 字串鍵為 `unknown`，並定義 `unknown` 處的計分規則 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-03 COMPLETED：express-layered（Reviewer 獨立重標 0 筆不符；Validator PASS）。修正標註慣例：`next()` 屬外部；flow 深度以 handler 為 1 | 見本 commit |
