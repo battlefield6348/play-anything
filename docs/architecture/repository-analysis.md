@@ -28,7 +28,7 @@
     - 唯一宣告且在專案內 → `calls`（confirmed / semantic）。
     - 宣告在 interface / abstract method → 找所有實作 → `calls`（inferred / heuristic，附候選數）。
     - 宣告在外部套件 → `uses-external`。依賴未安裝時 compiler 回報 `any`；receiver 可追溯到外部 import、外部型別標註或 route handler 參數者仍算外部，不算 `unknown`（CR-007）。
-    - 呼叫以參數傳入的函式、`emitter.emit` 且 repo 內有 listener、路徑非字面值的 `require` / `import()` → `unknown` + diagnostic，即使 compiler 回報了宣告（CR-007）。
+    - 呼叫以參數傳入的函式（route handler / middleware 的 `next()` 除外，屬外部）、`emitter.emit` 且 repo 內有 listener、路徑非字面值的 `require` / `import()` → `unknown` + diagnostic，即使 compiler 回報了宣告（CR-007）。
     - 其他無法解析者（`any`、動態） → `unknown` + diagnostic。
   - `implements` / `extends`。
 - 簽章型別：對 Flow 上的函式，以 `typeToString` 記錄參數與回傳型別（截斷至 200 字元），作為「輸入/輸出 shape」。

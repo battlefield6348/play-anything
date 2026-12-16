@@ -34,12 +34,12 @@
 | 透過 interface 或 abstract method 呼叫 | `inferred` | 每個 repo 內實作各一筆，`callSiteLine` 相同；只有一個實作時也是 `inferred`。不標 interface method 本身。repo 內沒有實作時標一筆 `unknown` |
 | 路徑非字面值的 `require(x)`、`import(x)` | `unknown` | 不填 |
 | `emitter.emit(…)`，且 repo 內有對應的 listener | `unknown` | 不填 |
-| 呼叫以參數傳入的函式（`cb()`） | `unknown` | 不填 |
+| 呼叫以參數傳入的函式（`cb()`），route handler / middleware 的 `next()` 除外 | `unknown` | 不填 |
 | receiver 為 `any`、`unknown` 轉型或動態屬性（`obj[key]()`），且來源不是外部套件 | `unknown` | 不填 |
 | 外部套件或語言內建 | 不標 | — |
 
 - **優先順序**：表中 `require`、`emit`、callback 參數與下方容器規則，優先於外部套件規則。
-- **外部套件的判定**：receiver 可追溯到 npm 或 Node 內建模組的 import、以這些套件的型別標註，或是 route handler / middleware 的參數（`req`、`res`、`next`）。依賴沒有安裝，compiler 會把這些型別報成 `any`，但仍屬外部，不是 `unknown`。
+- **外部套件的判定**：receiver 可追溯到 npm 或 Node 內建模組的 import、以這些套件的型別標註，或是 route handler / middleware 的參數（`req`、`res`、`next`，含 `next()` 本身），或是 repo 函式回傳的上述物件（`createApp().listen()`）。依賴沒有安裝，compiler 會把這些型別報成 `any`，但仍屬外部，不是 `unknown`。
 - 以容器取得的物件（`container.get('x')`）依其靜態型別套用上表；型別為 `any` 時為 `unknown`。
 - 把函式當參數傳遞（例如註冊 route）不是呼叫。
 - 模組頂層的呼叫，`from` 用 `sym:<file>#<module>`，不列入 `symbols`；對應 IR 中以 file node 為來源的 `calls`。
@@ -62,8 +62,9 @@
 ## Flows
 
 - `path` 順序：middleware → handler → 沿 `calls` 依原始碼順序做深度優先走訪；重複的 symbol 只列第一次。middleware 自己的呼叫緊接在該 middleware 之後。
-- 同一 call site 的多個 `inferred` 目標都列入，依檔案路徑、再依行號排序。候選超過 5 個的 flow 不選入 GT，因為 Flow Builder 會折疊。
+- 同一 call site 的多個 `inferred` 目標都列入，依檔案路徑、再依行號排序；每個目標之後緊接它自己的呼叫，再列下一個目標。候選超過 5 個的 flow 不選入 GT，因為 Flow Builder 會折疊。
 - `unknown` 的呼叫不出現在 `path`。
+- flow 的深度以 handler 為 1，每深入一層呼叫加 1（同 `codebase-model.md` 的 `steps[].depth`）。
 
 ## Patterns
 
