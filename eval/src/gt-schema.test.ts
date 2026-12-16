@@ -36,6 +36,22 @@ describe('ground-truth schema', () => {
     expect(errors.every((e) => e.startsWith(defects[file]!))).toBe(true);
   });
 
+  test.each([
+    '/calls/0/from',
+    '/entrypoints/0/handler',
+    '/entrypoints/0/middleware/0',
+    '/flows/0/path/0',
+  ])('rejects a dangling reference at %s', (path) => {
+    const gt = load('valid', 'complete.json') as Record<string, unknown>;
+    const keys = path.slice(1).split('/');
+    const last = keys.pop()!;
+    const parent = keys.reduce((node, key) => node[key] as Record<string, unknown>, gt);
+    parent[last] = 'sym:src/missing.ts#gone';
+    const errors = gtErrors(gt);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(new RegExp(`^${path} is not listed`));
+  });
+
   test('has at least 5 invalid examples', () => {
     expect(files('invalid').length).toBeGreaterThanOrEqual(5);
   });

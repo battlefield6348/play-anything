@@ -28,7 +28,8 @@
     - 唯一宣告且在專案內 → `calls`（confirmed / semantic）。
     - 宣告在 interface / abstract method → 找所有實作 → `calls`（inferred / heuristic，附候選數）。
     - 宣告在外部套件 → `uses-external`。依賴未安裝時 compiler 回報 `any`；receiver 可追溯到外部 import、外部型別標註或 route handler 參數者仍算外部，不算 `unknown`（CR-007）。
-    - 無法解析（`any`、動態） → `unknown` + diagnostic。
+    - 呼叫以參數傳入的函式、`emitter.emit` 且 repo 內有 listener、路徑非字面值的 `require` / `import()` → `unknown` + diagnostic，即使 compiler 回報了宣告（CR-007）。
+    - 其他無法解析者（`any`、動態） → `unknown` + diagnostic。
   - `implements` / `extends`。
 - 簽章型別：對 Flow 上的函式，以 `typeToString` 記錄參數與回傳型別（截斷至 200 字元），作為「輸入/輸出 shape」。
 
@@ -51,7 +52,7 @@
 - 起點：每個 `entrypoint`。
 - 順序：middleware（依 order）→ handler → 沿 `calls` 做 DFS。
 - 停止條件：到達 `external`、深度 > 12（預設）、循環（標記 cycle）、節點數 > 200。截斷必須記錄在 `flow.truncated`。
-- inferred 邊：納入 Flow 但標示；候選 > 5 個時折疊為一個「多個實作」步驟。
+- inferred 邊：納入 Flow 但標示，同一 call site 的候選依檔案路徑、再依行號排序；候選 > 5 個時折疊為一個「多個實作」步驟。
 - 每一步保留 `via` edge，Viewer 由此顯示 evidence（call site 行號）。
 
 ## 6. Module Grouping

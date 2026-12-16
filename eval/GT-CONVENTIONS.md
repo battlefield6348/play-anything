@@ -11,7 +11,7 @@
 | class、interface | `class`、`interface` | `C` |
 | class method、constructor、值為函式的 class 屬性、interface method | `method` | `C.m`、`C.constructor` |
 | 頂層物件字面值內的函式（`const c = { list() {} }`） | `method` | `c.list`（`c` 本身為 `variable`） |
-| 函式內的具名函式 | `function` | `outer.inner` |
+| 函式內的具名函式，含 `const helper = () => {}` | `function` | `outer.inner` |
 | 匿名的 route handler、middleware，以及 middleware 工廠回傳的匿名函式 | `function` | `<anonymous>@<起始行>`；工廠內為 `factory.<anonymous>@<起始行>` |
 | 匿名的 `export default` 函式或 class | 依種類 | `default` |
 
@@ -31,13 +31,14 @@
 | 情況 | `expect` | `to` |
 |---|---|---|
 | 靜態上只有一個 repo 內目標（含注入的參數或屬性，其型別為具體 class） | `confirmed` | 該 symbol |
-| 透過 interface 或 abstract method 呼叫 | `inferred` | 每個 repo 內實作各一筆，`callSiteLine` 相同；只有一個實作時也是 `inferred`。不標 interface method 本身 |
+| 透過 interface 或 abstract method 呼叫 | `inferred` | 每個 repo 內實作各一筆，`callSiteLine` 相同；只有一個實作時也是 `inferred`。不標 interface method 本身。repo 內沒有實作時標一筆 `unknown` |
 | 路徑非字面值的 `require(x)`、`import(x)` | `unknown` | 不填 |
 | `emitter.emit(…)`，且 repo 內有對應的 listener | `unknown` | 不填 |
 | 呼叫以參數傳入的函式（`cb()`） | `unknown` | 不填 |
 | receiver 為 `any`、`unknown` 轉型或動態屬性（`obj[key]()`），且來源不是外部套件 | `unknown` | 不填 |
 | 外部套件或語言內建 | 不標 | — |
 
+- **優先順序**：表中 `require`、`emit`、callback 參數與下方容器規則，優先於外部套件規則。
 - **外部套件的判定**：receiver 可追溯到 npm 或 Node 內建模組的 import、以這些套件的型別標註，或是 route handler / middleware 的參數（`req`、`res`、`next`）。依賴沒有安裝，compiler 會把這些型別報成 `any`，但仍屬外部，不是 `unknown`。
 - 以容器取得的物件（`container.get('x')`）依其靜態型別套用上表；型別為 `any` 時為 `unknown`。
 - 把函式當參數傳遞（例如註冊 route）不是呼叫。
@@ -54,9 +55,9 @@
   - 先掛載的 router 若前綴相符，即使其中沒有相符的 route，它的 `router.use(mw)` 仍會執行，需列入。
 - 第三方 middleware（`express.json()`）與錯誤處理 middleware（四個參數）不列入。
 - handler 或 middleware 是呼叫的結果時：
-  - 引數含 repo 內函式（`asyncHandler(getBook)`）→ 記為被包裝的函式 `getBook`。
-  - 否則（`requireRole('admin')`）→ 記為工廠回傳的函式。
-  - 兩者的外層呼叫都另外在 `calls` 標一筆，`from` 通常為 `<module>`。
+  - 包裝：引數本身就是 handler 或 middleware（`asyncHandler(getBook)`，含內嵌匿名函式）→ 記為被包裝的函式。包裝函式回傳的函式不是 symbol，其中的 `fn(req, res, next)` 歸給包裝函式，標為 `unknown`。
+  - 工廠：其他情況（`requireRole('admin')`、`requireRole(isAdmin)`）→ 記為工廠回傳的函式。
+  - 包裝函式或工廠在 repo 內時，外層呼叫另外在 `calls` 標一筆，`from` 通常為 `<module>`；來自 npm 時不標。
 
 ## Flows
 
