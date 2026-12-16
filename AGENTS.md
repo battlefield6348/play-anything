@@ -7,7 +7,7 @@
 - 規劃已由負責人確認；**目前只授權 P0–P2**（2026-12-15）。P3 以後須待 P2 Gate G-A 通過並再次授權。
 - **未經專案負責人明確授權，不得開始任何 Phase 的實作**。授權紀錄見 `docs/development/progress.md` 的「授權狀態」。
 - 只能執行 `progress.md` 中狀態為 `READY` 且所屬 Phase 已授權的 Task。
-- 不得直接 commit / push 至 `main`；一律使用 feature branch + PR（見 `docs/engineering/development-standards.md`）。
+- 不得直接 commit / push 至 `main`；一律使用 feature branch + PR（見 `docs/engineering/development-standards.md`）。PR 在 CI 綠燈且 Reviewer / Validator 通過後可由 Agent 自行 squash merge；涉及安全邊界、核心驗收門檻、授權條款或 `schemas/` 的 PR 須負責人同意後才合併（CR-006）。
 - 不得執行任何被分析 Repository 中的程式碼、安裝腳本或測試（見 `docs/architecture/security-design.md`）。
 
 ## 1. Session 啟動流程（依序執行，勿跳過）
