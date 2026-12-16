@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { missingPatterns, patternCounts } from './gt-patterns.ts';
+import { ALL, missingPatterns, patternCounts } from './gt-patterns.ts';
 
 const tag = (...names: string[]) => ({ patterns: names.map((pattern) => ({ pattern })) });
 
@@ -11,4 +11,5 @@ test('counts patterns and reports the required ones that are missing', () => {
 
 test('treats ground truth without patterns as covering nothing', () => {
   expect(missingPatterns({})).toHaveLength(5);
+  expect(missingPatterns({}, ALL)).toHaveLength(7);
 });

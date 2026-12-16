@@ -1,0 +1,131 @@
+# T-P1-04 validation
+commit: b1f9384b1200ba809d84783fae9a0dd06827cf8c
+branch: feat/t-p1-04-express-hard
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 pnpm: 12.29.0
+started: 2026-12-16T10:54:33+08:00
+$ git status --porcelain (before this file was created: empty)
+
+$ pnpm gt:validate && pnpm gt:coverage
+$ pnpm --filter @play-anything/eval gt:validate
+$ node src/gt-validate.ts
+✓ fixtures/express-basic/ground-truth.json
+✓ fixtures/express-hard/ground-truth.json
+✓ fixtures/express-layered/ground-truth.json
+3/3 ground-truth files valid.
+$ pnpm --filter @play-anything/eval gt:coverage
+$ node src/gt-coverage.ts
+✓ fixtures/express-basic/ground-truth.json: app-create=1 router-create=2 route-register=7 router-mount=2 global-middleware=4 handler-form=7
+✓ fixtures/express-hard/ground-truth.json: app-create=1 router-create=1 route-register=4 router-mount=1 global-middleware=2 handler-form=4 dynamic=3
+✓ fixtures/express-layered/ground-truth.json: app-create=1 router-create=3 route-register=4 handler-form=4 router-mount=3 global-middleware=4
+[exit 0]
+
+$ pnpm --filter eval test
+$ vitest run
+
+ RUN  v5.1.2 /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-04/eval
+
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  10:54:34
+   Duration  265ms (import 68%, transform 14%, tests 12%, worker 6%)
+
+[exit 0]
+
+$ pnpm --filter @play-anything/eval test
+$ vitest run
+
+ RUN  v5.1.2 /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-04/eval
+
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  10:54:35
+   Duration  180ms (import 70%, transform 12%, tests 12%, worker 6%)
+
+[exit 0]
+
+$ node <scratch>/ev04.mjs fixtures/express-hard   (reads text only; no fixture code executed)
+## patterns -> source line
+app-create src/app.ts:9 | export const app = express();
+router-create src/routes/jobs.ts:7 | export const jobsRouter = Router();
+route-register src/app.ts:15 | app.get(config.base + '/status', asyncHandler(jobs.status));
+route-register src/app.ts:16 | app.get(`${config.base}/outline/:id`, jobs.outline);
+route-register src/routes/jobs.ts:10 | jobsRouter.post(
+route-register src/routes/jobs.ts:17 | jobsRouter.post('/:id/:action', jobs.act);
+router-mount src/app.ts:17 | app.use('/queue', jobsRouter);
+global-middleware src/app.ts:14 | app.use(express.json());
+global-middleware src/routes/jobs.ts:9 | jobsRouter.use(countRequest);
+handler-form src/app.ts:15 | app.get(config.base + '/status', asyncHandler(jobs.status));
+handler-form src/app.ts:16 | app.get(`${config.base}/outline/:id`, jobs.outline);
+handler-form src/routes/jobs.ts:12 | asyncHandler(async (req, res) => {
+handler-form src/routes/jobs.ts:17 | jobsRouter.post('/:id/:action', jobs.act);
+dynamic src/app.ts:15 | app.get(config.base + '/status', asyncHandler(jobs.status));
+dynamic src/app.ts:16 | app.get(`${config.base}/outline/:id`, jobs.outline);
+dynamic src/app.ts:18 | if (config.extraRoutes) app.use('/extra', require(config.extraRoutes));
+
+## expect: unknown (11)
+src/app.ts:18 to=- | if (config.extraRoutes) app.use('/extra', require(config.extraRoutes));
+src/container.ts:15 to=- | return factory();
+src/controllers/jobs.ts:17 to=- | res.json(actions[action](req.params.id));
+src/lib/async-handler.ts:7 to=- | fn(req, res, next).catch(next);
+src/lib/retry.ts:3 to=- | return task();
+src/plugins/index.ts:2 to=- | const plugin = require(`./${name}`);
+src/plugins/index.ts:3 to=- | plugin.install();
+src/routes/jobs.ts:14 to=- | res.status(201).json(runner.run(req.body));
+src/services/queue.ts:22 to=- | bus.emit('job.state', job);
+src/services/queue.ts:27 to=- | for (const job of this.jobs.values()) visit(job.state);
+src/services/runner.ts:16 to=- | bus.emit('job.queued', job);
+
+## notes and the source lines they cite
+- Callbacks: src/lib/retry.ts:3 task(), src/services/queue.ts:27 visit() and src/lib/async-handler.ts:7 fn() call a function parameter; each is unknown, never an edge to a guessed caller argument.
+    src/lib/retry.ts:3 | return task();
+    src/services/queue.ts:27 | for (const job of this.jobs.values()) visit(job.state);
+    src/lib/async-handler.ts:7 | fn(req, res, next).catch(next);
+- Dynamic require: src/plugins/index.ts:2 is unknown, and so is plugin.install() on line 3, whose receiver is any. No import edge to src/plugins/audit.ts may be reported.
+    src/plugins/index.ts:2 | const plugin = require(`./${name}`);
+    src/plugins/index.ts:3 | plugin.install();
+    src/plugins/audit.ts exists=true
+- Dynamic route paths: src/app.ts:15 and :16 are entrypoints with dynamic: true that keep the source expression; config.base must not be evaluated to '/v1'.
+    src/app.ts:15 | app.get(config.base + '/status', asyncHandler(jobs.status));
+    src/app.ts:16 | app.get(`${config.base}/outline/:id`, jobs.outline);
+- Untraceable router: src/app.ts:18 mounts whatever require() returns at /extra. The require call is unknown and the mount needs a diagnostic; no entrypoint under /extra may be reported.
+    src/app.ts:18 | if (config.extraRoutes) app.use('/extra', require(config.extraRoutes));
+- Event emitter: src/services/queue.ts:22 and src/services/runner.ts:16 emit to listeners registered in src/listeners.ts and src/plugins/audit.ts; both are unknown, with no edge to a listener.
+    src/services/queue.ts:22 | bus.emit('job.state', job);
+    src/services/runner.ts:16 | bus.emit('job.queued', job);
+    src/listeners.ts exists=true
+    src/plugins/audit.ts exists=true
+- String-keyed container: src/container.ts:15 calls a function taken from a Map (unknown). src/routes/jobs.ts:13 resolves to Container.resolve (confirmed), but runner.run() on line 14 has an any receiver (unknown), so the POST /queue flow stops there.
+    src/container.ts:15 | return factory();
+    src/routes/jobs.ts:13 | const runner = container.resolve('runner');
+    src/routes/jobs.ts:14 | res.status(201).json(runner.run(req.body));
+- Constructor injection: src/services/runner.ts:14 this.queue.push() is confirmed because the parameter type is a concrete class; line 15 this.notifier.notify() is inferred because the type is an interface, even with one implementation.
+    src/services/runner.ts:14 | const job = withRetry(3, () => this.queue.push(input));
+    src/services/runner.ts:15 | this.notifier.notify(`queued ${job.id}`);
+- Dynamic property: src/controllers/jobs.ts:17 actions[action]() is unknown; actions.pause and actions.resume must not be reported as targets.
+    src/controllers/jobs.ts:17 | res.json(actions[action](req.params.id));
+- Circular calls: describeStep and describeGroup call each other across files that import each other, and src/lib/retry.ts:6 is direct recursion; flows list each symbol once and must terminate.
+    src/lib/retry.ts:6 | return withRetry(attempts - 1, task);
+[exit 0]
+
+$ grep circular calls / DI constructor / any
+fixtures/express-hard/src/container.ts:12:  resolve(name: string): any {
+fixtures/express-hard/src/services/runner.ts:9:    private readonly queue: JobQueue,
+fixtures/express-hard/src/services/runner.ts:10:    private readonly notifier: Notifier,
+fixtures/express-hard/src/domain/steps.ts:4:export function describeStep(step: Step): string {
+fixtures/express-hard/src/domain/steps.ts:5:  return step.children.length ? `${step.title} (${describeGroup(step.children)})` : step.title;
+fixtures/express-hard/src/domain/groups.ts:4:export function describeGroup(steps: Step[]): string {
+fixtures/express-hard/src/domain/groups.ts:5:  return steps.map((step) => describeStep(step)).join(', ');
+fixtures/express-hard/src/controllers/jobs.ts:29:    res.json(describeStep(queue.find(req.params.id).root));
+fixtures/express-hard/src/lib/retry.ts:6:    return withRetry(attempts - 1, task);
+
+## Verdict per criterion
+PASS  fixture and ground-truth.json exist, schema valid (gt:validate exit 0)
+PASS  first 5 patterns each >= 1 and tagged (gt:coverage exit 0); all 16 tags checked against their source line
+PASS  callback, dynamic require(x), dynamic route path, event emitter, DI constructor, any call, circular calls present
+PASS  expect: unknown = 11 (>= 5)
+PASS  every hard pattern explained in notes; every cited line matches the source
+RESULT: PASS
+finished: 2026-12-16T10:54:58+08:00
