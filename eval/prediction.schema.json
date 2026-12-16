@@ -82,16 +82,18 @@
   "$defs": {
     "position": {
       "type": "object",
-      "required": ["startLine", "startCol"],
+      "required": ["file", "startLine", "startCol"],
       "properties": {
+        "file": { "type": "string" },
         "startLine": { "type": "integer", "minimum": 1 },
         "startCol": { "type": "integer", "minimum": 1 }
       }
     },
     "range": {
       "type": "object",
-      "required": ["startLine", "endLine"],
+      "required": ["file", "startLine", "endLine"],
       "properties": {
+        "file": { "type": "string" },
         "startLine": { "type": "integer", "minimum": 1 },
         "endLine": { "type": "integer", "minimum": 1 }
       }

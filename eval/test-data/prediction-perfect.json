@@ -4,6 +4,7 @@
       "id": "sym:src/app.ts#auth",
       "kind": "symbol",
       "location": {
+        "file": "src/app.ts",
         "startLine": 5,
         "endLine": 8
       }
@@ -12,6 +13,7 @@
       "id": "sym:src/app.ts#list",
       "kind": "symbol",
       "location": {
+        "file": "src/app.ts",
         "startLine": 10,
         "endLine": 14
       }
@@ -20,6 +22,7 @@
       "id": "sym:src/app.ts#create",
       "kind": "symbol",
       "location": {
+        "file": "src/app.ts",
         "startLine": 16,
         "endLine": 22
       }
@@ -28,6 +31,7 @@
       "id": "sym:src/svc.ts#load",
       "kind": "symbol",
       "location": {
+        "file": "src/svc.ts",
         "startLine": 3,
         "endLine": 6
       }
@@ -36,6 +40,7 @@
       "id": "sym:src/svc.ts#save",
       "kind": "symbol",
       "location": {
+        "file": "src/svc.ts",
         "startLine": 8,
         "endLine": 12
       }
@@ -44,6 +49,7 @@
       "id": "sym:src/svc.ts#check",
       "kind": "symbol",
       "location": {
+        "file": "src/svc.ts",
         "startLine": 14,
         "endLine": 16
       }
@@ -52,6 +58,7 @@
       "id": "sym:src/svc.ts#log",
       "kind": "symbol",
       "location": {
+        "file": "src/svc.ts",
         "startLine": 18,
         "endLine": 20
       }
@@ -60,6 +67,7 @@
       "id": "sym:src/repo.ts#A.put",
       "kind": "symbol",
       "location": {
+        "file": "src/repo.ts",
         "startLine": 4,
         "endLine": 6
       }
@@ -68,6 +76,7 @@
       "id": "sym:src/repo.ts#B.put",
       "kind": "symbol",
       "location": {
+        "file": "src/repo.ts",
         "startLine": 9,
         "endLine": 11
       }
@@ -125,6 +134,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/app.ts",
             "startLine": 6,
             "startCol": 3
           }
@@ -139,6 +149,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/app.ts",
             "startLine": 11,
             "startCol": 3
           }
@@ -153,6 +164,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/app.ts",
             "startLine": 12,
             "startCol": 3
           }
@@ -167,6 +179,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/app.ts",
             "startLine": 17,
             "startCol": 3
           }
@@ -181,6 +194,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/app.ts",
             "startLine": 18,
             "startCol": 3
           }
@@ -195,6 +209,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/app.ts",
             "startLine": 20,
             "startCol": 3
           }
@@ -209,6 +224,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/svc.ts",
             "startLine": 9,
             "startCol": 3
           }
@@ -223,6 +239,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/svc.ts",
             "startLine": 9,
             "startCol": 3
           }
@@ -237,6 +254,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/svc.ts",
             "startLine": 11,
             "startCol": 3
           }
@@ -251,6 +269,7 @@
       "evidence": [
         {
           "location": {
+            "file": "src/app.ts",
             "startLine": 30,
             "startCol": 3
           }

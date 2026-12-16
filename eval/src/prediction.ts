@@ -16,7 +16,7 @@ export interface Prediction {
   nodes: {
     id: string;
     kind: string;
-    location?: { startLine: number; endLine: number };
+    location?: { file: string; startLine: number; endLine: number };
     method?: string;
     path?: string;
   }[];
@@ -26,7 +26,7 @@ export interface Prediction {
     to: string;
     confidence: string;
     order?: number;
-    evidence?: { location: { startLine: number; startCol: number } }[];
+    evidence?: { location: { file: string; startLine: number; startCol: number } }[];
   }[];
 }
 

@@ -26,7 +26,10 @@ describe('hand-computed scores', () => {
     expect(s.calls.recall).toEqual({ all: of(10, 10), confirmed: of(8, 8), inferred: of(2, 2) });
     expect(s.calls.falsePositives).toEqual([]);
     expect(s.calls.falseNegatives).toEqual([]);
-    expect(s.imports).toMatchObject({ precision: of(2, 2), recall: of(2, 2) });
+    expect(s.imports).toMatchObject({
+      precision: { confirmed: of(2, 2), inferred: of(0, 0) },
+      recall: of(2, 2),
+    });
     expect(s.routes.recall).toEqual(of(2, 2));
     expect(s.flows).toEqual({ exact: of(2, 2), prefix: of(2, 2), mismatches: [] });
     // 9 symbol ranges + 10 call lines
@@ -66,8 +69,8 @@ describe('hand-computed scores', () => {
     // 9 symbols (load has a wrong end) + 7 calls (list -> load has a wrong line)
     expect(s.sourceRefs.accuracy).toEqual(of(14, 16));
     expect(s.sourceRefs.errors).toEqual([
-      'sym:src/svc.ts#load is 3-6, reported 3-7',
-      'src/app.ts:11 sym:src/app.ts#list -> sym:src/svc.ts#load, reported line 12',
+      'sym:src/svc.ts#load is at 3-6, reported src/svc.ts:3-7',
+      'src/app.ts:11 sym:src/app.ts#list -> sym:src/svc.ts#load, reported src/app.ts:10',
     ]);
   });
 
@@ -76,7 +79,7 @@ describe('hand-computed scores', () => {
     expect(s.calls.precision).toEqual({ confirmed: of(0, 0), inferred: of(0, 0) });
     expect(s.calls.recall).toEqual({ all: of(0, 10), confirmed: of(0, 8), inferred: of(0, 2) });
     expect(s.calls.falseNegatives).toHaveLength(10);
-    expect(s.imports).toMatchObject({ precision: of(0, 0), recall: of(0, 2) });
+    expect(s.imports).toMatchObject({ precision: { confirmed: of(0, 0) }, recall: of(0, 2) });
     expect(s.routes.recall).toEqual(of(0, 2));
     expect(s.flows).toMatchObject({ exact: of(0, 2), prefix: of(0, 2) });
     expect(s.sourceRefs.accuracy).toEqual(of(0, 0));
@@ -136,7 +139,9 @@ test('calls on one line are told apart and ordered by column', () => {
     from: list,
     to,
     confidence: 'confirmed',
-    evidence: cols.map((startCol) => ({ location: { startLine: 11, startCol } })),
+    evidence: cols.map((startCol) => ({
+      location: { file: 'src/app.ts', startLine: 11, startCol },
+    })),
   });
   const p = structuredClone(perfect) as Prediction;
   p.edges = [...p.edges.filter((e) => e.kind !== 'calls'), call(load, 9, 20), call(log, 3)];
@@ -158,6 +163,128 @@ test('the Markdown report shows the numbers and lists every miss', () => {
   expect(report).toContain('| Call precision, confirmed | 0.778 (7/9) |');
   expect(report).toContain('| Call precision, inferred | n/a (0/0) |');
   for (const item of [...s.calls.falsePositives, ...s.calls.falseNegatives]) {
-    expect(report).toContain(`- ${item}`);
+    expect(report).toContain(`- \`${item}\``);
   }
+});
+
+describe('cases that would skew a score', () => {
+  const clone = () => structuredClone(perfect) as Prediction;
+  const id = (file: string, name: string) => `sym:src/${file}.ts#${name}`;
+  const call = (from: string, to: string, startLine: number, confidence = 'confirmed') => ({
+    kind: 'calls',
+    from,
+    to,
+    confidence,
+    evidence: [{ location: { file: from.slice(4).split('#')[0]!, startLine, startCol: 3 } }],
+  });
+  const without = (p: Prediction, from: string, to: string) => {
+    p.edges = p.edges.filter((e) => e.kind !== 'calls' || e.from !== from || e.to !== to);
+    return p;
+  };
+  const list = id('app', 'list');
+  const load = id('svc', 'load');
+  const log = id('svc', 'log');
+
+  test('edge order does not matter', () => {
+    const p = clone();
+    p.edges.reverse();
+    expect(score(gt, p)).toEqual(score(gt, perfect));
+  });
+
+  test('a wrong target at another call site is a false positive, not a wrong line', () => {
+    // load (line 11) is missed and the log call on line 12 is resolved to load.
+    const p = without(without(clone(), list, load), list, log);
+    p.edges.push(call(list, load, 12));
+    for (const scope of ['complete', 'partial'] as const) {
+      const s = score({ ...gt, scope }, p);
+      expect(s.calls.precision.confirmed).toEqual(of(6, 7));
+      expect(s.calls.recall.all).toEqual(of(8, 10));
+    }
+  });
+
+  test('partial ground truth gives no credit for a right edge at an unannotated line', () => {
+    const p = without(clone(), list, load);
+    p.edges.push(call(list, load, 13));
+    const s = score({ ...gt, scope: 'partial' }, p);
+    expect(s.calls.recall.all).toEqual(of(9, 10));
+    expect(s.calls.outOfScope).toBe(1);
+  });
+
+  test('a wrong file or start line is a source reference error', () => {
+    const p = clone();
+    p.nodes[0]!.location!.file = 'src/other.ts';
+    p.nodes[1]!.location!.startLine = 9;
+    p.edges.find((e) => e.kind === 'calls')!.evidence![0]!.location.file = 'src/other.ts';
+    expect(score(gt, p).sourceRefs.accuracy).toEqual(of(16, 19));
+  });
+
+  test('imports of external packages are ignored, wrong files are false positives', () => {
+    const p = clone();
+    const add = (to: string, confidence: string) =>
+      p.edges.push({ kind: 'imports', from: 'file:src/repo.ts', to, confidence });
+    add('external:express', 'confirmed');
+    add('file:src/app.ts', 'inferred');
+    expect(score(gt, p).imports).toEqual({
+      precision: { confirmed: of(2, 2), inferred: of(0, 1) },
+      recall: of(2, 2),
+      falsePositives: ['src/repo.ts -> src/app.ts (inferred)'],
+      falseNegatives: [],
+    });
+  });
+
+  test('an edge reported with both confidences counts once, as confirmed', () => {
+    const p = clone();
+    p.edges.unshift(call(list, load, 11, 'inferred'));
+    p.edges.push(call(list, load, 11, 'inferred'));
+    expect(score(gt, p).calls.precision).toEqual({ confirmed: of(8, 8), inferred: of(2, 2) });
+  });
+
+  test('an inferred edge is not excused when the same line also misses a known call', () => {
+    const save = id('svc', 'save');
+    const mixed: GroundTruth = {
+      ...gt,
+      calls: [...gt.calls, { from: save, callSiteLine: 9, expect: 'unknown' }],
+    };
+    const p = without(clone(), save, id('repo', 'B.put'));
+    p.edges.push(call(save, load, 9, 'inferred'));
+    const s = score(mixed, p);
+    expect(s.calls.inferredAtUnknown).toEqual([]);
+    expect(s.calls.precision.inferred).toEqual(of(1, 2));
+  });
+
+  test('a second handler for one route is reported and changes the flow', () => {
+    const p = clone();
+    const put = id('repo', 'A.put');
+    p.edges.push({ kind: 'handles', from: 'ep:GET /items', to: put, confidence: 'confirmed' });
+    const s = score(gt, p);
+    expect(s.routes.unexpected).toEqual([`GET /items -> ${put}`]);
+    expect(s.flows.exact).toEqual(of(1, 2));
+  });
+
+  test('flows follow middleware order, order candidates by line and stop at cycles', () => {
+    const auth = id('app', 'auth');
+    const check = id('svc', 'check');
+    const aPut = id('repo', 'A.put');
+    const bPut = id('repo', 'B.put');
+    const cyclic: GroundTruth = {
+      ...gt,
+      flows: [{ entry: 'GET /items', path: [auth, check, list, bPut, load, log, aPut] }],
+    };
+    const p = clone();
+    p.edges = p.edges.filter((e) => e.kind !== 'calls');
+    const middleware = (to: string, order: number) =>
+      p.edges.push({
+        kind: 'middleware',
+        from: 'ep:GET /items',
+        to,
+        order,
+        confidence: 'confirmed',
+      });
+    middleware(check, 2);
+    middleware(auth, 1);
+    // Line 11 first; its candidates by file (repo, svc), then by declaration line (load, log).
+    p.edges.push(call(load, list, 5), call(list, aPut, 12), call(list, log, 11));
+    p.edges.push(call(list, load, 11), call(list, bPut, 11));
+    expect(score(cyclic, p).flows.exact).toEqual(of(1, 1));
+  });
 });

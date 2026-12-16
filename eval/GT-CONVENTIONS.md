@@ -78,3 +78,5 @@
 
 - `symbols` 至少包含所有被 `calls`、`entrypoints`、`flows` 引用的 symbol；`imports` 可為空陣列，不計算 recall。
 - 隨機抽樣的完整 call site 清單（含目標為外部者與其分類）存在抽樣紀錄檔；GT 的 `calls` 只放目標在 repo 內或 `unknown` 者。
+- 一行只要有一個 call site 被標註，該行所有目標在 repo 內或 `unknown` 的呼叫都要標；`pnpm eval` 以行判斷標註範圍，漏標會被算成分析器的錯。
+- 有標註的 flow，路徑上每個 symbol 的所有 repo 內呼叫與 `unknown` 呼叫都要標。

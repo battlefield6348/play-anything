@@ -25,7 +25,7 @@ export interface Score {
   };
   /** Null for partial ground truth, which does not list every import. */
   imports: {
-    precision: Ratio;
+    precision: Record<Confidence, Ratio>;
     recall: Ratio;
     falsePositives: string[];
     falseNegatives: string[];
@@ -44,6 +44,7 @@ export interface FlowMismatch {
 interface Call {
   from: string;
   to: string;
+  file: string;
   line: number;
   col: number;
   confidence: Confidence;
@@ -86,6 +87,7 @@ function predictedCalls(prediction: Prediction): Call[] {
       calls.set(key, {
         from,
         to: edge.to,
+        file: location.file,
         line: location.startLine,
         col: location.startCol,
         confidence: edge.confidence as Confidence,
@@ -97,10 +99,12 @@ function predictedCalls(prediction: Prediction): Call[] {
 
 function scoreCalls(gt: GroundTruth, predicted: Call[]) {
   const unknownSites = new Set<string>();
+  const annotatedSites = new Set<string>();
   const annotatedLines = new Set<string>();
   const open = new Set<GroundTruth['calls'][number]>();
   for (const call of gt.calls) {
     annotatedLines.add(`${fileOf(call.from)}:${call.callSiteLine}`);
+    annotatedSites.add(`${call.from}:${call.callSiteLine}`);
     if (call.expect === 'unknown') unknownSites.add(`${call.from}:${call.callSiteLine}`);
     else open.add(call);
   }
@@ -122,12 +126,16 @@ function scoreCalls(gt: GroundTruth, predicted: Call[]) {
   const inferredAtUnknown: Call[] = [];
   let outOfScope = 0;
   for (const call of unmatched) {
-    if (unknownSites.has(`${call.from}:${call.line}`)) {
-      (call.confidence === 'inferred' ? inferredAtUnknown : falsePositives).push(call);
-    } else if (gt.scope === 'partial' && !annotatedLines.has(`${fileOf(call.from)}:${call.line}`)) {
-      outOfScope++;
-    } else if (!take(call, false)) {
-      // A right edge at a wrong line counts as found; its line is a source reference error.
+    const site = `${call.from}:${call.line}`;
+    const missedHere = [...open].some((c) => `${c.from}:${c.callSiteLine}` === site);
+    if (unknownSites.has(site) && call.confidence === 'inferred' && !missedHere) {
+      inferredAtUnknown.push(call);
+    } else if (gt.scope === 'partial') {
+      // Unannotated lines may hold correct calls, so no guess is made about them.
+      if (annotatedLines.has(`${fileOf(call.from)}:${call.line}`)) falsePositives.push(call);
+      else outOfScope++;
+    } else if (annotatedSites.has(site) || !take(call, false)) {
+      // A right edge at a line without any call counts as found, with a source reference error.
       falsePositives.push(call);
     }
   }
@@ -161,27 +169,37 @@ function scoreCalls(gt: GroundTruth, predicted: Call[]) {
 
 function scoreImports(gt: GroundTruth, prediction: Prediction): Score['imports'] {
   const expected = new Set(gt.imports.map((i) => `${i.from} -> ${i.to}`));
-  const actual = new Set(
-    prediction.edges
-      .filter((e) => e.kind === 'imports')
-      .map((e) => `${fileOf(e.from)} -> ${fileOf(e.to)}`),
-  );
-  const hits = [...actual].filter((i) => expected.has(i)).length;
+  const actual = new Map<string, string>();
+  for (const { kind, from, to, confidence } of prediction.edges) {
+    // Imports of external packages are valid IR but not annotated.
+    if (kind !== 'imports' || !to.startsWith('file:')) continue;
+    const key = `${fileOf(from)} -> ${fileOf(to)}`;
+    if (actual.get(key) !== 'confirmed') actual.set(key, confidence);
+  }
+  const precision = (wanted: Confidence) => {
+    const reported = [...actual].filter(([, confidence]) => confidence === wanted);
+    return ratio(reported.filter(([key]) => expected.has(key)).length, reported.length);
+  };
+  const falseNegatives = [...expected].filter((i) => !actual.has(i));
   return {
-    precision: ratio(hits, actual.size),
-    recall: ratio(hits, expected.size),
-    falsePositives: [...actual].filter((i) => !expected.has(i)),
-    falseNegatives: [...expected].filter((i) => !actual.has(i)),
+    precision: { confirmed: precision('confirmed'), inferred: precision('inferred') },
+    recall: ratio(expected.size - falseNegatives.length, expected.size),
+    falsePositives: [...actual]
+      .filter(([key]) => !expected.has(key))
+      .map(([key, confidence]) => `${key} (${confidence})`),
+    falseNegatives,
   };
 }
 
-/** Predicted entrypoints as `METHOD path`, each with its handler and ordered middleware. */
+/** Predicted entrypoints as `METHOD path`, each with its handlers and ordered middleware. */
 function predictedRoutes(prediction: Prediction) {
   return prediction.nodes
     .filter((n) => n.kind === 'entrypoint')
     .map((n) => ({
       entry: `${n.method} ${n.path}`,
-      handler: prediction.edges.find((e) => e.kind === 'handles' && e.from === n.id)?.to,
+      handlers: prediction.edges
+        .filter((e) => e.kind === 'handles' && e.from === n.id)
+        .map((e) => e.to),
       middleware: prediction.edges
         .filter((e) => e.kind === 'middleware' && e.from === n.id)
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
@@ -190,14 +208,16 @@ function predictedRoutes(prediction: Prediction) {
 }
 
 function scoreRoutes(gt: GroundTruth, prediction: Prediction): Score['routes'] {
-  const show = (entry: string, handler?: string) => `${entry} -> ${handler ?? '?'}`;
-  const expected = gt.entrypoints.map((e) => show(`${e.method} ${e.path}`, e.handler));
-  const actual = predictedRoutes(prediction).map((r) => show(r.entry, r.handler));
+  const entries = new Set(gt.entrypoints.map((e) => `${e.method} ${e.path}`));
+  const expected = gt.entrypoints.map((e) => `${e.method} ${e.path} -> ${e.handler}`);
+  const actual = predictedRoutes(prediction)
+    .filter((r) => gt.scope === 'complete' || entries.has(r.entry))
+    .flatMap((r) => (r.handlers.length ? r.handlers : ['?']).map((h) => `${r.entry} -> ${h}`));
   const missing = expected.filter((r) => !actual.includes(r));
   return {
     recall: ratio(expected.length - missing.length, expected.length),
     missing,
-    unexpected: gt.scope === 'complete' ? actual.filter((r) => !expected.includes(r)) : [],
+    unexpected: actual.filter((r) => !expected.includes(r)),
   };
 }
 
@@ -219,15 +239,14 @@ function scoreFlows(gt: GroundTruth, prediction: Prediction, calls: Call[]): Sco
   let prefix = 0;
   const mismatches: FlowMismatch[] = [];
   for (const flow of gt.flows) {
-    const route = routes.find((r) => r.entry === flow.entry);
+    const matching = routes.filter((r) => r.entry === flow.entry);
     const visited = new Set<string>();
     const visit = (id: string) => {
       if (visited.has(id)) return;
       visited.add(id);
       for (const call of byCaller.get(id) ?? []) visit(call.to);
     };
-    route?.middleware.forEach(visit);
-    if (route?.handler) visit(route.handler);
+    for (const route of matching) [...route.middleware, ...route.handlers].forEach(visit);
 
     const actual = [...visited];
     const isPrefix = actual.length > 0 && actual.every((id, i) => id === flow.path[i]);
@@ -244,7 +263,7 @@ function scoreFlows(gt: GroundTruth, prediction: Prediction, calls: Call[]): Sco
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** Symbol ranges and call lines, checked only where the prediction matches the ground truth. */
+/** Files, symbol ranges and call lines, checked only where the prediction matches the ground truth. */
 function scoreSourceRefs(
   gt: GroundTruth,
   prediction: Prediction,
@@ -257,15 +276,14 @@ function scoreSourceRefs(
     const range = ranges.get(id);
     if (kind !== 'symbol' || !range || !location) continue;
     checked++;
-    if (location.startLine !== range[0] || location.endLine !== range[1]) {
-      errors.push(
-        `${id} is ${range.join('-')}, reported ${location.startLine}-${location.endLine}`,
-      );
+    const reported = `${location.file}:${location.startLine}-${location.endLine}`;
+    if (reported !== `${fileOf(id)}:${range.join('-')}`) {
+      errors.push(`${id} is at ${range.join('-')}, reported ${reported}`);
     }
   }
   for (const { call, expected } of matches) {
-    if (call.line !== expected.callSiteLine) {
-      errors.push(`${showCall(call, expected.callSiteLine)}, reported line ${call.line}`);
+    if (call.line !== expected.callSiteLine || call.file !== fileOf(call.from)) {
+      errors.push(`${showCall(call, expected.callSiteLine)}, reported ${call.file}:${call.line}`);
     }
   }
   return { accuracy: ratio(checked - errors.length, checked), errors };
