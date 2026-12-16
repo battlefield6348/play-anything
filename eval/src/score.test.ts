@@ -189,6 +189,24 @@ describe('cases that would skew a score', () => {
     const p = clone();
     p.edges.reverse();
     expect(score(gt, p)).toEqual(score(gt, perfect));
+
+    // A missed call reported at a wrong line, next to an inferred edge at its real, also unknown, site.
+    const save = id('svc', 'save');
+    const bPut = id('repo', 'B.put');
+    const mixed: GroundTruth = {
+      ...gt,
+      calls: [...gt.calls, { from: save, callSiteLine: 9, expect: 'unknown' }],
+    };
+    const q = without(clone(), save, bPut);
+    q.edges.push(
+      call(save, bPut, 50),
+      call(save, load, 9, 'inferred'),
+      call(save, bPut, 51, 'inferred'),
+    );
+    const r = structuredClone(q);
+    r.edges.reverse();
+    expect(score(mixed, r).calls.precision).toEqual(score(mixed, q).calls.precision);
+    expect(score(mixed, q).calls.precision).toEqual({ confirmed: of(9, 9), inferred: of(1, 3) });
   });
 
   test('a wrong target at another call site is a false positive, not a wrong line', () => {
@@ -224,6 +242,7 @@ describe('cases that would skew a score', () => {
       p.edges.push({ kind: 'imports', from: 'file:src/repo.ts', to, confidence });
     add('external:express', 'confirmed');
     add('file:src/app.ts', 'inferred');
+    p.edges.push({ ...p.edges.find((e) => e.kind === 'imports')!, confidence: 'inferred' });
     expect(score(gt, p).imports).toEqual({
       precision: { confirmed: of(2, 2), inferred: of(0, 1) },
       recall: of(2, 2),
@@ -259,6 +278,11 @@ describe('cases that would skew a score', () => {
     const s = score(gt, p);
     expect(s.routes.unexpected).toEqual([`GET /items -> ${put}`]);
     expect(s.flows.exact).toEqual(of(1, 2));
+
+    const twice = clone();
+    twice.nodes.push({ id: 'ep:again', kind: 'entrypoint', method: 'GET', path: '/items' });
+    twice.edges.push({ kind: 'handles', from: 'ep:again', to: put, confidence: 'confirmed' });
+    expect(score(gt, twice).flows.exact).toEqual(of(1, 2));
   });
 
   test('flows follow middleware order, order candidates by line and stop at cycles', () => {

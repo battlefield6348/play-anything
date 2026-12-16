@@ -94,7 +94,10 @@ function predictedCalls(prediction: Prediction): Call[] {
       });
     }
   }
-  return [...calls.values()];
+  // Confirmed first, so that results do not depend on edge order.
+  return [...calls.values()].sort(
+    (a, b) => Number(b.confidence === 'confirmed') - Number(a.confidence === 'confirmed'),
+  );
 }
 
 function scoreCalls(gt: GroundTruth, predicted: Call[]) {
@@ -122,13 +125,13 @@ function scoreCalls(gt: GroundTruth, predicted: Call[]) {
   };
 
   const unmatched = predicted.filter((call) => !take(call, true));
+  const missedSites = new Set([...open].map((c) => `${c.from}:${c.callSiteLine}`));
   const falsePositives: Call[] = [];
   const inferredAtUnknown: Call[] = [];
   let outOfScope = 0;
   for (const call of unmatched) {
     const site = `${call.from}:${call.line}`;
-    const missedHere = [...open].some((c) => `${c.from}:${c.callSiteLine}` === site);
-    if (unknownSites.has(site) && call.confidence === 'inferred' && !missedHere) {
+    if (unknownSites.has(site) && call.confidence === 'inferred' && !missedSites.has(site)) {
       inferredAtUnknown.push(call);
     } else if (gt.scope === 'partial') {
       // Unannotated lines may hold correct calls, so no guess is made about them.

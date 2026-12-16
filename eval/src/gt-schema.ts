@@ -49,9 +49,10 @@ function consistencyErrors(gt: GroundTruth): string[] {
     checkRef(`/entrypoints/${i}/handler`, handler);
     middleware.forEach((id, j) => checkRef(`/entrypoints/${i}/middleware/${j}`, id));
   });
-  const entries = new Set(gt.entrypoints.map(({ method, path }) => `${method} ${path}`));
+  const entries = gt.entrypoints.map(({ method, path }) => `${method} ${path}`);
   gt.flows.forEach(({ entry, path }, i) => {
-    if (!entries.has(entry)) errors.push(`/flows/${i}/entry matches no entrypoint: ${entry}`);
+    const matching = entries.filter((e) => e === entry).length;
+    if (matching !== 1) errors.push(`/flows/${i}/entry matches ${matching} entrypoints: ${entry}`);
     path.forEach((id, j) => checkRef(`/flows/${i}/path/${j}`, id));
   });
   return errors;
