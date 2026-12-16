@@ -1,0 +1,8 @@
+{
+  "name": "fixture-express-basic",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

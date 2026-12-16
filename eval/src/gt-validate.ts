@@ -24,4 +24,4 @@ for (const file of files) {
   }
 }
 console.log(`${files.length - failed}/${files.length} ground-truth files valid.`);
-if (failed) process.exit(1);
+if (failed || files.length === 0) process.exit(1);

@@ -1,0 +1,487 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "express-basic",
+    "commit": "fixture"
+  },
+  "scope": "complete",
+  "symbols": [
+    {
+      "id": "sym:src/server.ts#port",
+      "kind": "variable",
+      "range": [3, 3]
+    },
+    {
+      "id": "sym:src/app.ts#app",
+      "kind": "variable",
+      "range": [8, 8]
+    },
+    {
+      "id": "sym:src/app.ts#<anonymous>@11",
+      "kind": "function",
+      "range": [11, 13]
+    },
+    {
+      "id": "sym:src/routes/books.ts#booksRouter",
+      "kind": "variable",
+      "range": [6, 6]
+    },
+    {
+      "id": "sym:src/routes/authors.ts#router",
+      "kind": "variable",
+      "range": [5, 5]
+    },
+    {
+      "id": "sym:src/routes/authors.ts#<anonymous>@9",
+      "kind": "function",
+      "range": [9, 12]
+    },
+    {
+      "id": "sym:src/handlers/books.ts#listBooks",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/handlers/books.ts#getBook",
+      "kind": "function",
+      "range": [8, 10]
+    },
+    {
+      "id": "sym:src/handlers/books.ts#createBook",
+      "kind": "function",
+      "range": [12, 15]
+    },
+    {
+      "id": "sym:src/handlers/books.ts#removeBook",
+      "kind": "function",
+      "range": [17, 21]
+    },
+    {
+      "id": "sym:src/handlers/system.ts#echo",
+      "kind": "function",
+      "range": [3, 5]
+    },
+    {
+      "id": "sym:src/middleware/logger.ts#formatLine",
+      "kind": "function",
+      "range": [3, 5]
+    },
+    {
+      "id": "sym:src/middleware/logger.ts#requestLogger",
+      "kind": "function",
+      "range": [7, 10]
+    },
+    {
+      "id": "sym:src/middleware/auth.ts#requireApiKey",
+      "kind": "function",
+      "range": [3, 9]
+    },
+    {
+      "id": "sym:src/middleware/validate.ts#validateBook",
+      "kind": "function",
+      "range": [4, 9]
+    },
+    {
+      "id": "sym:src/middleware/errors.ts#HttpError",
+      "kind": "class",
+      "range": [3, 10]
+    },
+    {
+      "id": "sym:src/middleware/errors.ts#HttpError.constructor",
+      "kind": "method",
+      "range": [6, 9]
+    },
+    {
+      "id": "sym:src/middleware/errors.ts#errorHandler",
+      "kind": "function",
+      "range": [12, 14]
+    },
+    {
+      "id": "sym:src/data/store.ts#Book",
+      "kind": "interface",
+      "range": [3, 7]
+    },
+    {
+      "id": "sym:src/data/store.ts#books",
+      "kind": "variable",
+      "range": [9, 9]
+    },
+    {
+      "id": "sym:src/data/store.ts#findBooks",
+      "kind": "function",
+      "range": [11, 13]
+    },
+    {
+      "id": "sym:src/data/store.ts#loadBook",
+      "kind": "function",
+      "range": [15, 19]
+    },
+    {
+      "id": "sym:src/data/store.ts#insertBook",
+      "kind": "function",
+      "range": [21, 25]
+    },
+    {
+      "id": "sym:src/data/store.ts#deleteBook",
+      "kind": "function",
+      "range": [27, 29]
+    }
+  ],
+  "imports": [
+    {
+      "from": "src/server.ts",
+      "to": "src/app.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/handlers/system.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/middleware/errors.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/middleware/logger.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/routes/authors.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/routes/books.ts"
+    },
+    {
+      "from": "src/routes/books.ts",
+      "to": "src/handlers/books.ts"
+    },
+    {
+      "from": "src/routes/books.ts",
+      "to": "src/middleware/auth.ts"
+    },
+    {
+      "from": "src/routes/books.ts",
+      "to": "src/middleware/validate.ts"
+    },
+    {
+      "from": "src/routes/authors.ts",
+      "to": "src/data/store.ts"
+    },
+    {
+      "from": "src/routes/authors.ts",
+      "to": "src/middleware/auth.ts"
+    },
+    {
+      "from": "src/handlers/books.ts",
+      "to": "src/data/store.ts"
+    },
+    {
+      "from": "src/middleware/validate.ts",
+      "to": "src/middleware/errors.ts"
+    },
+    {
+      "from": "src/data/store.ts",
+      "to": "src/middleware/errors.ts"
+    }
+  ],
+  "calls": [
+    {
+      "from": "sym:src/routes/authors.ts#<anonymous>@9",
+      "to": "sym:src/data/store.ts#findBooks",
+      "callSiteLine": 10,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/handlers/books.ts#listBooks",
+      "to": "sym:src/data/store.ts#findBooks",
+      "callSiteLine": 5,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/handlers/books.ts#getBook",
+      "to": "sym:src/data/store.ts#loadBook",
+      "callSiteLine": 9,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/handlers/books.ts#createBook",
+      "to": "sym:src/data/store.ts#insertBook",
+      "callSiteLine": 13,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/handlers/books.ts#removeBook",
+      "to": "sym:src/data/store.ts#loadBook",
+      "callSiteLine": 18,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/handlers/books.ts#removeBook",
+      "to": "sym:src/data/store.ts#deleteBook",
+      "callSiteLine": 19,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/middleware/logger.ts#requestLogger",
+      "to": "sym:src/middleware/logger.ts#formatLine",
+      "callSiteLine": 8,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/middleware/validate.ts#validateBook",
+      "to": "sym:src/middleware/errors.ts#HttpError.constructor",
+      "callSiteLine": 6,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/data/store.ts#loadBook",
+      "to": "sym:src/middleware/errors.ts#HttpError.constructor",
+      "callSiteLine": 17,
+      "expect": "confirmed"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "handler": "sym:src/app.ts#<anonymous>@11",
+      "middleware": []
+    },
+    {
+      "method": "ALL",
+      "path": "/echo",
+      "handler": "sym:src/handlers/system.ts#echo",
+      "middleware": ["sym:src/middleware/logger.ts#requestLogger"]
+    },
+    {
+      "method": "GET",
+      "path": "/books",
+      "handler": "sym:src/handlers/books.ts#listBooks",
+      "middleware": ["sym:src/middleware/logger.ts#requestLogger"]
+    },
+    {
+      "method": "POST",
+      "path": "/books",
+      "handler": "sym:src/handlers/books.ts#createBook",
+      "middleware": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/auth.ts#requireApiKey",
+        "sym:src/middleware/validate.ts#validateBook"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/books/:id",
+      "handler": "sym:src/handlers/books.ts#getBook",
+      "middleware": ["sym:src/middleware/logger.ts#requestLogger"]
+    },
+    {
+      "method": "DELETE",
+      "path": "/books/:id",
+      "handler": "sym:src/handlers/books.ts#removeBook",
+      "middleware": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/auth.ts#requireApiKey"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/authors/:name/books",
+      "handler": "sym:src/routes/authors.ts#<anonymous>@9",
+      "middleware": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/auth.ts#requireApiKey"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "entry": "GET /health",
+      "path": ["sym:src/app.ts#<anonymous>@11"]
+    },
+    {
+      "entry": "ALL /echo",
+      "path": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/logger.ts#formatLine",
+        "sym:src/handlers/system.ts#echo"
+      ]
+    },
+    {
+      "entry": "GET /books",
+      "path": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/logger.ts#formatLine",
+        "sym:src/handlers/books.ts#listBooks",
+        "sym:src/data/store.ts#findBooks"
+      ]
+    },
+    {
+      "entry": "POST /books",
+      "path": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/logger.ts#formatLine",
+        "sym:src/middleware/auth.ts#requireApiKey",
+        "sym:src/middleware/validate.ts#validateBook",
+        "sym:src/middleware/errors.ts#HttpError.constructor",
+        "sym:src/handlers/books.ts#createBook",
+        "sym:src/data/store.ts#insertBook"
+      ]
+    },
+    {
+      "entry": "GET /books/:id",
+      "path": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/logger.ts#formatLine",
+        "sym:src/handlers/books.ts#getBook",
+        "sym:src/data/store.ts#loadBook",
+        "sym:src/middleware/errors.ts#HttpError.constructor"
+      ]
+    },
+    {
+      "entry": "DELETE /books/:id",
+      "path": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/logger.ts#formatLine",
+        "sym:src/middleware/auth.ts#requireApiKey",
+        "sym:src/handlers/books.ts#removeBook",
+        "sym:src/data/store.ts#loadBook",
+        "sym:src/middleware/errors.ts#HttpError.constructor",
+        "sym:src/data/store.ts#deleteBook"
+      ]
+    },
+    {
+      "entry": "GET /authors/:name/books",
+      "path": [
+        "sym:src/middleware/logger.ts#requestLogger",
+        "sym:src/middleware/logger.ts#formatLine",
+        "sym:src/middleware/auth.ts#requireApiKey",
+        "sym:src/routes/authors.ts#<anonymous>@9",
+        "sym:src/data/store.ts#findBooks"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "app-create",
+      "file": "src/app.ts",
+      "line": 8
+    },
+    {
+      "pattern": "router-create",
+      "file": "src/routes/books.ts",
+      "line": 6
+    },
+    {
+      "pattern": "router-create",
+      "file": "src/routes/authors.ts",
+      "line": 5
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/app.ts",
+      "line": 11
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/app.ts",
+      "line": 18
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/books.ts",
+      "line": 8
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/books.ts",
+      "line": 9
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/books.ts",
+      "line": 10
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/books.ts",
+      "line": 10
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/authors.ts",
+      "line": 9
+    },
+    {
+      "pattern": "router-mount",
+      "file": "src/app.ts",
+      "line": 19
+    },
+    {
+      "pattern": "router-mount",
+      "file": "src/app.ts",
+      "line": 20
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/app.ts",
+      "line": 15
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/app.ts",
+      "line": 16
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/app.ts",
+      "line": 22
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/routes/authors.ts",
+      "line": 7
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/app.ts",
+      "line": 11
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/app.ts",
+      "line": 18
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/books.ts",
+      "line": 8
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/books.ts",
+      "line": 9
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/books.ts",
+      "line": 10
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/books.ts",
+      "line": 10
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/authors.ts",
+      "line": 9
+    }
+  ],
+  "notes": [
+    "GET /health is registered before requestLogger, so its middleware list is empty.",
+    "express.json() is third-party and errorHandler is an error handler; neither appears in middleware lists.",
+    "src/routes/books.ts:10 registers two routes on one line (GET and DELETE /books/:id)."
+  ]
+}

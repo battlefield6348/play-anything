@@ -8,6 +8,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "gt:coverage": "node src/gt-coverage.ts",
     "gt:validate": "node src/gt-validate.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
