@@ -58,6 +58,20 @@
 
 定義見 `development/acceptance-criteria.md` §2。Eval 報告（`reports/eval/<date>.json` + Markdown 摘要）依 repo × edge kind × confidence 分列，並列出所有 FP / FN 的位置，方便除錯。
 
+執行方式（預測格式見 `eval/prediction.schema.json`，是 IR 的子集；從 stdin 讀入，報告寫到 stdout，所以不需要檔案存取例外）：
+
+```sh
+pnpm eval express-basic < prediction.json > reports/eval/<date>-express-basic.md
+pnpm eval express-basic --json < prediction.json > reports/eval/<date>-express-basic.json
+```
+
+計分規則：
+
+- **calls**：以 call site 為單位（from、to、行）。from 與 to 正確但行號錯誤者算找到，行號另計為 source reference 錯誤。
+- **`unknown` call site**：見 CR-008。
+- **flow**：由 harness 依 `eval/GT-CONVENTIONS.md` 從預測的 edges 計算，不使用 IR 的 `flows`。「前綴相符」指預測路徑非空，且是 GT 路徑的前綴（含完全相符）。
+- **partial GT**：只計入有標註的 call site（同檔同行）；其他預測只回報數量。imports 不計分。
+
 ## 5. 回歸規則
 
 - `eval/baseline.json` 記錄目前 main 的指標。

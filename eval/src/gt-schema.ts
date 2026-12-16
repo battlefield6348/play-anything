@@ -5,9 +5,17 @@ import schema from '../gt.schema.json' with { type: 'json' };
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
 const validate = ajv.compile(schema);
 
-interface GroundTruth {
+export interface GroundTruth {
+  repo: { name: string };
+  scope: 'complete' | 'partial';
   symbols: { id: string; range: [number, number] }[];
-  calls: { from: string; to?: string }[];
+  imports: { from: string; to: string }[];
+  calls: {
+    from: string;
+    to?: string;
+    callSiteLine: number;
+    expect: 'confirmed' | 'inferred' | 'unknown';
+  }[];
   entrypoints: { method: string; path: string; handler: string; middleware: string[] }[];
   flows: { entry: string; path: string[] }[];
 }

@@ -18,6 +18,7 @@
     "test:dep-rules": "vitest run tests/dep-rules.test.ts",
     "check:licenses": "pnpm licenses list --prod --json -r | node tools/check-licenses.mjs",
     "test:tools": "vitest run tests/check-licenses.test.ts",
+    "eval": "pnpm --filter @play-anything/eval eval",
     "gt:coverage": "pnpm --filter @play-anything/eval gt:coverage",
     "gt:validate": "pnpm --filter @play-anything/eval gt:validate"
   },

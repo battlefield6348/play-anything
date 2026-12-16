@@ -1,0 +1,261 @@
+{
+  "nodes": [
+    {
+      "id": "sym:src/app.ts#auth",
+      "kind": "symbol",
+      "location": {
+        "startLine": 5,
+        "endLine": 8
+      }
+    },
+    {
+      "id": "sym:src/app.ts#list",
+      "kind": "symbol",
+      "location": {
+        "startLine": 10,
+        "endLine": 14
+      }
+    },
+    {
+      "id": "sym:src/app.ts#create",
+      "kind": "symbol",
+      "location": {
+        "startLine": 16,
+        "endLine": 22
+      }
+    },
+    {
+      "id": "sym:src/svc.ts#load",
+      "kind": "symbol",
+      "location": {
+        "startLine": 3,
+        "endLine": 6
+      }
+    },
+    {
+      "id": "sym:src/svc.ts#save",
+      "kind": "symbol",
+      "location": {
+        "startLine": 8,
+        "endLine": 12
+      }
+    },
+    {
+      "id": "sym:src/svc.ts#check",
+      "kind": "symbol",
+      "location": {
+        "startLine": 14,
+        "endLine": 16
+      }
+    },
+    {
+      "id": "sym:src/svc.ts#log",
+      "kind": "symbol",
+      "location": {
+        "startLine": 18,
+        "endLine": 20
+      }
+    },
+    {
+      "id": "sym:src/repo.ts#A.put",
+      "kind": "symbol",
+      "location": {
+        "startLine": 4,
+        "endLine": 6
+      }
+    },
+    {
+      "id": "sym:src/repo.ts#B.put",
+      "kind": "symbol",
+      "location": {
+        "startLine": 9,
+        "endLine": 11
+      }
+    },
+    {
+      "id": "ep:GET /items",
+      "kind": "entrypoint",
+      "method": "GET",
+      "path": "/items"
+    },
+    {
+      "id": "ep:POST /items",
+      "kind": "entrypoint",
+      "method": "POST",
+      "path": "/items"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "imports",
+      "from": "file:src/app.ts",
+      "to": "file:src/svc.ts",
+      "confidence": "confirmed"
+    },
+    {
+      "kind": "imports",
+      "from": "file:src/svc.ts",
+      "to": "file:src/repo.ts",
+      "confidence": "confirmed"
+    },
+    {
+      "kind": "handles",
+      "from": "ep:GET /items",
+      "to": "sym:src/app.ts#list",
+      "confidence": "confirmed"
+    },
+    {
+      "kind": "handles",
+      "from": "ep:POST /items",
+      "to": "sym:src/app.ts#create",
+      "confidence": "confirmed"
+    },
+    {
+      "kind": "middleware",
+      "from": "ep:POST /items",
+      "to": "sym:src/app.ts#auth",
+      "confidence": "confirmed",
+      "order": 1
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/app.ts#auth",
+      "to": "sym:src/svc.ts#check",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 6,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/app.ts#list",
+      "to": "sym:src/svc.ts#load",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 11,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/app.ts#list",
+      "to": "sym:src/svc.ts#log",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 12,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/app.ts#create",
+      "to": "sym:src/svc.ts#check",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 17,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/app.ts#create",
+      "to": "sym:src/svc.ts#save",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 18,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/app.ts#create",
+      "to": "sym:src/svc.ts#log",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 20,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/svc.ts#save",
+      "to": "sym:src/repo.ts#A.put",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 9,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/svc.ts#save",
+      "to": "sym:src/repo.ts#B.put",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 9,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "sym:src/svc.ts#save",
+      "to": "sym:src/svc.ts#log",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 11,
+            "startCol": 3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "calls",
+      "from": "file:src/app.ts",
+      "to": "sym:src/svc.ts#log",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "location": {
+            "startLine": 30,
+            "startCol": 3
+          }
+        }
+      ]
+    }
+  ]
+}
