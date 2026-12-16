@@ -1,6 +1,7 @@
 // Validates every ground-truth file in the repository against eval/gt.schema.json.
-// Dev tooling: reads only this repository's own files (fs allowed in eval/, CR-003).
+// Dev tooling: reads only this repository's own files (fs allowed in eval/src/gt-*.ts, CR-003).
 import { globSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gtErrors } from './gt-schema.ts';
 
@@ -11,7 +12,7 @@ let failed = 0;
 for (const file of files) {
   let errors: string[];
   try {
-    errors = gtErrors(JSON.parse(readFileSync(new URL(file, `file://${root}`), 'utf8')));
+    errors = gtErrors(JSON.parse(readFileSync(join(root, file), 'utf8')));
   } catch (error) {
     errors = [error instanceof Error ? error.message : String(error)];
   }
