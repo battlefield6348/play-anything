@@ -46,7 +46,7 @@
 | T-P1-02 | Fixture：express-basic ∥ | ~10 檔；涵蓋 app/router 建立、4 種 route 註冊、全域與 route middleware、具名與匿名 handler | T-P1-01 | P0 | `fixtures/express-basic/` + `ground-truth.json` | GT 通過 schema；涵蓋 `repository-analysis.md` §4 表中前 5 種模式各 ≥ 1 次（GT 中以 `pattern` 標籤標記，測試計數） | `pnpm gt:validate && pnpm gt:coverage` | 1 | COMPLETED | e0b0f16, d164b47, c17a035；`reports/validation/T-P1-02-2026-12-16.txt` |
 | T-P1-03 | Fixture：express-layered ∥ | router → controller → service → repository 分層、interface + 2 實作、路徑別名、re-export、跨檔 router 掛載 | T-P1-01 | P0 | 同上 | 同上；含 ≥ 3 條深度 ≥ 4 的 flow；含 ≥ 1 個 `expect: inferred` 的 interface 呼叫 | 同上 | 1.5 | COMPLETED | 91b353d, 5efd0fa, 4313eb1；`reports/validation/T-P1-03-2026-12-16.txt` |
 | T-P1-04 | Fixture：express-hard ∥ | callback、動態 `require(x)`、動態 route path、event emitter、DI 樣式建構子注入、`any` 型別呼叫、循環呼叫 | T-P1-01 | P0 | 同上 | 同上；含 ≥ 5 個 `expect: unknown`；每個困難樣式在 `notes` 中說明預期行為 | 同上 | 1.5 | COMPLETED | 0ca218b, 3a81444, b1f9384；`reports/validation/T-P1-04-2026-12-16.txt` |
-| T-P1-05 | 真實 repo 篩選 ∥ | 依 `mvp-scope.md` §4 條件選 3–5 個，含 1 個 ~100k LOC（效能用） | P0 | P0 | `eval/repos.json`（URL、commit SHA、授權、LOC、選擇理由） | 每個 repo 符合所有條件，並記錄證據（授權 SPDX、LOC 統計命令輸出、最近 commit 日期） | Reviewer 逐項核對；`cloc` 輸出 | 1 | NOT_STARTED | |
+| T-P1-05 | 真實 repo 篩選 ∥ | 依 `mvp-scope.md` §4 條件選 3–5 個，含 1 個 ~100k LOC（效能用；改用較小的 repo 並換算門檻，見 CR-005） | P0 | P0 | `eval/repos.json`（URL、commit SHA、授權、LOC、選擇理由） | 每個 repo 符合所有條件，並記錄證據（授權 SPDX、LOC 統計命令輸出、最近 commit 日期） | Reviewer 逐項核對；重跑 `eval/repos.json` 的行數統計命令（CR-005） | 1 | IN_REVIEW | |
 | T-P1-06 | 真實 repo 部分 GT | 每個 repo：5–10 條 route 的完整 flow；以腳本**隨機**抽 100 個 call site（固定 seed）並人工標註目標 | T-P1-01, T-P1-05 | P0 | `eval/gt/<repo>.json`、抽樣腳本 | 抽樣腳本固定 seed 可重現；每個 repo 的 GT 通過 schema；標註時**未使用**本專案 analyzer 的輸出（PR 說明標註方法）；目標為外部的抽樣 call site 須能讓 `pnpm eval` 計入 FP（T-P1-07 目前只看 GT 的 `calls`）；`pnpm eval` 須另外單獨回報隨機抽樣 call site 的 precision 與 recall（P2 的 C1、C2 以此為準，不混入 flow 或同行補標的呼叫） | `pnpm gt:validate`；重跑抽樣得到相同 call site 清單 | 3（人工標註最耗時：約 0.5–1 天/repo） | NOT_STARTED | |
 | T-P1-07 | Eval Harness | 預測格式（IR 的 nodes/edges 子集）vs GT → precision / recall / route recall / flow accuracy / source ref accuracy；Markdown + JSON 報告，列出所有 FP/FN | T-P1-01 | P0 | `eval/` 程式、`pnpm eval` | 以 3 組手寫預測（全對、已知 2 FP + 3 FN、空輸出）測試，算出的數字與手算值完全一致；partial GT 只在其範圍內計算 recall；在 GT 標為 `unknown` 的 call site 回報 `confirmed` 邊算 FP，回報 `inferred` 邊另列、不計入，且比對 flow 前先移除（CR-008） | `pnpm --filter eval test`（CR-004） | 1.5 | COMPLETED | a8e11aa, dd0d23a, dbdab3e；`reports/validation/T-P1-07-2026-12-16.txt` |
 | T-P1-08 | 安全 fixture ∥ | `testing-strategy.md` §6 的惡意 fixture（斷言在 P3 實作） | T-P1-01 | P1 | `fixtures/malicious/` + README 說明每個 fixture 的預期行為 | §6 表格中每一列都有對應 fixture；fixture 本身不含真實金鑰或可執行的有害 payload（只寫標記檔） | Reviewer 檢查 | 0.5 | COMPLETED | 413308a, 52ee8b0；`reports/validation/T-P1-08-2026-12-16.txt` |
@@ -64,7 +64,7 @@
 | T-P2-04 | 對照基準：Jelly ∥ | 對相同語料執行 Jelly，轉換為預測格式 | P1 | P1 | 轉換腳本、eval 報告 | 報告並列 TS API 與 Jelly 的 precision / recall | `pnpm eval` 報告 | 1 | NOT_STARTED | |
 | T-P2-05 | 有 / 無依賴的差異 | 在隔離容器中以 `npm ci --ignore-scripts` 安裝真實 repo 的依賴（只用於量測，不是產品行為），比較 recall | T-P2-01 | P1 | 量測報告 | 報告列出兩種情況的 recall 差距與主要遺漏原因（至少分類 10 個 FN） | 報告 + 命令 | 0.5 | NOT_STARTED | |
 | T-P2-06 | TS 7 / Compiler API 未來性調查 ∥ | 查官方 TypeScript repo / blog：5.x/6.x API 支援計畫、TS 7 程式化 API 現況 | — | P1 | `spikes/p2/ts-api-future.md`（附來源 URL 與查證日期） | 回答：(1) 目前 API 可用到何時；(2) 遷移路徑；(3) 對 A-11 的結論 | Reviewer 檢查來源 | 0.5 | NOT_STARTED | |
-| T-P2-07 | 效能粗量測 | 對 ~100k LOC repo 量測時間與 peak RSS | T-P2-01 | P1 | 量測結果 | 記錄 5 次中位數與環境；與產品門檻比較 | `/usr/bin/time -v` 輸出 | 0.5 | NOT_STARTED | |
+| T-P2-07 | 效能粗量測 | 對 ~100k LOC repo 量測時間與 peak RSS | T-P2-01 | P1 | 量測結果 | 記錄 5 次中位數與環境；與依 CR-005 換算後的產品門檻比較 | `/usr/bin/time -v` 輸出 | 0.5 | NOT_STARTED | |
 | T-P2-08 | Spike 報告與門檻凍結 | 彙整結果、提出凍結的技術門檻（`acceptance-criteria.md` §3 的「暫定」項）、Go/No-Go 建議 | T-P2-01..07 | P0 | `acceptance-reports/P2-report.md` | 依 `phases/P2-feasibility-spike.md` 的 Go/No-Go 表逐條判定；門檻提案附量測依據 | Validator 重跑 eval 得到相同數字 | 1 | NOT_STARTED | |
 
 ## P3 IR 與 Analyzer 核心
@@ -137,7 +137,7 @@
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-P8-01 | 跨平台 CI ∥ | Windows / macOS | P6 | P0 | CI matrix | 三平台 E2E 全綠 | CI | 1 | NOT_STARTED | |
-| T-P8-02 | 效能達標 | 必要時 worker_threads / 快取 | P6 | P0 | | 100k LOC repo：analyze ≤ 300 秒、RSS ≤ 2 GB（或 D7 值） | `pnpm bench` | 2 | NOT_STARTED | |
+| T-P8-02 | 效能達標 | 必要時 worker_threads / 快取 | P6 | P0 | | 100k LOC repo：analyze ≤ 300 秒、RSS ≤ 2 GB（或 D7 值）；須含一個 100k 等級 repo；較小的 repo 時間門檻依 `codeEstimate`（不含註解與空白的行數）線性換算，記憶體門檻不換算（CR-005） | `pnpm bench` | 2 | NOT_STARTED | |
 | T-P8-03 | P6 UX 修正 ∥ | P6 報告中標為必要的 UX 問題 | P6 | P0 | | 每個必要問題有對應的 E2E 或人工驗收步驟且通過 | Playwright / 腳本 | 2 | NOT_STARTED | |
 | T-P8-04 | 使用者文件 ∥ | 中英 README、`docs/user/`、已知限制 | P6 | P0 | | 已知限制清單與 `repository-analysis.md` §7 一致；中英內容對等（Reviewer 逐段比對） | Reviewer | 1 | NOT_STARTED | |
 | T-P8-05 | Demo ∥ | 以真實 repo 匯出靜態 Demo；截圖來自真實結果 | P6 | P1 | | Demo 可由文件中的命令重現；授權允許展示 | 重跑命令 | 0.5 | NOT_STARTED | |

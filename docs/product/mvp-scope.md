@@ -56,8 +56,8 @@
 | 用途 | 選擇方式 | 候選（P1 確認並鎖定 commit） |
 |---|---|---|
 | 合成 fixture（Ground Truth 完全已知） | 自行撰寫，3 個規模遞增 | `fixtures/express-basic`（~10 檔）、`fixtures/express-layered`（router/service/repository 分層、middleware 鏈、interface）、`fixtures/express-hard`（callback、動態 require、DI 樣式、re-export、路徑別名） |
-| 真實開源專案（部分人工標註） | 條件：MIT/Apache 等寬鬆授權、Express + TS、2k–100k LOC、近 2 年有維護、有清楚的分層 | P1 任務 T-P1-04 篩選 3–5 個並記錄理由。**本文件不預先指定**，以免選到不符合條件的專案 |
-| 效能基準 | 100k LOC 等級的 TS 專案 | 同上，T-P1-04 |
+| 真實開源專案（部分人工標註） | 條件：MIT/Apache 等寬鬆授權、Express + TS、2k–100k LOC、近 2 年有維護、有清楚的分層 | P1 任務 T-P1-05 篩選 3–5 個並記錄理由。**本文件不預先指定**，以免選到不符合條件的專案 |
+| 效能基準 | 100k LOC 等級的 TS 專案；P2 以較小的基準 repo 換算（CR-005） | 同上，T-P1-05 |
 | Demo（README 展示） | 從真實專案中選一個效果最好、授權允許展示的 | P8 |
 
 ## 5. Release Criteria（v0.1.0 公開 MVP）

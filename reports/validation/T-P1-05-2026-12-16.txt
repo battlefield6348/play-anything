@@ -1,0 +1,465 @@
+# T-P1-05 validation
+git status --porcelain before this file was created: empty
+
+$ cat check.sh
+#!/bin/bash
+# Read-only checks of third-party clones
+J=/home/ryan/projects/play-anything/eval/repos.json
+R=/tmp/claude-1000/s/933137647062/scratchpad/repos
+export GIT_OPTIONAL_LOCKS=0
+echo "== env"; date -Is; uname -srm; git -C /home/ryan/projects/play-anything rev-parse HEAD; git -C /home/ryan/projects/play-anything status --short --branch
+echo "== criterion 1"; python3 -I -c 'import json,sys
+d=json.load(open(sys.argv[1])); print("valid JSON; repos:",len(d["repos"]))
+for r in d["repos"]: print([r[k] for k in ("name","url","commit","license","loc","role","layering")])' $J
+for spec in ClickStack:0 verdaccio:1 actual:2; do
+ d=${spec%%:*}; i=${spec##*:}; cd $R/$d || exit 1
+ q(){ python3 -I -c 'import json,sys
+v=json.load(open(sys.argv[1]))["repos"][int(sys.argv[2])].get(sys.argv[3].strip(".[]?"),[])
+print("\n".join(v) if isinstance(v,list) else v)' $J $i "$1"; }
+ echo; echo "==== $(q .name)"
+ echo "remote: $(git remote get-url origin)"
+ echo "HEAD: $(git rev-parse HEAD) recorded: $(q .commit)"
+ echo "last commit: $(git log -1 --format='%cI (author %aI)') recorded: $(q .lastCommitDate)"
+ echo "clone status lines: $(git -c core.fsmonitor=false status --porcelain | wc -l)"
+ slug=$(q .url | sed 's#https://github.com/##')
+ echo "API: $(gh api repos/$slug --jq '[.license.spdx_id,.archived,.pushed_at,.full_name]|@tsv' 2>&1)"
+ echo "API commit: $(gh api repos/$slug/commits/$(q .commit) --jq '[.sha,.commit.committer.date]|@tsv' 2>&1)"
+ scope=$(q .scope); ex=(); while read -r e; do [ -n "$e" ] && ex+=(! -path "$e/*"); done < <(q '.exclude[]?')
+ F=(find $scope -type f \( -name '*.ts' -o -name '*.js' \) ! -path '*/node_modules/*' ! -path '*/__tests__/*' ! -path '*/test/*' ! -path '*/tests/*' ! -name '*.test.*' ! -name '*.spec.*' "${ex[@]}")
+ echo "command: ${F[*]}"
+ echo "files: $("${F[@]}" | wc -l) recorded $(q .files)   ts: $("${F[@]}" | grep -c '\.ts$')"
+ echo "loc: $("${F[@]}" | xargs grep -cv '^\s*$' | awk -F: '{s+=$NF} END{print s}') recorded $(q .loc)"
+ echo "codeEstimate: $("${F[@]}" | xargs grep -hvE '^\s*$|^\s*(//|/\*|\*)' | wc -l) recorded $(q .codeEstimate)"
+ echo "router files (Router( call): $("${F[@]}" | xargs grep -lE '\bRouter\(' | wc -l) recorded $(q .routerFiles)"
+ "${F[@]}" | xargs grep -lE '\bRouter\('
+ echo "-- license"; head -5 LICENSE*
+ echo "-- package.json express/typescript/license"
+ git ls-files '*package.json' package.json | sort -u | xargs grep -nE '"(express|typescript|license)":' | grep -E "^(package.json|packages/(api|sync-server|server/express|web|middleware)/package.json)"
+ echo "-- nested license files in scope"; git ls-files $scope | grep -iE 'licen[sc]e'
+ echo "-- layering"; find $scope -maxdepth 1 -type d ! -path '*/node_modules*' | sort | head -90
+done
+echo; echo "== criterion 4"
+python3 -I -c 'import json,sys
+c=json.load(open(sys.argv[1]))["repos"][0]["codeEstimate"]; print(c,"300s ->",300*c/1e5,"; 600s ->",600*c/1e5)' $J
+
+$ bash check.sh
+== env
+2026-12-16T11:25:17+08:00
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+3ecfae13c80626fbb97c7554311b6397d73a0ef6
+## feat/t-p1-05-real-repos
+== criterion 1
+valid JSON; repos: 3
+['clickstack-api', 'https://github.com/ClickHouse/ClickStack', 'f85831ed98faca5107a74ea010de978f2848ad17', 'MIT', 59471, 'mid-size layered app; performance benchmark (largest selected repo, below the nominal 100k; time threshold scaled by `codeEstimate`, see CR-005)', 'src/routers → src/controllers → src/models, plus src/middleware']
+['verdaccio', 'https://github.com/verdaccio/verdaccio', '9ada3b9062bf02dca26e387d27d2ee57e3df8fa1', 'MIT', 22279, 'multi-package app: calls cross workspace packages inside scope', 'HTTP routes in packages/api and packages/web → packages/auth and packages/store; shared packages/middleware; app assembly in packages/server/express']
+['actual-sync-server', 'https://github.com/actualbudget/actual', '20b629eb05a7dcecb9543621228fee1b93347bbf', 'MIT', 11847, 'small app', 'app-* feature modules, each with its router and services']
+
+==== clickstack-api
+remote: https://github.com/ClickHouse/ClickStack.git
+HEAD: f85831ed98faca5107a74ea010de978f2848ad17 recorded: f85831ed98faca5107a74ea010de978f2848ad17
+last commit: 2026-12-14T14:56:01-08:00 (author 2026-12-14T14:56:01-08:00) recorded: 2026-12-14
+clone status lines: 0
+API: MIT	false	2026-12-16T00:41:27Z	ClickHouse/ClickStack
+API commit: f85831ed98faca5107a74ea010de978f2848ad17	2026-12-14T22:56:01Z
+command: find packages/api/src -type f ( -name *.ts -o -name *.js ) ! -path */node_modules/* ! -path */__tests__/* ! -path */test/* ! -path */tests/* ! -name *.test.* ! -name *.spec.*
+files: 233 recorded 233   ts: 233
+loc: 59471 recorded 59471
+codeEstimate: 44795 recorded 44795
+router files (Router( call): 26 recorded 26
+packages/api/src/routers/external-api/v2/index.ts
+packages/api/src/routers/external-api/v2/dashboards.ts
+packages/api/src/routers/external-api/v2/sources.ts
+packages/api/src/routers/external-api/v2/team.ts
+packages/api/src/routers/external-api/v2/connections.ts
+packages/api/src/routers/external-api/v2/webhooks.ts
+packages/api/src/routers/external-api/v2/savedSearches.ts
+packages/api/src/routers/external-api/v2/alerts.ts
+packages/api/src/routers/external-api/v2/search.ts
+packages/api/src/routers/external-api/v2/charts.ts
+packages/api/src/routers/api/root.ts
+packages/api/src/routers/api/dashboards.ts
+packages/api/src/routers/api/clickhouseProxy.ts
+packages/api/src/routers/api/savedSearch.ts
+packages/api/src/routers/api/sources.ts
+packages/api/src/routers/api/orgApiKeys.ts
+packages/api/src/routers/api/team.ts
+packages/api/src/routers/api/iac.ts
+packages/api/src/routers/api/connections.ts
+packages/api/src/routers/api/webhooks.ts
+packages/api/src/routers/api/pinnedFilters.ts
+packages/api/src/routers/api/favorites.ts
+packages/api/src/routers/api/alerts.ts
+packages/api/src/routers/api/ai.ts
+packages/api/src/routers/api/prometheus.ts
+packages/api/src/routers/api/me.ts
+-- license
+MIT License
+
+Copyright (c) 2023 DeploySentinel, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+-- package.json express/typescript/license
+package.json:5:  "license": "MIT",
+package.json:81:    "express": "^4.20.0",
+packages/api/package.json:4:  "license": "MIT",
+packages/api/package.json:46:    "express": "^4.19.2",
+packages/api/package.json:101:    "typescript": "^6.0.3"
+-- nested license files in scope
+-- layering
+packages/api/src
+packages/api/src/__tests__
+packages/api/src/clickhouse
+packages/api/src/controllers
+packages/api/src/extensions
+packages/api/src/mcp
+packages/api/src/middleware
+packages/api/src/models
+packages/api/src/opamp
+packages/api/src/routers
+packages/api/src/tasks
+packages/api/src/utils
+
+==== verdaccio
+remote: https://github.com/verdaccio/verdaccio.git
+HEAD: 9ada3b9062bf02dca26e387d27d2ee57e3df8fa1 recorded: 9ada3b9062bf02dca26e387d27d2ee57e3df8fa1
+last commit: 2026-12-13T11:39:44+01:00 (author 2026-12-13T11:39:44+01:00) recorded: 2026-12-13
+clone status lines: 0
+API: MIT	false	2026-12-15T06:15:47Z	verdaccio/verdaccio
+API commit: 9ada3b9062bf02dca26e387d27d2ee57e3df8fa1	2026-12-13T10:39:44Z
+command: find packages -type f ( -name *.ts -o -name *.js ) ! -path */node_modules/* ! -path */__tests__/* ! -path */test/* ! -path */tests/* ! -name *.test.* ! -name *.spec.* ! -path packages/ui-components/* ! -path packages/plugins/ui-theme/* ! -path packages/tools/*
+files: 241 recorded 241   ts: 239
+loc: 22279 recorded 22279
+codeEstimate: 18895 recorded 18895
+router files (Router( call): 15 recorded 15
+packages/middleware/src/middlewares/web/web-middleware.ts
+packages/middleware/src/middlewares/web/render-web.ts
+packages/middleware/src/middlewares/web/web-api.ts
+packages/plugins/audit/src/audit.ts
+packages/web/src/api/index.ts
+packages/web/src/api/sidebar.ts
+packages/web/src/api/provenance.ts
+packages/web/src/api/package.ts
+packages/web/src/api/search.ts
+packages/web/src/api/readme.ts
+packages/web/src/api/user.ts
+packages/web/src/middleware.ts
+packages/core/core/src/plugin-utils.ts
+packages/api/src/index.ts
+packages/server/express/src/server.ts
+-- license
+MIT License
+
+Copyright (c) 2025 Verdaccio contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+-- package.json express/typescript/license
+package.json:80:    "typescript": "7.0.2",
+package.json:139:  "license": "MIT",
+packages/api/package.json:40:  "license": "MIT",
+packages/api/package.json:50:    "express": "5.3.0"
+packages/middleware/package.json:19:  "license": "MIT",
+packages/middleware/package.json:46:    "express": "5.3.0",
+packages/server/express/package.json:19:  "license": "MIT",
+packages/server/express/package.json:48:    "express": "5.3.0",
+packages/web/package.json:29:  "license": "MIT",
+packages/web/package.json:41:    "express": "5.3.0"
+-- nested license files in scope
+packages/admin-cli/LICENSE
+packages/api/LICENSE
+packages/auth/LICENSE
+packages/cli/LICENSE
+packages/config/LICENSE
+packages/core/core/LICENSE
+packages/core/file-locking/LICENSE
+packages/core/tarball/LICENSE
+packages/core/types/LICENSE
+packages/core/url/LICENSE
+packages/hooks/LICENSE
+packages/loaders/LICENSE
+packages/logger/LICENSE
+packages/middleware/LICENSE
+packages/node-api/LICENSE
+packages/plugins/audit/LICENSE
+packages/plugins/auth-memory/LICENSE
+packages/plugins/htpasswd/LICENSE
+packages/plugins/local-storage/LICENSE
+packages/plugins/memory/LICENSE
+packages/plugins/package-filter/LICENSE
+packages/plugins/ui-theme/LICENSE
+packages/plugins/ui-theme/src/components/license.md
+packages/proxy/LICENSE
+packages/search/LICENSE
+packages/server/express/LICENSE
+packages/signature/LICENSE
+packages/store/LICENSE
+packages/tools/helpers/LICENSE
+packages/tools/local-publish/LICENSE
+packages/ui-components/LICENSE
+packages/ui-components/src/components/Icons/License.tsx
+packages/verdaccio/LICENSE
+packages/web/LICENSE
+-- layering
+packages
+packages/admin-cli
+packages/api
+packages/auth
+packages/cli
+packages/config
+packages/core
+packages/hooks
+packages/loaders
+packages/logger
+packages/middleware
+packages/node-api
+packages/plugins
+packages/proxy
+packages/search
+packages/server
+packages/signature
+packages/store
+packages/tools
+packages/ui-components
+packages/verdaccio
+packages/web
+
+==== actual-sync-server
+remote: https://github.com/actualbudget/actual.git
+HEAD: 20b629eb05a7dcecb9543621228fee1b93347bbf recorded: 20b629eb05a7dcecb9543621228fee1b93347bbf
+last commit: 2026-12-14T15:20:23+00:00 (author 2026-12-14T15:20:23+00:00) recorded: 2026-12-14
+clone status lines: 0
+API: MIT	false	2026-12-15T22:26:17Z	actualbudget/actual
+API commit: 20b629eb05a7dcecb9543621228fee1b93347bbf	2026-12-14T15:20:23Z
+command: find packages/sync-server/src -type f ( -name *.ts -o -name *.js ) ! -path */node_modules/* ! -path */__tests__/* ! -path */test/* ! -path */tests/* ! -name *.test.* ! -name *.spec.*
+files: 113 recorded 113   ts: 109
+loc: 11847 recorded 11847
+codeEstimate: 10658 recorded 10658
+router files (Router( call): 5 recorded 5
+packages/sync-server/src/app-simplefin/app-simplefin.ts
+packages/sync-server/src/app-gocardless/app-gocardless.ts
+packages/sync-server/src/app-pluggyai/app-pluggyai.ts
+packages/sync-server/src/app-akahu/app-akahu.ts
+packages/sync-server/src/app-enablebanking/app-enablebanking.ts
+-- license
+Copyright James Long
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+-- package.json express/typescript/license
+package.json:10:  "license": "MIT",
+package.json:95:    "typescript": "^6.0.3",
+packages/api/package.json:5:  "license": "MIT",
+packages/sync-server/package.json:5:  "license": "MIT",
+packages/sync-server/package.json:103:    "express": "^5.3.0",
+-- nested license files in scope
+-- layering
+packages/sync-server/src
+packages/sync-server/src/accounts
+packages/sync-server/src/app-akahu
+packages/sync-server/src/app-enablebanking
+packages/sync-server/src/app-gocardless
+packages/sync-server/src/app-pluggyai
+packages/sync-server/src/app-simplefin
+packages/sync-server/src/app-sync
+packages/sync-server/src/scripts
+packages/sync-server/src/services
+packages/sync-server/src/sql
+packages/sync-server/src/util
+
+== criterion 4
+44795 300s -> 134.385 ; 600s -> 268.77
+
+$ cat extra.sh
+#!/bin/bash
+R=/tmp/claude-1000/s/933137647062/scratchpad/repos
+X="--exclude-dir=node_modules --exclude-dir=__tests__ --exclude-dir=test --exclude-dir=tests --exclude=*.test.*"
+echo "== extra: supporting claims in repos.json"
+cd $R/actual/packages/sync-server
+echo "-- actual: express() / Router( per file"; grep -rnE '\bexpress\(\)|\bRouter\(' src $X
+echo "-- actual: mounts in app.ts"; grep -nE 'app\.use\(' src/app.ts
+echo "-- actual: app-* dirs"; find src/app-* -type f ! -name '*.test.*' ! -path '*/tests/*' ! -path '*/banks/*' | sort
+echo "-- actual: service imports in app-* files"; grep -nE "from '.*(service|account-db|/services/).*'" src/app*.ts src/app*.js src/app-*/app-*.ts | grep -v test
+echo "-- actual crdt imports: $(grep -rhE "from '@actual-app/crdt" src $X | wc -l)"
+ls tsconfig.json; tail -3 LICENSE
+cd $R/ClickStack/packages/api
+echo "-- clickstack: common-utils imports: $(grep -rhE "@hyperdx/common-utils" src $X | wc -l)"
+echo "-- clickstack: router->controller import files: $(grep -rlE "from '@/controllers|from '.*controllers/" src/routers $X | wc -l); controller->model: $(grep -rlE "from '@/models|from '.*models/" src/controllers $X | wc -l)"
+ls tsconfig.json; find .. ../.. -maxdepth 2 \( -iname ee -o -iname '*enterprise*' -o -iname 'LICEN*' \) -not -path '*/node_modules/*'
+cd $R/verdaccio/packages
+ls api/tsconfig.json server/express/tsconfig.json
+echo "-- verdaccio ui-theme imports:"; grep -rnE "['\"]@verdaccio/(ui-theme|ui-components|e2e|test-helper|local-publish)" . --include=*.ts $X | grep -vE '^\./(ui-components|plugins/ui-theme|tools)/'
+echo "-- verdaccio api/web imports of auth/store:"; grep -rlE "from '@verdaccio/(auth|store)'" api web $X
+echo "-- verdaccio non-MIT package.json licenses:"; grep -rhE '^  "license":' --include=package.json . --exclude-dir=node_modules | sort | uniq -c
+
+$ bash extra.sh (plus ISC listing)
+== extra: supporting claims in repos.json
+-- actual: express() / Router( per file
+src/app-simplefin/app-simplefin.ts:77:const app = express();
+src/app-simplefin/app-simplefin.ts:90:const bankSync = express.Router();
+src/app-simplefin/app-simplefin.ts:92:const budgetAccounts = express.Router();
+src/app-openid.ts:14:const app = express();
+src/app-api-keys.ts:14:const app = express();
+src/app-cors-proxy.ts:13:const app = express();
+src/app-gocardless/app-gocardless.ts:88:const app = express();
+src/app-gocardless/app-gocardless.ts:110:const bankSync = express.Router();
+src/app-pluggyai/app-pluggyai.ts:19:const app = express();
+src/app-pluggyai/app-pluggyai.ts:32:const bankSync = express.Router();
+src/app-pluggyai/app-pluggyai.ts:34:const budgetAccounts = express.Router();
+src/app-admin.ts:23:const app = express();
+src/app-sync.ts:47:const app = express();
+src/app-account.js:27:const app = express();
+src/app-secrets.ts:12:const app = express();
+src/app.ts:28:const app = express();
+src/app-akahu/app-akahu.ts:44:const app = express();
+src/app-akahu/app-akahu.ts:57:const bankSync = express.Router();
+src/app-enablebanking/app-enablebanking.ts:36:const app = express();
+src/app-enablebanking/app-enablebanking.ts:228:const bankSync = express.Router();
+-- actual: mounts in app.ts
+36:app.use(cors());
+39:  app.use(
+49:app.use(express.json({ limit: `${config.get('upload.fileSizeLimitMB')}mb` }));
+51:app.use(
+58:app.use(
+65:app.use('/sync', syncApp.handlers);
+66:app.use('/account', accountApp.handlers);
+67:app.use('/api-keys', apiKeysApp.handlers);
+68:app.use('/gocardless', goCardlessApp.handlers);
+69:app.use('/simplefin', simpleFinApp.handlers);
+70:app.use('/pluggyai', pluggai.handlers);
+71:app.use('/akahu', akahuApp.handlers);
+72:app.use('/enablebanking', enableBankingApp.handlers);
+73:app.use('/secret', secretApp.handlers);
+76:  app.use('/cors-proxy', corsApp.handlers);
+79:app.use('/admin', adminApp.handlers);
+80:app.use('/openid', openidApp.handlers);
+157:app.use((req, res, next) => {
+171:  app.use(
+181:  app.use(express.static(config.get('webRoot'), { index: false }));
+-- actual: app-* dirs
+src/app-account.js
+src/app-admin.ts
+src/app-akahu/app-akahu.ts
+src/app-api-keys.ts
+src/app-cors-proxy.ts
+src/app-enablebanking/__tests__/fixtures/ing-it-transactions.json
+src/app-enablebanking/__tests__/ing-it.spec.ts
+src/app-enablebanking/app-enablebanking.ts
+src/app-enablebanking/bank-factory.ts
+src/app-enablebanking/services/enablebanking-service.ts
+src/app-enablebanking/utils/errors.ts
+src/app-enablebanking/utils/jwt.ts
+src/app-gocardless/README.md
+src/app-gocardless/app-gocardless.ts
+src/app-gocardless/bank-factory.ts
+src/app-gocardless/errors.ts
+src/app-gocardless/gocardless-node.types.ts
+src/app-gocardless/gocardless.types.ts
+src/app-gocardless/services/gocardless-api.ts
+src/app-gocardless/services/gocardless-service.ts
+src/app-gocardless/util/gocardless-error-details.ts
+src/app-gocardless/util/handle-error.ts
+src/app-gocardless/utils.ts
+src/app-openid.ts
+src/app-pluggyai/app-pluggyai.ts
+src/app-pluggyai/pluggyai-service.ts
+src/app-secrets.ts
+src/app-simplefin/app-simplefin.ts
+src/app-sync.ts
+src/app-sync/errors.ts
+src/app-sync/services/files-service.ts
+src/app-sync/validation.ts
+-- actual: service imports in app-* files
+src/app-admin.ts:4:import { isAdmin } from './account-db';
+src/app-admin.ts:5:import * as UserService from './services/user-service';
+src/app-api-keys.ts:5:import { getAccountDb } from './account-db';
+src/app-api-keys.ts:6:import { canAccessActiveFile } from './services/user-service';
+src/app-openid.ts:4:import { disableOpenID, enableOpenID, isAdmin } from './account-db';
+src/app-openid.ts:7:import * as UserService from './services/user-service';
+src/app-secrets.ts:3:import { isAdmin } from './account-db';
+src/app-secrets.ts:4:import { SecretName, secretsService } from './services/secrets-service';
+src/app-secrets.ts:5:import * as UserService from './services/user-service';
+src/app-sync.ts:17:import { getAccountDb, isAdmin } from './account-db';
+src/app-sync.ts:23:} from './app-sync/services/files-service';
+src/app-sync.ts:29:import { SecretName, secretsService } from './services/secrets-service';
+src/app-sync.ts:30:import * as UserService from './services/user-service';
+src/app.ts:10:import { bootstrap } from './account-db';
+src/app-account.js:15:} from './account-db';
+src/app-akahu/app-akahu.ts:12:import { SecretName, secretsService } from '#services/secrets-service';
+src/app-enablebanking/app-enablebanking.ts:7:import { isAdmin } from '#account-db';
+src/app-enablebanking/app-enablebanking.ts:9:import { SecretName, secretsService } from '#services/secrets-service';
+src/app-enablebanking/app-enablebanking.ts:25:} from './services/enablebanking-service';
+src/app-enablebanking/app-enablebanking.ts:29:} from './services/enablebanking-service';
+src/app-gocardless/app-gocardless.ts:26:import { goCardlessService } from './services/gocardless-service';
+src/app-pluggyai/app-pluggyai.ts:5:import { SecretName, secretsService } from '#services/secrets-service';
+src/app-pluggyai/app-pluggyai.ts:6:import * as UserService from '#services/user-service';
+src/app-pluggyai/app-pluggyai.ts:14:import { pluggyaiService } from './pluggyai-service';
+src/app-simplefin/app-simplefin.ts:9:import { SecretName, secretsService } from '#services/secrets-service';
+src/app-simplefin/app-simplefin.ts:10:import * as UserService from '#services/user-service';
+-- actual crdt imports: 3
+tsconfig.json
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-- clickstack: common-utils imports: 283
+-- clickstack: router->controller import files: 25; controller->model: 15
+tsconfig.json
+../../LICENSE
+api/tsconfig.json
+server/express/tsconfig.json
+-- verdaccio ui-theme imports:
+./web/src/middleware.ts:8:import defaultTheme from '@verdaccio/ui-theme';
+./web/src/middleware.ts:14:export const DEFAULT_PLUGIN_UI_THEME = '@verdaccio/ui-theme';
+-- verdaccio api/web imports of auth/store:
+api/src/index.ts
+api/src/publish.ts
+api/src/dist-tags.ts
+api/src/package-version-status.ts
+api/src/v1/profile.ts
+api/src/v1/token.ts
+api/src/v1/login.ts
+api/src/v1/search.ts
+api/src/v1/signatures.ts
+api/src/package.ts
+api/src/stage.ts
+api/src/require-otp.ts
+api/src/user.ts
+web/src/api/scoped-access.ts
+web/src/api/sidebar.ts
+web/src/api/provenance.ts
+web/src/api/package.ts
+web/src/api/search.ts
+web/src/api/readme.ts
+web/src/api/user.ts
+-- verdaccio non-MIT package.json licenses:
+      7   "license": "ISC"
+     35   "license": "MIT",
+-- verdaccio ISC package.json files:
+plugins/local-storage/tests/__fixtures__/readme-test/package.json
+loaders/test/partials/test-plugin-storage/invalid-plugin/package.json
+plugins/local-storage/tests/__fixtures__/readme-test-next/package.json
+loaders/test/partials/test-plugin-storage/invalid-package/package.json
+loaders/test/partials/test-plugin-storage/verdaccio-plugin-store/package.json
+loaders/test/partials/test-plugin-storage/invalid-plugin-sanity/package.json
+loaders/test/partials/test-plugin-storage/verdaccio-scope/package.json
+loaders/test/partials/test-plugin-storage/@verdaccio-scope/verdaccio-plugin/package.json
+loaders/test/partials/test-plugin-storage/verdaccio-plugin/package.json
+
+$ grep -rnE '134|269|300 ?秒|≤ 5 分鐘|100k LOC 在|分析時間' docs --include='*.md' | cut -c1-900
+docs/adr/0004-typescript-implementation.md:26:P2：100k LOC 分析時間（C6）；T-P2-06 TS API 未來性調查無阻斷性結論。
+docs/development/change-management.md:32:| CR-005 | 2026-12-16 | L3 | T-P1-05 驗證寫「`cloc` 輸出」；效能基準為「100k LOC 等級」 | cloc 未安裝且以 npx 下載被權限系統拒絕，改以 find + grep 計非空白行。一個規模接近 100k 行的合格候選依負責人決定排除；其餘查過的候選都不符合條件（見 `eval/repos.json` 的 `rejected`） | 負責人安裝 cloc 後補正式輸出；改用超過 100k 上限的 repo | T-P1-05 驗證方式；效能基準改為 ClickStack api（不含註解約 44,795 行；含註解 59,471 行）；P2 C6、T-P2-07、T-P8-02 與 acceptance-criteria 加註換算方式；P8 另找 100k 等級 repo 驗證 | 時間門檻依 `codeEstimate`（不含註解與空白的行數）線性換算：300 s / 100k → 約 134 s，C6 的 600 s → 約 269 s。日後補上 cloc 輸出也不改變基準；記憶體門檻不換算�
+docs/development/phases/P2-feasibility-spike.md:27:| C6 ~100k LOC repo 分析時間（基準 repo 未達 100k 時三欄門檻皆依 `eval/repos.json` 的 `codeEstimate`（不含註解與空白的行數）線性換算：134 / 269 秒，見 CR-005） | ≤ 300 秒 | ≤ 600 秒（P8 優化） | > 600 秒 |
+docs/development/acceptance-criteria.md:46:- **產品門檻**：由使用情境推導（例如使用者願意等待的分析時間）。須專案負責人確認。
+docs/development/acceptance-criteria.md:56:| Analyze 時間（100k LOC TS repo；較小的 repo 依 CR-005 換算） | ≤ 300 秒 | 產品門檻，待確認 | 首次使用可接受的等待時間；與 clone + `npm install` 的常見時間同數量級 |
+docs/product/product-requirements.md:69:| 分析需要多久 | 目標：100k LOC ≤ 5 分鐘（`acceptance-criteria.md` §3）；進度條顯示檔案數 |
+docs/planning/assumption-register.md:22:| A-14 | 100k LOC 在 5 分鐘內可完成分析 | TS 編譯大型專案的經驗值；未量測 | 中：首次體驗變差 | P2 粗量測、P8 正式量測 | P2/P8 | UNVERIFIED |
+docs/development/backlog.md:140:| T-P8-02 | 效能達標 | 必要時 worker_threads / 快取 | P6 | P0 | | 100k LOC repo：analyze ≤ 300 秒、RSS ≤ 2 GB（或 D7 值）；須含一個 100k 等級 repo；較小的 repo 時間門檻依 `codeEstimate`（不含註解與空白的行數）線性換算，記憶體門檻不換算（CR-005） | `pnpm bench` | 2 | NOT_STARTED | |
+docs/planning/open-questions.md:14:| D7 | 🟡 | 產品門檻：分析時間 ≤ 5 分鐘 / 100k LOC、記憶體 ≤ 2 GB、Viewer 載入 ≤ 3 秒、P6 Go 條件 | 接受 / 修改 | 接受 | 見 `development/acceptance-criteria.md` §3、`engineering/evaluation-strategy.md` §4 | 驗收標準 | 待決（P5 結束前） |
+docs/development/phases/P5-viewer-prototype.md:26:| S1 | 在乾淨的環境執行 `npx <本地打包的套件> <repo>` | 終端顯示偵測結果與 URL；瀏覽器開啟後看到地圖 | 真實 repo ≤ 5 分鐘 |
+docs/development/phases/P5-viewer-prototype.md:28:| S3 | 走完 Quest 所有步驟，每步開啟原始碼 | 每步顯示的檔案與行號正確（與 IR 對照） | ≤ 5 分鐘 |
+
+== RESULT: PASS
+1 PASS: valid JSON, 3 repos, required data present (role/layering hold the selection reason), benchmark clickstack-api
+2 PASS: SHA, date, SPDX, Express, TypeScript, routers, layering, LOC range verified for all 3
+3 PASS: files, loc, codeEstimate identical for all 3
+4 PASS: 134.385 -> 134 s, 268.77 -> 269 s; CR-005 and P2 C6 agree; other documents keep nominal 300 s per 100k
+finished: 2026-12-16T11:25:47+08:00

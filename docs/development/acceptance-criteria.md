@@ -53,8 +53,8 @@
 | `inferred` 等級 edge precision | 報告即可，不設門檻 | 暫定 | 推論 edge 在 UI 中明確標示，用途是線索而非事實 |
 | Express route recall | ≥ 0.95 | 暫定 | route 註冊是有限的語法模式；低於 0.95 代表核心使用情境（追蹤 request）無法成立 |
 | Source reference accuracy | = 1.00 | 暫定 | 位置資訊直接來自 parser，任何錯誤都是 bug，不是精度問題 |
-| Analyze 時間（100k LOC TS repo） | ≤ 300 秒 | 產品門檻，待確認 | 首次使用可接受的等待時間；與 clone + `npm install` 的常見時間同數量級 |
-| Peak RSS（同上） | ≤ 2 GB | 產品門檻，待確認 | 8 GB 筆電仍可同時開 IDE 與瀏覽器 |
+| Analyze 時間（100k LOC TS repo；較小的 repo 依 CR-005 換算） | ≤ 300 秒 | 產品門檻，待確認 | 首次使用可接受的等待時間；與 clone + `npm install` 的常見時間同數量級 |
+| Peak RSS（100k LOC TS repo；較小的 repo 不換算） | ≤ 2 GB | 產品門檻，待確認 | 8 GB 筆電仍可同時開 IDE 與瀏覽器 |
 | Viewer 初次載入（5k 節點 graph） | ≤ 3 秒至可互動 | 產品門檻，待確認 | 一般網頁互動期望；以 Playwright trace 量測 |
 | Viewer 平移/縮放 | ≥ 30 fps（中階筆電） | 產品門檻，待確認 | 低於 30 fps 會明顯卡頓 |
 | AI claim grounding rate | = 1.00（自動驗證） | 暫定 | 引用無法解析的陳述一律不顯示；這是機制保證，不是統計目標 |
