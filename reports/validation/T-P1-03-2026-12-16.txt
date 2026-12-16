@@ -1,0 +1,277 @@
+Validation T-P1-03 (rerun on new HEAD)
+start: 2026-12-16T10:47:03+08:00
+commit: 4313eb14caaa84de14abd500fc677a2c1e422262  branch: feat/t-p1-03-express-layered
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64  node: v24.13.0  pnpm: 12.29.0
+git status --porcelain before run: []
+
+$ pnpm gt:validate && pnpm gt:coverage
+$ pnpm --filter @play-anything/eval gt:validate
+$ node src/gt-validate.ts
+✓ fixtures/express-basic/ground-truth.json
+✓ fixtures/express-layered/ground-truth.json
+2/2 ground-truth files valid.
+$ pnpm --filter @play-anything/eval gt:coverage
+$ node src/gt-coverage.ts
+✓ fixtures/express-basic/ground-truth.json: app-create=1 router-create=2 route-register=7 router-mount=2 global-middleware=4 handler-form=7
+✓ fixtures/express-layered/ground-truth.json: app-create=1 router-create=3 route-register=4 handler-form=4 router-mount=3 global-middleware=4
+[exit 0]
+
+$ pnpm --filter eval test
+$ vitest run
+
+ RUN  v5.1.2 /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-03/eval
+
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  10:47:04
+   Duration  174ms (import 68%, transform 14%, tests 12%, worker 6%)
+
+[exit 0]
+
+$ grep -rnE '@services|@domain|^export .* from|interface |implements |\.use\(|import .*(apiRouter|toolRouter|loanRouter)' fixtures/express-layered/src fixtures/express-layered/tsconfig.json
+fixtures/express-layered/src/repositories/file-tool-repository.ts:2:import type { Tool } from '@domain/types';
+fixtures/express-layered/src/repositories/file-tool-repository.ts:5:export class FileToolRepository implements ToolRepository {
+fixtures/express-layered/src/repositories/tool-repository.ts:1:import type { Tool } from '@domain/types';
+fixtures/express-layered/src/repositories/tool-repository.ts:3:export interface ToolRepository {
+fixtures/express-layered/src/repositories/memory-tool-repository.ts:1:import type { Tool } from '@domain/types';
+fixtures/express-layered/src/repositories/memory-tool-repository.ts:4:export class MemoryToolRepository implements ToolRepository {
+fixtures/express-layered/src/services/index.ts:1:export { LoanService } from './loan-service';
+fixtures/express-layered/src/services/index.ts:2:export * from './tool-service';
+fixtures/express-layered/src/container.ts:1:import { LoanService, ToolService } from '@services';
+fixtures/express-layered/src/app.ts:4:import { apiRouter } from './routes';
+fixtures/express-layered/src/app.ts:8:  app.use(express.json());
+fixtures/express-layered/src/app.ts:9:  app.use(requestId);
+fixtures/express-layered/src/app.ts:10:  app.use('/api', apiRouter);
+fixtures/express-layered/src/app.ts:11:  app.use(handleError);
+fixtures/express-layered/src/routes/index.ts:3:import { loanRouter } from './loans';
+fixtures/express-layered/src/routes/index.ts:4:import { toolRouter } from './tools';
+fixtures/express-layered/src/routes/index.ts:8:apiRouter.use('/tools', toolRouter);
+fixtures/express-layered/src/routes/index.ts:9:apiRouter.use('/loans', authenticate, loanRouter);
+fixtures/express-layered/src/repositories/loan-repository.ts:1:import type { Loan } from '@domain/types';
+fixtures/express-layered/src/middleware/require-role.ts:1:import { AppError } from '@domain/errors';
+fixtures/express-layered/src/middleware/authenticate.ts:1:import { AppError } from '@domain/errors';
+fixtures/express-layered/src/services/loan-service.ts:1:import { notFound } from '@domain/errors';
+fixtures/express-layered/src/services/loan-service.ts:2:import type { Loan } from '@domain/types';
+fixtures/express-layered/src/middleware/errors.ts:1:import { AppError } from '@domain/errors';
+fixtures/express-layered/src/domain/types.ts:1:export interface Tool {
+fixtures/express-layered/src/domain/types.ts:6:export interface Loan {
+fixtures/express-layered/src/controllers/loan-controller.ts:1:import type { LoanService } from '@services';
+fixtures/express-layered/tsconfig.json:9:      "@domain/*": ["./src/domain/*"],
+fixtures/express-layered/tsconfig.json:10:      "@services": ["./src/services/index.ts"]
+fixtures/express-layered/src/services/tool-service.ts:1:import { notFound } from '@domain/errors';
+fixtures/express-layered/src/services/tool-service.ts:2:import type { Tool } from '@domain/types';
+fixtures/express-layered/src/controllers/tool-controller.ts:1:import type { ToolService } from '@services';
+[exit 0]
+
+$ grep -rnE 'loanController\.|toolController\.|this\.(service|tools|toolService|loans)\.' fixtures/express-layered/src
+fixtures/express-layered/src/services/loan-service.ts:13:    const tool = this.toolService.getTool(toolId);
+fixtures/express-layered/src/services/loan-service.ts:14:    return this.loans.insert({ toolId: tool.id, member });
+fixtures/express-layered/src/services/loan-service.ts:18:    if (!this.loans.remove(id)) throw notFound('loan', id);
+fixtures/express-layered/src/repositories/memory-tool-repository.ts:8:    return [...this.tools.values()];
+fixtures/express-layered/src/repositories/memory-tool-repository.ts:12:    return this.tools.get(id);
+fixtures/express-layered/src/repositories/loan-repository.ts:8:    this.loans.set(loan.id, loan);
+fixtures/express-layered/src/repositories/loan-repository.ts:13:    return this.loans.delete(id);
+fixtures/express-layered/src/repositories/loan-repository.ts:17:    return `loan-${this.loans.size + 1}`;
+fixtures/express-layered/src/routes/loans.ts:7:loanRouter.post('/', loanController.borrow);
+fixtures/express-layered/src/routes/loans.ts:8:loanRouter.delete('/:id', requireRole('staff'), loanController.giveBack);
+fixtures/express-layered/src/routes/tools.ts:6:toolRouter.get('/', (req, res) => toolController.list(req, res));
+fixtures/express-layered/src/routes/tools.ts:7:toolRouter.get('/:id', toolController.show);
+fixtures/express-layered/src/controllers/tool-controller.ts:8:    res.json(this.service.listTools());
+fixtures/express-layered/src/controllers/tool-controller.ts:12:    res.json(this.service.getTool(req.params.id));
+fixtures/express-layered/src/controllers/loan-controller.ts:8:    const loan = this.service.borrow(req.body.toolId, req.body.member);
+fixtures/express-layered/src/controllers/loan-controller.ts:13:    this.service.giveBack(req.params.id);
+fixtures/express-layered/src/services/tool-service.ts:9:    return this.tools.all();
+fixtures/express-layered/src/services/tool-service.ts:13:    const tool = this.tools.find(id);
+[exit 0]
+
+$ cat -n fixtures/express-layered/src/repositories/file-tool-repository.ts
+     1	import { readFileSync } from 'node:fs';
+     2	import type { Tool } from '@domain/types';
+     3	import type { ToolRepository } from './tool-repository';
+     4	
+     5	export class FileToolRepository implements ToolRepository {
+     6	  constructor(private readonly path: string) {}
+     7	
+     8	  all(): Tool[] {
+     9	    return this.load();
+    10	  }
+    11	
+    12	  find(id: string): Tool | undefined {
+    13	    return this.load().find((tool) => tool.id === id);
+    14	  }
+    15	
+    16	  private load(): Tool[] {
+    17	    return parseTools(readFileSync(this.path, 'utf8'));
+    18	  }
+    19	}
+    20	
+    21	function parseTools(text: string): Tool[] {
+    22	  return JSON.parse(text);
+    23	}
+[exit 0]
+
+$ grep -n -A4 -E 'file-tool-repository.ts#' fixtures/express-layered/ground-truth.json
+130:      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository",
+131-      "kind": "class",
+132-      "range": [5, 19]
+133-    },
+134-    {
+135:      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.constructor",
+136-      "kind": "method",
+137-      "range": [6, 6]
+138-    },
+139-    {
+140:      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+141-      "kind": "method",
+142-      "range": [8, 10]
+143-    },
+144-    {
+145:      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+146-      "kind": "method",
+147-      "range": [12, 14]
+148-    },
+149-    {
+150:      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+151-      "kind": "method",
+152-      "range": [16, 18]
+153-    },
+154-    {
+155:      "id": "sym:src/repositories/file-tool-repository.ts#parseTools",
+156-      "kind": "function",
+157-      "range": [21, 23]
+158-    },
+159-    {
+--
+429:      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.constructor",
+430-      "callSiteLine": 10,
+431-      "expect": "confirmed"
+432-    },
+433-    {
+--
+507:      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+508-      "callSiteLine": 9,
+509-      "expect": "inferred"
+510-    },
+511-    {
+--
+519:      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+520-      "callSiteLine": 13,
+521-      "expect": "inferred"
+522-    },
+523-    {
+--
+560:      "from": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+561:      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+562-      "callSiteLine": 9,
+563-      "expect": "confirmed"
+564-    },
+565-    {
+566:      "from": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+567:      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+568-      "callSiteLine": 13,
+569-      "expect": "confirmed"
+570-    },
+571-    {
+572:      "from": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+573:      "to": "sym:src/repositories/file-tool-repository.ts#parseTools",
+574-      "callSiteLine": 17,
+575-      "expect": "confirmed"
+576-    },
+577-    {
+--
+643:        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+644:        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+645:        "sym:src/repositories/file-tool-repository.ts#parseTools",
+646-        "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.all"
+647-      ]
+648-    },
+649-    {
+--
+655:        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+656:        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+657:        "sym:src/repositories/file-tool-repository.ts#parseTools",
+658-        "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
+659-        "sym:src/domain/errors.ts#notFound",
+660-        "sym:src/domain/errors.ts#AppError.constructor"
+661-      ]
+--
+672:        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+673:        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+674:        "sym:src/repositories/file-tool-repository.ts#parseTools",
+675-        "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
+676-        "sym:src/domain/errors.ts#notFound",
+677-        "sym:src/repositories/loan-repository.ts#LoanRepository.insert",
+678-        "sym:src/repositories/loan-repository.ts#LoanRepository.nextId"
+[exit 0]
+
+Static read-only check script (fixture code never executed):
+import json,sys,os
+os.chdir(sys.argv[1]); g=json.load(open('ground-truth.json'))
+src=lambda f,l: open(f).read().split('\n')[l-1].strip()
+print('-- pattern tags vs source')
+for p in g['patterns']: print(f"{p['pattern']:18}{p['file']}:{p['line']}: {src(p['file'],p['line'])}")
+print('-- inferred calls')
+for c in g['calls']:
+    if c['expect']=='inferred': print(c['from'][4:].split('#')[0]+':'+str(c['callSiteLine']),'->',c['to'],'|',src(c['from'][4:].split('#')[0],c['callSiteLine']))
+adj={}
+for c in g['calls']:
+    if c.get('to'): adj.setdefault(c['from'],[]).append(c['to'])
+def longest(n,allowed,seen=()):
+    best=[n]
+    for m in adj.get(n,[]):
+        if m in seen or m==n or (allowed is not None and m not in allowed): continue
+        t=[n]+longest(m,allowed,seen+(n,))
+        if len(t)>len(best): best=t
+    return best
+print('-- flow depth (handler = 1); edges below handler = depth - 1')
+ep={e['method']+' '+e['path']:e['handler'] for e in g['entrypoints']}
+d=[];s=[]
+for f in g['flows']:
+    h=ep[f['entry']]; after=set(f['path'][f['path'].index(h):])
+    a=longest(h,None); b=longest(h,after); d.append(len(a)); s.append(len(b))
+    print(f"{f['entry']}: depth {len(a)}, edges {len(a)-1}: "+' > '.join(x.split('#')[1] for x in a))
+    print(f"    depth using only steps listed at/after handler in path: {len(b)}; all chain nodes in flow path: {set(a)<=set(f['path'])}")
+print('flows depth>=4 (handler=1):',sum(x>=4 for x in d),'; stricter, only steps listed after handler:',sum(x>=4 for x in s))
+print('flows with >=4 edges below handler:',sum(x-1>=4 for x in d))
+
+$ python3 -I /tmp/claude-1000/s/933137647062/scratchpad/val-p1-03/check.py /tmp/claude-1000/s/933137647062/scratchpad/wt-p1-03/fixtures/express-layered
+-- pattern tags vs source
+app-create        src/app.ts:7: const app = express();
+router-create     src/routes/index.ts:6: export const apiRouter = Router();
+router-create     src/routes/loans.ts:5: export const loanRouter = Router();
+router-create     src/routes/tools.ts:4: export const toolRouter = Router();
+route-register    src/routes/tools.ts:6: toolRouter.get('/', (req, res) => toolController.list(req, res));
+route-register    src/routes/tools.ts:7: toolRouter.get('/:id', toolController.show);
+route-register    src/routes/loans.ts:7: loanRouter.post('/', loanController.borrow);
+route-register    src/routes/loans.ts:8: loanRouter.delete('/:id', requireRole('staff'), loanController.giveBack);
+handler-form      src/routes/tools.ts:6: toolRouter.get('/', (req, res) => toolController.list(req, res));
+handler-form      src/routes/tools.ts:7: toolRouter.get('/:id', toolController.show);
+handler-form      src/routes/loans.ts:7: loanRouter.post('/', loanController.borrow);
+handler-form      src/routes/loans.ts:8: loanRouter.delete('/:id', requireRole('staff'), loanController.giveBack);
+router-mount      src/app.ts:10: app.use('/api', apiRouter);
+router-mount      src/routes/index.ts:8: apiRouter.use('/tools', toolRouter);
+router-mount      src/routes/index.ts:9: apiRouter.use('/loans', authenticate, loanRouter);
+global-middleware src/app.ts:8: app.use(express.json());
+global-middleware src/app.ts:9: app.use(requestId);
+global-middleware src/app.ts:11: app.use(handleError);
+global-middleware src/routes/index.ts:9: apiRouter.use('/loans', authenticate, loanRouter);
+-- inferred calls
+src/services/tool-service.ts:9 -> sym:src/repositories/file-tool-repository.ts#FileToolRepository.all | return this.tools.all();
+src/services/tool-service.ts:9 -> sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.all | return this.tools.all();
+src/services/tool-service.ts:13 -> sym:src/repositories/file-tool-repository.ts#FileToolRepository.find | const tool = this.tools.find(id);
+src/services/tool-service.ts:13 -> sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find | const tool = this.tools.find(id);
+-- flow depth (handler = 1); edges below handler = depth - 1
+GET /api/tools: depth 6, edges 5: <anonymous>@6 > ToolController.list > ToolService.listTools > FileToolRepository.all > FileToolRepository.load > parseTools
+    depth using only steps listed at/after handler in path: 6; all chain nodes in flow path: True
+GET /api/tools/:id: depth 5, edges 4: ToolController.show > ToolService.getTool > FileToolRepository.find > FileToolRepository.load > parseTools
+    depth using only steps listed at/after handler in path: 5; all chain nodes in flow path: True
+POST /api/loans: depth 6, edges 5: LoanController.borrow > LoanService.borrow > ToolService.getTool > FileToolRepository.find > FileToolRepository.load > parseTools
+    depth using only steps listed at/after handler in path: 6; all chain nodes in flow path: True
+DELETE /api/loans/:id: depth 4, edges 3: LoanController.giveBack > LoanService.giveBack > notFound > AppError.constructor
+    depth using only steps listed at/after handler in path: 3; all chain nodes in flow path: True
+flows depth>=4 (handler=1): 4 ; stricter, only steps listed after handler: 3
+flows with >=4 edges below handler: 3
+[exit 0]
+
+end: 2026-12-16T10:47:04+08:00

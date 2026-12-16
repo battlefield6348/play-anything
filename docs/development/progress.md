@@ -54,12 +54,13 @@
 
 ## 6. 下一個 Task
 
-**T-P1-03 express-layered**；T-P1-04、07、08 可平行。標註前必讀 `eval/GT-CONVENTIONS.md`。
+**T-P1-04 express-hard**；T-P1-07、08 可平行。標註前必讀 `eval/GT-CONVENTIONS.md`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-16 | P1 Session | T-P1-03 COMPLETED：express-layered（Reviewer 獨立重標 0 筆不符；Validator PASS）。修正標註慣例：`next()` 屬外部；flow 深度以 handler 為 1 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-02 COMPLETED：express-basic 與 GT 標註慣例（Reviewer 獨立重標 0 筆不符；CR-007；Validator PASS）。T-P1-05 在 `feat/t-p1-05-real-repos`，等負責人決定換算基準 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-01 COMPLETED，PR #4 合併（main 69cc699）。負責人核准 CR-003、CR-006（CI 綠且審查通過的 PR 由 Agent 合併）；commit 與 PR 不加 Claude 署名 | 69cc699 |
 | 2026-12-15 | 規劃 Session | 負責人簽核 P0 報告（PASS）並同意合併 PR #3；同意 P1 分工：合成 fixture GT 由 Claude 標註，真實 repo 隨機抽樣標註，負責人抽查 ≥ 20% | 見本 commit |
