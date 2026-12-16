@@ -14,6 +14,10 @@ export class FileToolRepository implements ToolRepository {
   }
 
   private load(): Tool[] {
-    return JSON.parse(readFileSync(this.path, 'utf8'));
+    return parseTools(readFileSync(this.path, 'utf8'));
   }
+}
+
+function parseTools(text: string): Tool[] {
+  return JSON.parse(text);
 }

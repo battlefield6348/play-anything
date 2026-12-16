@@ -152,6 +152,11 @@
       "range": [16, 18]
     },
     {
+      "id": "sym:src/repositories/file-tool-repository.ts#parseTools",
+      "kind": "function",
+      "range": [21, 23]
+    },
+    {
       "id": "sym:src/repositories/loan-repository.ts#LoanRepository",
       "kind": "class",
       "range": [3, 19]
@@ -564,6 +569,12 @@
       "expect": "confirmed"
     },
     {
+      "from": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+      "to": "sym:src/repositories/file-tool-repository.ts#parseTools",
+      "callSiteLine": 17,
+      "expect": "confirmed"
+    },
+    {
       "from": "sym:src/repositories/loan-repository.ts#LoanRepository.insert",
       "to": "sym:src/repositories/loan-repository.ts#LoanRepository.nextId",
       "callSiteLine": 7,
@@ -631,6 +642,7 @@
         "sym:src/services/tool-service.ts#ToolService.listTools",
         "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
         "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+        "sym:src/repositories/file-tool-repository.ts#parseTools",
         "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.all"
       ]
     },
@@ -642,6 +654,7 @@
         "sym:src/services/tool-service.ts#ToolService.getTool",
         "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
         "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+        "sym:src/repositories/file-tool-repository.ts#parseTools",
         "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
         "sym:src/domain/errors.ts#notFound",
         "sym:src/domain/errors.ts#AppError.constructor"
@@ -658,6 +671,7 @@
         "sym:src/services/tool-service.ts#ToolService.getTool",
         "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
         "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+        "sym:src/repositories/file-tool-repository.ts#parseTools",
         "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
         "sym:src/domain/errors.ts#notFound",
         "sym:src/repositories/loan-repository.ts#LoanRepository.insert",
