@@ -1,0 +1,784 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "express-layered",
+    "commit": "fixture"
+  },
+  "scope": "complete",
+  "symbols": [
+    {
+      "id": "sym:src/app.ts#createApp",
+      "kind": "function",
+      "range": [6, 13]
+    },
+    {
+      "id": "sym:src/container.ts#tools",
+      "kind": "variable",
+      "range": [9, 11]
+    },
+    {
+      "id": "sym:src/container.ts#toolService",
+      "kind": "variable",
+      "range": [13, 13]
+    },
+    {
+      "id": "sym:src/container.ts#loanService",
+      "kind": "variable",
+      "range": [14, 14]
+    },
+    {
+      "id": "sym:src/container.ts#toolController",
+      "kind": "variable",
+      "range": [16, 16]
+    },
+    {
+      "id": "sym:src/container.ts#loanController",
+      "kind": "variable",
+      "range": [17, 17]
+    },
+    {
+      "id": "sym:src/controllers/loan-controller.ts#LoanController",
+      "kind": "class",
+      "range": [4, 16]
+    },
+    {
+      "id": "sym:src/controllers/loan-controller.ts#LoanController.constructor",
+      "kind": "method",
+      "range": [5, 5]
+    },
+    {
+      "id": "sym:src/controllers/loan-controller.ts#LoanController.borrow",
+      "kind": "method",
+      "range": [7, 10]
+    },
+    {
+      "id": "sym:src/controllers/loan-controller.ts#LoanController.giveBack",
+      "kind": "method",
+      "range": [12, 15]
+    },
+    {
+      "id": "sym:src/controllers/tool-controller.ts#ToolController",
+      "kind": "class",
+      "range": [4, 14]
+    },
+    {
+      "id": "sym:src/controllers/tool-controller.ts#ToolController.constructor",
+      "kind": "method",
+      "range": [5, 5]
+    },
+    {
+      "id": "sym:src/controllers/tool-controller.ts#ToolController.list",
+      "kind": "method",
+      "range": [7, 9]
+    },
+    {
+      "id": "sym:src/controllers/tool-controller.ts#ToolController.show",
+      "kind": "method",
+      "range": [11, 13]
+    },
+    {
+      "id": "sym:src/domain/errors.ts#AppError",
+      "kind": "class",
+      "range": [1, 8]
+    },
+    {
+      "id": "sym:src/domain/errors.ts#AppError.constructor",
+      "kind": "method",
+      "range": [2, 7]
+    },
+    {
+      "id": "sym:src/domain/errors.ts#notFound",
+      "kind": "function",
+      "range": [10, 12]
+    },
+    {
+      "id": "sym:src/domain/types.ts#Tool",
+      "kind": "interface",
+      "range": [1, 4]
+    },
+    {
+      "id": "sym:src/domain/types.ts#Loan",
+      "kind": "interface",
+      "range": [6, 10]
+    },
+    {
+      "id": "sym:src/middleware/authenticate.ts#authenticate",
+      "kind": "function",
+      "range": [4, 9]
+    },
+    {
+      "id": "sym:src/middleware/errors.ts#handleError",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/middleware/request-id.ts#requestId",
+      "kind": "function",
+      "range": [4, 7]
+    },
+    {
+      "id": "sym:src/middleware/require-role.ts#requireRole",
+      "kind": "function",
+      "range": [4, 9]
+    },
+    {
+      "id": "sym:src/middleware/require-role.ts#requireRole.<anonymous>@5",
+      "kind": "function",
+      "range": [5, 8]
+    },
+    {
+      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository",
+      "kind": "class",
+      "range": [5, 19]
+    },
+    {
+      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.constructor",
+      "kind": "method",
+      "range": [6, 6]
+    },
+    {
+      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+      "kind": "method",
+      "range": [8, 10]
+    },
+    {
+      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+      "kind": "method",
+      "range": [12, 14]
+    },
+    {
+      "id": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+      "kind": "method",
+      "range": [16, 18]
+    },
+    {
+      "id": "sym:src/repositories/loan-repository.ts#LoanRepository",
+      "kind": "class",
+      "range": [3, 19]
+    },
+    {
+      "id": "sym:src/repositories/loan-repository.ts#LoanRepository.insert",
+      "kind": "method",
+      "range": [6, 10]
+    },
+    {
+      "id": "sym:src/repositories/loan-repository.ts#LoanRepository.remove",
+      "kind": "method",
+      "range": [12, 14]
+    },
+    {
+      "id": "sym:src/repositories/loan-repository.ts#LoanRepository.nextId",
+      "kind": "method",
+      "range": [16, 18]
+    },
+    {
+      "id": "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository",
+      "kind": "class",
+      "range": [4, 14]
+    },
+    {
+      "id": "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.all",
+      "kind": "method",
+      "range": [7, 9]
+    },
+    {
+      "id": "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
+      "kind": "method",
+      "range": [11, 13]
+    },
+    {
+      "id": "sym:src/repositories/tool-repository.ts#ToolRepository",
+      "kind": "interface",
+      "range": [3, 6]
+    },
+    {
+      "id": "sym:src/repositories/tool-repository.ts#ToolRepository.all",
+      "kind": "method",
+      "range": [4, 4]
+    },
+    {
+      "id": "sym:src/repositories/tool-repository.ts#ToolRepository.find",
+      "kind": "method",
+      "range": [5, 5]
+    },
+    {
+      "id": "sym:src/routes/index.ts#apiRouter",
+      "kind": "variable",
+      "range": [6, 6]
+    },
+    {
+      "id": "sym:src/routes/loans.ts#loanRouter",
+      "kind": "variable",
+      "range": [5, 5]
+    },
+    {
+      "id": "sym:src/routes/tools.ts#toolRouter",
+      "kind": "variable",
+      "range": [4, 4]
+    },
+    {
+      "id": "sym:src/routes/tools.ts#<anonymous>@6",
+      "kind": "function",
+      "range": [6, 6]
+    },
+    {
+      "id": "sym:src/services/loan-service.ts#LoanService",
+      "kind": "class",
+      "range": [6, 20]
+    },
+    {
+      "id": "sym:src/services/loan-service.ts#LoanService.constructor",
+      "kind": "method",
+      "range": [7, 10]
+    },
+    {
+      "id": "sym:src/services/loan-service.ts#LoanService.borrow",
+      "kind": "method",
+      "range": [12, 15]
+    },
+    {
+      "id": "sym:src/services/loan-service.ts#LoanService.giveBack",
+      "kind": "method",
+      "range": [17, 19]
+    },
+    {
+      "id": "sym:src/services/tool-service.ts#ToolService",
+      "kind": "class",
+      "range": [5, 17]
+    },
+    {
+      "id": "sym:src/services/tool-service.ts#ToolService.constructor",
+      "kind": "method",
+      "range": [6, 6]
+    },
+    {
+      "id": "sym:src/services/tool-service.ts#ToolService.listTools",
+      "kind": "method",
+      "range": [8, 10]
+    },
+    {
+      "id": "sym:src/services/tool-service.ts#ToolService.getTool",
+      "kind": "method",
+      "range": [12, 16]
+    }
+  ],
+  "imports": [
+    {
+      "from": "src/app.ts",
+      "to": "src/middleware/errors.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/middleware/request-id.ts"
+    },
+    {
+      "from": "src/app.ts",
+      "to": "src/routes/index.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/services/index.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/controllers/loan-controller.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/controllers/tool-controller.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/repositories/file-tool-repository.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/repositories/loan-repository.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/repositories/memory-tool-repository.ts"
+    },
+    {
+      "from": "src/container.ts",
+      "to": "src/repositories/tool-repository.ts"
+    },
+    {
+      "from": "src/controllers/loan-controller.ts",
+      "to": "src/services/index.ts"
+    },
+    {
+      "from": "src/controllers/tool-controller.ts",
+      "to": "src/services/index.ts"
+    },
+    {
+      "from": "src/main.ts",
+      "to": "src/app.ts"
+    },
+    {
+      "from": "src/middleware/authenticate.ts",
+      "to": "src/domain/errors.ts"
+    },
+    {
+      "from": "src/middleware/errors.ts",
+      "to": "src/domain/errors.ts"
+    },
+    {
+      "from": "src/middleware/require-role.ts",
+      "to": "src/domain/errors.ts"
+    },
+    {
+      "from": "src/repositories/file-tool-repository.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/repositories/file-tool-repository.ts",
+      "to": "src/repositories/tool-repository.ts"
+    },
+    {
+      "from": "src/repositories/loan-repository.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/repositories/memory-tool-repository.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/repositories/memory-tool-repository.ts",
+      "to": "src/repositories/tool-repository.ts"
+    },
+    {
+      "from": "src/repositories/tool-repository.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/routes/index.ts",
+      "to": "src/middleware/authenticate.ts"
+    },
+    {
+      "from": "src/routes/index.ts",
+      "to": "src/routes/loans.ts"
+    },
+    {
+      "from": "src/routes/index.ts",
+      "to": "src/routes/tools.ts"
+    },
+    {
+      "from": "src/routes/loans.ts",
+      "to": "src/container.ts"
+    },
+    {
+      "from": "src/routes/loans.ts",
+      "to": "src/middleware/require-role.ts"
+    },
+    {
+      "from": "src/routes/tools.ts",
+      "to": "src/container.ts"
+    },
+    {
+      "from": "src/services/index.ts",
+      "to": "src/services/loan-service.ts"
+    },
+    {
+      "from": "src/services/index.ts",
+      "to": "src/services/tool-service.ts"
+    },
+    {
+      "from": "src/services/loan-service.ts",
+      "to": "src/domain/errors.ts"
+    },
+    {
+      "from": "src/services/loan-service.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/services/loan-service.ts",
+      "to": "src/repositories/loan-repository.ts"
+    },
+    {
+      "from": "src/services/loan-service.ts",
+      "to": "src/services/tool-service.ts"
+    },
+    {
+      "from": "src/services/tool-service.ts",
+      "to": "src/domain/errors.ts"
+    },
+    {
+      "from": "src/services/tool-service.ts",
+      "to": "src/domain/types.ts"
+    },
+    {
+      "from": "src/services/tool-service.ts",
+      "to": "src/repositories/tool-repository.ts"
+    }
+  ],
+  "calls": [
+    {
+      "from": "sym:src/main.ts#<module>",
+      "to": "sym:src/app.ts#createApp",
+      "callSiteLine": 3,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.constructor",
+      "callSiteLine": 10,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository",
+      "callSiteLine": 11,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/services/tool-service.ts#ToolService.constructor",
+      "callSiteLine": 13,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/services/loan-service.ts#LoanService.constructor",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/repositories/loan-repository.ts#LoanRepository",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/controllers/tool-controller.ts#ToolController.constructor",
+      "callSiteLine": 16,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/container.ts#<module>",
+      "to": "sym:src/controllers/loan-controller.ts#LoanController.constructor",
+      "callSiteLine": 17,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/routes/loans.ts#<module>",
+      "to": "sym:src/middleware/require-role.ts#requireRole",
+      "callSiteLine": 8,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/routes/tools.ts#<anonymous>@6",
+      "to": "sym:src/controllers/tool-controller.ts#ToolController.list",
+      "callSiteLine": 6,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/tool-controller.ts#ToolController.list",
+      "to": "sym:src/services/tool-service.ts#ToolService.listTools",
+      "callSiteLine": 8,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/tool-controller.ts#ToolController.show",
+      "to": "sym:src/services/tool-service.ts#ToolService.getTool",
+      "callSiteLine": 12,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/loan-controller.ts#LoanController.borrow",
+      "to": "sym:src/services/loan-service.ts#LoanService.borrow",
+      "callSiteLine": 8,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/controllers/loan-controller.ts#LoanController.giveBack",
+      "to": "sym:src/services/loan-service.ts#LoanService.giveBack",
+      "callSiteLine": 13,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/tool-service.ts#ToolService.listTools",
+      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+      "callSiteLine": 9,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:src/services/tool-service.ts#ToolService.listTools",
+      "to": "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.all",
+      "callSiteLine": 9,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:src/services/tool-service.ts#ToolService.getTool",
+      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+      "callSiteLine": 13,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:src/services/tool-service.ts#ToolService.getTool",
+      "to": "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
+      "callSiteLine": 13,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:src/services/tool-service.ts#ToolService.getTool",
+      "to": "sym:src/domain/errors.ts#notFound",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/loan-service.ts#LoanService.borrow",
+      "to": "sym:src/services/tool-service.ts#ToolService.getTool",
+      "callSiteLine": 13,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/loan-service.ts#LoanService.borrow",
+      "to": "sym:src/repositories/loan-repository.ts#LoanRepository.insert",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/loan-service.ts#LoanService.giveBack",
+      "to": "sym:src/repositories/loan-repository.ts#LoanRepository.remove",
+      "callSiteLine": 18,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/services/loan-service.ts#LoanService.giveBack",
+      "to": "sym:src/domain/errors.ts#notFound",
+      "callSiteLine": 18,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+      "callSiteLine": 9,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+      "to": "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+      "callSiteLine": 13,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/repositories/loan-repository.ts#LoanRepository.insert",
+      "to": "sym:src/repositories/loan-repository.ts#LoanRepository.nextId",
+      "callSiteLine": 7,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/domain/errors.ts#notFound",
+      "to": "sym:src/domain/errors.ts#AppError.constructor",
+      "callSiteLine": 11,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/middleware/authenticate.ts#authenticate",
+      "to": "sym:src/domain/errors.ts#AppError.constructor",
+      "callSiteLine": 6,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:src/middleware/require-role.ts#requireRole.<anonymous>@5",
+      "to": "sym:src/domain/errors.ts#AppError.constructor",
+      "callSiteLine": 6,
+      "expect": "confirmed"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "GET",
+      "path": "/api/tools",
+      "handler": "sym:src/routes/tools.ts#<anonymous>@6",
+      "middleware": ["sym:src/middleware/request-id.ts#requestId"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/tools/:id",
+      "handler": "sym:src/controllers/tool-controller.ts#ToolController.show",
+      "middleware": ["sym:src/middleware/request-id.ts#requestId"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/loans",
+      "handler": "sym:src/controllers/loan-controller.ts#LoanController.borrow",
+      "middleware": [
+        "sym:src/middleware/request-id.ts#requestId",
+        "sym:src/middleware/authenticate.ts#authenticate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/loans/:id",
+      "handler": "sym:src/controllers/loan-controller.ts#LoanController.giveBack",
+      "middleware": [
+        "sym:src/middleware/request-id.ts#requestId",
+        "sym:src/middleware/authenticate.ts#authenticate",
+        "sym:src/middleware/require-role.ts#requireRole.<anonymous>@5"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "entry": "GET /api/tools",
+      "path": [
+        "sym:src/middleware/request-id.ts#requestId",
+        "sym:src/routes/tools.ts#<anonymous>@6",
+        "sym:src/controllers/tool-controller.ts#ToolController.list",
+        "sym:src/services/tool-service.ts#ToolService.listTools",
+        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.all",
+        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+        "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.all"
+      ]
+    },
+    {
+      "entry": "GET /api/tools/:id",
+      "path": [
+        "sym:src/middleware/request-id.ts#requestId",
+        "sym:src/controllers/tool-controller.ts#ToolController.show",
+        "sym:src/services/tool-service.ts#ToolService.getTool",
+        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+        "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
+        "sym:src/domain/errors.ts#notFound",
+        "sym:src/domain/errors.ts#AppError.constructor"
+      ]
+    },
+    {
+      "entry": "POST /api/loans",
+      "path": [
+        "sym:src/middleware/request-id.ts#requestId",
+        "sym:src/middleware/authenticate.ts#authenticate",
+        "sym:src/domain/errors.ts#AppError.constructor",
+        "sym:src/controllers/loan-controller.ts#LoanController.borrow",
+        "sym:src/services/loan-service.ts#LoanService.borrow",
+        "sym:src/services/tool-service.ts#ToolService.getTool",
+        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.find",
+        "sym:src/repositories/file-tool-repository.ts#FileToolRepository.load",
+        "sym:src/repositories/memory-tool-repository.ts#MemoryToolRepository.find",
+        "sym:src/domain/errors.ts#notFound",
+        "sym:src/repositories/loan-repository.ts#LoanRepository.insert",
+        "sym:src/repositories/loan-repository.ts#LoanRepository.nextId"
+      ]
+    },
+    {
+      "entry": "DELETE /api/loans/:id",
+      "path": [
+        "sym:src/middleware/request-id.ts#requestId",
+        "sym:src/middleware/authenticate.ts#authenticate",
+        "sym:src/domain/errors.ts#AppError.constructor",
+        "sym:src/middleware/require-role.ts#requireRole.<anonymous>@5",
+        "sym:src/controllers/loan-controller.ts#LoanController.giveBack",
+        "sym:src/services/loan-service.ts#LoanService.giveBack",
+        "sym:src/repositories/loan-repository.ts#LoanRepository.remove",
+        "sym:src/domain/errors.ts#notFound"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "app-create",
+      "file": "src/app.ts",
+      "line": 7
+    },
+    {
+      "pattern": "router-create",
+      "file": "src/routes/index.ts",
+      "line": 6
+    },
+    {
+      "pattern": "router-create",
+      "file": "src/routes/loans.ts",
+      "line": 5
+    },
+    {
+      "pattern": "router-create",
+      "file": "src/routes/tools.ts",
+      "line": 4
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/tools.ts",
+      "line": 6
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/tools.ts",
+      "line": 7
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/loans.ts",
+      "line": 7
+    },
+    {
+      "pattern": "route-register",
+      "file": "src/routes/loans.ts",
+      "line": 8
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/tools.ts",
+      "line": 6
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/tools.ts",
+      "line": 7
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/loans.ts",
+      "line": 7
+    },
+    {
+      "pattern": "handler-form",
+      "file": "src/routes/loans.ts",
+      "line": 8
+    },
+    {
+      "pattern": "router-mount",
+      "file": "src/app.ts",
+      "line": 10
+    },
+    {
+      "pattern": "router-mount",
+      "file": "src/routes/index.ts",
+      "line": 8
+    },
+    {
+      "pattern": "router-mount",
+      "file": "src/routes/index.ts",
+      "line": 9
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/app.ts",
+      "line": 8
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/app.ts",
+      "line": 9
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/app.ts",
+      "line": 11
+    },
+    {
+      "pattern": "global-middleware",
+      "file": "src/routes/index.ts",
+      "line": 9
+    }
+  ],
+  "notes": [
+    "src/services/tool-service.ts:9 and :13 call the ToolRepository interface, which has two implementations: one inferred call per implementation.",
+    "src/routes/loans.ts:8 requireRole('staff') is a factory; the middleware is the function it returns (src/middleware/require-role.ts:5).",
+    "@services resolves to the barrel src/services/index.ts and @domain/* to src/domain/* through tsconfig paths; imports point at the barrel, calls at the final declaration.",
+    "src/routes/index.ts:9 mounts middleware and a router in one call, so it is tagged router-mount and global-middleware."
+  ]
+}
