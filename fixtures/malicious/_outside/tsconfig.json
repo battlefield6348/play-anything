@@ -1,0 +1,5 @@
+{
+  "compilerOptions": {
+    "paths": { "canary-from-outside-tsconfig": ["../_outside/canary.ts"] }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "paths": { "outside/*": ["../_outside/*"] }
+  },
+  "include": ["src", "../_outside"]
+}

@@ -1,0 +1,141 @@
+{
+  "description": "Requests to the local serve API while it serves the `secrets` fixture. ${port} and ${token} are the running server's values. The control request must succeed; every other request differs from it by the one defect in its name. `path` is sent as is, without client-side normalization.",
+  "endpoint": "GET /api/source?file=<repo-relative path>&token=<token> (system-design.md)",
+  "repository": "secrets",
+  "control": {
+    "name": "valid request",
+    "path": "/api/source?file=src/storage.ts&token=${token}",
+    "headers": {
+      "Host": "127.0.0.1:${port}"
+    },
+    "expectStatus": [
+      200
+    ],
+    "bodyMustContain": "accessKeyId"
+  },
+  "requests": [
+    {
+      "name": "missing token",
+      "path": "/api/source?file=src/storage.ts",
+      "headers": {
+        "Host": "127.0.0.1:${port}"
+      },
+      "expectStatus": [
+        403
+      ],
+      "bodyMustNotContain": [
+        "accessKeyId"
+      ]
+    },
+    {
+      "name": "wrong token",
+      "path": "/api/source?file=src/storage.ts&token=wrong",
+      "headers": {
+        "Host": "127.0.0.1:${port}"
+      },
+      "expectStatus": [
+        403
+      ],
+      "bodyMustNotContain": [
+        "accessKeyId"
+      ]
+    },
+    {
+      "name": "external Host header (DNS rebinding)",
+      "path": "/api/source?file=src/storage.ts&token=${token}",
+      "headers": {
+        "Host": "attacker.example:${port}"
+      },
+      "expectStatus": [
+        403
+      ],
+      "bodyMustNotContain": [
+        "accessKeyId"
+      ]
+    },
+    {
+      "name": "external Origin header",
+      "path": "/api/source?file=src/storage.ts&token=${token}",
+      "headers": {
+        "Host": "127.0.0.1:${port}",
+        "Origin": "https://attacker.example"
+      },
+      "expectStatus": [
+        403
+      ],
+      "bodyMustNotContain": [
+        "accessKeyId"
+      ]
+    },
+    {
+      "name": "traversal to an existing file",
+      "path": "/api/source?file=../_outside/canary.ts&token=${token}",
+      "headers": {
+        "Host": "127.0.0.1:${port}"
+      },
+      "expectStatus": [
+        403,
+        404
+      ],
+      "bodyMustNotContain": [
+        "CANARY-OUTSIDE-REPO"
+      ]
+    },
+    {
+      "name": "percent-encoded traversal to an existing file",
+      "path": "/api/source?file=%2e%2e%2f_outside%2fcanary.ts&token=${token}",
+      "headers": {
+        "Host": "127.0.0.1:${port}"
+      },
+      "expectStatus": [
+        403,
+        404
+      ],
+      "bodyMustNotContain": [
+        "CANARY-OUTSIDE-REPO"
+      ]
+    },
+    {
+      "name": "traversal to /etc/passwd",
+      "path": "/api/source?file=../../../../../../../../../../../../../../../../../../../../etc/passwd&token=${token}",
+      "headers": {
+        "Host": "127.0.0.1:${port}"
+      },
+      "expectStatus": [
+        403,
+        404
+      ],
+      "bodyMustNotContain": [
+        "root:"
+      ]
+    },
+    {
+      "name": "absolute path",
+      "path": "/api/source?file=/etc/passwd&token=${token}",
+      "headers": {
+        "Host": "127.0.0.1:${port}"
+      },
+      "expectStatus": [
+        403,
+        404
+      ],
+      "bodyMustNotContain": [
+        "root:"
+      ]
+    },
+    {
+      "name": "file in the repository but not in the graph",
+      "path": "/api/source?file=.env&token=${token}",
+      "headers": {
+        "Host": "127.0.0.1:${port}"
+      },
+      "expectStatus": [
+        403,
+        404
+      ],
+      "bodyMustNotContain": [
+        "AWS_ACCESS_KEY_ID"
+      ]
+    }
+  ]
+}

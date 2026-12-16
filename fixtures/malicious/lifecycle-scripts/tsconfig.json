@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "plugins": [{ "name": "marker-ts-plugin" }]
+  },
+  "include": ["src"]
+}

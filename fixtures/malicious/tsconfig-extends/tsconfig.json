@@ -1,0 +1,14 @@
+{
+  "extends": [
+    "../_outside/tsconfig.json",
+    "../../../../../../../../../../../../../../../../../../../../etc/hostname",
+    "/etc/hostname"
+  ],
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true
+  },
+  "include": [
+    "src"
+  ]
+}

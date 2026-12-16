@@ -84,6 +84,8 @@ pnpm eval express-basic --json < prediction.json > reports/eval/<date>-express-b
 
 ## 6. 安全測試 fixture（`fixtures/malicious/`）
 
+每個 fixture 的攻擊內容、預期行為與安全須知見 `fixtures/malicious/README.md`。**不得安裝、建置或執行該目錄的任何內容**；過大或檔名不合法的檔案由 `tests/malicious-inputs.ts` 產生。
+
 | fixture | 斷言 |
 |---|---|
 | `postinstall` 腳本、`*.config.js` 含寫檔程式碼 | analyze 過程未建立子程序（mock `child_process`）、未建立標記檔 |
