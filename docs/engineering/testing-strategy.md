@@ -71,7 +71,7 @@ pnpm eval express-basic --json < prediction.json > reports/eval/<date>-express-b
 - **過度自信**：GT 為 `inferred`、預測為 `confirmed` 者依定義算 TP，但列在報告的「Confirmed, but only inferred」；判定 C1 時必須一併檢查這份清單。
 - **imports**：只計 repo 內的檔案；外部套件的 import 忽略。
 - **source reference**：檔案與行都要正確。partial GT 下只涵蓋 symbol 範圍與檔案；call site 的行號錯誤會表現為 recall 下降，須以合成 fixture 判定。
-- **`unknown` call site**：見 CR-008。
+- **`unknown` call site**：見 CR-008。同一呼叫者的同一行另有未找到的已知呼叫時，`inferred` 邊仍算 FP，因為無法判斷它對應哪一個呼叫。
 - **flow**：由 harness 依 `eval/GT-CONVENTIONS.md` 從預測的 edges 計算，不使用 IR 的 `flows`；產品自己的 Flow Builder 須在 P3 另外測試。「前綴相符」指預測路徑非空，且是 GT 路徑的前綴（含完全相符）。
 - **partial GT**：只計入有標註的 call site（同檔同行）；其他預測只回報數量。imports 不計分。
 
