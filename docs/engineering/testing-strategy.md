@@ -34,6 +34,8 @@
 
 ## 3. Ground Truth 格式
 
+標註規則見 `eval/GT-CONVENTIONS.md`（標註前必讀）。
+
 `fixtures/<name>/ground-truth.json`：
 
 ```jsonc

@@ -57,7 +57,7 @@
 |---|---|---|
 | `contains` | module→file、file→symbol、class→method | ★ |
 | `imports` | file → file / external | ★ |
-| `calls` | symbol → symbol | ★ |
+| `calls` | symbol → symbol；模組頂層的呼叫以 file 為來源 | ★ |
 | `handles` | entrypoint → symbol（route 到 handler） | ★ |
 | `middleware` | entrypoint → symbol，帶 `order` 序號 | ★ |
 | `uses-external` | symbol → external | ★ |

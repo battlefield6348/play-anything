@@ -1,44 +1,77 @@
 # Ground Truth 標註慣例
 
-格式見 `gt.schema.json`。本文件規定「標什麼、怎麼標」，所有 GT 共用。標註只依據閱讀原始碼，**不得使用本專案 analyzer 的輸出**。
+格式見 `gt.schema.json`。本文件規定「標什麼、怎麼標」，所有 GT 共用。標註只依據閱讀原始碼，**不得使用本專案 analyzer 的輸出**。遇到沒有規則的寫法，先在此補規則再標。
 
 ## Symbols
 
-- 標註：頂層的 function、class、interface、變數，class 的 method（含 constructor），以及作為 route handler 或 middleware 的匿名函式。
-- 頂層 `const f = () => {}` 的 kind 為 `function`；其他頂層變數（含 `app`、`router`）為 `variable`。
-- 不標註：函式內的區域變數、type alias、`export default <既有名稱>`。
-- 匿名函式的 ID 為 `<anonymous>@<起始行>`。
-- `range` 是宣告的起訖行，含 `export` 關鍵字，不含前方註解。
+| 寫法 | kind | 限定名稱 |
+|---|---|---|
+| 頂層 function、`const f = () => {}`、`const f = function () {}` | `function` | `f` |
+| 頂層的其他變數（含 `app`、`router`） | `variable` | `x` |
+| class、interface | `class`、`interface` | `C` |
+| class method、constructor、值為函式的 class 屬性、interface method | `method` | `C.m`、`C.constructor` |
+| 頂層物件字面值內的函式（`const c = { list() {} }`） | `method` | `c.list`（`c` 本身為 `variable`） |
+| 函式內的具名函式 | `function` | `outer.inner` |
+| 匿名的 route handler、middleware，以及 middleware 工廠回傳的匿名函式 | `function` | `<anonymous>@<起始行>`；工廠內為 `factory.<anonymous>@<起始行>` |
+| 匿名的 `export default` 函式或 class | 依種類 | `default` |
+
+- 同一行有多個匿名函式時，第二個起依出現順序加 `.2`、`.3`，例如 `<anonymous>@10.2`。
+- 不標：其他區域變數、type alias、`export default <既有名稱>`、其他內嵌 callback（例如 `filter((x) => …)`），callback 內的呼叫歸給外層 symbol。
+- `range` 是宣告的起訖行，含 `export`，不含前方註解。
 
 ## Imports
 
-- 只標 repo 內的檔案對檔案；含 `import type` 與 re-export。同一對檔案只標一次。
-- npm 套件不標。
+- 只標 repo 內的檔案對檔案；含 `import type`、re-export，以及路徑為字面值的 `require('./x')` 與 `import('./x')`。同一對檔案只標一次。
+- npm 套件不標。路徑非字面值的動態載入不標在 `imports`，改標在 `calls`（見下）。
 
 ## Calls
 
-- 標註目標是 repo 內 symbol 的呼叫（含 `new C()`，目標為 class 的 constructor；沒有 constructor 時為 class）。
-- 目標可能在 repo 內但靜態無法判定時，標 `expect: unknown`，不填 `to`。
-- 呼叫 npm 套件或語言內建（`res.json()`、`map.get()`、`express()`）不標，也不算 unknown。
+每個 call site 各標一筆。`callSiteLine` 是被呼叫名稱所在的行。`new C()` 的目標是 constructor；沒有 constructor 時為 class。
+
+| 情況 | `expect` | `to` |
+|---|---|---|
+| 靜態上只有一個 repo 內目標（含注入的參數或屬性，其型別為具體 class） | `confirmed` | 該 symbol |
+| 透過 interface 或 abstract method 呼叫 | `inferred` | 每個 repo 內實作各一筆，`callSiteLine` 相同；只有一個實作時也是 `inferred`。不標 interface method 本身 |
+| 路徑非字面值的 `require(x)`、`import(x)` | `unknown` | 不填 |
+| `emitter.emit(…)`，且 repo 內有對應的 listener | `unknown` | 不填 |
+| 呼叫以參數傳入的函式（`cb()`） | `unknown` | 不填 |
+| receiver 為 `any`、`unknown` 轉型或動態屬性（`obj[key]()`），且來源不是外部套件 | `unknown` | 不填 |
+| 外部套件或語言內建 | 不標 | — |
+
+- **外部套件的判定**：receiver 可追溯到 npm 或 Node 內建模組的 import、以這些套件的型別標註，或是 route handler / middleware 的參數（`req`、`res`、`next`）。依賴沒有安裝，compiler 會把這些型別報成 `any`，但仍屬外部，不是 `unknown`。
+- 以容器取得的物件（`container.get('x')`）依其靜態型別套用上表；型別為 `any` 時為 `unknown`。
 - 把函式當參數傳遞（例如註冊 route）不是呼叫。
-- 內嵌 callback（例如 `filter((x) => …)`）不是 symbol，其中的呼叫歸給外層 symbol。
-- 呼叫 Express 傳入的 `next()` 不標。
-- 模組頂層的呼叫，`from` 用 `sym:<file>#<module>`；`<module>` 不列入 `symbols`。
-- `callSiteLine` 是被呼叫名稱所在的行。每個 call site 各標一筆。
+- 模組頂層的呼叫，`from` 用 `sym:<file>#<module>`，不列入 `symbols`；對應 IR 中以 file node 為來源的 `calls`。
+- 遞迴與循環呼叫照常標註。
 
 ## Entrypoints
 
 - `path` 是合併掛載前綴後的完整路徑，去除結尾的 `/`（根路徑除外）。
-- `middleware` 依執行順序列出 repo 內的 middleware：先 app 層，再 router 層，最後 route 層。只含在該 route **之前**註冊且路徑相符者。
+- path 含非字面值時設 `dynamic: true`，非字面值的部分寫成 `${<原始表達式>}`，字面值照寫，例如 `/api${base + '/x'}`。
+- `middleware` 依**請求實際經過的順序**列出 repo 內的 middleware。從 app 開始，在每一層的 stack 內依註冊順序判斷：
+  - 掛載點或 route 之前、且路徑相符的 middleware 會執行。比較的是同一層 stack 內的位置；子 router 的 route 對 app 層而言，位置是 `app.use('/books', router)` 那一行，不是 route 自己註冊的時間。
+  - `app.use('/x', mw, router)` 中，`mw` 在 `router` 之前。
+  - 先掛載的 router 若前綴相符，即使其中沒有相符的 route，它的 `router.use(mw)` 仍會執行，需列入。
 - 第三方 middleware（`express.json()`）與錯誤處理 middleware（四個參數）不列入。
+- handler 或 middleware 是呼叫的結果時：
+  - 引數含 repo 內函式（`asyncHandler(getBook)`）→ 記為被包裝的函式 `getBook`。
+  - 否則（`requireRole('admin')`）→ 記為工廠回傳的函式。
+  - 兩者的外層呼叫都另外在 `calls` 標一筆，`from` 通常為 `<module>`。
 
 ## Flows
 
 - `path` 順序：middleware → handler → 沿 `calls` 依原始碼順序做深度優先走訪；重複的 symbol 只列第一次。middleware 自己的呼叫緊接在該 middleware 之後。
+- 同一 call site 的多個 `inferred` 目標都列入，依檔案路徑、再依行號排序。候選超過 5 個的 flow 不選入 GT，因為 Flow Builder 會折疊。
 - `unknown` 的呼叫不出現在 `path`。
 
 ## Patterns
 
 - 每個出現的 Express 模式標一筆（`repository-analysis.md` §4），`line` 是該語法起始行。鏈式 `route('/x').get(a).delete(b)` 的每個 method 各標一筆 `route-register`。
-- `global-middleware`：不帶路徑的 `app.use(mw)` 或 `router.use(mw)`，含第三方與錯誤處理 middleware。
+- `global-middleware`：`app.use(mw)` 或 `router.use(mw)`，無論是否帶路徑，含第三方與錯誤處理 middleware。`app.use('/x', mw, router)` 同時標 `router-mount`。
 - `handler-form`：每個 route 的最終 handler 各標一筆，`line` 是它在註冊語法中的行。
+- `dynamic`：每個 path 非字面值的 route，或無法追蹤的 router 各標一筆。
+
+## Partial scope（真實 repo）
+
+- `symbols` 至少包含所有被 `calls`、`entrypoints`、`flows` 引用的 symbol；`imports` 可為空陣列，不計算 recall。
+- 隨機抽樣的完整 call site 清單（含目標為外部者與其分類）存在抽樣紀錄檔；GT 的 `calls` 只放目標在 repo 內或 `unknown` 者。

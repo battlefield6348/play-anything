@@ -117,7 +117,7 @@
             "minLength": 1
           },
           "dynamic": {
-            "description": "True when the path is not a literal; path then holds the source expression text.",
+            "description": "True when the path is not fully literal; non-literal parts are written as ${<source expression>}.",
             "type": "boolean"
           },
           "handler": {
@@ -142,7 +142,7 @@
           "entry": {
             "type": "string",
             "pattern": "^(GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD|ALL) \\S",
-            "description": "\"<METHOD> <path>\" exactly as in the matching entrypoint; dynamic paths use their expression text."
+            "description": "\"<METHOD> <path>\" exactly as in the matching entrypoint; dynamic parts are written as ${<source expression>}."
           },
           "path": {
             "type": "array",

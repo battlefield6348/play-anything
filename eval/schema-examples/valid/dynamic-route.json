@@ -10,6 +10,26 @@
       "id": "sym:src/orders/service.ts#OrderService.create",
       "kind": "method",
       "range": [12, 30]
+    },
+    {
+      "id": "sym:src/routes/orders.ts#createOrder",
+      "kind": "function",
+      "range": [16, 20]
+    },
+    {
+      "id": "sym:src/plugins.ts#load",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/middleware/auth.ts#auth",
+      "kind": "function",
+      "range": [3, 8]
+    },
+    {
+      "id": "sym:src/routes/orders.ts#listOrders",
+      "kind": "function",
+      "range": [22, 25]
     }
   ],
   "imports": [
@@ -40,7 +60,7 @@
     },
     {
       "method": "GET",
-      "path": "prefix + \"/x\"",
+      "path": "${prefix + '/x'}",
       "dynamic": true,
       "handler": "sym:src/routes/orders.ts#listOrders",
       "middleware": []
@@ -52,7 +72,7 @@
       "path": ["sym:src/middleware/auth.ts#auth", "sym:src/routes/orders.ts#createOrder"]
     },
     {
-      "entry": "GET prefix + \"/x\"",
+      "entry": "GET ${prefix + '/x'}",
       "path": ["sym:src/routes/orders.ts#listOrders"]
     }
   ],

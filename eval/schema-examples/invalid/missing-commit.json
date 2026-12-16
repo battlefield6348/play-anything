@@ -9,6 +9,21 @@
       "id": "sym:src/orders/service.ts#OrderService.create",
       "kind": "method",
       "range": [12, 30]
+    },
+    {
+      "id": "sym:src/routes/orders.ts#createOrder",
+      "kind": "function",
+      "range": [16, 20]
+    },
+    {
+      "id": "sym:src/plugins.ts#load",
+      "kind": "function",
+      "range": [4, 6]
+    },
+    {
+      "id": "sym:src/middleware/auth.ts#auth",
+      "kind": "function",
+      "range": [3, 8]
     }
   ],
   "imports": [

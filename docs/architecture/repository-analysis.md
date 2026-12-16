@@ -22,12 +22,12 @@
 - 尋找 `tsconfig.json`（含 workspace 內多個）；以 JSON 解析（`ts.parseConfigFileTextToJson`），`extends` 只允許 repo 內路徑或忽略（外部套件的 base config 不存在於未安裝依賴的情況，記錄 diagnostic 並以預設選項繼續）。
 - 以 `ts.createProgram` 建立 Program：`noResolve: false`、`types: []`、`skipLibCheck: true`、`allowJs: true`；**不使用 Language Service plugin**；`node_modules` 不存在，外部 import 解析失敗 → 建立 `external` 節點（以 package 名稱）。
 - 擷取：
-  - 宣告 → `symbol` 節點（function、class、method、interface、匯出的 const arrow function）。
+  - 宣告 → `symbol` 節點（function、class、method、interface、頂層變數；完整清單見 `eval/GT-CONVENTIONS.md`）。
   - import / export / re-export → `imports` edge（解析到實際檔案；路徑別名依 `paths`）。
   - 呼叫表達式 → `TypeChecker.getResolvedSignature` / `getSymbolAtLocation`，跟隨 alias 到宣告：
     - 唯一宣告且在專案內 → `calls`（confirmed / semantic）。
     - 宣告在 interface / abstract method → 找所有實作 → `calls`（inferred / heuristic，附候選數）。
-    - 宣告在外部套件 → `uses-external`。
+    - 宣告在外部套件 → `uses-external`。依賴未安裝時 compiler 回報 `any`；receiver 可追溯到外部 import、外部型別標註或 route handler 參數者仍算外部，不算 `unknown`（CR-007）。
     - 無法解析（`any`、動態） → `unknown` + diagnostic。
   - `implements` / `extends`。
 - 簽章型別：對 Flow 上的函式，以 `typeToString` 記錄參數與回傳型別（截斷至 200 字元），作為「輸入/輸出 shape」。

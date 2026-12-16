@@ -19,6 +19,9 @@ const defects: Record<string, string> = {
   'range-reversed.json': '/symbols/0/range ',
   'path-not-normalized.json': '/imports/0/from ',
   'symbol-path-escapes-repo.json': '/symbols/0/id ',
+  'call-to-missing-symbol.json': '/calls/0/to ',
+  'flow-without-entrypoint.json': '/flows/0/entry ',
+  'duplicate-symbol.json': '/symbols/4/id ',
 };
 
 describe('ground-truth schema', () => {
