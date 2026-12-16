@@ -114,6 +114,9 @@ export default tseslint.config(
     rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
   },
   { files: [SAFE_FS], rules: rulesFor({ fs: false, child: true }) },
+  // Ground-truth validation reads only this repository's own GT files (CR-003, L3).
+  // Tools that read third-party repositories must use SafeFs or get their own CR.
+  { files: ['eval/src/gt-*.ts'], rules: rulesFor({ fs: false, child: true }) },
   { files: [GIT], rules: rulesFor({ fs: true, child: false }) },
   { files: VIEWER, rules: rulesFor({ fs: true, child: true, viewer: true }) },
 );

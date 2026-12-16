@@ -70,6 +70,16 @@ describe('exceptions apply only to their own file', () => {
     expect(r.syntax).toContain('getBuiltinModule');
   });
 
+  test('only eval GT validation may read files; other bans stay (CR-003)', async () => {
+    const r = await rules('eval/src/gt-validate.ts');
+    expect(r.imports).not.toContain('"node:fs"');
+    expect(r.imports).toContain('"node:child_process"');
+    expect(r.syntax).toContain('getBuiltinModule');
+    expect(JSON.parse(r.globals)[0]).toBe(2);
+    expect(JSON.parse(r.properties)[0]).toBe(2);
+    expect((await rules('eval/src/sample-calls.ts')).imports).toContain('"node:fs"');
+  });
+
   test('other files may load neither', async () => {
     const r = await rules('packages/cli/src/index.ts');
     expect(r.imports).toContain('"node:fs"');

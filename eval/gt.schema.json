@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/battlefield6348/play-anything/eval/gt.schema.json",
+  "title": "Play Anything ground truth",
+  "description": "Format: docs/engineering/testing-strategy.md \u00a73. Written by humans before any analyzer output exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["gtVersion", "repo", "scope", "symbols", "imports", "calls", "entrypoints", "flows"],
+  "properties": {
+    "gtVersion": {
+      "const": 1
+    },
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "commit"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "description": "Pinned commit SHA for real repositories; \"fixture\" for synthetic fixtures in this repo.",
+          "type": "string",
+          "pattern": "^([0-9a-f]{40}|fixture)$"
+        }
+      }
+    },
+    "scope": {
+      "enum": ["complete", "partial"]
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "range"],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/symbolId"
+          },
+          "kind": {
+            "enum": ["function", "method", "class", "interface", "variable"]
+          },
+          "range": {
+            "$ref": "#/$defs/lineRange"
+          }
+        }
+      }
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/filePath"
+          },
+          "to": {
+            "$ref": "#/$defs/filePath"
+          }
+        }
+      }
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "callSiteLine", "expect"],
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/symbolId"
+          },
+          "to": {
+            "$ref": "#/$defs/symbolId"
+          },
+          "callSiteLine": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expect": {
+            "enum": ["confirmed", "inferred", "unknown"]
+          }
+        },
+        "if": {
+          "properties": {
+            "expect": {
+              "const": "unknown"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "to": false
+          }
+        },
+        "else": {
+          "required": ["to"]
+        }
+      }
+    },
+    "entrypoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["method", "path", "handler", "middleware"],
+        "properties": {
+          "method": {
+            "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD", "ALL"]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dynamic": {
+            "description": "True when the path is not a literal; path then holds the source expression text.",
+            "type": "boolean"
+          },
+          "handler": {
+            "$ref": "#/$defs/symbolId"
+          },
+          "middleware": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/symbolId"
+            }
+          }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entry", "path"],
+        "properties": {
+          "entry": {
+            "type": "string",
+            "pattern": "^(GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD|ALL) \\S",
+            "description": "\"<METHOD> <path>\" exactly as in the matching entrypoint; dynamic paths use their expression text."
+          },
+          "path": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/symbolId"
+            }
+          }
+        }
+      }
+    },
+    "patterns": {
+      "description": "Express detector patterns (repository-analysis.md \u00a74) exercised by this fixture, for coverage counting.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pattern", "file", "line"],
+        "properties": {
+          "pattern": {
+            "enum": [
+              "app-create",
+              "router-create",
+              "route-register",
+              "router-mount",
+              "global-middleware",
+              "handler-form",
+              "dynamic"
+            ]
+          },
+          "file": {
+            "$ref": "#/$defs/filePath"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "filePath": {
+      "description": "Normalized repository-relative POSIX path: no leading / or ./, no empty, . or .. segments, no drive letters, backslashes or whitespace.",
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)(?!\\.{1,2}/)(?!.*/\\.{1,2}(/|$))(?!.*//)[^/\\\\\\s][^\\\\\\s]*(?<!/)$"
+    },
+    "symbolId": {
+      "description": "sym:<normalized repo-relative path>#<qualified-name> (codebase-model.md), without line numbers.",
+      "type": "string",
+      "pattern": "^sym:(?![A-Za-z]:)(?!\\.{1,2}/)(?!.*/\\.{1,2}[/#])(?!.*//)[^/#\\\\\\s][^#\\\\\\s]*(?<!/)#\\S+$"
+    },
+    "lineRange": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[start, end], 1-based, start <= end (ordering checked in gt-schema.ts; JSON Schema cannot compare items)."
+    }
+  }
+}

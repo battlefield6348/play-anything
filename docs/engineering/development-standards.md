@@ -25,6 +25,7 @@
 - **Trunk-based**：`main` 永遠可發布；短期 feature branch（`feat/<task-id>-<slug>`、`fix/…`、`docs/…`）。
 - `main` 受保護：需要 PR、CI 綠燈、至少 1 個 review（人或 reviewer 檢查）、禁止 force push。
 - **AI Agent 不得直接 push 到 `main`。**
+- AI Agent 可自行 squash merge 符合以下全部條件的 PR：CI 全綠、Task 已經 Reviewer APPROVE 與 Validator PASS、不涉及安全邊界、核心驗收門檻、授權條款或 `schemas/`。其餘 PR 須負責人同意後合併（CR-006）。
 - 合併方式：squash merge，PR 標題即 commit 訊息。
 
 ## 4. Commit 規範

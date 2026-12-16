@@ -38,6 +38,7 @@ jobs:
       - run: pnpm check:deps
       - run: pnpm test:dep-rules
       - run: pnpm test:tools
+      - run: pnpm gt:validate
 
   licenses:
     name: Licenses and audit
