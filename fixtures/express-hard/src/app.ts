@@ -15,3 +15,4 @@ app.use(express.json());
 app.get(config.base + '/status', asyncHandler(jobs.status));
 app.get(`${config.base}/outline/:id`, jobs.outline);
 app.use('/queue', jobsRouter);
+if (config.extraRoutes) app.use('/extra', require(config.extraRoutes));

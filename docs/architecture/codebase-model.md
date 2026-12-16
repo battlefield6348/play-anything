@@ -107,7 +107,7 @@ Flow 是從一個 `entrypoint` 出發、沿著 `handles` / `middleware` / `calls
 |---|---|---|---|
 | `confirmed` | `syntax` | 直接存在於原始碼（宣告、import 語句、route 註冊字面值） | 實線、無標記 |
 | `confirmed` | `semantic` | 由 compiler / type checker 解析出唯一目標 | 實線 |
-| `inferred` | `heuristic` | 規則推論，可能有多個候選或依賴命名慣例（如 DI 容器字串鍵、interface 的所有實作） | 虛線 + 「推論」標記，顯示候選數 |
+| `inferred` | `heuristic` | 規則推論，可能有多個候選或依賴命名慣例（如 interface 的所有實作；DI 容器字串鍵在 v0 為 `unknown`，CR-008） | 虛線 + 「推論」標記，顯示候選數 |
 | `observed` | `runtime` | 由 runtime trace 觀察到（未來） | 實線 + trace 標記 |
 | `generated` | `llm` | AI 產生的摘要或推論，**只能附著在 node 的描述欄位，不能建立 edge** | 獨立樣式 + 「AI 生成」標記 + 引用 |
 | `unknown` | — | 已知存在但無法解析（動態呼叫、反射） | 以「?」節點呈現在 Flow 中，絕不省略 |

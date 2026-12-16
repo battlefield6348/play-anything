@@ -14,7 +14,7 @@
     {
       "id": "sym:src/config.ts#config",
       "kind": "variable",
-      "range": [1, 4]
+      "range": [1, 5]
     },
     {
       "id": "sym:src/container.ts#Container",
@@ -360,6 +360,11 @@
       "expect": "confirmed"
     },
     {
+      "from": "sym:src/app.ts#<module>",
+      "callSiteLine": 18,
+      "expect": "unknown"
+    },
+    {
       "from": "sym:src/container.ts#<module>",
       "to": "sym:src/container.ts#Container",
       "callSiteLine": 19,
@@ -684,12 +689,18 @@
       "pattern": "dynamic",
       "file": "src/app.ts",
       "line": 16
+    },
+    {
+      "pattern": "dynamic",
+      "file": "src/app.ts",
+      "line": 18
     }
   ],
   "notes": [
     "Callbacks: src/lib/retry.ts:3 task(), src/services/queue.ts:27 visit() and src/lib/async-handler.ts:7 fn() call a function parameter; each is unknown, never an edge to a guessed caller argument.",
     "Dynamic require: src/plugins/index.ts:2 is unknown, and so is plugin.install() on line 3, whose receiver is any. No import edge to src/plugins/audit.ts may be reported.",
     "Dynamic route paths: src/app.ts:15 and :16 are entrypoints with dynamic: true that keep the source expression; config.base must not be evaluated to '/v1'.",
+    "Untraceable router: src/app.ts:18 mounts whatever require() returns at /extra. The require call is unknown and the mount needs a diagnostic; no entrypoint under /extra may be reported.",
     "Event emitter: src/services/queue.ts:22 and src/services/runner.ts:16 emit to listeners registered in src/listeners.ts and src/plugins/audit.ts; both are unknown, with no edge to a listener.",
     "String-keyed container: src/container.ts:15 calls a function taken from a Map (unknown). src/routes/jobs.ts:13 resolves to Container.resolve (confirmed), but runner.run() on line 14 has an any receiver (unknown), so the POST /queue flow stops there.",
     "Constructor injection: src/services/runner.ts:14 this.queue.push() is confirmed because the parameter type is a concrete class; line 15 this.notifier.notify() is inferred because the type is an interface, even with one implementation.",
