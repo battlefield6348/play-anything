@@ -17,7 +17,7 @@
 | `export default { … }` 物件字面值 | `variable` | `default`；其中的函式為 `default.m` |
 
 - 同一行有多個匿名函式時，第二個起依出現順序加 `.2`、`.3`，例如 `<anonymous>@10.2`。
-- 不標：其他區域變數、type alias、`export default <既有名稱>`、其他內嵌 callback（例如 `filter((x) => …)`），callback 內的呼叫歸給外層 symbol；在模組頂層時歸給 `<module>`。
+- 不標：其他區域變數、type alias、`export default <既有名稱>`、其他內嵌 callback（例如 `filter((x) => …)`），callback 內的呼叫歸給外層 symbol；在模組頂層時歸給 `<module>`。route handler 與 middleware 內的呼叫一律歸給該 handler，即使沒有列入 `entrypoints`。
 - `range` 是宣告的起訖行，含 `export`，不含前方註解。
 
 ## Imports
@@ -49,8 +49,8 @@
 - `super(…)` 的目標是 repo 內基底 class 的 constructor；基底在套件或語言內建（`Error`）時不標。
 - 立即執行的具名函式（IIFE）是一筆 `confirmed`，位置為 function expression 的起點。
 - 呼叫 repo 工廠回傳的函式值（`const can = allow(…); can('publish')`），且工廠只有一個 `return <函式字面值>` 時，為 `confirmed`，目標是該函式；宣告型別為 `any` 時為 `unknown`。
-- **參數的例外**：函式參數的值由外部套件或語言內建提供時（`new Promise` 的 `resolve`／`reject`、inline 傳給外部 API 的 callback 的參數），呼叫它屬外部。repo helper 的 `next` 參數只有標註為外部型別（`NextFunction`）時才屬外部；未標型別、`any` 或 `Function` 時為 `unknown`。
-- **`any` 看宣告型別**，不從賦值推論：沒有型別標註的 `let` 或參數、標為 `any` 的常數，其呼叫為 `unknown`。
+- **參數的例外**：函式參數的值由外部套件或語言內建提供時（`new Promise` 的 `resolve`／`reject`，含存進變數後再呼叫；inline 傳給外部 API 的 callback 的參數），呼叫它屬外部。repo helper 的 `next` 參數只有標註為外部型別（`NextFunction`）時才屬外部；未標型別、`any` 或 `Function` 時為 `unknown`。
+- **`any` 看宣告型別**，不從賦值推論：沒有型別標註的 `let` 或參數、標為 `any` 的常數，其呼叫為 `unknown`。但 `any` 上明顯是字串、陣列、Promise 等語言內建的 method（`message[0].includes(x)`）視為語言內建，不標。
 - **interface 的實作**只計明確宣告者（`implements`、型別標註、`satisfies`），限 class 與頂層物件字面值，且自己定義該成員。只有結構相容的 class、函式回傳的物件字面值不算。當作契約使用的 object type alias 視同 interface。
 - 呼叫從集合取出的物件上、型別為函式的屬性，為 `unknown`。
 - 抽樣範圍外的 workspace 套件（`eval/repos.json` 的 `workspaceDeps`）視為外部。

@@ -157,6 +157,11 @@
       "range": [499, 513]
     },
     {
+      "id": "sym:packages/api/src/mcp/app.ts#<anonymous>@46",
+      "kind": "function",
+      "range": [46, 88]
+    },
+    {
       "id": "sym:packages/api/src/mcp/mcpServer.ts#createServer",
       "kind": "function",
       "range": [79, 96]
@@ -285,6 +290,11 @@
       "id": "sym:packages/api/src/routers/api/webhooks.ts#handleWebhookValidationError",
       "kind": "function",
       "range": [125, 132]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/webhooks.ts#<anonymous>@182",
+      "kind": "function",
+      "range": [182, 232]
     },
     {
       "id": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#isConfigTile",
@@ -531,7 +541,7 @@
       "expect": "confirmed"
     },
     {
-      "from": "sym:packages/api/src/mcp/app.ts#<module>",
+      "from": "sym:packages/api/src/mcp/app.ts#<anonymous>@46",
       "to": "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
       "callSiteLine": 72,
       "expect": "confirmed"
@@ -771,7 +781,7 @@
       "expect": "confirmed"
     },
     {
-      "from": "sym:packages/api/src/routers/api/webhooks.ts#<module>",
+      "from": "sym:packages/api/src/routers/api/webhooks.ts#<anonymous>@182",
       "to": "sym:packages/api/src/routers/api/webhooks.ts#handleWebhookValidationError",
       "callSiteLine": 224,
       "expect": "confirmed"

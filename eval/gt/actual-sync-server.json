@@ -87,9 +87,19 @@
       "range": [208, 224]
     },
     {
+      "id": "sym:packages/sync-server/src/app-account.js#<anonymous>@81",
+      "kind": "function",
+      "range": [81, 136]
+    },
+    {
       "id": "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
       "kind": "function",
       "range": [148, 188]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-account.js#<anonymous>@215",
+      "kind": "function",
+      "range": [215, 248]
     },
     {
       "id": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
@@ -110,6 +120,16 @@
       "id": "sym:packages/sync-server/src/app-cors-proxy.ts#fetchAllowlist",
       "kind": "function",
       "range": [41, 68]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-cors-proxy.ts#<anonymous>@128",
+      "kind": "function",
+      "range": [128, 270]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@146",
+      "kind": "function",
+      "range": [146, 217]
     },
     {
       "id": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@488",
@@ -295,6 +315,11 @@
       "id": "sym:packages/sync-server/src/app-sync.ts#requireFileAccess",
       "kind": "function",
       "range": [152, 160]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@335",
+      "kind": "function",
+      "range": [335, 457]
     },
     {
       "id": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
@@ -666,7 +691,7 @@
       "expect": "confirmed"
     },
     {
-      "from": "sym:packages/sync-server/src/app-account.js#<module>",
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@81",
       "to": "sym:packages/sync-server/src/accounts/openid.ts#isValidRedirectUrl",
       "callSiteLine": 105,
       "expect": "confirmed"
@@ -696,7 +721,7 @@
       "expect": "confirmed"
     },
     {
-      "from": "sym:packages/sync-server/src/app-account.js#<module>",
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@215",
       "to": "sym:packages/sync-server/src/account-db.js#getServerPrefs",
       "callSiteLine": 244,
       "expect": "confirmed"
@@ -776,13 +801,13 @@
       "expect": "unknown"
     },
     {
-      "from": "sym:packages/sync-server/src/app-cors-proxy.ts#<module>",
+      "from": "sym:packages/sync-server/src/app-cors-proxy.ts#<anonymous>@128",
       "to": "sym:packages/sync-server/src/app-cors-proxy.ts#fetchAllowlist",
       "callSiteLine": 159,
       "expect": "confirmed"
     },
     {
-      "from": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<module>",
+      "from": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@146",
       "callSiteLine": 205,
       "expect": "unknown"
     },
@@ -997,7 +1022,7 @@
       "expect": "confirmed"
     },
     {
-      "from": "sym:packages/sync-server/src/app-sync.ts#<module>",
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@335",
       "to": "sym:packages/sync-server/src/app-sync.ts#requireFileAccess",
       "callSiteLine": 389,
       "expect": "confirmed"
