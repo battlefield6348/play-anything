@@ -17,7 +17,7 @@
 | `export default { … }` 物件字面值 | `variable` | `default`；其中的函式為 `default.m` |
 
 - 同一行有多個匿名函式時，第二個起依出現順序加 `.2`、`.3`，例如 `<anonymous>@10.2`。
-- 不標：其他區域變數、type alias、`export default <既有名稱>`、其他內嵌 callback（例如 `filter((x) => …)`），callback 內的呼叫歸給外層 symbol；在模組頂層時歸給 `<module>`。route handler 與 middleware 內的呼叫一律歸給該 handler，即使沒有列入 `entrypoints`。
+- 不標：其他區域變數、type alias、`export default <既有名稱>`、其他內嵌 callback（例如 `filter((x) => …)`），callback 內的呼叫歸給外層 symbol；在模組頂層時歸給 `<module>`。route handler 與 middleware 內的呼叫歸給該 handler，即使沒有列入 `entrypoints`；其中的具名函式仍依上表為獨立 symbol。
 - `range` 是宣告的起訖行，含 `export`，不含前方註解。
 
 ## Imports
