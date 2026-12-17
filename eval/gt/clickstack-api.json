@@ -1,0 +1,1822 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "clickstack-api",
+    "commit": "f85831ed98faca5107a74ea010de978f2848ad17"
+  },
+  "scope": "partial",
+  "symbols": [
+    {
+      "id": "sym:packages/api/src/api-app.ts#<anonymous>@72",
+      "kind": "function",
+      "range": [72, 80]
+    },
+    {
+      "id": "sym:packages/api/src/clickhouse.ts#ClickhouseClient.constructor",
+      "kind": "method",
+      "range": [23, 25]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/alerts.ts#deleteSavedSearchAlerts",
+      "kind": "function",
+      "range": [524, 532]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/alertsPage.ts#buildAlertsPageFilter",
+      "kind": "function",
+      "range": [130, 148]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/alertsPage.ts#applyCursor",
+      "kind": "function",
+      "range": [162, 183]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/connection.ts#validateConnectionId",
+      "kind": "function",
+      "range": [9, 36]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/connection.ts#getConnectionById",
+      "kind": "function",
+      "range": [50, 58]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/connection.ts#updateConnection",
+      "kind": "function",
+      "range": [67, 92]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword",
+      "kind": "function",
+      "range": [106, 127]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword.normalize",
+      "kind": "function",
+      "range": [114, 114]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/favorite.ts#addFavorite",
+      "kind": "function",
+      "range": [7, 18]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/pinnedFilter.ts#getPinnedFilters",
+      "kind": "function",
+      "range": [10, 18]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#joinPrometheusUpstreamUrl",
+      "kind": "function",
+      "range": [73, 92]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#takeBasicAuthHeader",
+      "kind": "function",
+      "range": [98, 106]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#buildPrometheusRequest",
+      "kind": "function",
+      "range": [116, 142]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#clickhouseAuthHeaders",
+      "kind": "function",
+      "range": [445, 453]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#clickhousePrometheusRequest",
+      "kind": "function",
+      "range": [472, 485]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#newPromqlClickhouseClient",
+      "kind": "function",
+      "range": [487, 498]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#InconclusiveProbeError",
+      "kind": "class",
+      "range": [514, 514]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "kind": "function",
+      "range": [537, 570]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#prometheusHttpApiSupport",
+      "kind": "function",
+      "range": [580, 605]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#connectionServesPrometheusHttpApi",
+      "kind": "function",
+      "range": [614, 627]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/promql.ts#evaluatePromqlQuery",
+      "kind": "function",
+      "range": [770, 831]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/savedSearch.ts#getSavedSearches",
+      "kind": "function",
+      "range": [16, 36]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/savedSearch.ts#deleteSavedSearch",
+      "kind": "function",
+      "range": [78, 113]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/sources.ts#getModelForKind",
+      "kind": "function",
+      "range": [17, 33]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/sources.ts#getSource",
+      "kind": "function",
+      "range": [39, 54]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/sources.ts#updateSource",
+      "kind": "function",
+      "range": [68, 128]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/team.ts#getTeam",
+      "kind": "function",
+      "range": [79, 86]
+    },
+    {
+      "id": "sym:packages/api/src/controllers/timeseriesEngine.ts#connectionPrometheusHttpApiSupport",
+      "kind": "function",
+      "range": [499, 513]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/mcpServer.ts#createServer",
+      "kind": "function",
+      "range": [79, 96]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/prompts/dashboards/index.ts#dashboardPrompts",
+      "kind": "function",
+      "range": [20, 198]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/dashboards/patchDashboard.ts#registerPatchDashboard",
+      "kind": "function",
+      "range": [29, 317]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/dashboards/schemas.ts#promqlOnlyFor",
+      "kind": "function",
+      "range": [1402, 1403]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/query/helpers.ts#toPlainMetricTables",
+      "kind": "function",
+      "range": [442, 450]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/query/helpers.ts#runConfigTile",
+      "kind": "function",
+      "range": [452, 823]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/query/serviceHealth/report.ts#hasBaseline",
+      "kind": "function",
+      "range": [173, 174]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/query/serviceHealth/report.ts#buildReport",
+      "kind": "function",
+      "range": [176, 302]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/query/serviceHealth/source.ts#sourceNotFound",
+      "kind": "function",
+      "range": [16, 50]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/tools/query/sqlBatch.ts#runSqlBatch",
+      "kind": "function",
+      "range": [160, 271]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/utils/errors.ts#mcpUserError",
+      "kind": "function",
+      "range": [51, 53]
+    },
+    {
+      "id": "sym:packages/api/src/mcp/utils/sources.ts#getMcpSources",
+      "kind": "function",
+      "range": [14, 16]
+    },
+    {
+      "id": "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+      "kind": "function",
+      "range": [137, 147]
+    },
+    {
+      "id": "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+      "kind": "function",
+      "range": [149, 185]
+    },
+    {
+      "id": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "kind": "function",
+      "range": [187, 199]
+    },
+    {
+      "id": "sym:packages/api/src/opamp/models/agent.ts#AgentStore.upsertAgent",
+      "kind": "method",
+      "range": [52, 58]
+    },
+    {
+      "id": "sym:packages/api/src/opamp/models/agent.ts#AgentStore.bufferToHex",
+      "kind": "method",
+      "range": [86, 88]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+      "kind": "function",
+      "range": [72, 126]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@134",
+      "kind": "function",
+      "range": [134, 155]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/favorites.ts#<anonymous>@38",
+      "kind": "function",
+      "range": [38, 53]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/me.ts#<anonymous>@27",
+      "kind": "function",
+      "range": [27, 63]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/pinnedFilters.ts#<anonymous>@27",
+      "kind": "function",
+      "range": [27, 52]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@28",
+      "kind": "function",
+      "range": [28, 38]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@122",
+      "kind": "function",
+      "range": [122, 132]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/sources.ts#<anonymous>@77",
+      "kind": "function",
+      "range": [77, 105]
+    },
+    {
+      "id": "sym:packages/api/src/routers/api/webhooks.ts#handleWebhookValidationError",
+      "kind": "function",
+      "range": [125, 132]
+    },
+    {
+      "id": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#isConfigTile",
+      "kind": "function",
+      "range": [146, 150]
+    },
+    {
+      "id": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#convertToExternalTileChartConfig",
+      "kind": "function",
+      "range": [345, 700]
+    },
+    {
+      "id": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#convertToExternalTileChartConfig.stringValueOrDefault",
+      "kind": "function",
+      "range": [450, 455]
+    },
+    {
+      "id": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#getHeatmapTilesWithIncompatibleSources",
+      "kind": "function",
+      "range": [1361, 1384]
+    },
+    {
+      "id": "sym:packages/api/src/server.ts#Server.createAppServer",
+      "kind": "method",
+      "range": [24, 26]
+    },
+    {
+      "id": "sym:packages/api/src/server.ts#Server.start",
+      "kind": "method",
+      "range": [54, 141]
+    },
+    {
+      "id": "sym:packages/api/src/tasks/checkAlerts/template.ts#describeThresholdViolation",
+      "kind": "function",
+      "range": [68, 89]
+    },
+    {
+      "id": "sym:packages/api/src/tasks/checkAlerts/template.ts#renderAlertTemplate",
+      "kind": "function",
+      "range": [608, 1025]
+    },
+    {
+      "id": "sym:packages/api/src/tasks/usageStats.ts#postUsageStats",
+      "kind": "function",
+      "range": [37, 67]
+    },
+    {
+      "id": "sym:packages/api/src/tasks/usageStats.ts#UsageStatsExporter.export",
+      "kind": "method",
+      "range": [73, 83]
+    },
+    {
+      "id": "sym:packages/api/src/utils/alerts.ts#normalizeName",
+      "kind": "function",
+      "range": [96, 102]
+    },
+    {
+      "id": "sym:packages/api/src/utils/alerts.ts#normalizeTags",
+      "kind": "function",
+      "range": [105, 112]
+    },
+    {
+      "id": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "kind": "function",
+      "range": [141, 193]
+    },
+    {
+      "id": "sym:packages/api/src/utils/alerts.ts#resolveAlertDisplayFields",
+      "kind": "function",
+      "range": [199, 209]
+    },
+    {
+      "id": "sym:packages/api/src/utils/errors.ts#BaseError.constructor",
+      "kind": "method",
+      "range": [19, 32]
+    },
+    {
+      "id": "sym:packages/api/src/utils/errors.ts#Api400Error.constructor",
+      "kind": "method",
+      "range": [42, 44]
+    },
+    {
+      "id": "sym:packages/api/src/utils/errors.ts#Api404Error.constructor",
+      "kind": "method",
+      "range": [48, 50]
+    },
+    {
+      "id": "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+      "kind": "function",
+      "range": [120, 150]
+    },
+    {
+      "id": "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+      "kind": "function",
+      "range": [156, 158]
+    },
+    {
+      "id": "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+      "kind": "function",
+      "range": [164, 177]
+    },
+    {
+      "id": "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+      "kind": "function",
+      "range": [184, 192]
+    },
+    {
+      "id": "sym:packages/api/src/utils/serialization.ts#sendJson",
+      "kind": "function",
+      "range": [28, 33]
+    },
+    {
+      "id": "sym:packages/api/src/utils/tokenEncryption.ts#createAesGcmProvider",
+      "kind": "function",
+      "range": [174, 211]
+    }
+  ],
+  "imports": [],
+  "calls": [
+    {
+      "from": "sym:packages/api/src/controllers/alertsPage.ts#buildAlertsPageFilter",
+      "to": "sym:packages/api/src/controllers/alertsPage.ts#applyCursor",
+      "callSiteLine": 144,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword",
+      "to": "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword.normalize",
+      "callSiteLine": 116,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword",
+      "to": "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword.normalize",
+      "callSiteLine": 116,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#buildPrometheusRequest",
+      "to": "sym:packages/api/src/controllers/promql.ts#joinPrometheusUpstreamUrl",
+      "callSiteLine": 127,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#buildPrometheusRequest",
+      "to": "sym:packages/api/src/controllers/promql.ts#takeBasicAuthHeader",
+      "callSiteLine": 134,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#newPromqlClickhouseClient",
+      "to": "sym:packages/api/src/clickhouse.ts#ClickhouseClient.constructor",
+      "callSiteLine": 492,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/timeseriesEngine.ts#connectionPrometheusHttpApiSupport",
+      "callSiteLine": 541,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/promql.ts#InconclusiveProbeError",
+      "callSiteLine": 545,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/promql.ts#buildPrometheusRequest",
+      "callSiteLine": 551,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/promql.ts#clickhouseAuthHeaders",
+      "callSiteLine": 555,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/promql.ts#InconclusiveProbeError",
+      "callSiteLine": 564,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/promql.ts#InconclusiveProbeError",
+      "callSiteLine": 569,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#prometheusHttpApiSupport",
+      "to": "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+      "callSiteLine": 596,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#connectionServesPrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/promql.ts#prometheusHttpApiSupport",
+      "callSiteLine": 622,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#connectionServesPrometheusHttpApi",
+      "to": "sym:packages/api/src/controllers/promql.ts#newPromqlClickhouseClient",
+      "callSiteLine": 623,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/promql.ts#evaluatePromqlQuery",
+      "to": "sym:packages/api/src/controllers/promql.ts#clickhousePrometheusRequest",
+      "callSiteLine": 786,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/savedSearch.ts#getSavedSearches",
+      "to": "sym:packages/api/src/utils/alerts.ts#resolveAlertDisplayFields",
+      "callSiteLine": 33,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/savedSearch.ts#deleteSavedSearch",
+      "to": "sym:packages/api/src/controllers/alerts.ts#deleteSavedSearchAlerts",
+      "callSiteLine": 93,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/savedSearch.ts#deleteSavedSearch",
+      "to": "sym:packages/api/src/controllers/alerts.ts#deleteSavedSearchAlerts",
+      "callSiteLine": 104,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/sources.ts#updateSource",
+      "to": "sym:packages/api/src/controllers/sources.ts#getModelForKind",
+      "callSiteLine": 84,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/controllers/sources.ts#updateSource",
+      "to": "sym:packages/api/src/controllers/sources.ts#getModelForKind",
+      "callSiteLine": 127,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/app.ts#<module>",
+      "to": "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+      "callSiteLine": 72,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/mcpServer.ts#createServer",
+      "to": "sym:packages/api/src/mcp/prompts/dashboards/index.ts#dashboardPrompts",
+      "callSiteLine": 93,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/tools/dashboards/patchDashboard.ts#registerPatchDashboard",
+      "to": "sym:packages/api/src/mcp/utils/errors.ts#mcpUserError",
+      "callSiteLine": 76,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/tools/dashboards/schemas.ts#<module>",
+      "to": "sym:packages/api/src/mcp/tools/dashboards/schemas.ts#promqlOnlyFor",
+      "callSiteLine": 1426,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/tools/query/helpers.ts#runConfigTile",
+      "to": "sym:packages/api/src/mcp/tools/query/helpers.ts#toPlainMetricTables",
+      "callSiteLine": 781,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/tools/query/serviceHealth/report.ts#buildReport",
+      "to": "sym:packages/api/src/mcp/tools/query/serviceHealth/report.ts#hasBaseline",
+      "callSiteLine": 270,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/tools/query/serviceHealth/source.ts#sourceNotFound",
+      "to": "sym:packages/api/src/mcp/utils/sources.ts#getMcpSources",
+      "callSiteLine": 21,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/mcp/tools/query/sqlBatch.ts#runSqlBatch",
+      "to": "sym:packages/api/src/mcp/utils/errors.ts#mcpUserError",
+      "callSiteLine": 268,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+      "to": "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+      "callSiteLine": 143,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+      "to": "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+      "callSiteLine": 164,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+      "to": "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+      "callSiteLine": 168,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+      "to": "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+      "callSiteLine": 170,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+      "to": "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+      "callSiteLine": 175,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+      "to": "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+      "callSiteLine": 179,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+      "to": "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+      "callSiteLine": 182,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/opamp/models/agent.ts#AgentStore.upsertAgent",
+      "to": "sym:packages/api/src/opamp/models/agent.ts#AgentStore.bufferToHex",
+      "callSiteLine": 53,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+      "to": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "callSiteLine": 74,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+      "to": "sym:packages/api/src/controllers/connection.ts#getConnectionById",
+      "callSiteLine": 76,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+      "to": "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword",
+      "callSiteLine": 87,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+      "to": "sym:packages/api/src/utils/errors.ts#Api400Error.constructor",
+      "callSiteLine": 89,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+      "to": "sym:packages/api/src/controllers/connection.ts#updateConnection",
+      "callSiteLine": 110,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@134",
+      "to": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "callSiteLine": 136,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@134",
+      "to": "sym:packages/api/src/controllers/connection.ts#getConnectionById",
+      "callSiteLine": 138,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@134",
+      "to": "sym:packages/api/src/controllers/promql.ts#connectionServesPrometheusHttpApi",
+      "callSiteLine": 150,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/favorites.ts#<anonymous>@38",
+      "to": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "callSiteLine": 40,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/favorites.ts#<anonymous>@38",
+      "to": "sym:packages/api/src/controllers/favorite.ts#addFavorite",
+      "callSiteLine": 42,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/me.ts#<anonymous>@27",
+      "to": "sym:packages/api/src/utils/errors.ts#Api404Error.constructor",
+      "callSiteLine": 30,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/me.ts#<anonymous>@27",
+      "to": "sym:packages/api/src/controllers/team.ts#getTeam",
+      "callSiteLine": 43,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/me.ts#<anonymous>@27",
+      "to": "sym:packages/api/src/utils/errors.ts#Api404Error.constructor",
+      "callSiteLine": 45,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/me.ts#<anonymous>@27",
+      "to": "sym:packages/api/src/utils/serialization.ts#sendJson",
+      "callSiteLine": 48,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/pinnedFilters.ts#<anonymous>@27",
+      "to": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "callSiteLine": 29,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/pinnedFilters.ts#<anonymous>@27",
+      "to": "sym:packages/api/src/controllers/sources.ts#getSource",
+      "callSiteLine": 33,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/pinnedFilters.ts#<anonymous>@27",
+      "to": "sym:packages/api/src/controllers/pinnedFilter.ts#getPinnedFilters",
+      "callSiteLine": 38,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@28",
+      "to": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "callSiteLine": 30,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@28",
+      "to": "sym:packages/api/src/controllers/savedSearch.ts#getSavedSearches",
+      "callSiteLine": 32,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@122",
+      "to": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "callSiteLine": 124,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@122",
+      "to": "sym:packages/api/src/controllers/savedSearch.ts#deleteSavedSearch",
+      "callSiteLine": 126,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/sources.ts#<anonymous>@77",
+      "to": "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+      "callSiteLine": 79,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/sources.ts#<anonymous>@77",
+      "to": "sym:packages/api/src/controllers/connection.ts#validateConnectionId",
+      "callSiteLine": 81,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/sources.ts#<anonymous>@77",
+      "to": "sym:packages/api/src/controllers/sources.ts#updateSource",
+      "callSiteLine": 91,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/api/webhooks.ts#<module>",
+      "to": "sym:packages/api/src/routers/api/webhooks.ts#handleWebhookValidationError",
+      "callSiteLine": 224,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#convertToExternalTileChartConfig",
+      "to": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#convertToExternalTileChartConfig.stringValueOrDefault",
+      "callSiteLine": 604,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#getHeatmapTilesWithIncompatibleSources",
+      "to": "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#isConfigTile",
+      "callSiteLine": 1370,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/server.ts#Server.start",
+      "to": "sym:packages/api/src/server.ts#Server.createAppServer",
+      "callSiteLine": 55,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/tasks/checkAlerts/template.ts#renderAlertTemplate",
+      "to": "sym:packages/api/src/tasks/checkAlerts/template.ts#describeThresholdViolation",
+      "callSiteLine": 947,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/tasks/usageStats.ts#UsageStatsExporter.export",
+      "to": "sym:packages/api/src/tasks/usageStats.ts#postUsageStats",
+      "callSiteLine": 81,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "to": "sym:packages/api/src/utils/alerts.ts#normalizeName",
+      "callSiteLine": 153,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "to": "sym:packages/api/src/utils/alerts.ts#normalizeName",
+      "callSiteLine": 161,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "to": "sym:packages/api/src/utils/alerts.ts#normalizeTags",
+      "callSiteLine": 164,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "to": "sym:packages/api/src/utils/alerts.ts#normalizeName",
+      "callSiteLine": 168,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "to": "sym:packages/api/src/utils/alerts.ts#normalizeName",
+      "callSiteLine": 173,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "to": "sym:packages/api/src/utils/alerts.ts#normalizeTags",
+      "callSiteLine": 174,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/alerts.ts#resolveAlertDisplayFields",
+      "to": "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+      "callSiteLine": 203,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/errors.ts#Api400Error.constructor",
+      "to": "sym:packages/api/src/utils/errors.ts#BaseError.constructor",
+      "callSiteLine": 43,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/errors.ts#Api404Error.constructor",
+      "to": "sym:packages/api/src/utils/errors.ts#BaseError.constructor",
+      "callSiteLine": 49,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+      "to": "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+      "callSiteLine": 146,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/utils/tokenEncryption.ts#createAesGcmProvider",
+      "callSiteLine": 200,
+      "expect": "unknown"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "GET",
+      "path": "/me",
+      "handler": "sym:packages/api/src/routers/api/me.ts#<anonymous>@27",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/favorites",
+      "handler": "sym:packages/api/src/routers/api/favorites.ts#<anonymous>@38",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/pinned-filters",
+      "handler": "sym:packages/api/src/routers/api/pinnedFilters.ts#<anonymous>@27",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/sources/:id",
+      "handler": "sym:packages/api/src/routers/api/sources.ts#<anonymous>@77",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/connections/:id",
+      "handler": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/connections/:id/prometheus-http-api",
+      "handler": "sym:packages/api/src/routers/api/connections.ts#<anonymous>@134",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/saved-search",
+      "handler": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@28",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/saved-search/:id",
+      "handler": "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@122",
+      "middleware": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "entry": "GET /me",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/me.ts#<anonymous>@27",
+        "sym:packages/api/src/utils/errors.ts#Api404Error.constructor",
+        "sym:packages/api/src/utils/errors.ts#BaseError.constructor",
+        "sym:packages/api/src/controllers/team.ts#getTeam",
+        "sym:packages/api/src/utils/serialization.ts#sendJson"
+      ]
+    },
+    {
+      "entry": "PUT /favorites",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/favorites.ts#<anonymous>@38",
+        "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+        "sym:packages/api/src/controllers/favorite.ts#addFavorite"
+      ]
+    },
+    {
+      "entry": "GET /pinned-filters",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/pinnedFilters.ts#<anonymous>@27",
+        "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+        "sym:packages/api/src/controllers/sources.ts#getSource",
+        "sym:packages/api/src/controllers/pinnedFilter.ts#getPinnedFilters"
+      ]
+    },
+    {
+      "entry": "PUT /sources/:id",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/sources.ts#<anonymous>@77",
+        "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+        "sym:packages/api/src/controllers/connection.ts#validateConnectionId",
+        "sym:packages/api/src/controllers/sources.ts#updateSource",
+        "sym:packages/api/src/controllers/sources.ts#getModelForKind"
+      ]
+    },
+    {
+      "entry": "PUT /connections/:id",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/connections.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+        "sym:packages/api/src/controllers/connection.ts#getConnectionById",
+        "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword",
+        "sym:packages/api/src/controllers/connection.ts#resolveUpdatedPassword.normalize",
+        "sym:packages/api/src/utils/errors.ts#Api400Error.constructor",
+        "sym:packages/api/src/utils/errors.ts#BaseError.constructor",
+        "sym:packages/api/src/controllers/connection.ts#updateConnection"
+      ]
+    },
+    {
+      "entry": "GET /connections/:id/prometheus-http-api",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/connections.ts#<anonymous>@134",
+        "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+        "sym:packages/api/src/controllers/connection.ts#getConnectionById",
+        "sym:packages/api/src/controllers/promql.ts#connectionServesPrometheusHttpApi",
+        "sym:packages/api/src/controllers/promql.ts#prometheusHttpApiSupport",
+        "sym:packages/api/src/controllers/promql.ts#probePrometheusHttpApi",
+        "sym:packages/api/src/controllers/timeseriesEngine.ts#connectionPrometheusHttpApiSupport",
+        "sym:packages/api/src/controllers/promql.ts#InconclusiveProbeError",
+        "sym:packages/api/src/controllers/promql.ts#buildPrometheusRequest",
+        "sym:packages/api/src/controllers/promql.ts#joinPrometheusUpstreamUrl",
+        "sym:packages/api/src/controllers/promql.ts#takeBasicAuthHeader",
+        "sym:packages/api/src/controllers/promql.ts#clickhouseAuthHeaders",
+        "sym:packages/api/src/controllers/promql.ts#newPromqlClickhouseClient",
+        "sym:packages/api/src/clickhouse.ts#ClickhouseClient.constructor"
+      ]
+    },
+    {
+      "entry": "GET /saved-search",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@28",
+        "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+        "sym:packages/api/src/controllers/savedSearch.ts#getSavedSearches",
+        "sym:packages/api/src/utils/alerts.ts#resolveAlertDisplayFields",
+        "sym:packages/api/src/utils/alerts.ts#deriveAlertDisplayFields",
+        "sym:packages/api/src/utils/alerts.ts#normalizeName",
+        "sym:packages/api/src/utils/alerts.ts#normalizeTags"
+      ]
+    },
+    {
+      "entry": "DELETE /saved-search/:id",
+      "path": [
+        "sym:packages/api/src/api-app.ts#<anonymous>@72",
+        "sym:packages/api/src/middleware/auth.ts#isUserAuthenticated",
+        "sym:packages/api/src/utils/instrumentation.ts#setBusinessContext",
+        "sym:packages/api/src/utils/instrumentation.ts#getServerSpan",
+        "sym:packages/api/src/utils/instrumentation.ts#getStaticFeatureFlags",
+        "sym:packages/api/src/middleware/auth.ts#nextWithQueryAttribution",
+        "sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId",
+        "sym:packages/api/src/routers/api/savedSearch.ts#<anonymous>@122",
+        "sym:packages/api/src/middleware/auth.ts#getNonNullUserWithTeam",
+        "sym:packages/api/src/controllers/savedSearch.ts#deleteSavedSearch",
+        "sym:packages/api/src/controllers/alerts.ts#deleteSavedSearchAlerts"
+      ]
+    }
+  ],
+  "sample": [
+    {
+      "file": "packages/api/src/clickhouse.ts",
+      "line": 17,
+      "col": 12,
+      "callee": "warn",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/controllers/alertHistory.ts",
+      "line": 421,
+      "col": 13,
+      "callee": "Date",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/controllers/alerts.ts",
+      "line": 465,
+      "col": 6,
+      "callee": "populate",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/controllers/alerts.ts",
+      "line": 558,
+      "col": 6,
+      "callee": "sort",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/controllers/alertsPage.ts",
+      "line": 144,
+      "col": 5,
+      "callee": "applyCursor",
+      "target": "internal",
+      "to": ["sym:packages/api/src/controllers/alertsPage.ts#applyCursor"]
+    },
+    {
+      "file": "packages/api/src/controllers/promql.ts",
+      "line": 567,
+      "col": 14,
+      "callee": "parseJSON",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/controllers/promql.ts",
+      "line": 786,
+      "col": 37,
+      "callee": "clickhousePrometheusRequest",
+      "target": "internal",
+      "to": ["sym:packages/api/src/controllers/promql.ts#clickhousePrometheusRequest"]
+    },
+    {
+      "file": "packages/api/src/fixtures.ts",
+      "line": 447,
+      "col": 15,
+      "callee": "Error",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/index.ts",
+      "line": 37,
+      "col": 23,
+      "callee": "serializeError",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/app.ts",
+      "line": 72,
+      "col": 3,
+      "callee": "setBusinessContext",
+      "target": "internal",
+      "to": ["sym:packages/api/src/utils/instrumentation.ts#setBusinessContext"]
+    },
+    {
+      "file": "packages/api/src/mcp/app.ts",
+      "line": 83,
+      "col": 21,
+      "callee": "handleRequest",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/mcpServer.ts",
+      "line": 93,
+      "col": 3,
+      "callee": "dashboardPrompts",
+      "target": "internal",
+      "to": ["sym:packages/api/src/mcp/prompts/dashboards/index.ts#dashboardPrompts"]
+    },
+    {
+      "file": "packages/api/src/mcp/prompts/dashboards/helpers.ts",
+      "line": 28,
+      "col": 13,
+      "callee": "push",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/alerts/deleteAlert.ts",
+      "line": 33,
+      "col": 30,
+      "callee": "setAttribute",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/alerts/schemas.ts",
+      "line": 49,
+      "col": 4,
+      "callee": "string",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/deleteDashboard.ts",
+      "line": 47,
+      "col": 24,
+      "callee": "stringify",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/patchDashboard.ts",
+      "line": 76,
+      "col": 16,
+      "callee": "mcpUserError",
+      "target": "internal",
+      "to": ["sym:packages/api/src/mcp/utils/errors.ts#mcpUserError"]
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/queryTiles.ts",
+      "line": 93,
+      "col": 12,
+      "callee": "optional",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 214,
+      "col": 6,
+      "callee": "boolean",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 573,
+      "col": 8,
+      "callee": "array",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 626,
+      "col": 8,
+      "callee": "boolean",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 711,
+      "col": 14,
+      "callee": "boolean",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 806,
+      "col": 28,
+      "callee": "describe",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 958,
+      "col": 10,
+      "callee": "optional",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 974,
+      "col": 10,
+      "callee": "describe",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 1263,
+      "col": 10,
+      "callee": "describe",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 1426,
+      "col": 7,
+      "callee": "promqlOnlyFor",
+      "target": "internal",
+      "to": ["sym:packages/api/src/mcp/tools/dashboards/schemas.ts#promqlOnlyFor"]
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/schemas.ts",
+      "line": 1817,
+      "col": 8,
+      "callee": "optional",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/validation.ts",
+      "line": 248,
+      "col": 14,
+      "callee": "push",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/validation.ts",
+      "line": 333,
+      "col": 39,
+      "callee": "get",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/dashboards/variables.ts",
+      "line": 127,
+      "col": 52,
+      "callee": "join",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/query/eventDeltas.ts",
+      "line": 357,
+      "col": 45,
+      "callee": "toString",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/query/helpers.ts",
+      "line": 781,
+      "col": 15,
+      "callee": "toPlainMetricTables",
+      "target": "internal",
+      "to": ["sym:packages/api/src/mcp/tools/query/helpers.ts#toPlainMetricTables"]
+    },
+    {
+      "file": "packages/api/src/mcp/tools/query/promqlTileTrim.ts",
+      "line": 81,
+      "col": 45,
+      "callee": "startsWith",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/query/schemas.ts",
+      "line": 410,
+      "col": 4,
+      "callee": "describe",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/query/serviceHealth/report.ts",
+      "line": 270,
+      "col": 11,
+      "callee": "hasBaseline",
+      "target": "internal",
+      "to": ["sym:packages/api/src/mcp/tools/query/serviceHealth/report.ts#hasBaseline"]
+    },
+    {
+      "file": "packages/api/src/mcp/tools/query/serviceHealth/source.ts",
+      "line": 21,
+      "col": 49,
+      "callee": "filter",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/query/sqlBatch.ts",
+      "line": 268,
+      "col": 12,
+      "callee": "mcpUserError",
+      "target": "internal",
+      "to": ["sym:packages/api/src/mcp/utils/errors.ts#mcpUserError"]
+    },
+    {
+      "file": "packages/api/src/mcp/tools/savedSearches/schemas.ts",
+      "line": 70,
+      "col": 6,
+      "callee": "enum",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/sources/describeTable.ts",
+      "line": 67,
+      "col": 57,
+      "callee": "test",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/sources/describeTableSchema.ts",
+      "line": 42,
+      "col": 6,
+      "callee": "max",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/sources/listMetricsPage.ts",
+      "line": 85,
+      "col": 10,
+      "callee": "find",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/sources/listSources.ts",
+      "line": 99,
+      "col": 19,
+      "callee": "map",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/tools/sources/schemas.ts",
+      "line": 268,
+      "col": 6,
+      "callee": "optional",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/mcp/utils/errors.ts",
+      "line": 83,
+      "col": 52,
+      "callee": "String",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/middleware/bodyParser.ts",
+      "line": 8,
+      "col": 11,
+      "callee": "urlencoded",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/migrations.ts",
+      "line": 44,
+      "col": 32,
+      "callee": "map",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/migrations.ts",
+      "line": 136,
+      "col": 12,
+      "callee": "error",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/models/user.ts",
+      "line": 99,
+      "col": 12,
+      "callee": "index",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/opamp/app.ts",
+      "line": 22,
+      "col": 5,
+      "callee": "post",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/opamp/models/agent.ts",
+      "line": 53,
+      "col": 33,
+      "callee": "bufferToHex",
+      "target": "internal",
+      "to": ["sym:packages/api/src/opamp/models/agent.ts#AgentStore.bufferToHex"]
+    },
+    {
+      "file": "packages/api/src/routers/api/alerts.ts",
+      "line": 356,
+      "col": 18,
+      "callee": "sendStatus",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/alerts.ts",
+      "line": 433,
+      "col": 7,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/dashboards.ts",
+      "line": 283,
+      "col": 7,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/dashboards.ts",
+      "line": 429,
+      "col": 18,
+      "callee": "json",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/favorites.ts",
+      "line": 58,
+      "col": 3,
+      "callee": "validateRequest",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/prometheus.ts",
+      "line": 289,
+      "col": 21,
+      "callee": "json",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/prometheus.ts",
+      "line": 301,
+      "col": 39,
+      "callee": "catch",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/savedSearch.ts",
+      "line": 40,
+      "col": 8,
+      "callee": "post",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/api/webhooks.ts",
+      "line": 224,
+      "col": 11,
+      "callee": "handleWebhookValidationError",
+      "target": "internal",
+      "to": ["sym:packages/api/src/routers/api/webhooks.ts#handleWebhookValidationError"]
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/alerts.ts",
+      "line": 915,
+      "col": 20,
+      "callee": "status",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/charts.ts",
+      "line": 265,
+      "col": 14,
+      "callee": "includes",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/connections.ts",
+      "line": 326,
+      "col": 15,
+      "callee": "object",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/connections.ts",
+      "line": 416,
+      "col": 7,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/dashboards.ts",
+      "line": 3656,
+      "col": 24,
+      "callee": "join",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/dashboards.ts",
+      "line": 4135,
+      "col": 20,
+      "callee": "sendStatus",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/savedSearches.ts",
+      "line": 531,
+      "col": 16,
+      "callee": "toString",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/savedSearches.ts",
+      "line": 701,
+      "col": 8,
+      "callee": "delete",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/search.ts",
+      "line": 240,
+      "col": 6,
+      "callee": "max",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/utils/dashboards.ts",
+      "line": 604,
+      "col": 18,
+      "callee": "stringValueOrDefault",
+      "target": "internal",
+      "to": [
+        "sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#convertToExternalTileChartConfig.stringValueOrDefault"
+      ]
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/utils/dashboards.ts",
+      "line": 1370,
+      "col": 8,
+      "callee": "isConfigTile",
+      "target": "internal",
+      "to": ["sym:packages/api/src/routers/external-api/v2/utils/dashboards.ts#isConfigTile"]
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/utils/dashboards.ts",
+      "line": 1413,
+      "col": 38,
+      "callee": "map",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/routers/external-api/v2/utils/dashboards.ts",
+      "line": 2107,
+      "col": 38,
+      "callee": "optional",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/server.ts",
+      "line": 55,
+      "col": 27,
+      "callee": "createAppServer",
+      "target": "internal",
+      "to": ["sym:packages/api/src/server.ts#Server.createAppServer"]
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/index.ts",
+      "line": 1286,
+      "col": 27,
+      "callee": "Map",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/index.ts",
+      "line": 1394,
+      "col": 33,
+      "callee": "add",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/index.ts",
+      "line": 1688,
+      "col": 26,
+      "callee": "push",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/index.ts",
+      "line": 1767,
+      "col": 30,
+      "callee": "push",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/index.ts",
+      "line": 2031,
+      "col": 15,
+      "callee": "min",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/providers/default.ts",
+      "line": 144,
+      "col": 20,
+      "callee": "toObject",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/providers/default.ts",
+      "line": 158,
+      "col": 12,
+      "callee": "error",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/template.ts",
+      "line": 242,
+      "col": 27,
+      "callee": "object",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/template.ts",
+      "line": 585,
+      "col": 8,
+      "callee": "then",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/template.ts",
+      "line": 717,
+      "col": 22,
+      "callee": "add",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/checkAlerts/template.ts",
+      "line": 947,
+      "col": 11,
+      "callee": "describeThresholdViolation",
+      "target": "internal",
+      "to": ["sym:packages/api/src/tasks/checkAlerts/template.ts#describeThresholdViolation"]
+    },
+    {
+      "file": "packages/api/src/tasks/usageStats.ts",
+      "line": 81,
+      "col": 8,
+      "callee": "with",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/tasks/usageStats.ts",
+      "line": 81,
+      "col": 13,
+      "callee": "suppressTracing",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/filterSources.ts",
+      "line": 29,
+      "col": 7,
+      "callee": "isAdhocFilter",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/filterSources.ts",
+      "line": 60,
+      "col": 20,
+      "callee": "join",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/iacTileAlerts.ts",
+      "line": 136,
+      "col": 5,
+      "callee": "clearTimeout",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/instrumentation.ts",
+      "line": 37,
+      "col": 36,
+      "callee": "getTracer",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/proxyOutcome.ts",
+      "line": 259,
+      "col": 15,
+      "callee": "setAttributes",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/tokenEncryption.ts",
+      "line": 200,
+      "col": 9,
+      "callee": "getKey",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/api/src/utils/validators.ts",
+      "line": 44,
+      "col": 22,
+      "callee": "Address4",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/zod.ts",
+      "line": 287,
+      "col": 33,
+      "callee": "omit",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/zod.ts",
+      "line": 323,
+      "col": 5,
+      "callee": "literal",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/zod.ts",
+      "line": 362,
+      "col": 14,
+      "callee": "string",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/zod.ts",
+      "line": 892,
+      "col": 69,
+      "callee": "join",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/zod.ts",
+      "line": 1045,
+      "col": 11,
+      "callee": "addIssue",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/utils/zod.ts",
+      "line": 1310,
+      "col": 23,
+      "callee": "min",
+      "target": "external"
+    }
+  ],
+  "notes": [
+    "標註方法：人工閱讀釘選 commit 的原始碼逐點判定；只用語法層級的小工具列出 call site、行號與 range，沒有使用本專案 analyzer 或任何型別檢查器的輸出。",
+    "flows 的 route 為人工挑選（涵蓋不同寫法與深度），不是隨機樣本，不能代表整個 repo；隨機部分只有 sample。",
+    "parseBody 與 parsePublicBody 是 express 內建 parser 的陣列，defaultCors 與 expressLogger 由 npm 套件建立，都屬第三方 middleware，不列入 middleware。",
+    "@hyperdx/common-utils 在 scope 外，視為外部；InconclusiveProbeError 沒有 constructor，目標為 class。"
+  ]
+}

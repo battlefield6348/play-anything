@@ -48,8 +48,15 @@
   "calls":   [ { "from": "…", "to": "…", "callSiteLine": 18, "expect": "confirmed" } ],   // expect: confirmed | inferred | unknown
   "entrypoints": [ { "method": "POST", "path": "/api/orders", "handler": "…", "middleware": ["…auth", "…validate"] } ],
   "flows": [ { "entry": "POST /api/orders", "path": ["…auth", "…validate", "…create", "…OrderService.create", "…OrderRepo.insert"] } ],
+  "sample": [ { "file": "src/orders/service.ts", "line": 18, "col": 10, "callee": "insert", "target": "internal", "to": ["…"] } ],   // 只有真實 repo；target: internal | unknown | external
   "notes": [ "src/plugins.ts:5 的動態 require 預期為 unknown" ]
 }
+```
+
+真實 repo 的 `sample` 以固定 seed 抽出，重跑並與 GT 比對（`<clone>` 為釘選 commit 的 clone；`<commit>`、`<scope>` 見 `eval/repos.json`）：
+
+```sh
+git -C <clone> grep -I -z -n -e '' <commit> -- <scope> | pnpm gt:sample <name> --check
 ```
 
 `expect` 讓 GT 也能驗證「該報 unknown 的地方確實報 unknown」，而不是虛構一條邊。
@@ -73,7 +80,8 @@ pnpm eval express-basic --json < prediction.json > reports/eval/<date>-express-b
 - **source reference**：檔案與行都要正確。partial GT 下只涵蓋 symbol 範圍與檔案；call site 的行號錯誤會表現為 recall 下降，須以合成 fixture 判定。
 - **`unknown` call site**：見 CR-008。同一呼叫者的同一行另有未找到的已知呼叫時，`inferred` 邊仍算 FP，因為無法判斷它對應哪一個呼叫。
 - **flow**：由 harness 依 `eval/GT-CONVENTIONS.md` 從預測的 edges 計算，不使用 IR 的 `flows`；產品自己的 Flow Builder 須在 P3 另外測試。「前綴相符」指預測路徑非空，且是 GT 路徑的前綴（含完全相符）。
-- **partial GT**：只計入有標註的 call site（同檔同行）；其他預測只回報數量。imports 不計分。
+- **partial GT**：只計入有標註的 call site（同檔同行，含目標為外部的抽樣點）；其他預測只回報數量。imports 不計分。
+- **隨機抽樣**（報告中的 Random sample）：只計 `sample` 內的 call site，以檔案、行、欄比對，不含 flow 與同行補標的呼叫；P2 的 C1、C2 以此為準。預測的 `startCol` 必須是被呼叫名稱的位置，否則算漏報。外部呼叫上的任何邊都是 FP；`unknown` 依 CR-008。
 
 ## 5. 回歸規則
 

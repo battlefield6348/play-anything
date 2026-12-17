@@ -10,11 +10,15 @@
   "scripts": {
     "eval": "node src/gt-eval.ts",
     "gt:coverage": "node src/gt-coverage.ts",
+    "gt:sample": "node src/gt-sample.ts",
     "gt:validate": "node src/gt-validate.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
   },
   "dependencies": {
     "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
   }
 }

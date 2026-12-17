@@ -11,9 +11,10 @@
 | class、interface | `class`、`interface` | `C` |
 | class method、constructor、值為函式的 class 屬性、interface method | `method` | `C.m`、`C.constructor` |
 | 頂層物件字面值內的函式（`const c = { list() {} }`） | `method` | `c.list`（`c` 本身為 `variable`） |
-| 函式內的具名函式，含 `const helper = () => {}` | `function` | `outer.inner` |
-| 匿名的 route handler、middleware，以及 middleware 工廠回傳的匿名函式 | `function` | `<anonymous>@<起始行>`；工廠內為 `factory.<anonymous>@<起始行>` |
+| 函式內的具名函式，含 `const helper = () => {}` 與具名的 function expression | `function` | `outer.inner` |
+| 匿名的 route handler、middleware，以及 middleware 工廠回傳的匿名函式 | `function` | `<anonymous>@<起始行>`；工廠內為 `factory.<anonymous>@<起始行>`，多層工廠逐層相接 |
 | 匿名的 `export default` 函式或 class | 依種類 | `default` |
+| `export default { … }` 物件字面值 | `variable` | `default`；其中的函式為 `default.m` |
 
 - 同一行有多個匿名函式時，第二個起依出現順序加 `.2`、`.3`，例如 `<anonymous>@10.2`。
 - 不標：其他區域變數、type alias、`export default <既有名稱>`、其他內嵌 callback（例如 `filter((x) => …)`），callback 內的呼叫歸給外層 symbol；在模組頂層時歸給 `<module>`。
@@ -45,6 +46,14 @@
 - 把函式當參數傳遞（例如註冊 route）不是呼叫。
 - 模組頂層的呼叫，`from` 用 `sym:<file>#<module>`，不列入 `symbols`；對應 IR 中以 file node 為來源的 `calls`。
 - 遞迴與循環呼叫照常標註。
+- `super(…)` 的目標是 repo 內基底 class 的 constructor；基底在套件或語言內建（`Error`）時不標。
+- 立即執行的具名函式（IIFE）是一筆 `confirmed`，位置為 function expression 的起點。
+- 呼叫 repo 工廠回傳的函式值（`const can = allow(…); can('publish')`），且工廠只有一個 `return <函式字面值>` 時，為 `confirmed`，目標是該函式；宣告型別為 `any` 時為 `unknown`。
+- **參數的例外**：函式參數的值由外部套件或語言內建提供時（`new Promise` 的 `resolve`／`reject`、inline 傳給外部 API 的 callback 的參數），呼叫它屬外部。repo helper 的 `next` 參數只有標註為外部型別（`NextFunction`）時才屬外部；未標型別、`any` 或 `Function` 時為 `unknown`。
+- **`any` 看宣告型別**，不從賦值推論：沒有型別標註的 `let` 或參數、標為 `any` 的常數，其呼叫為 `unknown`。
+- **interface 的實作**只計明確宣告者（`implements`、型別標註、`satisfies`），限 class 與頂層物件字面值，且自己定義該成員。只有結構相容的 class、函式回傳的物件字面值不算。當作契約使用的 object type alias 視同 interface。
+- 呼叫從集合取出的物件上、型別為函式的屬性，為 `unknown`。
+- 抽樣範圍外的 workspace 套件（`eval/repos.json` 的 `workspaceDeps`）視為外部。
 
 ## Entrypoints
 
@@ -54,7 +63,9 @@
   - 掛載點或 route 之前、且路徑相符的 middleware 會執行。比較的是同一層 stack 內的位置；子 router 的 route 對 app 層而言，位置是 `app.use('/books', router)` 那一行，不是 route 自己註冊的時間。
   - `app.use('/x', mw, router)` 中，`mw` 在 `router` 之前。
   - 先掛載的 router 若前綴相符，即使其中沒有相符的 route，它的 `router.use(mw)` 仍會執行，需列入。
-- 第三方 middleware（`express.json()`）與錯誤處理 middleware（四個參數）不列入。
+- 第三方 middleware（`express.json()`）、錯誤處理 middleware（四個參數）與 `app.param` 的 callback 不列入。
+- 同一個 middleware 對一個請求執行兩次時只列一次，放在第一次出現的位置。
+- 執行時才由 plugin 註冊的 middleware 無法列出，寫在 `notes`。
 - handler 或 middleware 是呼叫的結果時：
   - 包裝：引數本身就是 handler 或 middleware（`asyncHandler(getBook)`，含內嵌匿名函式）→ 記為被包裝的函式。包裝函式回傳的函式不是 symbol，其中的 `fn(req, res, next)` 歸給包裝函式，標為 `unknown`。
   - 工廠：其他情況（`requireRole('admin')`、`requireRole(isAdmin)`）→ 記為工廠回傳的函式。
@@ -78,6 +89,6 @@
 ## Partial scope（真實 repo）
 
 - `symbols` 至少包含所有被 `calls`、`entrypoints`、`flows` 引用的 symbol；`imports` 可為空陣列，不計算 recall。
-- 隨機抽樣的完整 call site 清單（含目標為外部者與其分類）存在抽樣紀錄檔；GT 的 `calls` 只放目標在 repo 內或 `unknown` 者。
-- 一行只要有一個 call site 被標註，該行所有目標在 repo 內或 `unknown` 的呼叫都要標；`pnpm eval` 以行判斷標註範圍，漏標會被算成分析器的錯。
+- 隨機抽樣的 call site 全部列在 `sample`（由 `pnpm gt:sample` 產生 `file`、`line`、`col`、`callee`，人工填 `target` 與 `to`），含目標為外部者。`target` 為 `internal` 或 `unknown` 的，呼叫本身另外照常標在 `calls`。
+- 一行只要有一個 call site 被標註（含目標為外部的抽樣點），該行所有目標在 repo 內或 `unknown` 的呼叫都要標；`pnpm eval` 以行判斷標註範圍，漏標會被算成分析器的錯。
 - 有標註的 flow，路徑上每個 symbol 的所有 repo 內呼叫與 `unknown` 呼叫都要標。
