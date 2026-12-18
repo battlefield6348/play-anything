@@ -59,7 +59,7 @@
 
 ## 6. 下一個 Task
 
-**P2**：T-P2-03（簡易 Flow；`pnpm eval` 已由預測的 route + call 計算 flow 分數，先確認是否仍需 `spikes/p2/flow`）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
+**P2**：T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
