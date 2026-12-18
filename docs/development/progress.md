@@ -58,12 +58,13 @@
 
 ## 6. 下一個 Task
 
-**P2 分析可行性 Spike**：T-P2-01（TS 擷取）、T-P2-02（Express 擷取）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；GT 已凍結於 tag `gt-v1`，P2 期間修改 GT 需走 L2 變更。
+**P2**：T-P2-02（Express route / middleware 擷取）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-01 完成後 T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P2 Session | T-P2-01 COMPLETED：TS Compiler API 擷取器（`spikes/p2`），以 Node 權限模型執行（CR-011，負責人決定）；6 份 GT 的 call / import / 抽樣皆 1.000（樣本內，見 §5）；Reviewer APPROVE，Validator PASS | f00883f |
 | 2026-12-18 | P1 Session | P1 驗收 PASS（main @ 3ca8d0e，Validator 最終重跑），負責人簽核；GT 打 tag `gt-v1`，P2 開始 | 見本 commit |
 | 2026-12-18 | P1 Session | T-P1-09 COMPLETED：負責人抽查 229 / 1112（CR-010）0 筆不一致並簽核（Session 回覆轉錄）；Validator PASS。P1 報告草稿已備，待 #12 合併後定稿 | 7b4b73a |
 | 2026-12-18 | P1 Session | 負責人同意後 squash 合併 PR #10（77719aa）、#11（2fc029c）；#11、#12 rebase 至 main 並改 base（內容不變） | 2fc029c |

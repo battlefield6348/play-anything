@@ -1,0 +1,165 @@
+RESULT: PASS — T-P2-01 (TS symbol / import / call extraction)
+
+commit: 5f7cfe0c9a9f2b15a74a111fafd282e4abccbb36 (branch feat/t-p2-01-ts-extract)
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 pnpm: 12.29.0
+run: 2026-12-18T14:42:16+08:00 - 14:43:15+08:00
+git status --porcelain before and after: (empty)
+clones: fresh, via spikes/p2/clone.sh; HEADs equal eval/repos.json commits; nothing run inside them
+
+1 runs to completion on 3 fixtures + 3 real repos ............ PASS (EXIT=0, 6 outputs rewritten)
+2 output passes the prediction format check ................... PASS (6/6 accepted; {"bogus":1} rejected, exit 1)
+3 no subprocess (Node permission model, CR-011) ............... PASS (control refused with ERR_ACCESS_DENIED;
+                                                                 without --permission the same snippets run)
+4 lint / format:check / typecheck .............................. PASS
+Metrics (evidence; no threshold in T-P2-01; in-sample, see progress.md §5): calls, imports,
+random sample and source refs 1.000 on all 6 ground truths; routes and flows 0 (T-P2-02/03).
+Notes: pnpm typecheck does not cover spikes/; strict tsc on extract.ts reports TS2339 for the
+internal ts.extensionFromPath (works at runtime; recorded for T-P3-06).
+
+===== clone
+clickstack-api f85831ed98faca5107a74ea010de978f2848ad17
+verdaccio 9ada3b9062bf02dca26e387d27d2ee57e3df8fa1
+actual-sync-server 20b629eb05a7dcecb9543621228fee1b93347bbf
+actual-sync-server 20b629eb05a7dcecb9543621228fee1b93347bbf
+clickstack-api f85831ed98faca5107a74ea010de978f2848ad17
+verdaccio 9ada3b9062bf02dca26e387d27d2ee57e3df8fa1
+===== run
+$ sh spikes/p2/extract.sh
+sandbox control: subprocess and outside read refused
+wrote spikes/p2/out
+$ sh spikes/p2/eval.sh
+$ node src/gt-eval.ts actual-sync-server
+## actual-sync-server
+| Call precision, confirmed | 1.000 (123/123) |
+| Call precision, inferred | 1.000 (6/6) |
+| Call recall, all | 1.000 (129/129) |
+| Call recall, confirmed | 1.000 (123/123) |
+| Call recall, inferred | 1.000 (6/6) |
+| Random sample precision, confirmed | 1.000 (22/22) |
+| Random sample precision, inferred | 1.000 (6/6) |
+| Random sample recall, all | 1.000 (28/28) |
+| Random sample recall, confirmed | 1.000 (22/22) |
+| Random sample recall, inferred | 1.000 (6/6) |
+| Route recall | 0.000 (0/6) |
+| Flow path, exact | 0.000 (0/6) |
+| Flow path, prefix or exact | 0.000 (0/6) |
+| Source reference accuracy | 1.000 (236/236) |
+$ node src/gt-eval.ts clickstack-api
+## clickstack-api
+| Call precision, confirmed | 1.000 (77/77) |
+| Call recall, all | 1.000 (77/77) |
+| Call recall, confirmed | 1.000 (77/77) |
+| Random sample precision, confirmed | 1.000 (15/15) |
+| Random sample recall, all | 1.000 (15/15) |
+| Random sample recall, confirmed | 1.000 (15/15) |
+| Route recall | 0.000 (0/8) |
+| Flow path, exact | 0.000 (0/8) |
+| Flow path, prefix or exact | 0.000 (0/8) |
+| Source reference accuracy | 1.000 (158/158) |
+$ node src/gt-eval.ts express-basic
+## express-basic
+| Call precision, confirmed | 1.000 (9/9) |
+| Call recall, all | 1.000 (9/9) |
+| Call recall, confirmed | 1.000 (9/9) |
+| Import precision, confirmed | 1.000 (14/14) |
+| Import recall | 1.000 (14/14) |
+| Route recall | 0.000 (0/7) |
+| Flow path, exact | 0.000 (0/7) |
+| Flow path, prefix or exact | 0.000 (0/7) |
+| Source reference accuracy | 1.000 (33/33) |
+$ node src/gt-eval.ts express-hard
+## express-hard
+| Call precision, confirmed | 1.000 (25/25) |
+| Call precision, inferred | 1.000 (1/1) |
+| Call recall, all | 1.000 (26/26) |
+| Call recall, confirmed | 1.000 (25/25) |
+| Call recall, inferred | 1.000 (1/1) |
+| Import precision, confirmed | 1.000 (29/29) |
+| Import recall | 1.000 (29/29) |
+| Route recall | 0.000 (0/4) |
+| Flow path, exact | 0.000 (0/4) |
+| Flow path, prefix or exact | 0.000 (0/4) |
+| Source reference accuracy | 1.000 (69/69) |
+$ node src/gt-eval.ts express-layered
+## express-layered
+| Call precision, confirmed | 1.000 (26/26) |
+| Call precision, inferred | 1.000 (4/4) |
+| Call recall, all | 1.000 (30/30) |
+| Call recall, confirmed | 1.000 (26/26) |
+| Call recall, inferred | 1.000 (4/4) |
+| Import precision, confirmed | 1.000 (37/37) |
+| Import recall | 1.000 (37/37) |
+| Route recall | 0.000 (0/4) |
+| Flow path, exact | 0.000 (0/4) |
+| Flow path, prefix or exact | 0.000 (0/4) |
+| Source reference accuracy | 1.000 (82/82) |
+$ node src/gt-eval.ts verdaccio
+## verdaccio
+| Call precision, confirmed | 1.000 (282/282) |
+| Call precision, inferred | 1.000 (9/9) |
+| Call recall, all | 1.000 (291/291) |
+| Call recall, confirmed | 1.000 (282/282) |
+| Call recall, inferred | 1.000 (9/9) |
+| Random sample precision, confirmed | 1.000 (31/31) |
+| Random sample precision, inferred | 1.000 (1/1) |
+| Random sample recall, all | 1.000 (32/32) |
+| Random sample recall, confirmed | 1.000 (31/31) |
+| Random sample recall, inferred | 1.000 (1/1) |
+| Route recall | 0.000 (0/6) |
+| Flow path, exact | 0.000 (0/6) |
+| Flow path, prefix or exact | 0.000 (0/6) |
+| Source reference accuracy | 1.000 (522/522) |
+EXIT=0
+===== neg
+## negative control: same deny snippets WITHOUT --permission
+no error (subprocess ran)
+exit=1 (expect 1)
+no error (read ok)
+exit=1 (expect 1)
+## positive control WITH --permission (as in extract.sh)
+code ERR_ACCESS_DENIED
+exit=0 (expect 0)
+## eval rejects invalid prediction (negative)
+$ node src/gt-eval.ts express-basic
+Prediction is invalid:
+  / must have required property 'nodes'
+  / must have required property 'edges'
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in <repo>/eval
+
+exit=1 (expect non-zero)
+## NODE_OPTIONS / node invocations in extract.sh
+4:# git reads the pinned commit; node then runs under the permission model: no subprocesses,
+16:  NODE_OPTIONS="$sandbox" node -e "try { $1; process.exit(1) } catch (e) { process.exit(e.code === 'ERR_ACCESS_DENIED' ? 0 : 1) }"
+24:run() { NODE_OPTIONS="$sandbox" node spikes/p2/ts-extract/extract.ts "$1" > "$out/$1.json"; }
+29:  set -- $(node -e 'const r = require("./eval/repos.json").repos.find((x) => x.name === process.argv[1]); console.log(r.commit, r.scope)' "$name")
+## gitignore of out
+.gitignore:14:spikes/p2/out/	spikes/p2/out/express-basic.json
+===== checks
+$ eslint .
+lint EXIT=0
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+format EXIT=0
+$ pnpm -r typecheck && tsc -p tests/tsconfig.json
+eval typecheck$ tsc -p tsconfig.json
+packages/ai typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck$ tsc -p tsconfig.json --noEmit
+packages/analyzer-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck: Done
+packages/lang-typescript typecheck$ tsc -p tsconfig.json --noEmit
+packages/ai typecheck: Done
+packages/layout typecheck$ tsc -p tsconfig.json --noEmit
+packages/analyzer-core typecheck: Done
+packages/model typecheck$ tsc -p tsconfig.json --noEmit
+eval typecheck: Done
+packages/viewer typecheck$ tsc -p tsconfig.json --noEmit
+packages/layout typecheck: Done
+packages/model typecheck: Done
+packages/lang-typescript typecheck: Done
+packages/viewer typecheck: Done
+typecheck EXIT=0
