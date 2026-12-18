@@ -84,4 +84,4 @@ Definition of Done：P1 全部 Task（T-P1-01..09）`COMPLETED`。lint、format�
 
 判定依據：標準 1–5 全部 PASS，Definition of Done 達成（`reports/validation/P1-acceptance-2026-12-18-final.txt`）。
 
-簽核：Validator PASS（2026-12-18）　PM 主 Session（2026-12-18）　專案負責人 ＿＿＿
+簽核：Validator PASS（2026-12-18）　PM 主 Session（2026-12-18）　專案負責人 Ryan Chin（2026-12-18，於工作 Session 回覆簽核，由 Agent 轉錄）
