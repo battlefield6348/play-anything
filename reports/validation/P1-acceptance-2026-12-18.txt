@@ -1,0 +1,105 @@
+# P1 phase acceptance (draft) — Validator run, saved by the main session
+commit: 619e3ca6ee80d3cd5bd43b7d342efcf7ca36d23c
+branch: feat/t-p1-09-gt-review (main 2fc029c + T-P1-09)
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 pnpm: 12.29.0
+run: 2026-12-18T13:09:19+08:00 -> 13:10:54+08:00
+git status --porcelain before and after run: (empty)
+Note: the "== perfect/flawed/empty" scores, the per-category spot-check counts and the
+LOC/license recount came from Validator scratch scripts that were not saved; the
+expected scores are hard-coded in eval/src/score.test.ts (run above via vitest).
+Real-repo clones were read as text only (git grep), at the commits in eval/repos.json.
+
+$ pnpm --filter @play-anything/eval gt:validate
+$ node src/gt-validate.ts
+✓ eval/gt/actual-sync-server.json
+✓ eval/gt/clickstack-api.json
+✓ eval/gt/verdaccio.json
+✓ fixtures/express-basic/ground-truth.json
+✓ fixtures/express-hard/ground-truth.json
+✓ fixtures/express-layered/ground-truth.json
+6/6 ground-truth files valid.
+EXIT=0
+$ pnpm --filter @play-anything/eval gt:coverage
+$ node src/gt-coverage.ts
+✓ fixtures/express-basic/ground-truth.json: app-create=1 router-create=2 route-register=7 router-mount=2 global-middleware=4 handler-form=7
+✓ fixtures/express-hard/ground-truth.json: app-create=1 router-create=1 route-register=4 router-mount=1 global-middleware=2 handler-form=4 dynamic=3
+✓ fixtures/express-layered/ground-truth.json: app-create=1 router-create=3 route-register=4 handler-form=4 router-mount=3 global-middleware=4
+EXIT=0
+$ vitest run
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything/eval
+
+
+ Test Files  4 passed (4)
+      Tests  47 passed (47)
+   Start at  13:09:45
+   Duration  486ms (import 65%, transform 26%, tests 6%, worker 2%)
+
+EXIT=0
+== perfect
+{"precision":{"confirmed":{"hits":8,"total":8,"value":1},"inferred":{"hits":2,"total":2,"value":1}},"recall":{"all":{"hits":10,"total":10,"value":1},"confirmed":{"hits":8,"total":8,"value":1},"inferred":{"hits":2,"total":2,"value":1}},"FP":[],"FN":0,"inferredAtUnknown":[],"overconfident":[],"imports":{"precision":{"confirmed":{"hits":2,"total":2,"value":1},"inferred":{"hits":0,"total":0,"value":null}},"recall":{"hits":2,"total":2,"value":1}},"routes":{"hits":2,"total":2,"value":1},"flows":{"exact":{"hits":2,"total":2,"value":1},"prefix":{"hits":2,"total":2,"value":1}},"sourceRefs":{"hits":19,"total":19,"value":1},"srcErrors":[]}
+== flawed
+{"precision":{"confirmed":{"hits":7,"total":9,"value":0.7777777777777778},"inferred":{"hits":0,"total":0,"value":null}},"recall":{"all":{"hits":7,"total":10,"value":0.7},"confirmed":{"hits":6,"total":8,"value":0.75},"inferred":{"hits":1,"total":2,"value":0.5}},"FP":["src/app.ts:19 sym:src/app.ts#create -> sym:src/svc.ts#load (confirmed)","src/app.ts:13 sym:src/app.ts#list -> sym:src/svc.ts#save (confirmed)"],"FN":3,"inferredAtUnknown":["src/svc.ts:4 sym:src/svc.ts#load -> sym:src/svc.ts#check"],"overconfident":["src/svc.ts:9 sym:src/svc.ts#save -> sym:src/repo.ts#A.put"],"imports":{"precision":{"confirmed":{"hits":2,"total":2,"value":1},"inferred":{"hits":0,"total":0,"value":null}},"recall":{"hits":2,"total":2,"value":1}},"routes":{"hits":2,"total":2,"value":1},"flows":{"exact":{"hits":0,"total":2,"value":0},"prefix":{"hits":0,"total":2,"value":0}},"sourceRefs":{"hits":14,"total":16,"value":0.875},"srcErrors":["sym:src/svc.ts#load is at 3-6, reported src/svc.ts:3-7","src/app.ts:11 sym:src/app.ts#list -> sym:src/svc.ts#load, reported src/app.ts:10"]}
+== empty
+{"precision":{"confirmed":{"hits":0,"total":0,"value":null},"inferred":{"hits":0,"total":0,"value":null}},"recall":{"all":{"hits":0,"total":10,"value":0},"confirmed":{"hits":0,"total":8,"value":0},"inferred":{"hits":0,"total":2,"value":0}},"FP":[],"FN":10,"inferredAtUnknown":[],"overconfident":[],"imports":{"precision":{"confirmed":{"hits":0,"total":0,"value":null},"inferred":{"hits":0,"total":0,"value":null}},"recall":{"hits":0,"total":2,"value":0}},"routes":{"hits":0,"total":2,"value":0},"flows":{"exact":{"hits":0,"total":2,"value":0},"prefix":{"hits":0,"total":2,"value":0}},"sourceRefs":{"hits":0,"total":0,"value":null},"srcErrors":[]}
+$ pnpm --filter @play-anything/eval eval express-basic
+$ node src/gt-eval.ts express-basic
+# Eval: express-basic
+
+Ground truth: complete
+
+| Metric | Value |
+|---|---|
+| Call precision, confirmed | n/a (0/0) |
+| Call precision, inferred | n/a (0/0) |
+| Call recall, all | 0.000 (0/9) |
+| Call recall, confirmed | 0.000 (0/9) |
+| Call recall, inferred | n/a (0/0) |
+| Import precision, confirmed | n/a (0/0) |
+| Import precision, inferred | n/a (0/0) |
+| Import recall | 0.000 (0/14) |
+| Route recall | 0.000 (0/7) |
+| Flow path, exact | 0.000 (0/7) |
+| Flow path, prefix or exact | 0.000 (0/7) |
+| Source reference accuracy | n/a (0/0) |
+
+## Call false negatives
+
+- `src/routes/authors.ts:10 sym:src/routes/authors.ts#<anonymous>@9 -> sym:src/data/store.ts#findBooks (confirmed)`
+- `src/handlers/books.ts:5 sym:src/handlers/books.ts#listBooks -> sym:src/data/store.ts#findBooks (confirmed)`
+- `src/handlers/books.ts:9 sym:src/handlers/books.ts#getBook -> sym:src/data/store.ts#loadBook (confirmed)`
+- `src/handlers/books.ts:13 sym:src/handlers/books.ts#createBook -> sym:src/data/store.ts#insertBook (confirmed)`
+- `src/handlers/books.ts:18 sym:src/handlers/books.ts#removeBook -> sym:src/data/store.ts#loadBook (confirmed)`
+- `src/handlers/books.ts:19 sym:src/handlers/books.ts#removeBook -> sym:src/data/store.ts#deleteBook (confirmed)`
+- `src/middleware/logger.ts:8 sym:src/middleware/logger.ts#requestLogger -> sym:src/middleware/logger.ts#formatLine (confirmed)`
+EXIT=0
+express-basic.calls 2/9 gtLen=9 items=2
+express-basic.imports 3/14 gtLen=14 items=3
+express-basic.entrypoints 2/7 gtLen=7 items=2
+express-layered.calls 6/30 gtLen=30 items=6
+express-layered.imports 8/37 gtLen=37 items=8
+express-layered.entrypoints 1/4 gtLen=4 items=1
+express-hard.calls 8/37 gtLen=37 items=8
+express-hard.imports 6/29 gtLen=29 items=6
+express-hard.entrypoints 1/4 gtLen=4 items=1
+clickstack-api.calls 16/78 gtLen=78 items=16
+clickstack-api.entrypoints 2/8 gtLen=8 items=2
+clickstack-api.sample 20/100 gtLen=100 items=20
+verdaccio.calls 77/382 gtLen=382 items=77
+verdaccio.entrypoints 2/6 gtLen=6 items=2
+verdaccio.sample 20/100 gtLen=100 items=20
+actual-sync-server.calls 33/161 gtLen=161 items=33
+actual-sync-server.entrypoints 2/6 gtLen=6 items=2
+actual-sync-server.sample 20/100 gtLen=100 items=20
+TOTAL 229/1112 = 20.59%
+ISSUES none
+clickstack-api files=233 loc=59471 codeEstimate=44795 lastCommit=2026-12-14 license=MIT License
+verdaccio files=241 loc=22279 codeEstimate=18895 lastCommit=2026-12-13 license=MIT License
+actual-sync-server files=113 loc=11847 codeEstimate=10658 lastCommit=2026-12-14 license=Copyright James Long
+$ node src/gt-sample.ts clickstack-api --check
+✓ clickstack-api: same 100 of 11172 call sites
+$ node src/gt-sample.ts verdaccio --check
+✓ verdaccio: same 100 of 5569 call sites
+$ node src/gt-sample.ts actual-sync-server --check
+✓ actual-sync-server: same 100 of 2984 call sites
