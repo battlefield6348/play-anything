@@ -60,7 +60,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-P2-01 | TS 符號 / import / call 擷取 | 以 TS Compiler API（不安裝依賴、無 plugin）輸出預測格式 | P1 | P0 | `spikes/p2/ts-extract` | 對所有 fixture 與真實 repo 執行完成；輸出通過預測格式驗證；執行過程未建立子程序（以 `NODE_OPTIONS` 啟用的 Node 權限模型驗證，CR-011） | `pnpm spike:p2:extract && pnpm spike:p2:eval`（CR-011） | 2 | COMPLETED | 97ce653, f00883f；`reports/validation/T-P2-01-2026-12-18.txt` |
 | T-P2-02 | Express route / middleware 擷取 ∥ | 涵蓋 `repository-analysis.md` §4 的模式 | P1 | P0 | `spikes/p2/express` | 產出 route 預測；eval 報告含 route recall | 同上 | 1 | COMPLETED | 1cde3b5, 583fad6；`reports/validation/T-P2-02-2026-12-18.txt` |
-| T-P2-03 | 簡易 Flow | 由 route DFS 至 external / 深度上限 | T-P2-01, T-P2-02 | P0 | `spikes/p2/flow` | eval 報告含 flow path accuracy | 同上 | 0.5 | NOT_STARTED | |
+| T-P2-03 | 簡易 Flow | 由 route DFS 至 external（深度上限與折疊移至 T-P4-02，CR-012） | T-P2-01, T-P2-02 | P0 | `eval/src/score.ts` 的 flow 建構（CR-012） | eval 報告含 flow path accuracy | 同上 | 0.5 | COMPLETED | CR-012；`reports/validation/T-P2-03-2026-12-18.txt` |
 | T-P2-04 | 對照基準：Jelly ∥ | 對相同語料執行 Jelly，轉換為預測格式 | P1 | P1 | 轉換腳本、eval 報告 | 報告並列 TS API 與 Jelly 的 precision / recall | `pnpm eval` 報告 | 1 | NOT_STARTED | |
 | T-P2-05 | 有 / 無依賴的差異 | 在隔離容器中以 `npm ci --ignore-scripts` 安裝真實 repo 的依賴（只用於量測，不是產品行為），比較 recall | T-P2-01 | P1 | 量測報告 | 報告列出兩種情況的 recall 差距與主要遺漏原因（至少分類 10 個 FN） | 報告 + 命令 | 0.5 | NOT_STARTED | |
 | T-P2-06 | TS 7 / Compiler API 未來性調查 ∥ | 查官方 TypeScript repo / blog：5.x/6.x API 支援計畫、TS 7 程式化 API 現況 | — | P1 | `spikes/p2/ts-api-future.md`（附來源 URL 與查證日期） | 回答：(1) 目前 API 可用到何時；(2) 遷移路徑；(3) 對 A-11 的結論 | Reviewer 檢查來源 | 0.5 | NOT_STARTED | |

@@ -59,12 +59,13 @@
 
 ## 6. 下一個 Task
 
-**P2**：T-P2-03（簡易 Flow；`pnpm eval` 已由預測的 route + call 計算 flow 分數，先確認是否仍需 `spikes/p2/flow`）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
+**P2**：T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P2 Session | T-P2-03 COMPLETED：沿用 `pnpm eval` 的 flow 建構（CR-012，L1）；C4 合併 flow exact 18/20 = 0.90（樣本內、無深度上限，P4 須以 Flow Builder 重驗）；Reviewer APPROVE，Validator PASS | ae229dc |
 | 2026-12-18 | P2 Session | T-P2-02 COMPLETED：Express route / middleware 偵測（`spikes/p2/express`，抽象執行 setup 程式碼 + Express dispatch 模擬）；6 份 GT route recall 1.000（35/35），flow exact 1.000，verdaccio 4/6（無型別參數，見 §5）；Reviewer APPROVE（2 major 已修），Validator PASS | 583fad6 |
 | 2026-12-18 | P2 Session | T-P2-01 COMPLETED：TS Compiler API 擷取器（`spikes/p2`），以 Node 權限模型執行（CR-011，負責人決定）；6 份 GT 的 call / import / 抽樣皆 1.000（樣本內，見 §5）；Reviewer APPROVE，Validator PASS | f00883f |
 | 2026-12-18 | P1 Session | P1 驗收 PASS（main @ 3ca8d0e，Validator 最終重跑），負責人簽核；GT 打 tag `gt-v1`，P2 開始 | 見本 commit |
