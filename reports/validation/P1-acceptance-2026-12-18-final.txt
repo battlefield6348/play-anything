@@ -1,0 +1,82 @@
+RESULT: PASS — P1 phase acceptance, final run on main
+
+commit: 3ca8d0eef0ac24e0fdfa28a696fd3d9b31d0ff98 (branch main; PR #12 squash-merged)
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 pnpm: 12.29.0
+run: 2026-12-18T13:24:57+08:00 - 13:25:12+08:00
+git status --porcelain before and after: (empty)
+CI on 3ca8d0e: run 50231980273, completed success
+Changes since the draft run (619e3ca): documentation and review records only (no code, test, schema or GT data change).
+Criterion 4: eval/gt-review.md §2 — 229/1112 (CR-010), 0 mismatches, 229 ticked / 0 open; sign-off transcribed from the owner's session reply.
+Criterion 5: not re-cloned; see the recount in P1-acceptance-2026-12-18.txt.
+
+===== commands =====
+== pnpm gt:validate
+$ pnpm --filter @play-anything/eval gt:validate
+$ node src/gt-validate.ts
+✓ eval/gt/actual-sync-server.json
+✓ eval/gt/clickstack-api.json
+✓ eval/gt/verdaccio.json
+✓ fixtures/express-basic/ground-truth.json
+✓ fixtures/express-hard/ground-truth.json
+✓ fixtures/express-layered/ground-truth.json
+6/6 ground-truth files valid.
+exit=0
+== pnpm gt:coverage
+$ pnpm --filter @play-anything/eval gt:coverage
+$ node src/gt-coverage.ts
+✓ fixtures/express-basic/ground-truth.json: app-create=1 router-create=2 route-register=7 router-mount=2 global-middleware=4 handler-form=7
+✓ fixtures/express-hard/ground-truth.json: app-create=1 router-create=1 route-register=4 router-mount=1 global-middleware=2 handler-form=4 dynamic=3
+✓ fixtures/express-layered/ground-truth.json: app-create=1 router-create=3 route-register=4 handler-form=4 router-mount=3 global-middleware=4
+exit=0
+== pnpm --filter @play-anything/eval test
+$ vitest run
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything/eval
+
+
+ Test Files  4 passed (4)
+      Tests  47 passed (47)
+   Start at  13:25:03
+   Duration  472ms (import 63%, transform 28%, tests 6%, worker 2%)
+
+exit=0
+== pnpm lint
+$ eslint .
+exit=0
+== pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+== pnpm typecheck
+$ pnpm -r typecheck && tsc -p tests/tsconfig.json
+eval typecheck$ tsc -p tsconfig.json
+packages/ai typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck$ tsc -p tsconfig.json --noEmit
+packages/analyzer-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/ai typecheck: Done
+packages/lang-typescript typecheck$ tsc -p tsconfig.json --noEmit
+packages/analyzer-core typecheck: Done
+packages/layout typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck: Done
+packages/model typecheck$ tsc -p tsconfig.json --noEmit
+eval typecheck: Done
+packages/viewer typecheck$ tsc -p tsconfig.json --noEmit
+packages/model typecheck: Done
+packages/lang-typescript typecheck: Done
+packages/layout typecheck: Done
+packages/viewer typecheck: Done
+exit=0
+== git status --porcelain (after)
+2026-12-18T13:25:12+08:00
+
+===== git diff --stat 619e3ca 3ca8d0e =====
+ docs/development/acceptance-reports/P1-report.md |  86 +++++
+ docs/development/backlog.md                      |   2 +-
+ docs/development/change-management.md            |   1 +
+ docs/development/progress.md                     |   5 +-
+ eval/gt-review.md                                | 468 ++++++++++++-----------
+ reports/validation/P1-acceptance-2026-12-18.txt  | 105 +++++
+ reports/validation/T-P1-09-2026-12-18.txt        |  64 ++++
+ 7 files changed, 495 insertions(+), 236 deletions(-)

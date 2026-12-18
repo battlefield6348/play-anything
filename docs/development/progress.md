@@ -16,15 +16,15 @@
 
 ## 2. 目前階段
 
-**P0 完成；P1 進行中。**
+**P0、P1 完成；P2 進行中。**
 
 ## 3. Phase 狀態
 
 | Phase | 狀態 | 驗收報告 | 備註 |
 |---|---|---|---|
 | P0 | COMPLETED | `acceptance-reports/P0-report.md`（PASS，負責人 2026-12-15 簽核） | |
-| P1 | IN_PROGRESS | — | GT 分工：合成 fixture 由 Claude 標註；真實 repo 以隨機抽樣標註；負責人抽查 ≥ 20% |
-| P2 | NOT_STARTED | — | Gate G-A |
+| P1 | COMPLETED | `acceptance-reports/P1-report.md`（PASS，負責人 2026-12-18 簽核） | GT 分工：合成 fixture 由 Claude 標註；真實 repo 以隨機抽樣標註；負責人抽查 ≥ 20% |
+| P2 | IN_PROGRESS | — | Gate G-A |
 | P3 | NOT_STARTED | — | |
 | P4 | NOT_STARTED | — | |
 | P5 | NOT_STARTED | — | |
@@ -55,12 +55,13 @@
 
 ## 6. 下一個 Task
 
-**合併 PR #12（需負責人同意，涉及 GT）→ P1 驗收報告定稿 → tag `gt-v1`**。P1 報告草稿：`acceptance-reports/P1-report.md`（標準 1–3、5 PASS；標準 4 已由 T-P1-09 滿足）。之後開始 P2（T-P2-01、T-P2-02、T-P2-04、T-P2-06 可平行）。
+**P2 分析可行性 Spike**：T-P2-01（TS 擷取）、T-P2-02（Express 擷取）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；GT 已凍結於 tag `gt-v1`，P2 期間修改 GT 需走 L2 變更。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P1 Session | P1 驗收 PASS（main @ 3ca8d0e，Validator 最終重跑），負責人簽核；GT 打 tag `gt-v1`，P2 開始 | 見本 commit |
 | 2026-12-18 | P1 Session | T-P1-09 COMPLETED：負責人抽查 229 / 1112（CR-010）0 筆不一致並簽核（Session 回覆轉錄）；Validator PASS。P1 報告草稿已備，待 #12 合併後定稿 | 7b4b73a |
 | 2026-12-18 | P1 Session | 負責人同意後 squash 合併 PR #10（77719aa）、#11（2fc029c）；#11、#12 rebase 至 main 並改 base（內容不變） | 2fc029c |
 | 2026-12-18 | P1 Session | T-P1-09 IN_REVIEW：5 個 reviewer 逐條核對 1722 筆 GT，verdaccio 漏標 11 筆工廠呼叫（0.64%）已補；修正經 Reviewer APPROVE。待負責人抽查 229 筆（20.6%）並簽核 | 77e8e00 |
