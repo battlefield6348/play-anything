@@ -28,7 +28,7 @@ for (const record of (await text(process.stdin)).split('\n')) {
 const corpus = new Map([...lines].map(([file, text]) => [file, text.join('\n')]));
 if (!corpus.size) throw new Error(`No input for ${name}`);
 
-// Same file set as `locMethod` in eval/repos.json and readCorpus in eval/src/sample.ts.
+// The file set of readCorpus in eval/src/sample.ts, plus .tsx/.mjs/.cjs (none in the current corpus).
 const analyzed = new Set(
   [...corpus.keys()].filter((file) => {
     const path = file.slice(1);
@@ -114,13 +114,22 @@ const source = (p: string) =>
 function packageImport(spec: string, from: string) {
   for (let d = dirname(from); ; d = dirname(d)) {
     const json = corpus.get(`${d === '/' ? '' : d}/package.json`);
-    const imports = json && (JSON.parse(json) as { imports?: Record<string, unknown> }).imports;
+    let imports: Record<string, unknown> | undefined;
+    try {
+      imports = json
+        ? (JSON.parse(json) as { imports?: Record<string, unknown> }).imports
+        : undefined;
+    } catch {
+      imports = undefined; // malformed package.json: no import map
+    }
     if (imports) {
       for (const [key, value] of Object.entries(imports)) {
         const target =
           typeof value === 'string'
             ? value
-            : Object.values(value as object).find((v) => typeof v === 'string');
+            : ['import', 'default', 'node']
+                .map((c) => (value as Record<string, unknown>)[c])
+                .find((v) => typeof v === 'string');
         if (typeof target !== 'string') continue;
         const star = key.indexOf('*');
         const hit =
@@ -195,8 +204,10 @@ interface Sym {
 }
 const symbols: Sym[] = [];
 const idOf = new Map<ts.Node, string>();
+const seen = new Set<string>();
 /** Classes and top-level object literals with a declared contract (implements / annotation / satisfies). */
 const implementers: { members: readonly ts.Node[]; contracts: ts.Node[] }[] = [];
+// shortcut: any receiver's .get/.use/… counts as Express (`cache.get(k, () => …)` too); T-P2-02 checks the receiver.
 const ROUTE = /^(get|post|put|delete|patch|all|use|options|head)$/;
 
 const unwrap = (e: ts.Expression): ts.Expression =>
@@ -237,7 +248,10 @@ for (const sf of files) {
   const q = (owner: string | undefined, n: string) => (owner ? `${owner}.${n}` : n);
   const add = (n: string, range: ts.Node, ...nodes: ts.Node[]) => {
     const id = `sym:${file}#${n}`;
-    symbols.push({ id, file, start: line(range.getStart(sf)), end: line(range.end) });
+    // One node per id: a getter/setter pair or overloaded signatures share it.
+    if (!seen.has(id))
+      symbols.push({ id, file, start: line(range.getStart(sf)), end: line(range.end) });
+    seen.add(id);
     for (const node of nodes) idOf.set(node, id);
     return n;
   };
@@ -350,8 +364,9 @@ for (const sf of files) {
         !!owner &&
         (ts.isReturnStatement(p) || (ts.isArrowFunction(p) && p.body === node)) &&
         middlewareLike(node);
+      // Named function expressions are symbols only inside a function (GT-CONVENTIONS).
       const n =
-        ts.isFunctionExpression(node) && node.name
+        ts.isFunctionExpression(node) && node.name && owner
           ? q(owner, node.name.text)
           : routeArg || returned
             ? anonymous(owner, node)
