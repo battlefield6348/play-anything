@@ -1,0 +1,64 @@
+RESULT: PASS (owner spot check and sign-off attested by the owner in the work session and transcribed into eval/gt-review.md §2)
+
+Task:       T-P1-09 (GT review)
+Commit:     7b4b73ab09e04aedee56930fd9ee45c72b2c2b73
+Branch:     feat/t-p1-09-gt-review
+Node:       v24.13.0
+pnpm:       12.29.0
+OS:         Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 (WSL2)
+Time:       2026-12-18T13:20:09+08:00
+git status --porcelain (before): <empty>
+git status --porcelain (after):  <empty>
+
+1  second-checker record (§1): 6 GT files, 1722 entries, 11 mismatches listed ........ PASS
+2  all 11 §1.1 mismatches fixed in eval/gt/verdaccio.json (77e8e00); GT unchanged since . PASS
+3  owner selection recomputed independently: 229/1112 (20.6%, CR-010), 18/18 groups match PASS
+4a §2.1 mismatch rate 0/229 = 0% <= 2% ............................................... PASS (attested)
+4b §2.2 mismatches recorded: none .................................................... PASS
+4c §2.3 sign-off: Ryan Chin 2026-12-18, transcribed from the owner's reply ........... PASS (transcribed)
+5  gt:validate 6/6, gt:coverage 3/3, eval tests 47/47, lint, format:check ............ PASS
+
+Note (main session): the Validator also stated that the §3 ticks already existed in 77e8e00.
+That is wrong: 77e8e00 has 0 ticked / 229 open, 7b4b73a has 229 ticked / 0 open
+(`git show <sha>:eval/gt-review.md | grep -c '^- \[x\]'`). The ticks were added at once from
+the owner's reply, not entry by entry; §2.3 states this.
+
+===== raw output =====
+===== $ pnpm gt:validate
+$ pnpm --filter @play-anything/eval gt:validate
+$ node src/gt-validate.ts
+✓ eval/gt/actual-sync-server.json
+✓ eval/gt/clickstack-api.json
+✓ eval/gt/verdaccio.json
+✓ fixtures/express-basic/ground-truth.json
+✓ fixtures/express-hard/ground-truth.json
+✓ fixtures/express-layered/ground-truth.json
+6/6 ground-truth files valid.
+exit=0
+===== $ pnpm gt:coverage
+$ pnpm --filter @play-anything/eval gt:coverage
+$ node src/gt-coverage.ts
+✓ fixtures/express-basic/ground-truth.json: app-create=1 router-create=2 route-register=7 router-mount=2 global-middleware=4 handler-form=7
+✓ fixtures/express-hard/ground-truth.json: app-create=1 router-create=1 route-register=4 router-mount=1 global-middleware=2 handler-form=4 dynamic=3
+✓ fixtures/express-layered/ground-truth.json: app-create=1 router-create=3 route-register=4 handler-form=4 router-mount=3 global-middleware=4
+exit=0
+===== $ pnpm --filter @play-anything/eval test
+$ vitest run
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything/eval
+
+
+ Test Files  4 passed (4)
+      Tests  47 passed (47)
+   Start at  13:20:36
+   Duration  485ms (import 64%, transform 28%, tests 6%, worker 2%)
+
+exit=0
+===== $ pnpm lint
+$ eslint .
+exit=0
+===== $ pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+exit=0

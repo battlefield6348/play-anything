@@ -37,7 +37,7 @@
 
 | ID | 阻塞 | 影響 | 負責人 | 解除條件 |
 |---|---|---|---|---|
-| B-1 | T-P1-09 需負責人抽查 `eval/gt-review.md` §3 的 229 筆並簽核 | P1 無法完成，P2 無法開始 | 負責人 | §2.1 不一致率 ≤ 2% 且 §2.3 簽核 |
+| — | 目前沒有阻塞 | | | |
 
 ## 5. 已知問題 / 技術債
 
@@ -55,12 +55,13 @@
 
 ## 6. 下一個 Task
 
-**T-P1-09 負責人抽查**：第二位核對者已完成（Reviewer APPROVE）。負責人依 `eval/gt-review.md` §3 抽查 229 筆，填 §2.1–2.3；不一致由 Agent 修正後交 Validator。§1.2 的 17 個慣例未明之處是否補進 `GT-CONVENTIONS.md` 由負責人決定（不影響本 Task 驗收）。
+**合併 PR #12（需負責人同意，涉及 GT）→ P1 驗收報告定稿 → tag `gt-v1`**。P1 報告草稿：`acceptance-reports/P1-report.md`（標準 1–3、5 PASS；標準 4 已由 T-P1-09 滿足）。之後開始 P2（T-P2-01、T-P2-02、T-P2-04、T-P2-06 可平行）。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P1 Session | T-P1-09 COMPLETED：負責人抽查 229 / 1112（CR-010）0 筆不一致並簽核（Session 回覆轉錄）；Validator PASS。P1 報告草稿已備，待 #12 合併後定稿 | 7b4b73a |
 | 2026-12-18 | P1 Session | 負責人同意後 squash 合併 PR #10（77719aa）、#11（2fc029c）；#11、#12 rebase 至 main 並改 base（內容不變） | 2fc029c |
 | 2026-12-18 | P1 Session | T-P1-09 IN_REVIEW：5 個 reviewer 逐條核對 1722 筆 GT，verdaccio 漏標 11 筆工廠呼叫（0.64%）已補；修正經 Reviewer APPROVE。待負責人抽查 229 筆（20.6%）並簽核 | 77e8e00 |
 | 2026-12-17 | P1 Session | T-P1-06 COMPLETED（PR #11，疊在 PR #10 上，#10 須負責人同意後先合併）：20 條 route、300 個抽樣點；Reviewer 兩輪，修正 7 筆呼叫來源；Validator PASS。CR-009：GT 新增 `sample`，`pnpm eval` 單獨回報隨機抽樣 | 見本 commit |
