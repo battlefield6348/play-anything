@@ -9,6 +9,7 @@ set -eu
 cd "$(dirname "$0")/../../.."
 out=spikes/p2/out/jelly
 mkdir -p "$out"
+. spikes/p2/sandbox.sh
 image=node@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 # node:24-slim
 # Entries: the analyzed set of extract.ts, from the same git grep stream, NUL-separated and passed
 # after `--` so no file name can become an option. Only direct calls, as in GT-CONVENTIONS.
@@ -20,6 +21,7 @@ entries='
     !/\/(node_modules|__tests__|tests?)\/|\.(test|spec)\.[^/]*$/.test(p) &&
     !JSON.parse(exclude).some((d) => p.startsWith(d + "/")));
   if (out.some((p) => /\s/.test(p))) throw new Error("whitespace in a path");
+  if (out.join(" ").length > 100000) throw new Error("entry list too long for one xargs run");
   process.stdout.write(out.join("\0"));'
 jelly() { # <source dir> <base dir inside it> <name> <label prefix> <scope> <exclude JSON>
   node -e "$entries" "$out/$3.src" "$4" "$5" "$6" > "$out/$3.entries"
@@ -31,13 +33,13 @@ jelly() { # <source dir> <base dir inside it> <name> <label prefix> <scope> <exc
     --no-callgraph-external --no-callgraph-implicit --no-callgraph-native --no-callgraph-require \
     -b "/src/$2" -j "/out/$3.raw.json" -- > "$out/$3.log" 2>&1
   { cat "$out/$3.raw.json"; printf '\0'; cat "spikes/p2/out/$3.json"; printf '\0'; cat "$out/$3.src"; } |
-    node spikes/p2/jelly/convert.ts > "$out/$3.json"
+    NODE_OPTIONS="$sandbox" node spikes/p2/jelly/convert.ts > "$out/$3.json"
   pnpm -s eval "$3" < "$out/$3.json" > "$out/$3.md"
   echo "$3: $(grep -E 'Analysis time' "$out/$3.log")"
 }
 for name in express-basic express-layered express-hard; do
   git grep -I -z -n -e '' -- "fixtures/$name" > "$out/$name.src"
-  jelly "$PWD/fixtures" "$name" "$name" "fixtures/$name/" "" "[]"
+  jelly "$PWD/fixtures" "$name" "$name" "fixtures/$name/" "src/" "[]"
 done
 for name in clickstack-api verdaccio actual-sync-server; do
   set -- $(node -e 'const r = require("./eval/repos.json").repos.find((x) => x.name === process.argv[1]); console.log(r.commit, r.scope, JSON.stringify(r.exclude ?? []))' "$name")

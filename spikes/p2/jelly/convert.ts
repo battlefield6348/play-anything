@@ -110,17 +110,20 @@ const nameColumn = (site: Loc) => {
   const sf = sourceOf(site.file);
   if (!sf) throw new Error(`No source for ${site.file}`);
   const start = sf.getPositionOfLineAndCharacter(site.startLine - 1, site.startCol - 1);
+  const end = sf.getPositionOfLineAndCharacter(site.endLine - 1, site.endCol - 1);
   let found: ts.CallExpression | ts.NewExpression | undefined;
   const visit = (n: ts.Node): void => {
     if (n.getStart(sf) > start || n.end < start) return;
-    if ((ts.isCallExpression(n) || ts.isNewExpression(n)) && n.getStart(sf) === start) found ??= n;
+    if ((ts.isCallExpression(n) || ts.isNewExpression(n)) && n.getStart(sf) === start)
+      if (!found || Math.abs(n.end - end) < Math.abs(found.end - end)) found = n; // a().b(): by range
     ts.forEachChild(n, visit);
   };
   visit(sf);
-  if (!found?.expression) return site.startCol;
+  if (!found?.expression) return { line: site.startLine, col: site.startCol };
   const e = unwrap(found.expression);
   const at = ts.isFunctionLike(e) ? e : ts.isPropertyAccessExpression(e) ? e.name : e;
-  return sf.getLineAndCharacterOfPosition(at.getStart(sf)).character + 1;
+  const { line, character } = sf.getLineAndCharacterOfPosition(at.getStart(sf));
+  return { line: line + 1, col: character + 1 };
 };
 
 const edges = [];
@@ -128,14 +131,14 @@ for (const [call, pairs] of Map.groupBy(jelly.call2fun, ([c]) => c)) {
   const site = parse(jelly.calls[call]!);
   const to = [...new Set(pairs.flatMap(([, fun]) => named(parse(jelly.functions[fun]!)) ?? []))];
   if (!to.length) continue; // only unnamed callbacks: not symbols (GT-CONVENTIONS)
-  const col = nameColumn(site);
+  const { line, col } = nameColumn(site);
   for (const target of to)
     edges.push({
       kind: 'calls',
       from: callerAt(site),
       to: target,
       confidence: to.length === 1 ? 'confirmed' : 'inferred',
-      evidence: [{ location: { file: site.file, startLine: site.startLine, startCol: col } }],
+      evidence: [{ location: { file: site.file, startLine: line, startCol: col } }],
     });
 }
 console.log(JSON.stringify({ nodes: symbols, edges }));
