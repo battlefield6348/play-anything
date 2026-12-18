@@ -1,3 +1,4 @@
 packages:
   - 'packages/*'
   - 'eval'
+  - 'spikes/p2'

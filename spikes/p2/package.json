@@ -1,0 +1,14 @@
+{
+  "name": "@play-anything/spike-p2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "P2 feasibility spike: throwaway code, not a product package (phases/P2-feasibility-spike.md).",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

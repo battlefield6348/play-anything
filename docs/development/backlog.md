@@ -58,7 +58,7 @@
 
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort（依據） | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T-P2-01 | TS 符號 / import / call 擷取 | 以 TS Compiler API（不安裝依賴、無 plugin）輸出預測格式 | P1 | P0 | `spikes/p2/ts-extract` | 對所有 fixture 與真實 repo 執行完成；輸出通過預測格式驗證；執行過程未建立子程序（以 `NODE_OPTIONS` 預載的攔截器驗證） | `pnpm spike:p2:extract && pnpm eval --input spikes/p2/out` | 2 | NOT_STARTED | |
+| T-P2-01 | TS 符號 / import / call 擷取 | 以 TS Compiler API（不安裝依賴、無 plugin）輸出預測格式 | P1 | P0 | `spikes/p2/ts-extract` | 對所有 fixture 與真實 repo 執行完成；輸出通過預測格式驗證；執行過程未建立子程序（以 `NODE_OPTIONS` 啟用的 Node 權限模型驗證，CR-011） | `pnpm spike:p2:extract && pnpm spike:p2:eval`（CR-011） | 2 | IN_PROGRESS | |
 | T-P2-02 | Express route / middleware 擷取 ∥ | 涵蓋 `repository-analysis.md` §4 的模式 | P1 | P0 | `spikes/p2/express` | 產出 route 預測；eval 報告含 route recall | 同上 | 1 | NOT_STARTED | |
 | T-P2-03 | 簡易 Flow | 由 route DFS 至 external / 深度上限 | T-P2-01, T-P2-02 | P0 | `spikes/p2/flow` | eval 報告含 flow path accuracy | 同上 | 0.5 | NOT_STARTED | |
 | T-P2-04 | 對照基準：Jelly ∥ | 對相同語料執行 Jelly，轉換為預測格式 | P1 | P1 | 轉換腳本、eval 報告 | 報告並列 TS API 與 Jelly 的 precision / recall | `pnpm eval` 報告 | 1 | NOT_STARTED | |
