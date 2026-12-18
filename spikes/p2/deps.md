@@ -12,6 +12,26 @@
 | actual-sync-server | yarn 4.19.0 | 同上 |
 | verdaccio | pnpm 12.3.4 | `corepack pnpm install --ignore-scripts --ignore-pnpmfile --frozen-lockfile` |
 
+實際執行的命令（`<D>` 為該 repo 的副本，`<name>` 為 repo 名稱）：
+
+```sh
+# yarn（clickstack-api、actual-sync-server）；副本內先寫入 .pa-yarnrc.yml：
+#   nodeLinker: node-modules / enableScripts: false / enableGlobalCache: false
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e COREPACK_HOME=/tmp/corepack \
+  -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -e YARN_IGNORE_PATH=1 -e YARN_RC_FILENAME=.pa-yarnrc.yml \
+  -e YARN_ENABLE_SCRIPTS=false -e YARN_ENABLE_TELEMETRY=0 -v "<D>:/repo" -w /repo node:24-slim \
+  sh -c 'corepack yarn config get yarnPath; corepack yarn plugin runtime; corepack yarn config get enableScripts;
+         corepack yarn install --mode=skip-build'
+# pnpm（verdaccio）
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e COREPACK_HOME=/tmp/corepack \
+  -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -v "<D>:/repo" -w /repo node:24-slim \
+  sh -c 'corepack pnpm install --ignore-scripts --ignore-pnpmfile --frozen-lockfile'
+```
+
+檢查結果：兩個 yarn repo 的 `yarnPath` 皆為 null、`plugin runtime` 只列出 `@yarnpkg/*` 內建 plugin、`enableScripts` 為 false。容器使用預設網路（安裝需下載）；之後的分析在主機上以 Node 權限模型執行，不在容器內。
+
+**lockfile 未逐項驗證：** 自訂設定檔沒有帶入 repo 的 `compressionLevel: mixed`，且未加 `--immutable`；actual-sync-server 的 `yarn.lock` 因此被改寫了 `checksum:` 與 `cacheKey`（約 2,434 行），解析出的版本（`version:`、`resolution:`）沒有變。也就是說，該 repo 安裝的套件版本與 lockfile 相同，但 checksum 是重新計算而非比對。這只影響量測用的副本，不影響結論；若要重做，應在設定檔加入 `compressionLevel: mixed` 並使用 `--immutable`。
+
 backlog 原寫 `npm ci --ignore-scripts`；三個 repo 都不是 npm（lockfile 為 yarn.lock／pnpm-lock.yaml），改用各自的套件管理器，同樣不執行任何 script。
 
 **yarn 的額外防護：** 兩個 yarn repo 的 `.yarnrc.yml` 都設 `yarnPath`（執行 repo 內附的 yarn 執行檔），actual 另載入 repo 內的 plugin（`.yarn/plugins/strip-publish-config.cjs`）。照預設安裝會執行被分析 repo 的程式碼，因此：
@@ -45,27 +65,28 @@ backlog 原寫 `npm ci --ignore-scripts`；三個 repo 都不是 npm（lockfile 
 
 ## 遺漏原因分類
 
-兩種情況在 GT 上的 call FN 都是 0，無法照字面「分類至少 10 個 FN」。改為分類**有依賴仍為 any** 的呼叫點：這些是產品在最佳條件（已安裝依賴）下仍會顯示為 unknown 的地方，也是保留測試集上最可能出現遺漏的位置。每筆都看過原始碼。
+兩種情況在 GT 上的 call FN 都是 0（樣本內），無法照字面「分類至少 10 個 FN」。改為分類**有依賴仍為 any** 的呼叫點：這些是產品在最佳條件（已安裝依賴）下仍會顯示為 unknown 的地方，也是保留測試集上最可能出現遺漏的位置。每筆都看過原始碼。
 
-| # | 呼叫點 | 原因 |
-|---|---|---|
-| 1 | clickstack `utils/zod.ts:199` `QueryExpressionDashboardFilterSchema.omit` | A：workspace 套件 `@hyperdx/common-utils` 以 `dist/` 路徑 import，未 build 不存在 |
-| 2 | clickstack `utils/zod.ts:454` `LineInterpolationSchema.optional` | A |
-| 3 | clickstack `controllers/sources.ts:98` `parseResult.error.errors.map` | A（`SourceSchemaNoId` 來自 common-utils `dist/`，`safeParse` 結果因此為 any） |
-| 4 | clickstack `external-api/v2/utils/dashboards.ts:1503` `isTraceSource` | A |
-| 5 | clickstack `external-api/v2/utils/dashboards.ts:268` `series.map` | A（值由 common-utils 型別推導） |
-| 6 | verdaccio `middleware/.../web/security.ts:33` `res.getHeader` | B：參數沒有型別註記（`setSecurityWebHeaders(_req, res, next)`） |
-| 7 | verdaccio `loaders/src/utils.ts:43` `message[0].includes` | C：明確寫成 any（`catch (err: any)` 衍生的值） |
-| 8 | verdaccio `logger/src/logger.ts:164` `destination.once` | 未查明：參數型別為 `NodeJS.WritableStream \| undefined`，`@types/node` 已載入，仍為 any |
-| 9 | actual `services/user-service.ts:29` `getAccountDb().first` | D：JavaScript 模組沒有型別（`account-db.js` 的 `let _accountDb;`） |
-| 10 | actual `accounts/password.js:134` `accountDb.first` | D |
-| 11 | actual `account-db.js:141` `accountDb.mutate` | D |
-| 12 | actual `sync-simple.ts:79` `merkle.insert` | A：workspace 套件 `@actual-app/crdt` 的 `types` 指向 `dist/`，未 build |
+| # | 呼叫點（`file:line:col`） | 原因 |
+| --- | --- | --- |
+| 1 | clickstack `packages/api/src/utils/zod.ts:199:40` `QueryExpressionDashboardFilterSchema.omit` | A：workspace 套件 `@hyperdx/common-utils` 以 `dist/` 路徑 import，未 build 不存在 |
+| 2 | clickstack `packages/api/src/utils/zod.ts:454:48` `LineInterpolationSchema.optional` | A |
+| 3 | clickstack `packages/api/src/controllers/sources.ts:98:56` `parseResult.error.errors.map` | A（`SourceSchemaNoId` 來自 common-utils `dist/`，`safeParse` 結果因此為 any） |
+| 4 | clickstack `packages/api/src/routers/external-api/v2/utils/dashboards.ts:1503:15` `isTraceSource` | A |
+| 5 | clickstack `packages/api/src/routers/external-api/v2/utils/dashboards.ts:268:39` `series.map` | A（值由 common-utils 型別推導） |
+| 6 | verdaccio `packages/middleware/src/middlewares/web/security.ts:33:19` `res.getHeader` | B：參數沒有型別註記（`setSecurityWebHeaders(_req, res, next)`） |
+| 7 | verdaccio `packages/logger/src/logger.ts:164:19` `destination.once` | B：此處的 `destination` 是第 121 行的區域變數 `pino.destination(...)`，而 `pino` 是 `createLogger` 沒有型別註記的參數 |
+| 8 | verdaccio `packages/loaders/src/utils.ts:43:23` `message[0].includes` | C：明確寫成 any（`catch (err: any)` 衍生的值） |
+| 9 | actual `packages/sync-server/src/services/user-service.ts:29:20` `getAccountDb().first` | D：JavaScript 模組沒有型別（`account-db.js` 的 `let _accountDb;`） |
+| 10 | actual `packages/sync-server/src/accounts/password.js:134:46` `accountDb.first` | D |
+| 11 | actual `packages/sync-server/src/account-db.js:141:15` `accountDb.mutate` | D |
+| 12 | actual `packages/sync-server/src/sync-simple.ts:79:25` `merkle.insert` | E：workspace 套件 `@actual-app/crdt` 的 `types` 指向 `src/index.ts`，但該原始碼在分析範圍（`packages/sync-server/src`）之外，不在輸入中 |
 
 主要原因：
-- **A. workspace 套件的型別指向 build 產物**（6/12）：不 build 就沒有；build 會執行 repo 的程式碼，不允許。TS spike 對「套件名稱 → `src/`」的推斷只涵蓋 scope 內、以套件根路徑 import 的情況，`@hyperdx/common-utils/dist/...` 這種直接寫 `dist/` 的子路徑不在其中。這是 P3 可改進的點（`dist/` → `src/` 的對應），但屬推斷，須標為 inferred。
-- **B／C. 原始碼本身沒有型別或寫成 any**（2/12）：安裝依賴也無法改善，只能顯示為 unknown。
+- **A. workspace 套件的型別指向 build 產物**（5/12）：不 build 就沒有；build 會執行 repo 的程式碼，不允許。TS spike 對「套件名稱 → `src/`」的推斷只涵蓋 scope 內、以套件根路徑 import 的情況，`@hyperdx/common-utils/dist/...` 這種直接寫 `dist/` 的子路徑不在其中。P3 可加入 `dist/` → `src/` 的對應，但屬推斷，須標為 inferred。
+- **B. 參數沒有型別註記**（2/12）與 **C. 原始碼明確寫成 any**（1/12）：安裝依賴也無法改善，只能顯示為 unknown。
 - **D. JavaScript 檔案**（3/12）：沒有 JSDoc 的 JS 推斷力有限。
+- **E. 依賴的 workspace 原始碼在分析範圍外**（1/12）：產品分析整個 repo 時不會發生；這是 eval 只取部分 scope 的量測條件。
 
 只在無依賴時為 any 的呼叫點（抽樣：`app.use`、Mongoose `findOne().populate`、zod `z.string`、`process.on`、`path.join`、`res.status`）都是第三方函式庫或 Node 內建的呼叫，不是 repo 內的呼叫，所以不影響 call recall，但影響產品能否把它們標為「外部」而不是 unknown。
 
