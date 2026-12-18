@@ -71,19 +71,20 @@ export function detectRoutes(ctx: Context) {
     const e = unwrap(expr);
     if ((ts.isArrowFunction(e) || ts.isFunctionExpression(e)) && inScope(e)) return e;
     if (ts.isCallExpression(e)) {
-      // Wrapper (`asyncHandler(fn)`): an argument is itself a handler or middleware.
-      for (const arg of e.arguments) {
-        const wrapped = functionOf(arg, depth + 1);
-        if (wrapped && wrapped.parameters.length >= 2) return wrapped;
-      }
-      // Factory (`requireRole('admin')`): the function literal it returns.
       const callee = functionOf(e.expression, depth + 1);
-      const made =
-        callee &&
-        returnsOf(callee).find(
-          (r) => (ts.isArrowFunction(r) || ts.isFunctionExpression(r)) && idOf.has(r),
-        );
-      return made as ts.SignatureDeclaration | undefined;
+      const made = callee
+        ? (returnsOf(callee).find(
+            (r) => (ts.isArrowFunction(r) || ts.isFunctionExpression(r)) && idOf.has(r),
+          ) as ts.SignatureDeclaration | undefined)
+        : undefined;
+      // Wrapper (`asyncHandler(fn)`): the returned function hands its own `req` to the argument.
+      // Otherwise a factory (`requireRole(isAdmin)`): the returned function is the middleware.
+      for (const [i, arg] of e.arguments.entries()) {
+        const wrapped = functionOf(arg, depth + 1);
+        if (!wrapped || wrapped.parameters.length < 2) continue;
+        if (!made || forwardsRequest(made, callee!.parameters[i])) return wrapped;
+      }
+      return made;
     }
     const name = ts.isPropertyAccessExpression(e) ? e.name : ts.isIdentifier(e) ? e : undefined;
     const decl = name && symbolOf(name)?.declarations?.find(inScope);
@@ -95,6 +96,29 @@ export function detectRoutes(ctx: Context) {
     if (ts.isPropertyDeclaration(decl) && decl.initializer)
       return functionOf(decl.initializer, depth + 1);
     return undefined;
+  }
+
+  /** Whether `fn` calls parameter `param` with its own first parameter (`req`) as an argument. */
+  function forwardsRequest(
+    fn: ts.SignatureDeclaration,
+    param: ts.ParameterDeclaration | undefined,
+  ) {
+    const req = fn.parameters[0]?.name;
+    if (!param || !ts.isIdentifier(param.name) || !req || !ts.isIdentifier(req)) return false;
+    const target = checker.getSymbolAtLocation(param.name);
+    const reqSymbol = checker.getSymbolAtLocation(req);
+    let found = false;
+    const visit = (n: ts.Node): void => {
+      if (
+        ts.isCallExpression(n) &&
+        checker.getSymbolAtLocation(unwrap(n.expression)) === target &&
+        n.arguments.some((a) => checker.getSymbolAtLocation(unwrap(a)) === reqSymbol)
+      )
+        found = true;
+      if (!found) ts.forEachChild(n, visit);
+    };
+    visit(fn);
+    return found;
   }
 
   const pathText = (arg: ts.Expression) => {
@@ -195,7 +219,15 @@ export function detectRoutes(ctx: Context) {
         items: items(args, values),
       });
     } else if (method === 'use') {
-      const hasPath = args.length > 1 && isPath(args[0]!);
+      // A first argument that is neither a function nor a router is a path, even when typed `any`.
+      const first = args[0] && unwrap(args[0]);
+      const hasPath =
+        args.length > 1 &&
+        (isPath(first!) ||
+          (!ts.isArrayLiteralExpression(first!) &&
+            !isInstance(values[0]) &&
+            !isFnValue(values[0]) &&
+            !functionOf(first!)));
       const path = hasPath ? pathText(args[0]!) : '/';
       target.layers.push({
         kind: 'use',
@@ -337,28 +369,49 @@ export function detectRoutes(ctx: Context) {
     const ss = path.split('/').filter(Boolean);
     if (ps.every((seg, i) => ss[i] !== undefined && (seg.startsWith(':') || seg === ss[i])))
       return `/${ss.slice(ps.length).join('/')}`;
-    return path.startsWith(prefix) ? path.slice(prefix.length) || '/' : undefined;
+    // Dynamic `${…}` prefixes: compare text, but only at a segment boundary.
+    const rest = path.startsWith(prefix) ? path.slice(prefix.length) : undefined;
+    return rest === undefined ? undefined : !rest ? '/' : /^[/$]/.test(rest) ? rest : undefined;
   };
-  // A middleware whose body is `next('router')` skips the rest of its router.
+  // A middleware that always calls `next('router')` skips the rest of its router.
   const exitsRouter = (fn: ts.SignatureDeclaration) => {
     const body = (fn as { body?: ts.Node }).body;
-    const call = body && !ts.isBlock(body) ? unwrap(body as ts.Expression) : undefined;
-    return (
-      !!call &&
-      ts.isCallExpression(call) &&
-      call.arguments.length === 1 &&
-      unwrap(call.arguments[0]!).getText() === "'router'"
-    );
+    const next = fn.parameters[2]?.name;
+    if (!body || !next || !ts.isIdentifier(next)) return false;
+    const nextSymbol = checker.getSymbolAtLocation(next);
+    const top = ts.isBlock(body)
+      ? body.statements.flatMap((st) => (ts.isExpressionStatement(st) ? [st.expression] : []))
+      : [body as ts.Expression];
+    return top.some((x) => {
+      const call = unwrap(x);
+      const arg =
+        ts.isCallExpression(call) && call.arguments.length === 1
+          ? unwrap(call.arguments[0]!)
+          : undefined;
+      return (
+        !!arg &&
+        ts.isStringLiteralLike(arg) &&
+        arg.text === 'router' &&
+        checker.getSymbolAtLocation(unwrap((call as ts.CallExpression).expression)) === nextSymbol
+      );
+    });
   };
 
   /** Middleware of `inst` that runs for `path` when no route inside it handles the request. */
-  function passThrough(inst: Instance, path: string, out: ts.SignatureDeclaration[]) {
+  function passThrough(
+    inst: Instance,
+    path: string,
+    out: ts.SignatureDeclaration[],
+    seen = new Set<Instance>(),
+  ) {
+    if (seen.has(inst)) return;
+    seen.add(inst);
     for (const layer of inst.layers) {
       if (layer.kind !== 'use') continue;
       const rest = strip(layer.path, path);
       if (rest === undefined) continue;
       for (const item of layer.items) {
-        if ('inst' in item) passThrough(item.inst, rest, out);
+        if ('inst' in item) passThrough(item.inst, rest, out, seen);
         else {
           out.push(item.fn);
           if (exitsRouter(item.fn)) return;

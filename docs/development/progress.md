@@ -55,6 +55,7 @@
 
 - T-P2-01 的分數是**樣本內**：擷取器以同一份語料調校，GT 慣例也隨這些 repo 演進（CR-009），沒有保留測試集。T-P2-08 須如此標示，並附 n 與 95% 下界（Wilson）：隨機抽樣 recall 合併 n=75、下界約 0.95，各 repo 約 0.80–0.89；confirmed precision 合併 n=482、下界約 0.99。只有標註行上的 edge 被計分（clickstack 約 3%）。擷取器不輸出 `unknown`，C2「遺漏以 unknown 呈現」尚無法驗證。凍結門檻前建議以新 seed 抽樣、先標註再執行，作為保留測試集（需 L2，負責人決定）。
 - T-P2-01 spike 的已知遺漏（P3 移植時處理）：`const g = load; g()` 不產生 edge；回傳非 middleware 函式字面值的工廠不產生 edge；`ts.extensionFromPath` 不在 TS 公開型別內，T-P3-06 不可沿用。
+- T-P2-02 route 偵測同為樣本內（GT route 共 35 條）；partial GT 不計 route precision，預測總數與字面註冊數的對照（clickstack 125/≈127、verdaccio 53/≈59、actual 68/≈56）不可當作 precision 證據。已知限制（T-P4-01 處理）：class 欄位上的 app（`this.app = express()`）不追蹤，整個 server 產生 0 條 route；無法追蹤的 router 靜默略過，未產生 diagnostic（§4 要求）；`next('router')` 只認無條件呼叫；dry run 成本為 O(creator 數 × 程式規模)，T-P2-07 效能量測須含此段。verdaccio 2 條 web flow 缺 `Auth.webUIJWTmiddleware`，因 `auth` 參數無型別（any）且不追蹤 class 實例值。
 
 ## 6. 下一個 Task
 
