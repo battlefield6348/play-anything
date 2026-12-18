@@ -227,6 +227,16 @@
       "range": [837, 858]
     },
     {
+      "id": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware",
+      "kind": "method",
+      "range": [505, 562]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware",
+      "kind": "method",
+      "range": [787, 835]
+    },
+    {
       "id": "sym:packages/auth/src/tfa-store.ts#hashRecoveryCode",
       "kind": "function",
       "range": [94, 96]
@@ -577,14 +587,29 @@
       "range": [19, 65]
     },
     {
+      "id": "sym:packages/middleware/src/middlewares/allow.ts#allow",
+      "kind": "function",
+      "range": [9, 67]
+    },
+    {
       "id": "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
       "kind": "function",
       "range": [12, 40]
     },
     {
+      "id": "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop",
+      "kind": "function",
+      "range": [11, 41]
+    },
+    {
       "id": "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
       "kind": "function",
       "range": [17, 35]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles",
+      "kind": "function",
+      "range": [16, 36]
     },
     {
       "id": "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
@@ -595,6 +620,11 @@
       "id": "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
       "kind": "function",
       "range": [43, 84]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware",
+      "kind": "function",
+      "range": [42, 84]
     },
     {
       "id": "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
@@ -637,6 +667,11 @@
       "range": [171, 207]
     },
     {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#log",
+      "kind": "function",
+      "range": [37, 225]
+    },
+    {
       "id": "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
       "kind": "function",
       "range": [16, 46]
@@ -662,9 +697,19 @@
       "range": [81, 124]
     },
     {
+      "id": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata",
+      "kind": "function",
+      "range": [77, 125]
+    },
+    {
       "id": "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
       "kind": "function",
       "range": [7, 10]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent",
+      "kind": "function",
+      "range": [6, 11]
     },
     {
       "id": "sym:packages/middleware/src/middlewares/web/render-web.ts#renderWebMiddleware.<anonymous>@32",
@@ -1102,6 +1147,11 @@
       "range": [122, 129]
     },
     {
+      "id": "sym:packages/web/src/middleware.ts#default",
+      "kind": "function",
+      "range": [43, 67]
+    },
+    {
       "id": "sym:packages/web/src/provenance-utils.ts#str",
       "kind": "function",
       "range": [37, 38]
@@ -1124,6 +1174,18 @@
       "from": "sym:packages/api/src/dist-tags.ts#default",
       "to": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18",
       "callSiteLine": 57,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/dist-tags.ts#default",
+      "to": "sym:packages/middleware/src/middlewares/allow.ts#allow",
+      "callSiteLine": 19,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/dist-tags.ts#default",
+      "to": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18",
+      "callSiteLine": 65,
       "expect": "confirmed"
     },
     {
@@ -1165,6 +1227,24 @@
       "from": "sym:packages/api/src/index.ts#default",
       "to": "sym:packages/api/src/require-otp.ts#requireOtp",
       "callSiteLine": 81,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/index.ts#default",
+      "to": "sym:packages/api/src/require-otp.ts#requireOtp",
+      "callSiteLine": 89,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/index.ts#default",
+      "to": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata",
+      "callSiteLine": 91,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/index.ts#default",
+      "to": "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop",
+      "callSiteLine": 92,
       "expect": "confirmed"
     },
     {
@@ -2943,6 +3023,36 @@
       "expect": "confirmed"
     },
     {
+      "from": "sym:packages/server/express/src/server.ts#defineAPI",
+      "to": "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles",
+      "callSiteLine": 83,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/server/express/src/server.ts#defineAPI",
+      "to": "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware",
+      "callSiteLine": 85,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/server/express/src/server.ts#defineAPI",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#log",
+      "callSiteLine": 89,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/server/express/src/server.ts#defineAPI",
+      "to": "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent",
+      "callSiteLine": 95,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/server/express/src/server.ts#defineAPI",
+      "to": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware",
+      "callSiteLine": 144,
+      "expect": "confirmed"
+    },
+    {
       "from": "sym:packages/store/src/filter-pipeline.ts#loadFilterPlugins",
       "to": "sym:packages/loaders/src/plugin-async-loader.ts#asyncLoadPlugin",
       "callSiteLine": 42,
@@ -3237,6 +3347,11 @@
       "to": "sym:packages/web/src/author-utils.ts#generateGravatarUrl",
       "callSiteLine": 82,
       "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/middleware.ts#default",
+      "callSiteLine": 60,
+      "expect": "unknown"
     },
     {
       "from": "sym:packages/web/src/provenance-utils.ts#readPredicate",
