@@ -65,6 +65,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P2 Session | T-P2-04 COMPLETED：Jelly 0.13.0（Docker、靜態、斷網）同語意對照；三 repo 合併 Jelly confirmed precision 0.960、call recall 0.726、抽樣 recall 0.747（TS spike 皆 1.000，樣本內）；verdaccio 差距來自 workspace 套件指向未 build 的 `build/`；Reviewer 第一輪指出轉換低估 Jelly，已修，第二輪 APPROVE；Validator PASS | 3ec20e0 |
 | 2026-12-18 | P2 Session | T-P2-07 COMPLETED：clickstack-api 擷取中位數 2.21 s、peak RSS 468 MiB（門檻 134 s／2 GB）；本機非參考機器，結論依約 60 倍餘裕；未含 Flow Builder／layout／viewer；Reviewer APPROVE（第二輪），Validator PASS | f33d5f3 |
 | 2026-12-18 | P2 Session | T-P2-06 COMPLETED：6.0 API 仍可用、無官方終止日；7.1（npm 7.1.2）新 API 非 drop-in，預設 spawn Go 執行檔，與 C5／CR-011 衝突（遷移須 L3 或待 WebAssembly 版）；A-11「部分成立」，狀態於 T-P2-08 更新 | 1ede50c |
 | 2026-12-18 | P2 Session | T-P2-03 COMPLETED：沿用 `pnpm eval` 的 flow 建構（CR-012，L1）；C4 合併 flow exact 18/20 = 0.90（樣本內、無深度上限，P4 須以 Flow Builder 重驗）；Reviewer APPROVE，Validator PASS | ae229dc |
