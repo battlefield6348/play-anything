@@ -1,0 +1,26 @@
+# T-P2-07 raw output, 2026-12-18; commit 0cf4cb2 spike code; Intel i7-14700, 23 GiB, Linux 6.6.87.2-microsoft-standard-WSL2, Node v24.13.0, git 2.43.0
+# command: CLONES=<clones> sh spikes/p2/bench.sh <name>
+== clickstack-api
+run 1: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.23 Maximum resident set size (kbytes): 479740 
+run 2: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.13 Maximum resident set size (kbytes): 479148 
+run 3: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.96 Maximum resident set size (kbytes): 479728 
+run 4: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.85 Maximum resident set size (kbytes): 479952 
+run 5: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.95 Maximum resident set size (kbytes): 478816 
+median wall s: 3.13
+median peak RSS MiB: 468
+== verdaccio
+run 1: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.61 Maximum resident set size (kbytes): 519028 
+run 2: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.99 Maximum resident set size (kbytes): 517124 
+run 3: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.63 Maximum resident set size (kbytes): 519136 
+run 4: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.67 Maximum resident set size (kbytes): 517300 
+run 5: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.39 Maximum resident set size (kbytes): 514580 
+median wall s: 2.67
+median peak RSS MiB: 505
+== actual-sync-server
+run 1: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.30 Maximum resident set size (kbytes): 258040 
+run 2: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.34 Maximum resident set size (kbytes): 257420 
+run 3: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.24 Maximum resident set size (kbytes): 258268 
+run 4: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.39 Maximum resident set size (kbytes): 258016 
+run 5: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.34 Maximum resident set size (kbytes): 258640 
+median wall s: 1.34
+median peak RSS MiB: 251
