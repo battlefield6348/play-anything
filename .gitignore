@@ -11,3 +11,4 @@ coverage/
 
 # Written only if a malicious fixture is executed; must never be committed
 fixtures/malicious/**/*.marker
+spikes/p2/out/

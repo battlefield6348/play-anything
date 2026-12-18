@@ -53,14 +53,18 @@
 - CODEOWNERS 需開啟 branch protection 的「Require review from Code Owners」才生效；單一維護者自己的 PR 需管理員略過。
 - 真實 repo 的隨機抽樣中，目標在 repo 內的只有 70 點（ClickStack 15、verdaccio 32、Actual 23）；recall 約 0.80 時誤差約 ±9 個百分點。T-P2-08 判定 C1 / C2 時須三個 repo 合併計算並附信賴區間，必要時加抽。
 
+- T-P2-01 的分數是**樣本內**：擷取器以同一份語料調校，GT 慣例也隨這些 repo 演進（CR-009），沒有保留測試集。T-P2-08 須如此標示，並附 n 與 95% 下界（Wilson）：隨機抽樣 recall 合併 n=75、下界約 0.95，各 repo 約 0.80–0.89；confirmed precision 合併 n=482、下界約 0.99。只有標註行上的 edge 被計分（clickstack 約 3%）。擷取器不輸出 `unknown`，C2「遺漏以 unknown 呈現」尚無法驗證。凍結門檻前建議以新 seed 抽樣、先標註再執行，作為保留測試集（需 L2，負責人決定）。
+- T-P2-01 spike 的已知遺漏（P3 移植時處理）：`const g = load; g()` 不產生 edge；回傳非 middleware 函式字面值的工廠不產生 edge；`ts.extensionFromPath` 不在 TS 公開型別內，T-P3-06 不可沿用。
+
 ## 6. 下一個 Task
 
-**P2 分析可行性 Spike**：T-P2-01（TS 擷取）、T-P2-02（Express 擷取）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；GT 已凍結於 tag `gt-v1`，P2 期間修改 GT 需走 L2 變更。
+**P2**：T-P2-02（Express route / middleware 擷取）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-01 完成後 T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P2 Session | T-P2-01 COMPLETED：TS Compiler API 擷取器（`spikes/p2`），以 Node 權限模型執行（CR-011，負責人決定）；6 份 GT 的 call / import / 抽樣皆 1.000（樣本內，見 §5）；Reviewer APPROVE，Validator PASS | f00883f |
 | 2026-12-18 | P1 Session | P1 驗收 PASS（main @ 3ca8d0e，Validator 最終重跑），負責人簽核；GT 打 tag `gt-v1`，P2 開始 | 見本 commit |
 | 2026-12-18 | P1 Session | T-P1-09 COMPLETED：負責人抽查 229 / 1112（CR-010）0 筆不一致並簽核（Session 回覆轉錄）；Validator PASS。P1 報告草稿已備，待 #12 合併後定稿 | 7b4b73a |
 | 2026-12-18 | P1 Session | 負責人同意後 squash 合併 PR #10（77719aa）、#11（2fc029c）；#11、#12 rebase 至 main 並改 base（內容不變） | 2fc029c |
