@@ -17,6 +17,15 @@ export function toMarkdown(s: Score): string {
     ['Call recall, all', show(s.calls.recall.all)],
     ['Call recall, confirmed', show(s.calls.recall.confirmed)],
     ['Call recall, inferred', show(s.calls.recall.inferred)],
+    ...(s.sample
+      ? ([
+          ['Random sample precision, confirmed', show(s.sample.precision.confirmed)],
+          ['Random sample precision, inferred', show(s.sample.precision.inferred)],
+          ['Random sample recall, all', show(s.sample.recall.all)],
+          ['Random sample recall, confirmed', show(s.sample.recall.confirmed)],
+          ['Random sample recall, inferred', show(s.sample.recall.inferred)],
+        ] satisfies [string, string][])
+      : []),
     ['Import precision, confirmed', s.imports ? show(s.imports.precision.confirmed) : unscored],
     ['Import precision, inferred', s.imports ? show(s.imports.precision.inferred) : unscored],
     ['Import recall', s.imports ? show(s.imports.recall) : unscored],
@@ -30,6 +39,8 @@ export function toMarkdown(s: Score): string {
     ['Call false negatives', s.calls.falseNegatives.map(code)],
     ['Confirmed, but only inferred in the ground truth', s.calls.overconfident.map(code)],
     ['Inferred at unknown call sites (not scored)', s.calls.inferredAtUnknown.map(code)],
+    ['Random sample false positives', (s.sample?.falsePositives ?? []).map(code)],
+    ['Random sample false negatives', (s.sample?.falseNegatives ?? []).map(code)],
     ['Import false positives', (s.imports?.falsePositives ?? []).map(code)],
     ['Import false negatives', (s.imports?.falseNegatives ?? []).map(code)],
     ['Missing routes', s.routes.missing.map(code)],

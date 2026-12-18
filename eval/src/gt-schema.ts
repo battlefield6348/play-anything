@@ -1,5 +1,6 @@
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import schema from '../gt.schema.json' with { type: 'json' };
+import type { CallSite } from './sample.ts';
 
 // strictRequired flags `required` inside if/then/else subschemas whose properties live on the parent.
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
@@ -18,7 +19,20 @@ export interface GroundTruth {
   }[];
   entrypoints: { method: string; path: string; handler: string; middleware: string[] }[];
   flows: { entry: string; path: string[] }[];
+  sample?: SampledSite[];
 }
+
+/** A randomly drawn call site; `to` is set only for `internal` targets. */
+export interface SampledSite extends CallSite {
+  target: 'internal' | 'unknown' | 'external';
+  to?: string[];
+}
+
+/** The annotated call from a sampled site to `to`, or its `unknown` call when `to` is omitted. */
+export const sampledCall = (gt: GroundTruth, site: SampledSite, to?: string) =>
+  gt.calls.find(
+    (c) => c.from.startsWith(`sym:${site.file}#`) && c.callSiteLine === site.line && c.to === to,
+  );
 
 /** Returns human-readable errors as `<instancePath> <message>`; empty means the ground truth is valid. */
 export function gtErrors(data: unknown): string[] {
@@ -54,6 +68,14 @@ function consistencyErrors(gt: GroundTruth): string[] {
     const matching = entries.filter((e) => e === entry).length;
     if (matching !== 1) errors.push(`/flows/${i}/entry matches ${matching} entrypoints: ${entry}`);
     path.forEach((id, j) => checkRef(`/flows/${i}/path/${j}`, id));
+  });
+  gt.sample?.forEach((site, i) => {
+    if (site.target === 'external') return;
+    for (const to of site.to ?? [undefined]) {
+      if (!sampledCall(gt, site, to)) {
+        errors.push(`/sample/${i} is not listed in calls: ${to ?? 'unknown call'}`);
+      }
+    }
   });
   return errors;
 }

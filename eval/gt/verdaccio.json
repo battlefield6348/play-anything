@@ -1,0 +1,4588 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "verdaccio",
+    "commit": "9ada3b9062bf02dca26e387d27d2ee57e3df8fa1"
+  },
+  "scope": "partial",
+  "symbols": [
+    {
+      "id": "sym:packages/admin-cli/src/commands/storage/doctor-checks.ts#getUplinkHosts",
+      "kind": "function",
+      "range": [42, 54]
+    },
+    {
+      "id": "sym:packages/admin-cli/src/commands/storage/view.ts#StorageViewCommand.execute",
+      "kind": "method",
+      "range": [38, 143]
+    },
+    {
+      "id": "sym:packages/api/src/dist-tags.ts#default",
+      "kind": "function",
+      "range": [11, 110]
+    },
+    {
+      "id": "sym:packages/api/src/dist-tags.ts#default.<anonymous>@67",
+      "kind": "function",
+      "range": [67, 85]
+    },
+    {
+      "id": "sym:packages/api/src/index.ts#default",
+      "kind": "function",
+      "range": [39, 120]
+    },
+    {
+      "id": "sym:packages/api/src/index.ts#default.<anonymous>@60",
+      "kind": "function",
+      "range": [60, 60]
+    },
+    {
+      "id": "sym:packages/api/src/index.ts#default.<anonymous>@66",
+      "kind": "function",
+      "range": [66, 72]
+    },
+    {
+      "id": "sym:packages/api/src/ping.ts#default.<anonymous>@10",
+      "kind": "function",
+      "range": [10, 12]
+    },
+    {
+      "id": "sym:packages/api/src/require-otp.ts#challenge",
+      "kind": "function",
+      "range": [66, 72]
+    },
+    {
+      "id": "sym:packages/api/src/require-otp.ts#requireOtp",
+      "kind": "function",
+      "range": [81, 127]
+    },
+    {
+      "id": "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+      "kind": "function",
+      "range": [85, 126]
+    },
+    {
+      "id": "sym:packages/api/src/stage.ts#stage.loadRecord",
+      "kind": "function",
+      "range": [105, 121]
+    },
+    {
+      "id": "sym:packages/api/src/stage.ts#stage.<anonymous>@264",
+      "kind": "function",
+      "range": [264, 276]
+    },
+    {
+      "id": "sym:packages/api/src/user.ts#default.<anonymous>@86",
+      "kind": "function",
+      "range": [86, 128]
+    },
+    {
+      "id": "sym:packages/api/src/v1/login.ts#default.<anonymous>@65",
+      "kind": "function",
+      "range": [65, 115]
+    },
+    {
+      "id": "sym:packages/api/src/v1/login.ts#default.<anonymous>@121",
+      "kind": "function",
+      "range": [121, 172]
+    },
+    {
+      "id": "sym:packages/api/src/v1/profile.ts#default.buildProfile",
+      "kind": "function",
+      "range": [51, 62]
+    },
+    {
+      "id": "sym:packages/api/src/v1/profile.ts#default.<anonymous>@67",
+      "kind": "function",
+      "range": [67, 82]
+    },
+    {
+      "id": "sym:packages/api/src/v1/profile.ts#default.<anonymous>@155",
+      "kind": "function",
+      "range": [155, 206]
+    },
+    {
+      "id": "sym:packages/api/src/whoami.ts#default.<anonymous>@14",
+      "kind": "function",
+      "range": [14, 24]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#cloneRemoteUser",
+      "kind": "function",
+      "range": [58, 65]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.init",
+      "kind": "method",
+      "range": [89, 101]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "kind": "method",
+      "range": [145, 185]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.authenticate",
+      "kind": "method",
+      "range": [193, 224]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "kind": "function",
+      "range": [199, 223]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "kind": "function",
+      "range": [515, 561]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+      "kind": "function",
+      "range": [517, 524]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+      "kind": "method",
+      "range": [564, 583]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "kind": "method",
+      "range": [585, 653]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+      "kind": "function",
+      "range": [607, 619]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+      "kind": "function",
+      "range": [626, 636]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+      "kind": "method",
+      "range": [655, 672]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.enqueueLegacyAuthCacheWaiter",
+      "kind": "method",
+      "range": [674, 690]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.resolveLegacyAuthCacheWaiters",
+      "kind": "method",
+      "range": [692, 710]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.isLegacyAuthCacheEnabled",
+      "kind": "method",
+      "range": [712, 715]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheTtlMs",
+      "kind": "method",
+      "range": [717, 720]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheMaxEntries",
+      "kind": "method",
+      "range": [722, 725]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+      "kind": "method",
+      "range": [727, 738]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheEntry",
+      "kind": "method",
+      "range": [740, 758]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+      "kind": "method",
+      "range": [760, 778]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+      "kind": "method",
+      "range": [780, 782]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "kind": "function",
+      "range": [788, 834]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788.next",
+      "kind": "function",
+      "range": [794, 802]
+    },
+    {
+      "id": "sym:packages/auth/src/auth.ts#Auth.jwtEncrypt",
+      "kind": "method",
+      "range": [837, 858]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#hashRecoveryCode",
+      "kind": "function",
+      "range": [94, 96]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#safeEqual",
+      "kind": "function",
+      "range": [104, 111]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.constructor",
+      "kind": "method",
+      "range": [130, 134]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "kind": "method",
+      "range": [143, 168]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.status",
+      "kind": "method",
+      "range": [177, 183]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "kind": "method",
+      "range": [263, 314]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.findRecoveryCode",
+      "kind": "method",
+      "range": [316, 319]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.registerFailure",
+      "kind": "method",
+      "range": [321, 335]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.verifyTotp",
+      "kind": "method",
+      "range": [341, 352]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.buildTotp",
+      "kind": "method",
+      "range": [354, 363]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.enqueueUserMutation",
+      "kind": "method",
+      "range": [365, 377]
+    },
+    {
+      "id": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "kind": "method",
+      "range": [379, 393]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+      "kind": "function",
+      "range": [27, 32]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#parseAESCredentials",
+      "kind": "function",
+      "range": [34, 42]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "kind": "function",
+      "range": [44, 73]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#isAESLegacy",
+      "kind": "function",
+      "range": [75, 79]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#getApiToken",
+      "kind": "function",
+      "range": [81, 109]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+      "kind": "function",
+      "range": [113, 132]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+      "kind": "function",
+      "range": [134, 136]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#isBasicLoginRequest",
+      "kind": "function",
+      "range": [141, 157]
+    },
+    {
+      "id": "sym:packages/auth/src/utils.ts#handleActionWithPublishFallback",
+      "kind": "function",
+      "range": [245, 269]
+    },
+    {
+      "id": "sym:packages/config/src/agent.ts#getUserAgent",
+      "kind": "function",
+      "range": [1, 15]
+    },
+    {
+      "id": "sym:packages/config/src/builder.ts#ConfigBuilder.getAsYaml",
+      "kind": "method",
+      "range": [183, 185]
+    },
+    {
+      "id": "sym:packages/config/src/parse.ts#fromJStoYAML",
+      "kind": "function",
+      "range": [72, 79]
+    },
+    {
+      "id": "sym:packages/config/src/user.ts#createRemoteUser",
+      "kind": "function",
+      "range": [30, 41]
+    },
+    {
+      "id": "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+      "kind": "function",
+      "range": [47, 53]
+    },
+    {
+      "id": "sym:packages/core/core/src/auth-utils.ts#getMatchedPackagesSpec",
+      "kind": "function",
+      "range": [30, 41]
+    },
+    {
+      "id": "sym:packages/core/core/src/crypto-utils.ts#generateRandomHexString",
+      "kind": "function",
+      "range": [22, 24]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getError",
+      "kind": "function",
+      "range": [69, 75]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getBadData",
+      "kind": "function",
+      "range": [83, 85]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "kind": "function",
+      "range": [88, 90]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "kind": "function",
+      "range": [93, 95]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "kind": "function",
+      "range": [98, 100]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getForbidden",
+      "kind": "function",
+      "range": [103, 105]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getServiceUnavailable",
+      "kind": "function",
+      "range": [108, 110]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "kind": "function",
+      "range": [113, 115]
+    },
+    {
+      "id": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "kind": "function",
+      "range": [118, 120]
+    },
+    {
+      "id": "sym:packages/core/core/src/file-utils.ts#resolveSafePath",
+      "kind": "function",
+      "range": [47, 77]
+    },
+    {
+      "id": "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+      "kind": "function",
+      "range": [9, 21]
+    },
+    {
+      "id": "sym:packages/core/core/src/ip-utils.ts#parseIPv4",
+      "kind": "function",
+      "range": [26, 37]
+    },
+    {
+      "id": "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+      "kind": "function",
+      "range": [42, 53]
+    },
+    {
+      "id": "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+      "kind": "function",
+      "range": [59, 94]
+    },
+    {
+      "id": "sym:packages/core/core/src/req-utils.ts#paramToString",
+      "kind": "function",
+      "range": [8, 10]
+    },
+    {
+      "id": "sym:packages/core/core/src/tarball-utils.ts#getVersionFromTarball",
+      "kind": "function",
+      "range": [10, 14]
+    },
+    {
+      "id": "sym:packages/core/core/src/validation-utils.ts#validateName",
+      "kind": "function",
+      "range": [54, 82]
+    },
+    {
+      "id": "sym:packages/core/core/src/validation-utils.ts#isObject",
+      "kind": "function",
+      "range": [148, 158]
+    },
+    {
+      "id": "sym:packages/core/core/src/validation-utils.ts#validatePassword",
+      "kind": "function",
+      "range": [160, 184]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+      "kind": "function",
+      "range": [10, 27]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/legacy/unclock.ts#unlockFile",
+      "kind": "function",
+      "range": [6, 11]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/legacy/utils.ts#statDir",
+      "kind": "function",
+      "range": [5, 19]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/legacy/utils.ts#statfile",
+      "kind": "function",
+      "range": [21, 34]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/legacy/utils.ts#lockfile",
+      "kind": "function",
+      "range": [36, 55]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/lockfile.ts#lockFileNext",
+      "kind": "function",
+      "range": [8, 15]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/readFile.ts#lock",
+      "kind": "function",
+      "range": [9, 15]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/readFile.ts#read",
+      "kind": "function",
+      "range": [17, 19]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/readFile.ts#parseJSON",
+      "kind": "function",
+      "range": [21, 33]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/readFile.ts#readFileNext",
+      "kind": "function",
+      "range": [44, 53]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/utils.ts#statDir",
+      "kind": "function",
+      "range": [17, 24]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/utils.ts#statFile",
+      "kind": "function",
+      "range": [31, 37]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/utils.ts#lockFileWithOptions",
+      "kind": "function",
+      "range": [43, 58]
+    },
+    {
+      "id": "sym:packages/core/file-locking/src/utils.ts#unlockFileNext",
+      "kind": "function",
+      "range": [61, 64]
+    },
+    {
+      "id": "sym:packages/core/tarball/src/extractTarballMetadata.ts#TarballLimitError.constructor",
+      "kind": "method",
+      "range": [32, 35]
+    },
+    {
+      "id": "sym:packages/core/tarball/src/extractTarballMetadata.ts#extractTarballMetadata",
+      "kind": "function",
+      "range": [41, 130]
+    },
+    {
+      "id": "sym:packages/hooks/src/notify.ts#isHasNotification",
+      "kind": "function",
+      "range": [116, 118]
+    },
+    {
+      "id": "sym:packages/hooks/src/notify.ts#notify",
+      "kind": "function",
+      "range": [120, 179]
+    },
+    {
+      "id": "sym:packages/loaders/src/plugin-async-loader.ts#asyncLoadPlugin",
+      "kind": "function",
+      "range": [46, 149]
+    },
+    {
+      "id": "sym:packages/logger/src/formatter.ts#fillInMsgTemplate",
+      "kind": "function",
+      "range": [23, 59]
+    },
+    {
+      "id": "sym:packages/logger/src/utils.ts#isObject",
+      "kind": "function",
+      "range": [6, 8]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18",
+      "kind": "function",
+      "range": [18, 66]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "kind": "function",
+      "range": [19, 65]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+      "kind": "function",
+      "range": [12, 40]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+      "kind": "function",
+      "range": [17, 35]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
+      "kind": "function",
+      "range": [15, 41]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+      "kind": "function",
+      "range": [43, 84]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+      "kind": "function",
+      "range": [9, 11]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+      "kind": "function",
+      "range": [13, 15]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+      "kind": "function",
+      "range": [23, 25]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+      "kind": "function",
+      "range": [40, 49]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#log.log",
+      "kind": "function",
+      "range": [51, 224]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+      "kind": "function",
+      "range": [107, 125]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+      "kind": "function",
+      "range": [152, 155]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+      "kind": "function",
+      "range": [171, 207]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+      "kind": "function",
+      "range": [16, 46]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/request-options.ts#getRequestOptions",
+      "kind": "function",
+      "range": [7, 19]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/token-auth.ts#getClientAddress",
+      "kind": "function",
+      "range": [42, 44]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/token-auth.ts#findToken",
+      "kind": "function",
+      "range": [53, 55]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "kind": "function",
+      "range": [81, 124]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+      "kind": "function",
+      "range": [7, 10]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/web/render-web.ts#renderWebMiddleware.<anonymous>@32",
+      "kind": "function",
+      "range": [32, 48]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/web/security.ts#setSecurityWebHeaders",
+      "kind": "function",
+      "range": [7, 39]
+    },
+    {
+      "id": "sym:packages/middleware/src/middlewares/web/utils/file-utils.ts#sendFileSafe",
+      "kind": "function",
+      "range": [26, 58]
+    },
+    {
+      "id": "sym:packages/node-api/src/experiments.ts#displayExperimentsInfoBox",
+      "kind": "function",
+      "range": [3, 21]
+    },
+    {
+      "id": "sym:packages/node-api/src/server.ts#initServer",
+      "kind": "function",
+      "range": [102, 159]
+    },
+    {
+      "id": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+      "kind": "method",
+      "range": [29, 49]
+    },
+    {
+      "id": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "kind": "method",
+      "range": [71, 95]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+      "kind": "function",
+      "range": [20, 41]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+      "kind": "function",
+      "range": [51, 53]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+      "kind": "function",
+      "range": [3, 5]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.verifyCacheKey",
+      "kind": "method",
+      "range": [135, 139]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+      "kind": "method",
+      "range": [146, 155]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+      "kind": "method",
+      "range": [157, 175]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "kind": "method",
+      "range": [184, 255]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.adduser.cb",
+      "kind": "function",
+      "range": [278, 280]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "kind": "method",
+      "range": [308, 330]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd._writeFile",
+      "kind": "method",
+      "range": [332, 342]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "kind": "method",
+      "range": [352, 398]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword.cb",
+      "kind": "function",
+      "range": [365, 374]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+      "kind": "function",
+      "range": [25, 37]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+      "kind": "function",
+      "range": [44, 53]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+      "kind": "function",
+      "range": [61, 77]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/utils.ts#generateHtpasswdLine",
+      "kind": "function",
+      "range": [86, 113]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/utils.ts#changePasswordToHTPasswd",
+      "kind": "function",
+      "range": [207, 231]
+    },
+    {
+      "id": "sym:packages/plugins/htpasswd/src/utils.ts#stringToUtf8",
+      "kind": "function",
+      "range": [233, 235]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getStoragePath",
+      "kind": "method",
+      "range": [96, 107]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getBaseConfigPath",
+      "kind": "method",
+      "range": [109, 111]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "kind": "method",
+      "range": [191, 241]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.constructor",
+      "kind": "method",
+      "range": [61, 64]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "kind": "method",
+      "range": [86, 131]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._getStorage",
+      "kind": "method",
+      "range": [350, 354]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._lockAndReadJSON",
+      "kind": "method",
+      "range": [406, 421]
+    },
+    {
+      "id": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._unlockJSON",
+      "kind": "method",
+      "range": [423, 425]
+    },
+    {
+      "id": "sym:packages/plugins/memory/src/local-memory.ts#LocalMemory.add",
+      "kind": "method",
+      "range": [57, 74]
+    },
+    {
+      "id": "sym:packages/plugins/memory/src/local-memory.ts#LocalMemory.getPackageStorage",
+      "kind": "method",
+      "range": [129, 135]
+    },
+    {
+      "id": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.constructor",
+      "kind": "method",
+      "range": [25, 35]
+    },
+    {
+      "id": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.deletePackage",
+      "kind": "method",
+      "range": [47, 62]
+    },
+    {
+      "id": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.readPackage",
+      "kind": "method",
+      "range": [83, 94]
+    },
+    {
+      "id": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.updatePackage",
+      "kind": "method",
+      "range": [286, 301]
+    },
+    {
+      "id": "sym:packages/plugins/memory/src/utils.ts#parsePackage",
+      "kind": "function",
+      "range": [7, 9]
+    },
+    {
+      "id": "sym:packages/plugins/package-filter/src/filtering/matcher.ts#compileGlobRules",
+      "kind": "function",
+      "range": [30, 48]
+    },
+    {
+      "id": "sym:packages/plugins/package-filter/src/filtering/matcher.ts#prepareRules",
+      "kind": "function",
+      "range": [53, 55]
+    },
+    {
+      "id": "sym:packages/plugins/package-filter/src/filtering/packageVersion.ts#filterBlockedVersions",
+      "kind": "function",
+      "range": [30, 188]
+    },
+    {
+      "id": "sym:packages/proxy/src/proxy-utils.ts#parseInterval",
+      "kind": "function",
+      "range": [19, 41]
+    },
+    {
+      "id": "sym:packages/proxy/src/proxy.ts#setConfig",
+      "kind": "function",
+      "range": [41, 43]
+    },
+    {
+      "id": "sym:packages/proxy/src/proxy.ts#ProxyStorage.constructor",
+      "kind": "method",
+      "range": [125, 180]
+    },
+    {
+      "id": "sym:packages/proxy/src/proxy.ts#ProxyStorage.getAttestations",
+      "kind": "method",
+      "range": [556, 576]
+    },
+    {
+      "id": "sym:packages/proxy/src/proxy.ts#ProxyStorage.breakerHooks",
+      "kind": "method",
+      "range": [579, 628]
+    },
+    {
+      "id": "sym:packages/proxy/src/registry-keys.ts#fetchRegistryKeys",
+      "kind": "function",
+      "range": [31, 67]
+    },
+    {
+      "id": "sym:packages/server/express/src/server.ts#defineAPI",
+      "kind": "function",
+      "range": [52, 202]
+    },
+    {
+      "id": "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@142",
+      "kind": "function",
+      "range": [142, 142]
+    },
+    {
+      "id": "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@158",
+      "kind": "function",
+      "range": [158, 161]
+    },
+    {
+      "id": "sym:packages/signature/src/jwt-token.ts#signPayload",
+      "kind": "function",
+      "range": [18, 43]
+    },
+    {
+      "id": "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+      "kind": "function",
+      "range": [45, 52]
+    },
+    {
+      "id": "sym:packages/signature/src/signature.ts#aesEncrypt",
+      "kind": "function",
+      "range": [16, 42]
+    },
+    {
+      "id": "sym:packages/signature/src/signature.ts#aesDecrypt",
+      "kind": "function",
+      "range": [44, 66]
+    },
+    {
+      "id": "sym:packages/signature/src/token.ts#parseBasicPayload",
+      "kind": "function",
+      "range": [8, 34]
+    },
+    {
+      "id": "sym:packages/store/src/filter-pipeline.ts#loadFilterPlugins",
+      "kind": "function",
+      "range": [41, 55]
+    },
+    {
+      "id": "sym:packages/store/src/lib/signing.ts#registryKeyOf",
+      "kind": "function",
+      "range": [39, 62]
+    },
+    {
+      "id": "sym:packages/store/src/lib/signing.ts#loadRegistryPublicKey",
+      "kind": "function",
+      "range": [129, 140]
+    },
+    {
+      "id": "sym:packages/store/src/lib/storage-utils.ts#normalizePackage",
+      "kind": "function",
+      "range": [65, 86]
+    },
+    {
+      "id": "sym:packages/store/src/lib/storage-utils.ts#generateRevision",
+      "kind": "function",
+      "range": [88, 92]
+    },
+    {
+      "id": "sym:packages/store/src/lib/storage-utils.ts#maintainerAllowsLocalUser",
+      "kind": "function",
+      "range": [297, 307]
+    },
+    {
+      "id": "sym:packages/store/src/lib/storage-utils.ts#normalizeDistTags",
+      "kind": "function",
+      "range": [371, 413]
+    },
+    {
+      "id": "sym:packages/store/src/lib/versions-utils.ts#sortVersionsAndFilterInvalid",
+      "kind": "function",
+      "range": [44, 54]
+    },
+    {
+      "id": "sym:packages/store/src/lib/versions-utils.ts#tagVersionNext",
+      "kind": "function",
+      "range": [80, 87]
+    },
+    {
+      "id": "sym:packages/store/src/local-storage.ts#LocalStorage.getStoragePlugin",
+      "kind": "method",
+      "range": [49, 55]
+    },
+    {
+      "id": "sym:packages/store/src/stage-storage.ts#StageStorage.getPackument",
+      "kind": "method",
+      "range": [216, 219]
+    },
+    {
+      "id": "sym:packages/store/src/stage-storage.ts#StageStorage.readDocument",
+      "kind": "method",
+      "range": [269, 279]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.getTarballFromUpstream",
+      "kind": "method",
+      "range": [375, 424]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.fetchTarballFromDistFile",
+      "kind": "method",
+      "range": [426, 569]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.getLocalDatabase",
+      "kind": "method",
+      "range": [820, 849]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.getPrivatePackageStorage",
+      "kind": "method",
+      "range": [971, 974]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.getLocalTarball",
+      "kind": "method",
+      "range": [983, 995]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.mergeTagsNext",
+      "kind": "method",
+      "range": [1179, 1207]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.publishANewVersion",
+      "kind": "method",
+      "range": [1656, 1801]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.setDefaultRevision",
+      "kind": "method",
+      "range": [2152, 2166]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.writePackage",
+      "kind": "method",
+      "range": [2168, 2175]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "kind": "method",
+      "range": [2183, 2213]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.readCreatePackage",
+      "kind": "method",
+      "range": [2527, 2548]
+    },
+    {
+      "id": "sym:packages/store/src/storage.ts#Storage.checkAllowedToChangePackage",
+      "kind": "method",
+      "range": [2689, 2703]
+    },
+    {
+      "id": "sym:packages/web/src/api/provenance.ts#addProvenanceWebApi.<anonymous>@23",
+      "kind": "function",
+      "range": [23, 61]
+    },
+    {
+      "id": "sym:packages/web/src/api/search.ts#addSearchWebApi.<anonymous>@38",
+      "kind": "function",
+      "range": [38, 87]
+    },
+    {
+      "id": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@31",
+      "kind": "function",
+      "range": [31, 59]
+    },
+    {
+      "id": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "kind": "function",
+      "range": [144, 182]
+    },
+    {
+      "id": "sym:packages/web/src/author-utils.ts#addGravatarSupport",
+      "kind": "function",
+      "range": [58, 117]
+    },
+    {
+      "id": "sym:packages/web/src/author-utils.ts#generateGravatarUrl",
+      "kind": "function",
+      "range": [122, 129]
+    },
+    {
+      "id": "sym:packages/web/src/provenance-utils.ts#str",
+      "kind": "function",
+      "range": [37, 38]
+    },
+    {
+      "id": "sym:packages/web/src/provenance-utils.ts#readPredicate",
+      "kind": "function",
+      "range": [84, 117]
+    }
+  ],
+  "imports": [],
+  "calls": [
+    {
+      "from": "sym:packages/admin-cli/src/commands/storage/view.ts#StorageViewCommand.execute",
+      "to": "sym:packages/admin-cli/src/commands/storage/doctor-checks.ts#getUplinkHosts",
+      "callSiteLine": 56,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/dist-tags.ts#default",
+      "to": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18",
+      "callSiteLine": 57,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/dist-tags.ts#default.<anonymous>@67",
+      "to": "sym:packages/core/core/src/req-utils.ts#paramToString",
+      "callSiteLine": 72,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/dist-tags.ts#default.<anonymous>@67",
+      "to": "sym:packages/core/core/src/req-utils.ts#paramToString",
+      "callSiteLine": 73,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/dist-tags.ts#default.<anonymous>@67",
+      "to": "sym:packages/store/src/storage.ts#Storage.mergeTagsNext",
+      "callSiteLine": 77,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/dist-tags.ts#default.<anonymous>@67",
+      "to": "sym:packages/middleware/src/middlewares/request-options.ts#getRequestOptions",
+      "callSiteLine": 77,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/index.ts#default.<anonymous>@66",
+      "callSiteLine": 71,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/api/src/index.ts#default",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.constructor",
+      "callSiteLine": 79,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/index.ts#default",
+      "to": "sym:packages/api/src/require-otp.ts#requireOtp",
+      "callSiteLine": 81,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/require-otp.ts#challenge",
+      "to": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "callSiteLine": 71,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+      "callSiteLine": 91,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "callSiteLine": 99,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+      "to": "sym:packages/api/src/require-otp.ts#challenge",
+      "callSiteLine": 116,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "callSiteLine": 119,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+      "callSiteLine": 124,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+      "to": "sym:packages/api/src/require-otp.ts#challenge",
+      "callSiteLine": 125,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/stage.ts#stage.<anonymous>@264",
+      "to": "sym:packages/api/src/stage.ts#stage.loadRecord",
+      "callSiteLine": 270,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/user.ts#default.<anonymous>@86",
+      "to": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "callSiteLine": 102,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/v1/login.ts#default.<anonymous>@65",
+      "callSiteLine": 112,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/api/src/v1/login.ts#default.<anonymous>@121",
+      "to": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "callSiteLine": 132,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/v1/profile.ts#default.<anonymous>@67",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.status",
+      "callSiteLine": 77,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/v1/profile.ts#default.<anonymous>@67",
+      "to": "sym:packages/api/src/v1/profile.ts#default.buildProfile",
+      "callSiteLine": 78,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/v1/profile.ts#default.<anonymous>@155",
+      "to": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "callSiteLine": 174,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/api/src/whoami.ts#default.<anonymous>@14",
+      "to": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "callSiteLine": 19,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "callSiteLine": 156,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 156,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "to": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "callSiteLine": 161,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "callSiteLine": 161,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "callSiteLine": 167,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "callSiteLine": 171,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "callSiteLine": 173,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "callSiteLine": 178,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "callSiteLine": 182,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate",
+      "to": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "callSiteLine": 199,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "to": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "callSiteLine": 203,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "to": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+      "callSiteLine": 207,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 207,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "callSiteLine": 210,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "callSiteLine": 214,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 214,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "callSiteLine": 219,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "to": "sym:packages/config/src/user.ts#createRemoteUser",
+      "callSiteLine": 219,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "to": "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+      "callSiteLine": 221,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+      "callSiteLine": 533,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+      "callSiteLine": 540,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/utils.ts#isBasicLoginRequest",
+      "callSiteLine": 543,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+      "callSiteLine": 545,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+      "callSiteLine": 548,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+      "callSiteLine": 550,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "callSiteLine": 550,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/utils.ts#isAESLegacy",
+      "callSiteLine": 554,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "callSiteLine": 556,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+      "to": "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+      "callSiteLine": 559,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+      "to": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "callSiteLine": 572,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+      "callSiteLine": 577,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+      "callSiteLine": 581,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+      "to": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "callSiteLine": 581,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "callSiteLine": 595,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+      "callSiteLine": 598,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheEntry",
+      "callSiteLine": 599,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "callSiteLine": 603,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+      "callSiteLine": 613,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+      "to": "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+      "callSiteLine": 615,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+      "callSiteLine": 617,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+      "to": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "callSiteLine": 617,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/auth/src/auth.ts#Auth.enqueueLegacyAuthCacheWaiter",
+      "callSiteLine": 621,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+      "to": "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+      "callSiteLine": 629,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+      "to": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+      "callSiteLine": 634,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+      "to": "sym:packages/auth/src/auth.ts#Auth.resolveLegacyAuthCacheWaiters",
+      "callSiteLine": 635,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/auth/src/auth.ts#Auth.authenticate",
+      "callSiteLine": 638,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+      "callSiteLine": 640,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 640,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+      "callSiteLine": 643,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "callSiteLine": 647,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "callSiteLine": 651,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+      "to": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "callSiteLine": 651,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+      "to": "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+      "callSiteLine": 656,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+      "to": "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+      "callSiteLine": 663,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+      "to": "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+      "callSiteLine": 668,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+      "to": "sym:packages/config/src/user.ts#createRemoteUser",
+      "callSiteLine": 670,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.resolveLegacyAuthCacheWaiters",
+      "callSiteLine": 708,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+      "to": "sym:packages/auth/src/auth.ts#Auth.isLegacyAuthCacheEnabled",
+      "callSiteLine": 728,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+      "to": "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+      "callSiteLine": 732,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheEntry",
+      "to": "sym:packages/auth/src/auth.ts#cloneRemoteUser",
+      "callSiteLine": 757,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+      "to": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheTtlMs",
+      "callSiteLine": 766,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+      "to": "sym:packages/auth/src/auth.ts#cloneRemoteUser",
+      "callSiteLine": 767,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+      "to": "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheMaxEntries",
+      "callSiteLine": 770,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+      "callSiteLine": 789,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+      "callSiteLine": 806,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788.next",
+      "callSiteLine": 807,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+      "callSiteLine": 810,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788.next",
+      "callSiteLine": 811,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "callSiteLine": 811,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788.next",
+      "callSiteLine": 816,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+      "callSiteLine": 821,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+      "callSiteLine": 826,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/config/src/user.ts#createRemoteUser",
+      "callSiteLine": 828,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+      "callSiteLine": 830,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+      "to": "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788.next",
+      "callSiteLine": 833,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/auth.ts#Auth.jwtEncrypt",
+      "to": "sym:packages/signature/src/jwt-token.ts#signPayload",
+      "callSiteLine": 851,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "callSiteLine": 144,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "to": "sym:packages/signature/src/signature.ts#aesDecrypt",
+      "callSiteLine": 150,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "callSiteLine": 155,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 159,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "callSiteLine": 165,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 166,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.status",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "callSiteLine": 178,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.enqueueUserMutation",
+      "callSiteLine": 264,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+      "callSiteLine": 265,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "callSiteLine": 271,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.verifyTotp",
+      "callSiteLine": 278,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "callSiteLine": 281,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.registerFailure",
+      "callSiteLine": 282,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "callSiteLine": 285,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.findRecoveryCode",
+      "callSiteLine": 294,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "callSiteLine": 298,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "callSiteLine": 304,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.registerFailure",
+      "callSiteLine": 311,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.findRecoveryCode",
+      "to": "sym:packages/auth/src/tfa-store.ts#hashRecoveryCode",
+      "callSiteLine": 317,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.findRecoveryCode",
+      "to": "sym:packages/auth/src/tfa-store.ts#safeEqual",
+      "callSiteLine": 318,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.registerFailure",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "callSiteLine": 324,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.registerFailure",
+      "callSiteLine": 330,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.verifyTotp",
+      "to": "sym:packages/auth/src/tfa-store.ts#TfaStore.buildTotp",
+      "callSiteLine": 345,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "to": "sym:packages/signature/src/signature.ts#aesEncrypt",
+      "callSiteLine": 380,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 382,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "callSiteLine": 385,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+      "callSiteLine": 386,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#parseAESCredentials",
+      "to": "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+      "callSiteLine": 36,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#parseAESCredentials",
+      "to": "sym:packages/signature/src/signature.ts#aesDecrypt",
+      "callSiteLine": 40,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "to": "sym:packages/auth/src/utils.ts#isAESLegacy",
+      "callSiteLine": 51,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "to": "sym:packages/auth/src/utils.ts#parseAESCredentials",
+      "callSiteLine": 53,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "to": "sym:packages/signature/src/token.ts#parseBasicPayload",
+      "callSiteLine": 59,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "to": "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+      "callSiteLine": 67,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+      "to": "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+      "callSiteLine": 71,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#getApiToken",
+      "to": "sym:packages/auth/src/auth.ts#Auth.jwtEncrypt",
+      "callSiteLine": 104,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+      "to": "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+      "callSiteLine": 115,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+      "to": "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+      "callSiteLine": 128,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+      "to": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "callSiteLine": 130,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#isBasicLoginRequest",
+      "to": "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+      "callSiteLine": 155,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/auth/src/utils.ts#handleActionWithPublishFallback",
+      "callSiteLine": 260,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/config/src/builder.ts#ConfigBuilder.getAsYaml",
+      "to": "sym:packages/config/src/parse.ts#fromJStoYAML",
+      "callSiteLine": 184,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/error-utils.ts#getBadData",
+      "to": "sym:packages/core/core/src/error-utils.ts#getError",
+      "callSiteLine": 84,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "to": "sym:packages/core/core/src/error-utils.ts#getError",
+      "callSiteLine": 89,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "to": "sym:packages/core/core/src/error-utils.ts#getError",
+      "callSiteLine": 94,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "to": "sym:packages/core/core/src/error-utils.ts#getError",
+      "callSiteLine": 99,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/error-utils.ts#getForbidden",
+      "to": "sym:packages/core/core/src/error-utils.ts#getError",
+      "callSiteLine": 104,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "to": "sym:packages/core/core/src/error-utils.ts#getError",
+      "callSiteLine": 114,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "to": "sym:packages/core/core/src/error-utils.ts#getError",
+      "callSiteLine": 119,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+      "to": "sym:packages/core/core/src/ip-utils.ts#parseIPv4",
+      "callSiteLine": 43,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+      "to": "sym:packages/core/core/src/ip-utils.ts#parseIPv4",
+      "callSiteLine": 44,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+      "to": "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+      "callSiteLine": 64,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+      "to": "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+      "callSiteLine": 72,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+      "to": "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+      "callSiteLine": 89,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+      "to": "sym:packages/core/file-locking/src/legacy/utils.ts#statDir",
+      "callSiteLine": 13,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+      "to": "sym:packages/core/file-locking/src/legacy/utils.ts#statfile",
+      "callSiteLine": 16,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+      "to": "sym:packages/core/file-locking/src/legacy/utils.ts#lockfile",
+      "callSiteLine": 19,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+      "callSiteLine": 22,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+      "callSiteLine": 25,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/legacy/unclock.ts#unlockFile",
+      "callSiteLine": 9,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/lockfile.ts#lockFileNext",
+      "to": "sym:packages/core/file-locking/src/utils.ts#statDir",
+      "callSiteLine": 10,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/lockfile.ts#lockFileNext",
+      "to": "sym:packages/core/file-locking/src/utils.ts#statFile",
+      "callSiteLine": 12,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/lockfile.ts#lockFileNext",
+      "to": "sym:packages/core/file-locking/src/utils.ts#lockFileWithOptions",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/readFile.ts#lock",
+      "to": "sym:packages/core/file-locking/src/lockfile.ts#lockFileNext",
+      "callSiteLine": 14,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/readFile.ts#readFileNext",
+      "to": "sym:packages/core/file-locking/src/readFile.ts#lock",
+      "callSiteLine": 49,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/readFile.ts#readFileNext",
+      "to": "sym:packages/core/file-locking/src/readFile.ts#read",
+      "callSiteLine": 50,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/file-locking/src/readFile.ts#readFileNext",
+      "to": "sym:packages/core/file-locking/src/readFile.ts#parseJSON",
+      "callSiteLine": 51,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/core/tarball/src/extractTarballMetadata.ts#extractTarballMetadata",
+      "to": "sym:packages/core/tarball/src/extractTarballMetadata.ts#TarballLimitError.constructor",
+      "callSiteLine": 63,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/hooks/src/notify.ts#notify",
+      "to": "sym:packages/hooks/src/notify.ts#isHasNotification",
+      "callSiteLine": 155,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/loaders/src/plugin-async-loader.ts#asyncLoadPlugin",
+      "callSiteLine": 140,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/logger/src/formatter.ts#fillInMsgTemplate",
+      "to": "sym:packages/logger/src/utils.ts#isObject",
+      "callSiteLine": 42,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "to": "sym:packages/core/core/src/req-utils.ts#paramToString",
+      "callSiteLine": 21,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "to": "sym:packages/core/core/src/req-utils.ts#paramToString",
+      "callSiteLine": 22,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "to": "sym:packages/core/core/src/req-utils.ts#paramToString",
+      "callSiteLine": 23,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "to": "sym:packages/core/core/src/req-utils.ts#paramToString",
+      "callSiteLine": 24,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "to": "sym:packages/core/core/src/tarball-utils.ts#getVersionFromTarball",
+      "callSiteLine": 27,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "callSiteLine": 39,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "callSiteLine": 43,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "callSiteLine": 53,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 61,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+      "to": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "callSiteLine": 33,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 30,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "callSiteLine": 24,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+      "callSiteLine": 62,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+      "callSiteLine": 65,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+      "callSiteLine": 41,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+      "callSiteLine": 44,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log",
+      "callSiteLine": 53,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+      "callSiteLine": 66,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+      "callSiteLine": 70,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+      "callSiteLine": 174,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+      "callSiteLine": 177,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+      "callSiteLine": 181,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+      "callSiteLine": 191,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+      "callSiteLine": 206,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/log.ts#log.log",
+      "to": "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+      "callSiteLine": 217,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "callSiteLine": 34,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#getClientAddress",
+      "to": "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+      "callSiteLine": 43,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/core/core/src/error-utils.ts#getForbidden",
+      "callSiteLine": 92,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/middleware/src/middlewares/token-auth.ts#findToken",
+      "callSiteLine": 96,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "callSiteLine": 96,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "callSiteLine": 99,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/core/core/src/error-utils.ts#getForbidden",
+      "callSiteLine": 100,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+      "callSiteLine": 103,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/middleware/src/middlewares/token-auth.ts#getClientAddress",
+      "callSiteLine": 103,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "callSiteLine": 104,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/core/core/src/error-utils.ts#getForbidden",
+      "callSiteLine": 108,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "callSiteLine": 112,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/core/core/src/error-utils.ts#getForbidden",
+      "callSiteLine": 116,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "callSiteLine": 121,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 122,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+      "to": "sym:packages/config/src/agent.ts#getUserAgent",
+      "callSiteLine": 8,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/web/render-web.ts#renderWebMiddleware.<anonymous>@32",
+      "to": "sym:packages/middleware/src/middlewares/web/utils/file-utils.ts#sendFileSafe",
+      "callSiteLine": 47,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/middleware/src/middlewares/web/utils/file-utils.ts#sendFileSafe",
+      "callSiteLine": 41,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/node-api/src/server.ts#initServer",
+      "to": "sym:packages/node-api/src/experiments.ts#displayExperimentsInfoBox",
+      "callSiteLine": 111,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/node-api/src/server.ts#initServer",
+      "callSiteLine": 113,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+      "callSiteLine": 35,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+      "to": "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+      "callSiteLine": 39,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+      "callSiteLine": 42,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+      "callSiteLine": 48,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "callSiteLine": 81,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "callSiteLine": 81,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "callSiteLine": 88,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 90,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "callSiteLine": 91,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+      "callSiteLine": 93,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+      "to": "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+      "callSiteLine": 24,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+      "to": "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+      "callSiteLine": 27,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+      "to": "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+      "callSiteLine": 30,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+      "to": "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+      "callSiteLine": 33,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+      "to": "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+      "callSiteLine": 36,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+      "to": "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+      "callSiteLine": 51,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+      "callSiteLine": 159,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+      "callSiteLine": 170,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "callSiteLine": 186,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 190,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 194,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.verifyCacheKey",
+      "callSiteLine": 198,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+      "callSiteLine": 200,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 204,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 210,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+      "callSiteLine": 225,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 229,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 235,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+      "callSiteLine": 239,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 246,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+      "callSiteLine": 253,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.adduser.cb",
+      "to": "sym:packages/core/file-locking/src/legacy/unclock.ts#unlockFile",
+      "callSiteLine": 279,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.adduser.cb",
+      "callSiteLine": 279,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "callSiteLine": 313,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "callSiteLine": 316,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "callSiteLine": 323,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+      "callSiteLine": 325,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "callSiteLine": 327,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd._writeFile",
+      "callSiteLine": 335,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd._writeFile",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+      "callSiteLine": 337,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd._writeFile",
+      "callSiteLine": 338,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+      "callSiteLine": 359,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword.cb",
+      "to": "sym:packages/core/file-locking/src/legacy/unclock.ts#unlockFile",
+      "callSiteLine": 367,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword.cb",
+      "callSiteLine": 369,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword.cb",
+      "callSiteLine": 372,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword.cb",
+      "callSiteLine": 381,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#stringToUtf8",
+      "callSiteLine": 384,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+      "callSiteLine": 385,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd._writeFile",
+      "callSiteLine": 389,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#changePasswordToHTPasswd",
+      "callSiteLine": 390,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+      "to": "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword.cb",
+      "callSiteLine": 395,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+      "to": "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+      "callSiteLine": 26,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+      "callSiteLine": 28,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+      "to": "sym:packages/core/file-locking/src/legacy/unclock.ts#unlockFile",
+      "callSiteLine": 32,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+      "callSiteLine": 32,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+      "callSiteLine": 34,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+      "to": "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+      "callSiteLine": 76,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#generateHtpasswdLine",
+      "to": "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+      "callSiteLine": 99,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#changePasswordToHTPasswd",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+      "callSiteLine": 222,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#changePasswordToHTPasswd",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "callSiteLine": 225,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/htpasswd/src/utils.ts#changePasswordToHTPasswd",
+      "to": "sym:packages/plugins/htpasswd/src/utils.ts#generateHtpasswdLine",
+      "callSiteLine": 227,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getStoragePath",
+      "to": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getBaseConfigPath",
+      "callSiteLine": 104,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "to": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getStoragePath",
+      "callSiteLine": 193,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "callSiteLine": 197,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "to": "sym:packages/core/core/src/auth-utils.ts#getMatchedPackagesSpec",
+      "callSiteLine": 202,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "to": "sym:packages/core/core/src/file-utils.ts#resolveSafePath",
+      "callSiteLine": 206,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "callSiteLine": 210,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 213,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "to": "sym:packages/core/core/src/file-utils.ts#resolveSafePath",
+      "callSiteLine": 222,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "callSiteLine": 231,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 235,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "to": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.constructor",
+      "callSiteLine": 240,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "to": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._lockAndReadJSON",
+      "callSiteLine": 94,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "callSiteLine": 96,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "to": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._unlockJSON",
+      "callSiteLine": 99,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "callSiteLine": 100,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "callSiteLine": 103,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "callSiteLine": 108,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "to": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._unlockJSON",
+      "callSiteLine": 114,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 117,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 123,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 125,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._lockAndReadJSON",
+      "to": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._getStorage",
+      "callSiteLine": 407,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._lockAndReadJSON",
+      "to": "sym:packages/core/file-locking/src/readFile.ts#readFileNext",
+      "callSiteLine": 410,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._lockAndReadJSON",
+      "callSiteLine": 416,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._unlockJSON",
+      "to": "sym:packages/core/file-locking/src/utils.ts#unlockFileNext",
+      "callSiteLine": 424,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._unlockJSON",
+      "to": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._getStorage",
+      "callSiteLine": 424,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/local-memory.ts#LocalMemory.add",
+      "callSiteLine": 67,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/local-memory.ts#LocalMemory.getPackageStorage",
+      "to": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.constructor",
+      "callSiteLine": 134,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.deletePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 60,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.readPackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 87,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.readPackage",
+      "to": "sym:packages/plugins/memory/src/utils.ts#parsePackage",
+      "callSiteLine": 90,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.readPackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 92,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.updatePackage",
+      "to": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.readPackage",
+      "callSiteLine": 292,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.updatePackage",
+      "callSiteLine": 293,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.updatePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 299,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/package-filter/src/filtering/matcher.ts#prepareRules",
+      "to": "sym:packages/plugins/package-filter/src/filtering/matcher.ts#compileGlobRules",
+      "callSiteLine": 54,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/plugins/package-filter/src/filtering/packageVersion.ts#filterBlockedVersions",
+      "callSiteLine": 62,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/proxy/src/proxy.ts#ProxyStorage.constructor",
+      "to": "sym:packages/proxy/src/proxy-utils.ts#parseInterval",
+      "callSiteLine": 165,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/proxy/src/proxy.ts#ProxyStorage.constructor",
+      "to": "sym:packages/proxy/src/proxy.ts#setConfig",
+      "callSiteLine": 165,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/proxy/src/proxy.ts#ProxyStorage.getAttestations",
+      "to": "sym:packages/proxy/src/proxy.ts#ProxyStorage.breakerHooks",
+      "callSiteLine": 572,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/proxy/src/registry-keys.ts#fetchRegistryKeys",
+      "to": "sym:packages/core/core/src/error-utils.ts#getServiceUnavailable",
+      "callSiteLine": 63,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/server/express/src/server.ts#defineAPI",
+      "to": "sym:packages/auth/src/auth.ts#Auth.init",
+      "callSiteLine": 59,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/server/express/src/server.ts#defineAPI",
+      "to": "sym:packages/api/src/index.ts#default",
+      "callSiteLine": 153,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/filter-pipeline.ts#loadFilterPlugins",
+      "to": "sym:packages/loaders/src/plugin-async-loader.ts#asyncLoadPlugin",
+      "callSiteLine": 42,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/lib/signing.ts#loadRegistryPublicKey",
+      "to": "sym:packages/store/src/lib/signing.ts#registryKeyOf",
+      "callSiteLine": 135,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/lib/storage-utils.ts#normalizePackage",
+      "to": "sym:packages/core/core/src/validation-utils.ts#isObject",
+      "callSiteLine": 71,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/lib/storage-utils.ts#normalizePackage",
+      "to": "sym:packages/store/src/lib/storage-utils.ts#normalizeDistTags",
+      "callSiteLine": 85,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/lib/storage-utils.ts#generateRevision",
+      "to": "sym:packages/core/core/src/crypto-utils.ts#generateRandomHexString",
+      "callSiteLine": 91,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/lib/storage-utils.ts#normalizeDistTags",
+      "to": "sym:packages/store/src/lib/versions-utils.ts#sortVersionsAndFilterInvalid",
+      "callSiteLine": 376,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/lib/storage-utils.ts#normalizeDistTags",
+      "to": "sym:packages/store/src/lib/versions-utils.ts#sortVersionsAndFilterInvalid",
+      "callSiteLine": 391,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/local-storage.ts#LocalStorage.getStoragePlugin",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 51,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/stage-storage.ts#StageStorage.getPackument",
+      "to": "sym:packages/store/src/stage-storage.ts#StageStorage.readDocument",
+      "callSiteLine": 217,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.getTarballFromUpstream",
+      "to": "sym:packages/store/src/storage.ts#Storage.fetchTarballFromDistFile",
+      "callSiteLine": 396,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.getLocalDatabase",
+      "to": "sym:packages/store/src/local-storage.ts#LocalStorage.getStoragePlugin",
+      "callSiteLine": 822,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.getPrivatePackageStorage",
+      "to": "sym:packages/store/src/local-storage.ts#LocalStorage.getStoragePlugin",
+      "callSiteLine": 973,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.getPrivatePackageStorage",
+      "to": "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+      "callSiteLine": 973,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.getPrivatePackageStorage",
+      "to": "sym:packages/plugins/memory/src/local-memory.ts#LocalMemory.getPackageStorage",
+      "callSiteLine": 973,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.mergeTagsNext",
+      "to": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "callSiteLine": 1184,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.mergeTagsNext",
+      "to": "sym:packages/store/src/storage.ts#Storage.checkAllowedToChangePackage",
+      "callSiteLine": 1188,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.mergeTagsNext",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 1199,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.mergeTagsNext",
+      "to": "sym:packages/store/src/lib/versions-utils.ts#tagVersionNext",
+      "callSiteLine": 1202,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.publishANewVersion",
+      "to": "sym:packages/core/core/src/validation-utils.ts#validateName",
+      "callSiteLine": 1684,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.publishANewVersion",
+      "to": "sym:packages/store/src/storage.ts#Storage.getLocalTarball",
+      "callSiteLine": 1785,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.setDefaultRevision",
+      "to": "sym:packages/store/src/lib/storage-utils.ts#generateRevision",
+      "callSiteLine": 2161,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.writePackage",
+      "to": "sym:packages/store/src/storage.ts#Storage.getPrivatePackageStorage",
+      "callSiteLine": 2169,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.writePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadData",
+      "callSiteLine": 2172,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.writePackage",
+      "callSiteLine": 2174,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.writePackage",
+      "to": "sym:packages/store/src/storage.ts#Storage.setDefaultRevision",
+      "callSiteLine": 2174,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/store/src/storage.ts#Storage.getPrivatePackageStorage",
+      "callSiteLine": 2187,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 2190,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+      "callSiteLine": 2195,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.updatePackage",
+      "callSiteLine": 2195,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "callSiteLine": 2196,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/store/src/storage.ts#Storage.writePackage",
+      "callSiteLine": 2201,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/store/src/lib/storage-utils.ts#normalizePackage",
+      "callSiteLine": 2201,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 2204,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.updatePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 2206,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.readCreatePackage",
+      "callSiteLine": 2534,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.checkAllowedToChangePackage",
+      "to": "sym:packages/store/src/lib/storage-utils.ts#maintainerAllowsLocalUser",
+      "callSiteLine": 2698,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.checkAllowedToChangePackage",
+      "callSiteLine": 2700,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/store/src/storage.ts#Storage.checkAllowedToChangePackage",
+      "to": "sym:packages/core/core/src/error-utils.ts#getForbidden",
+      "callSiteLine": 2701,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/provenance.ts#addProvenanceWebApi.<anonymous>@23",
+      "to": "sym:packages/core/core/src/error-utils.ts#getNotFound",
+      "callSiteLine": 49,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/search.ts#addSearchWebApi.<anonymous>@38",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 83,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@31",
+      "to": "sym:packages/auth/src/auth.ts#Auth.authenticate",
+      "callSiteLine": 34,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@31",
+      "to": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "callSiteLine": 47,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@31",
+      "to": "sym:packages/auth/src/auth.ts#Auth.jwtEncrypt",
+      "callSiteLine": 53,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "to": "sym:packages/core/core/src/validation-utils.ts#validatePassword",
+      "callSiteLine": 158,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "to": "sym:packages/core/core/src/validation-utils.ts#validatePassword",
+      "callSiteLine": 159,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "to": "sym:packages/core/core/src/error-utils.ts#getCode",
+      "callSiteLine": 164,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "to": "sym:packages/auth/src/auth.ts#Auth.changePassword",
+      "callSiteLine": 167,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "to": "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+      "callSiteLine": 172,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "to": "sym:packages/core/core/src/error-utils.ts#getInternalError",
+      "callSiteLine": 179,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/author-utils.ts#addGravatarSupport",
+      "to": "sym:packages/web/src/author-utils.ts#generateGravatarUrl",
+      "callSiteLine": 82,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/provenance-utils.ts#readPredicate",
+      "to": "sym:packages/web/src/provenance-utils.ts#str",
+      "callSiteLine": 90,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/web/src/provenance-utils.ts#readPredicate",
+      "to": "sym:packages/web/src/provenance-utils.ts#str",
+      "callSiteLine": 93,
+      "expect": "confirmed"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "GET",
+      "path": "${PING_API_ENDPOINTS.ping}",
+      "dynamic": true,
+      "handler": "sym:packages/api/src/ping.ts#default.<anonymous>@10",
+      "middleware": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "${USER_API_ENDPOINTS.whoami}",
+      "dynamic": true,
+      "handler": "sym:packages/api/src/whoami.ts#default.<anonymous>@14",
+      "middleware": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "${PROFILE_API_ENDPOINTS.get_profile}",
+      "dynamic": true,
+      "handler": "sym:packages/api/src/v1/profile.ts#default.<anonymous>@67",
+      "middleware": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "${DIST_TAGS_API_ENDPOINTS.tagging_package}",
+      "dynamic": true,
+      "handler": "sym:packages/api/src/dist-tags.ts#default.<anonymous>@67",
+      "middleware": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
+        "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+        "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "${WebUrlsNamespace.endpoints}${WebUrlsNamespace.sec}${WebUrls.user_login}",
+      "dynamic": true,
+      "handler": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@31",
+      "middleware": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@142",
+        "sym:packages/api/src/index.ts#default.<anonymous>@60",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@158",
+        "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+        "sym:packages/middleware/src/middlewares/web/security.ts#setSecurityWebHeaders"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "${WebUrlsNamespace.endpoints}${WebUrlsNamespace.sec}${WebUrls.reset_password}",
+      "dynamic": true,
+      "handler": "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+      "middleware": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@142",
+        "sym:packages/api/src/index.ts#default.<anonymous>@60",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@158",
+        "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+        "sym:packages/middleware/src/middlewares/web/security.ts#setSecurityWebHeaders"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "entry": "GET ${PING_API_ENDPOINTS.ping}",
+      "path": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/core/core/src/error-utils.ts#getNotFound",
+        "sym:packages/core/core/src/error-utils.ts#getError",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+        "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/config/src/agent.ts#getUserAgent",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+        "sym:packages/auth/src/utils.ts#isBasicLoginRequest",
+        "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+        "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+        "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+        "sym:packages/auth/src/utils.ts#isAESLegacy",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+        "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+        "sym:packages/auth/src/utils.ts#parseAESCredentials",
+        "sym:packages/signature/src/signature.ts#aesDecrypt",
+        "sym:packages/signature/src/token.ts#parseBasicPayload",
+        "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+        "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+        "sym:packages/core/core/src/error-utils.ts#getCode",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+        "sym:packages/auth/src/auth.ts#Auth.isLegacyAuthCacheEnabled",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#cloneRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.enqueueLegacyAuthCacheWaiter",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+        "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+        "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+        "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.verifyCacheKey",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+        "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+        "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+        "sym:packages/core/core/src/error-utils.ts#getInternalError",
+        "sym:packages/config/src/user.ts#createRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+        "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheTtlMs",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheMaxEntries",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+        "sym:packages/auth/src/auth.ts#Auth.resolveLegacyAuthCacheWaiters",
+        "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+        "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+        "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/core/core/src/error-utils.ts#getForbidden",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#findToken",
+        "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+        "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+        "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+        "sym:packages/core/core/src/ip-utils.ts#parseIPv4",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#getClientAddress",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
+        "sym:packages/api/src/ping.ts#default.<anonymous>@10"
+      ]
+    },
+    {
+      "entry": "GET ${USER_API_ENDPOINTS.whoami}",
+      "path": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/core/core/src/error-utils.ts#getNotFound",
+        "sym:packages/core/core/src/error-utils.ts#getError",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+        "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/config/src/agent.ts#getUserAgent",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+        "sym:packages/auth/src/utils.ts#isBasicLoginRequest",
+        "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+        "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+        "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+        "sym:packages/auth/src/utils.ts#isAESLegacy",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+        "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+        "sym:packages/auth/src/utils.ts#parseAESCredentials",
+        "sym:packages/signature/src/signature.ts#aesDecrypt",
+        "sym:packages/signature/src/token.ts#parseBasicPayload",
+        "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+        "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+        "sym:packages/core/core/src/error-utils.ts#getCode",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+        "sym:packages/auth/src/auth.ts#Auth.isLegacyAuthCacheEnabled",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#cloneRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.enqueueLegacyAuthCacheWaiter",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+        "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+        "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+        "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.verifyCacheKey",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+        "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+        "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+        "sym:packages/core/core/src/error-utils.ts#getInternalError",
+        "sym:packages/config/src/user.ts#createRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+        "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheTtlMs",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheMaxEntries",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+        "sym:packages/auth/src/auth.ts#Auth.resolveLegacyAuthCacheWaiters",
+        "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+        "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+        "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/core/core/src/error-utils.ts#getForbidden",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#findToken",
+        "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+        "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+        "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+        "sym:packages/core/core/src/ip-utils.ts#parseIPv4",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#getClientAddress",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
+        "sym:packages/api/src/whoami.ts#default.<anonymous>@14"
+      ]
+    },
+    {
+      "entry": "GET ${PROFILE_API_ENDPOINTS.get_profile}",
+      "path": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/core/core/src/error-utils.ts#getNotFound",
+        "sym:packages/core/core/src/error-utils.ts#getError",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+        "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/config/src/agent.ts#getUserAgent",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+        "sym:packages/auth/src/utils.ts#isBasicLoginRequest",
+        "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+        "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+        "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+        "sym:packages/auth/src/utils.ts#isAESLegacy",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+        "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+        "sym:packages/auth/src/utils.ts#parseAESCredentials",
+        "sym:packages/signature/src/signature.ts#aesDecrypt",
+        "sym:packages/signature/src/token.ts#parseBasicPayload",
+        "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+        "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+        "sym:packages/core/core/src/error-utils.ts#getCode",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+        "sym:packages/auth/src/auth.ts#Auth.isLegacyAuthCacheEnabled",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#cloneRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.enqueueLegacyAuthCacheWaiter",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+        "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+        "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+        "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.verifyCacheKey",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+        "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+        "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+        "sym:packages/core/core/src/error-utils.ts#getInternalError",
+        "sym:packages/config/src/user.ts#createRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+        "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheTtlMs",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheMaxEntries",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+        "sym:packages/auth/src/auth.ts#Auth.resolveLegacyAuthCacheWaiters",
+        "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+        "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+        "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/core/core/src/error-utils.ts#getForbidden",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#findToken",
+        "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+        "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+        "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+        "sym:packages/core/core/src/ip-utils.ts#parseIPv4",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#getClientAddress",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
+        "sym:packages/api/src/v1/profile.ts#default.<anonymous>@67",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.status",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+        "sym:packages/api/src/v1/profile.ts#default.buildProfile"
+      ]
+    },
+    {
+      "entry": "DELETE ${DIST_TAGS_API_ENDPOINTS.tagging_package}",
+      "path": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/core/core/src/error-utils.ts#getNotFound",
+        "sym:packages/core/core/src/error-utils.ts#getError",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+        "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/config/src/agent.ts#getUserAgent",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515",
+        "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.apiJWTmiddleware.<anonymous>@515.next",
+        "sym:packages/auth/src/utils.ts#isBasicLoginRequest",
+        "sym:packages/auth/src/utils.ts#parseAuthTokenHeader",
+        "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+        "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+        "sym:packages/auth/src/utils.ts#isAESLegacy",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware",
+        "sym:packages/auth/src/utils.ts#getMiddlewareCredentials",
+        "sym:packages/auth/src/utils.ts#parseAESCredentials",
+        "sym:packages/signature/src/signature.ts#aesDecrypt",
+        "sym:packages/signature/src/token.ts#parseBasicPayload",
+        "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+        "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+        "sym:packages/core/core/src/error-utils.ts#getCode",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheKey",
+        "sym:packages/auth/src/auth.ts#Auth.isLegacyAuthCacheEnabled",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#cloneRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.enqueueLegacyAuthCacheWaiter",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+        "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+        "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+        "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.verifyCacheKey",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+        "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+        "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+        "sym:packages/core/core/src/error-utils.ts#getInternalError",
+        "sym:packages/config/src/user.ts#createRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.onAuthComplete",
+        "sym:packages/auth/src/auth.ts#Auth.setLegacyAuthCacheEntry",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheTtlMs",
+        "sym:packages/auth/src/auth.ts#Auth.getLegacyAuthCacheMaxEntries",
+        "sym:packages/auth/src/auth.ts#Auth.handleAESMiddleware.applyAuthResult",
+        "sym:packages/auth/src/auth.ts#Auth.resolveLegacyAuthCacheWaiters",
+        "sym:packages/auth/src/auth.ts#Auth.getJWTRemoteUserFromBearer",
+        "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+        "sym:packages/auth/src/auth.ts#Auth.handleJWTAPIMiddleware",
+        "sym:packages/api/src/index.ts#default.<anonymous>@66",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#enforceGeneratedTokenMetadata.<anonymous>@81",
+        "sym:packages/core/core/src/error-utils.ts#getForbidden",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#findToken",
+        "sym:packages/core/core/src/ip-utils.ts#isAddressAllowed",
+        "sym:packages/core/core/src/ip-utils.ts#normalizeAddress",
+        "sym:packages/core/core/src/ip-utils.ts#isIPv4InCIDR",
+        "sym:packages/core/core/src/ip-utils.ts#parseIPv4",
+        "sym:packages/middleware/src/middlewares/token-auth.ts#getClientAddress",
+        "sym:packages/middleware/src/middlewares/antiLoop.ts#antiLoop.<anonymous>@12",
+        "sym:packages/middleware/src/middlewares/make-url-relative.ts#makeURLrelative",
+        "sym:packages/middleware/src/middlewares/encode-pkg.ts#encodeScopePackage",
+        "sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18.<anonymous>@19",
+        "sym:packages/core/core/src/req-utils.ts#paramToString",
+        "sym:packages/core/core/src/tarball-utils.ts#getVersionFromTarball",
+        "sym:packages/api/src/require-otp.ts#requireOtp.<anonymous>@85",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.get",
+        "sym:packages/api/src/require-otp.ts#challenge",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.verify",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.enqueueUserMutation",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.verifyTotp",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.buildTotp",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.registerFailure",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.save",
+        "sym:packages/signature/src/signature.ts#aesEncrypt",
+        "sym:packages/auth/src/tfa-store.ts#TfaStore.findRecoveryCode",
+        "sym:packages/auth/src/tfa-store.ts#hashRecoveryCode",
+        "sym:packages/auth/src/tfa-store.ts#safeEqual",
+        "sym:packages/api/src/dist-tags.ts#default.<anonymous>@67",
+        "sym:packages/store/src/storage.ts#Storage.mergeTagsNext",
+        "sym:packages/store/src/storage.ts#Storage.updatePackage",
+        "sym:packages/store/src/storage.ts#Storage.getPrivatePackageStorage",
+        "sym:packages/store/src/local-storage.ts#LocalStorage.getStoragePlugin",
+        "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getPackageStorage",
+        "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getStoragePath",
+        "sym:packages/plugins/local-storage/src/local-database.ts#LocalDatabase.getBaseConfigPath",
+        "sym:packages/core/core/src/auth-utils.ts#getMatchedPackagesSpec",
+        "sym:packages/core/core/src/file-utils.ts#resolveSafePath",
+        "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.constructor",
+        "sym:packages/plugins/memory/src/local-memory.ts#LocalMemory.getPackageStorage",
+        "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.constructor",
+        "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS.updatePackage",
+        "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._lockAndReadJSON",
+        "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._getStorage",
+        "sym:packages/core/file-locking/src/readFile.ts#readFileNext",
+        "sym:packages/core/file-locking/src/readFile.ts#lock",
+        "sym:packages/core/file-locking/src/lockfile.ts#lockFileNext",
+        "sym:packages/core/file-locking/src/utils.ts#statDir",
+        "sym:packages/core/file-locking/src/utils.ts#statFile",
+        "sym:packages/core/file-locking/src/utils.ts#lockFileWithOptions",
+        "sym:packages/core/file-locking/src/readFile.ts#read",
+        "sym:packages/core/file-locking/src/readFile.ts#parseJSON",
+        "sym:packages/plugins/local-storage/src/local-fs.ts#LocalFS._unlockJSON",
+        "sym:packages/core/file-locking/src/utils.ts#unlockFileNext",
+        "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.updatePackage",
+        "sym:packages/plugins/memory/src/memory-handler.ts#MemoryHandler.readPackage",
+        "sym:packages/plugins/memory/src/utils.ts#parsePackage",
+        "sym:packages/store/src/storage.ts#Storage.writePackage",
+        "sym:packages/core/core/src/error-utils.ts#getBadData",
+        "sym:packages/store/src/storage.ts#Storage.setDefaultRevision",
+        "sym:packages/store/src/lib/storage-utils.ts#generateRevision",
+        "sym:packages/core/core/src/crypto-utils.ts#generateRandomHexString",
+        "sym:packages/store/src/lib/storage-utils.ts#normalizePackage",
+        "sym:packages/core/core/src/validation-utils.ts#isObject",
+        "sym:packages/store/src/lib/storage-utils.ts#normalizeDistTags",
+        "sym:packages/store/src/lib/versions-utils.ts#sortVersionsAndFilterInvalid",
+        "sym:packages/store/src/storage.ts#Storage.checkAllowedToChangePackage",
+        "sym:packages/store/src/lib/storage-utils.ts#maintainerAllowsLocalUser",
+        "sym:packages/store/src/lib/versions-utils.ts#tagVersionNext",
+        "sym:packages/middleware/src/middlewares/request-options.ts#getRequestOptions"
+      ]
+    },
+    {
+      "entry": "POST ${WebUrlsNamespace.endpoints}${WebUrlsNamespace.sec}${WebUrls.user_login}",
+      "path": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/core/core/src/error-utils.ts#getNotFound",
+        "sym:packages/core/core/src/error-utils.ts#getError",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+        "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/config/src/agent.ts#getUserAgent",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@142",
+        "sym:packages/api/src/index.ts#default.<anonymous>@60",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@158",
+        "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+        "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+        "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788.next",
+        "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+        "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+        "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+        "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+        "sym:packages/core/core/src/error-utils.ts#getCode",
+        "sym:packages/config/src/user.ts#createRemoteUser",
+        "sym:packages/middleware/src/middlewares/web/security.ts#setSecurityWebHeaders",
+        "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@31",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate",
+        "sym:packages/auth/src/auth.ts#Auth.authenticate.next",
+        "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.authenticate",
+        "sym:packages/core/core/src/error-utils.ts#getUnauthorized",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.authenticate",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+        "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.verifyCacheKey",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.pruneVerifyCache",
+        "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+        "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.rememberVerified",
+        "sym:packages/core/core/src/error-utils.ts#getInternalError",
+        "sym:packages/auth/src/auth.ts#Auth.jwtEncrypt",
+        "sym:packages/signature/src/jwt-token.ts#signPayload"
+      ]
+    },
+    {
+      "entry": "PUT ${WebUrlsNamespace.endpoints}${WebUrlsNamespace.sec}${WebUrls.reset_password}",
+      "path": [
+        "sym:packages/middleware/src/middlewares/dotfiles.ts#dotfiles.dotfilesMiddleware",
+        "sym:packages/core/core/src/error-utils.ts#getNotFound",
+        "sym:packages/core/core/src/error-utils.ts#getError",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log",
+        "sym:packages/middleware/src/middlewares/log.ts#log.shouldSkipLog",
+        "sym:packages/middleware/src/middlewares/log.ts#isStaticRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#isPingRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#convertToDebugString",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.logCompletedRequest",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.getRequestContext",
+        "sym:packages/middleware/src/middlewares/log.ts#log.log.cleanupSocketListeners",
+        "sym:packages/middleware/src/middlewares/error.ts#errorReportingMiddleware.errorReportingMiddleware",
+        "sym:packages/middleware/src/middlewares/user-agent.ts#userAgent.<anonymous>@7",
+        "sym:packages/config/src/agent.ts#getUserAgent",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@142",
+        "sym:packages/api/src/index.ts#default.<anonymous>@60",
+        "sym:packages/server/express/src/server.ts#defineAPI.<anonymous>@158",
+        "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788",
+        "sym:packages/auth/src/auth.ts#Auth._isRemoteUserValid",
+        "sym:packages/config/src/user.ts#createAnonymousRemoteUser",
+        "sym:packages/auth/src/auth.ts#Auth.webUIJWTmiddleware.<anonymous>@788.next",
+        "sym:packages/auth/src/utils.ts#isAuthHeaderValid",
+        "sym:packages/core/core/src/error-utils.ts#getBadRequest",
+        "sym:packages/auth/src/utils.ts#verifyJWTPayload",
+        "sym:packages/signature/src/jwt-token.ts#verifyPayload",
+        "sym:packages/core/core/src/error-utils.ts#getCode",
+        "sym:packages/config/src/user.ts#createRemoteUser",
+        "sym:packages/middleware/src/middlewares/web/security.ts#setSecurityWebHeaders",
+        "sym:packages/web/src/api/user.ts#addUserAuthApi.<anonymous>@144",
+        "sym:packages/core/core/src/validation-utils.ts#validatePassword",
+        "sym:packages/auth/src/auth.ts#Auth.changePassword",
+        "sym:packages/core/core/src/error-utils.ts#getInternalError",
+        "sym:packages/plugins/auth-memory/src/Memory.ts#Memory.changePassword",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword",
+        "sym:packages/plugins/htpasswd/src/utils.ts#lockAndRead",
+        "sym:packages/core/file-locking/src/legacy/lockfile.ts#lockFile",
+        "sym:packages/core/file-locking/src/legacy/utils.ts#statDir",
+        "sym:packages/core/file-locking/src/legacy/utils.ts#statfile",
+        "sym:packages/core/file-locking/src/legacy/utils.ts#lockfile",
+        "sym:packages/core/file-locking/src/legacy/unclock.ts#unlockFile",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.changePassword.cb",
+        "sym:packages/plugins/htpasswd/src/utils.ts#stringToUtf8",
+        "sym:packages/plugins/htpasswd/src/utils.ts#parseHTPasswd",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd._writeFile",
+        "sym:packages/plugins/htpasswd/src/htpasswd.ts#HTPasswd.reload",
+        "sym:packages/plugins/htpasswd/src/utils.ts#changePasswordToHTPasswd",
+        "sym:packages/plugins/htpasswd/src/utils.ts#verifyPassword",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#crypt3",
+        "sym:packages/plugins/htpasswd/src/crypt3.ts#createSalt",
+        "sym:packages/plugins/htpasswd/src/crypto-utils.ts#randomBytes",
+        "sym:packages/plugins/htpasswd/src/utils.ts#generateHtpasswdLine"
+      ]
+    }
+  ],
+  "sample": [
+    {
+      "file": "packages/admin-cli/src/commands/storage/base.ts",
+      "line": 99,
+      "col": 9,
+      "callee": "reject",
+      "target": "external"
+    },
+    {
+      "file": "packages/admin-cli/src/commands/storage/cache.ts",
+      "line": 151,
+      "col": 27,
+      "callee": "write",
+      "target": "external"
+    },
+    {
+      "file": "packages/admin-cli/src/commands/storage/doctor-checks.ts",
+      "line": 26,
+      "col": 22,
+      "callee": "test",
+      "target": "external"
+    },
+    {
+      "file": "packages/admin-cli/src/commands/storage/migrate.ts",
+      "line": 163,
+      "col": 27,
+      "callee": "write",
+      "target": "external"
+    },
+    {
+      "file": "packages/admin-cli/src/commands/storage/storage-copy.ts",
+      "line": 188,
+      "col": 23,
+      "callee": "join",
+      "target": "external"
+    },
+    {
+      "file": "packages/admin-cli/src/commands/storage/view-helpers.ts",
+      "line": 67,
+      "col": 15,
+      "callee": "min",
+      "target": "external"
+    },
+    {
+      "file": "packages/admin-cli/src/commands/storage/view.ts",
+      "line": 56,
+      "col": 25,
+      "callee": "getUplinkHosts",
+      "target": "internal",
+      "to": ["sym:packages/admin-cli/src/commands/storage/doctor-checks.ts#getUplinkHosts"]
+    },
+    {
+      "file": "packages/api/src/dist-tags.ts",
+      "line": 57,
+      "col": 5,
+      "callee": "can",
+      "target": "internal",
+      "to": ["sym:packages/middleware/src/middlewares/allow.ts#allow.<anonymous>@18"]
+    },
+    {
+      "file": "packages/api/src/index.ts",
+      "line": 79,
+      "col": 20,
+      "callee": "TfaStore",
+      "target": "internal",
+      "to": ["sym:packages/auth/src/tfa-store.ts#TfaStore.constructor"]
+    },
+    {
+      "file": "packages/api/src/index.ts",
+      "line": 81,
+      "col": 22,
+      "callee": "requireOtp",
+      "target": "internal",
+      "to": ["sym:packages/api/src/require-otp.ts#requireOtp"]
+    },
+    {
+      "file": "packages/api/src/publish.ts",
+      "line": 248,
+      "col": 7,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/stage.ts",
+      "line": 270,
+      "col": 30,
+      "callee": "loadRecord",
+      "target": "internal",
+      "to": ["sym:packages/api/src/stage.ts#stage.loadRecord"]
+    },
+    {
+      "file": "packages/api/src/stage.ts",
+      "line": 332,
+      "col": 11,
+      "callee": "on",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/user.ts",
+      "line": 102,
+      "col": 18,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/v1/login.ts",
+      "line": 33,
+      "col": 7,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/v1/login.ts",
+      "line": 43,
+      "col": 11,
+      "callee": "status",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/v1/login.ts",
+      "line": 112,
+      "col": 16,
+      "callee": "error",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/api/src/v1/login.ts",
+      "line": 127,
+      "col": 9,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/v1/login.ts",
+      "line": 132,
+      "col": 16,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/api/src/v1/profile.ts",
+      "line": 174,
+      "col": 18,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/auth/src/auth.ts",
+      "line": 310,
+      "col": 9,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/auth/src/auth.ts",
+      "line": 533,
+      "col": 26,
+      "callee": "createAnonymousRemoteUser",
+      "target": "internal",
+      "to": ["sym:packages/config/src/user.ts#createAnonymousRemoteUser"]
+    },
+    {
+      "file": "packages/auth/src/auth.ts",
+      "line": 750,
+      "col": 33,
+      "callee": "now",
+      "target": "external"
+    },
+    {
+      "file": "packages/auth/src/tfa-store.ts",
+      "line": 391,
+      "col": 21,
+      "callee": "now",
+      "target": "external"
+    },
+    {
+      "file": "packages/auth/src/utils.ts",
+      "line": 104,
+      "col": 23,
+      "callee": "jwtEncrypt",
+      "target": "internal",
+      "to": ["sym:packages/auth/src/auth.ts#Auth.jwtEncrypt"]
+    },
+    {
+      "file": "packages/auth/src/utils.ts",
+      "line": 260,
+      "col": 14,
+      "callee": "callback",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/cli/src/commands/env-info.ts",
+      "line": 109,
+      "col": 58,
+      "callee": "join",
+      "target": "external"
+    },
+    {
+      "file": "packages/cli/src/utils.ts",
+      "line": 7,
+      "col": 17,
+      "callee": "satisfies",
+      "target": "external"
+    },
+    {
+      "file": "packages/config/src/builder.ts",
+      "line": 184,
+      "col": 12,
+      "callee": "fromJStoYAML",
+      "target": "internal",
+      "to": ["sym:packages/config/src/parse.ts#fromJStoYAML"]
+    },
+    {
+      "file": "packages/config/src/config-path.ts",
+      "line": 106,
+      "col": 3,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/config/src/config-utils.ts",
+      "line": 32,
+      "col": 21,
+      "callee": "statSync",
+      "target": "external"
+    },
+    {
+      "file": "packages/config/src/config.ts",
+      "line": 103,
+      "col": 7,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/config/src/parse.ts",
+      "line": 52,
+      "col": 15,
+      "callee": "Error",
+      "target": "external"
+    },
+    {
+      "file": "packages/config/src/parse.ts",
+      "line": 97,
+      "col": 5,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/core/src/crypto-utils.ts",
+      "line": 23,
+      "col": 10,
+      "callee": "randomBytes",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/core/src/error-utils.ts",
+      "line": 119,
+      "col": 10,
+      "callee": "getError",
+      "target": "internal",
+      "to": ["sym:packages/core/core/src/error-utils.ts#getError"]
+    },
+    {
+      "file": "packages/core/core/src/file-utils.ts",
+      "line": 68,
+      "col": 60,
+      "callee": "startsWith",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/core/src/ip-utils.ts",
+      "line": 84,
+      "col": 16,
+      "callee": "isInteger",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/core/src/pkg-utils.ts",
+      "line": 37,
+      "col": 12,
+      "callee": "valid",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/file-locking/src/legacy/readFile.ts",
+      "line": 52,
+      "col": 10,
+      "callee": "readFile",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/file-locking/src/legacy/readFile.ts",
+      "line": 76,
+      "col": 11,
+      "callee": "resolve",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/file-locking/src/readFile.ts",
+      "line": 30,
+      "col": 14,
+      "callee": "reject",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/file-locking/src/utils.ts",
+      "line": 21,
+      "col": 29,
+      "callee": "dirname",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/file-locking/src/utils.ts",
+      "line": 32,
+      "col": 23,
+      "callee": "statPromise",
+      "target": "external"
+    },
+    {
+      "file": "packages/core/tarball/src/extractTarballMetadata.ts",
+      "line": 63,
+      "col": 9,
+      "callee": "callback",
+      "target": "external"
+    },
+    {
+      "file": "packages/hooks/src/notify.ts",
+      "line": 155,
+      "col": 9,
+      "callee": "isHasNotification",
+      "target": "internal",
+      "to": ["sym:packages/hooks/src/notify.ts#isHasNotification"]
+    },
+    {
+      "file": "packages/loaders/src/plugin-async-loader.ts",
+      "line": 140,
+      "col": 14,
+      "callee": "error",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/loaders/src/utils.ts",
+      "line": 43,
+      "col": 23,
+      "callee": "includes",
+      "target": "external"
+    },
+    {
+      "file": "packages/loaders/src/utils.ts",
+      "line": 73,
+      "col": 24,
+      "callee": "parse",
+      "target": "external"
+    },
+    {
+      "file": "packages/loaders/src/utils.ts",
+      "line": 139,
+      "col": 7,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/logger/src/formatter.ts",
+      "line": 42,
+      "col": 11,
+      "callee": "isObject",
+      "target": "internal",
+      "to": ["sym:packages/logger/src/utils.ts#isObject"]
+    },
+    {
+      "file": "packages/middleware/src/middlewares/error.ts",
+      "line": 24,
+      "col": 16,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/middleware/src/middlewares/error.ts",
+      "line": 57,
+      "col": 13,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/middleware/src/middlewares/final.ts",
+      "line": 37,
+      "col": 21,
+      "callee": "stringify",
+      "target": "external"
+    },
+    {
+      "file": "packages/middleware/src/middlewares/make-url-relative.ts",
+      "line": 8,
+      "col": 15,
+      "callee": "buildDebug",
+      "target": "external"
+    },
+    {
+      "file": "packages/middleware/src/middlewares/web/render-web.ts",
+      "line": 47,
+      "col": 7,
+      "callee": "sendFileSafe",
+      "target": "internal",
+      "to": ["sym:packages/middleware/src/middlewares/web/utils/file-utils.ts#sendFileSafe"]
+    },
+    {
+      "file": "packages/middleware/src/middlewares/web/render-web.ts",
+      "line": 70,
+      "col": 20,
+      "callee": "basename",
+      "target": "external"
+    },
+    {
+      "file": "packages/middleware/src/middlewares/web/utils/file-utils.ts",
+      "line": 41,
+      "col": 12,
+      "callee": "next",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/node-api/src/server.ts",
+      "line": 111,
+      "col": 3,
+      "callee": "displayExperimentsInfoBox",
+      "target": "internal",
+      "to": ["sym:packages/node-api/src/experiments.ts#displayExperimentsInfoBox"]
+    },
+    {
+      "file": "packages/node-api/src/server.ts",
+      "line": 113,
+      "col": 21,
+      "callee": "serverFactory",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/plugins/htpasswd/src/crypt3.ts",
+      "line": 52,
+      "col": 10,
+      "callee": "crypt",
+      "target": "external"
+    },
+    {
+      "file": "packages/plugins/htpasswd/src/htpasswd.ts",
+      "line": 279,
+      "col": 15,
+      "callee": "unlockFile",
+      "target": "internal",
+      "to": ["sym:packages/core/file-locking/src/legacy/unclock.ts#unlockFile"]
+    },
+    {
+      "file": "packages/plugins/local-storage/src/local-database.ts",
+      "line": 361,
+      "col": 32,
+      "callee": "filter",
+      "target": "external"
+    },
+    {
+      "file": "packages/plugins/local-storage/src/local-fs.ts",
+      "line": 181,
+      "col": 9,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/plugins/local-storage/src/local-fs.ts",
+      "line": 196,
+      "col": 5,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/plugins/memory/src/local-memory.ts",
+      "line": 62,
+      "col": 18,
+      "callee": "indexOf",
+      "target": "external"
+    },
+    {
+      "file": "packages/plugins/memory/src/local-memory.ts",
+      "line": 67,
+      "col": 21,
+      "callee": "info",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/plugins/memory/src/memory-handler.ts",
+      "line": 60,
+      "col": 24,
+      "callee": "getInternalError",
+      "target": "internal",
+      "to": ["sym:packages/core/core/src/error-utils.ts#getInternalError"]
+    },
+    {
+      "file": "packages/plugins/package-filter/src/filtering/matcher.ts",
+      "line": 54,
+      "col": 32,
+      "callee": "compileGlobRules",
+      "target": "internal",
+      "to": ["sym:packages/plugins/package-filter/src/filtering/matcher.ts#compileGlobRules"]
+    },
+    {
+      "file": "packages/plugins/package-filter/src/filtering/packageVersion.ts",
+      "line": 62,
+      "col": 14,
+      "callee": "trace",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/plugins/package-filter/src/filtering/publishDate.ts",
+      "line": 32,
+      "col": 25,
+      "callee": "forEach",
+      "target": "external"
+    },
+    {
+      "file": "packages/proxy/src/proxy.ts",
+      "line": 144,
+      "col": 20,
+      "callee": "URL",
+      "target": "external"
+    },
+    {
+      "file": "packages/proxy/src/proxy.ts",
+      "line": 165,
+      "col": 16,
+      "callee": "parseInterval",
+      "target": "internal",
+      "to": ["sym:packages/proxy/src/proxy-utils.ts#parseInterval"]
+    },
+    {
+      "file": "packages/proxy/src/proxy.ts",
+      "line": 242,
+      "col": 7,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/proxy/src/proxy.ts",
+      "line": 572,
+      "col": 19,
+      "callee": "breakerHooks",
+      "target": "internal",
+      "to": ["sym:packages/proxy/src/proxy.ts#ProxyStorage.breakerHooks"]
+    },
+    {
+      "file": "packages/proxy/src/proxy.ts",
+      "line": 725,
+      "col": 33,
+      "callee": "split",
+      "target": "external"
+    },
+    {
+      "file": "packages/proxy/src/registry-keys.ts",
+      "line": 63,
+      "col": 24,
+      "callee": "getServiceUnavailable",
+      "target": "internal",
+      "to": ["sym:packages/core/core/src/error-utils.ts#getServiceUnavailable"]
+    },
+    {
+      "file": "packages/server/express/src/server.ts",
+      "line": 59,
+      "col": 14,
+      "callee": "init",
+      "target": "internal",
+      "to": ["sym:packages/auth/src/auth.ts#Auth.init"]
+    },
+    {
+      "file": "packages/server/express/src/server.ts",
+      "line": 153,
+      "col": 11,
+      "callee": "apiEndpoint",
+      "target": "internal",
+      "to": ["sym:packages/api/src/index.ts#default"]
+    },
+    {
+      "file": "packages/signature/src/signature.ts",
+      "line": 38,
+      "col": 23,
+      "callee": "final",
+      "target": "external"
+    },
+    {
+      "file": "packages/store/src/filter-pipeline.ts",
+      "line": 42,
+      "col": 25,
+      "callee": "asyncLoadPlugin",
+      "target": "internal",
+      "to": ["sym:packages/loaders/src/plugin-async-loader.ts#asyncLoadPlugin"]
+    },
+    {
+      "file": "packages/store/src/lib/signing.ts",
+      "line": 51,
+      "col": 39,
+      "callee": "slice",
+      "target": "external"
+    },
+    {
+      "file": "packages/store/src/lib/signing.ts",
+      "line": 135,
+      "col": 10,
+      "callee": "registryKeyOf",
+      "target": "internal",
+      "to": ["sym:packages/store/src/lib/signing.ts#registryKeyOf"]
+    },
+    {
+      "file": "packages/store/src/lib/storage-utils.ts",
+      "line": 236,
+      "col": 21,
+      "callee": "now",
+      "target": "external"
+    },
+    {
+      "file": "packages/store/src/lib/versions-utils.ts",
+      "line": 109,
+      "col": 17,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/store/src/stage-storage.ts",
+      "line": 217,
+      "col": 33,
+      "callee": "readDocument",
+      "target": "internal",
+      "to": ["sym:packages/store/src/stage-storage.ts#StageStorage.readDocument"]
+    },
+    {
+      "file": "packages/store/src/storage.ts",
+      "line": 396,
+      "col": 19,
+      "callee": "fetchTarballFromDistFile",
+      "target": "internal",
+      "to": ["sym:packages/store/src/storage.ts#Storage.fetchTarballFromDistFile"]
+    },
+    {
+      "file": "packages/store/src/storage.ts",
+      "line": 580,
+      "col": 5,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/store/src/storage.ts",
+      "line": 822,
+      "col": 39,
+      "callee": "getStoragePlugin",
+      "target": "internal",
+      "to": ["sym:packages/store/src/local-storage.ts#LocalStorage.getStoragePlugin"]
+    },
+    {
+      "file": "packages/store/src/storage.ts",
+      "line": 1684,
+      "col": 24,
+      "callee": "validateName",
+      "target": "internal",
+      "to": ["sym:packages/core/core/src/validation-utils.ts#validateName"]
+    },
+    {
+      "file": "packages/store/src/storage.ts",
+      "line": 1785,
+      "col": 14,
+      "callee": "getLocalTarball",
+      "target": "internal",
+      "to": ["sym:packages/store/src/storage.ts#Storage.getLocalTarball"]
+    },
+    {
+      "file": "packages/store/src/storage.ts",
+      "line": 2534,
+      "col": 46,
+      "callee": "readPackage",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/web/src/api/provenance.ts",
+      "line": 49,
+      "col": 34,
+      "callee": "getNotFound",
+      "target": "internal",
+      "to": ["sym:packages/core/core/src/error-utils.ts#getNotFound"]
+    },
+    {
+      "file": "packages/web/src/api/readme.ts",
+      "line": 87,
+      "col": 7,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/web/src/api/scoped-access.ts",
+      "line": 41,
+      "col": 16,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/web/src/api/search.ts",
+      "line": 65,
+      "col": 9,
+      "callee": "debug",
+      "target": "external"
+    },
+    {
+      "file": "packages/web/src/api/search.ts",
+      "line": 83,
+      "col": 9,
+      "callee": "next",
+      "target": "external"
+    },
+    {
+      "file": "packages/web/src/author-utils.ts",
+      "line": 82,
+      "col": 31,
+      "callee": "generateGravatarUrl",
+      "target": "internal",
+      "to": ["sym:packages/web/src/author-utils.ts#generateGravatarUrl"]
+    },
+    {
+      "file": "packages/web/src/provenance-utils.ts",
+      "line": 90,
+      "col": 18,
+      "callee": "str",
+      "target": "internal",
+      "to": ["sym:packages/web/src/provenance-utils.ts#str"]
+    },
+    {
+      "file": "packages/web/src/provenance-utils.ts",
+      "line": 93,
+      "col": 18,
+      "callee": "str",
+      "target": "internal",
+      "to": ["sym:packages/web/src/provenance-utils.ts#str"]
+    }
+  ],
+  "notes": [
+    "標註方法：人工閱讀釘選 commit 的原始碼逐點判定；只用語法層級的小工具列出 call site、行號與 range，沒有使用本專案 analyzer 或任何型別檢查器的輸出。",
+    "flows 的 route 為人工挑選（涵蓋不同寫法與深度），不是隨機樣本，不能代表整個 repo；隨機部分只有 sample。",
+    "動態載入的 plugin 所註冊的 middleware（含隨附的 verdaccio-audit）無法靜態列出，entrypoints 的 middleware 未包含。",
+    "Auth.apiJWTmiddleware 在 plugin 自帶 apiJWTmiddleware 時會改回傳 plugin 的 middleware，這裡只列 repo 內建的那一個。",
+    "getDefaultPluginMethods 回傳的物件字面值與結構相容但未宣告 implements 的 class，不算 interface 的實作。",
+    "repo 的 Logger interface 沒有宣告實作，經由它的呼叫為 unknown。",
+    "route path 來自 enum 常數，因此 dynamic 為 true，以原始表達式表示。"
+  ]
+}

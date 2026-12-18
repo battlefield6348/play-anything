@@ -22,6 +22,8 @@ const defects: Record<string, string> = {
   'call-to-missing-symbol.json': '/calls/0/to ',
   'flow-without-entrypoint.json': '/flows/0/entry ',
   'duplicate-symbol.json': '/symbols/4/id ',
+  'sampled-internal-call-without-target.json': '/sample/0 ',
+  'sampled-call-missing-from-calls.json': '/sample/0 is not listed in calls',
 };
 
 describe('ground-truth schema', () => {

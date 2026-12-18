@@ -1,0 +1,391 @@
+RESULT: PASS (one sub-item pending: the PR description cannot be checked until the PR exists)
+
+AC1 fixed-seed sampling reproducible ............................ PASS (3/3 repos: same 100 sites; section 1)
+AC2 each repo's GT passes the schema; 5-10 routes, 100 sites .... PASS (6/6 valid; 6/8/6 flows; sections 1, 4)
+AC3a no analyzer output used for annotation ..................... PASS (stated in every GT's notes; no analyzer exists in the repo; section 3)
+AC3b PR description states the method ........................... PENDING (no PR yet; confirm after it is created, before COMPLETED)
+AC4 sampled external call sites count as FP in pnpm eval ........ PASS (section 2, edges D, E and app-simplefin:79)
+AC5 random sample scored separately, no flow/same-line calls .... PASS (section 2, all values equal the hand-computed ones)
+
+===== 1. Verification Method and repository checks =====
+# T-P1-06 validation
+commit: 53f911bb8c2c252c9d6254d3f814090e914c7ca0
+branch: feat/t-p1-06-real-repo-gt
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 pnpm: 12.29.0
+started: 2026-12-17T15:52:48+08:00
+git status --porcelain before run: [] (empty = clean)
+
+$ pnpm gt:validate
+$ pnpm --filter @play-anything/eval gt:validate
+$ node src/gt-validate.ts
+✓ eval/gt/actual-sync-server.json
+✓ eval/gt/clickstack-api.json
+✓ eval/gt/verdaccio.json
+✓ fixtures/express-basic/ground-truth.json
+✓ fixtures/express-hard/ground-truth.json
+✓ fixtures/express-layered/ground-truth.json
+6/6 ground-truth files valid.
+[exit 0]
+
+$ pnpm gt:coverage
+$ pnpm --filter @play-anything/eval gt:coverage
+$ node src/gt-coverage.ts
+✓ fixtures/express-basic/ground-truth.json: app-create=1 router-create=2 route-register=7 router-mount=2 global-middleware=4 handler-form=7
+✓ fixtures/express-hard/ground-truth.json: app-create=1 router-create=1 route-register=4 router-mount=1 global-middleware=2 handler-form=4 dynamic=3
+✓ fixtures/express-layered/ground-truth.json: app-create=1 router-create=3 route-register=4 handler-form=4 router-mount=3 global-middleware=4
+[exit 0]
+
+$ pnpm typecheck
+$ pnpm -r typecheck && tsc -p tests/tsconfig.json
+packages/ai typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck$ tsc -p tsconfig.json --noEmit
+eval typecheck$ tsc -p tsconfig.json
+packages/analyzer-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/analyzer-core typecheck: Done
+packages/lang-typescript typecheck$ tsc -p tsconfig.json --noEmit
+packages/ai typecheck: Done
+packages/cli typecheck: Done
+packages/layout typecheck$ tsc -p tsconfig.json --noEmit
+packages/model typecheck$ tsc -p tsconfig.json --noEmit
+eval typecheck: Done
+packages/viewer typecheck$ tsc -p tsconfig.json --noEmit
+packages/lang-typescript typecheck: Done
+packages/model typecheck: Done
+packages/layout typecheck: Done
+packages/viewer typecheck: Done
+[exit 0]
+
+$ pnpm lint
+$ eslint .
+[exit 0]
+
+$ pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+[exit 0]
+
+$ pnpm --filter eval test --reporter=verbose
+$ vitest run --reporter=verbose
+
+ RUN  v5.1.2 <repo>/eval
+
+ ✓ src/gt-patterns.test.ts > counts patterns and reports the required ones that are missing 2ms
+ ✓ src/gt-patterns.test.ts > treats ground truth without patterns as covering nothing 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > accepts valid/complete.json 4ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > accepts valid/dynamic-route.json 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > accepts valid/partial-with-sample.json 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/bad-expect.json for its intended defect 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/call-to-missing-symbol.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/confirmed-call-without-target.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/duplicate-symbol.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/flow-without-entrypoint.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/missing-calls.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/missing-commit.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/path-escapes-repo.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/path-not-normalized.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/range-reversed.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/sampled-call-missing-from-calls.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/sampled-internal-call-without-target.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/symbol-path-escapes-repo.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects invalid/unknown-call-with-target.json for its intended defect 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /calls/0/from 1ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /entrypoints/0/handler 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /entrypoints/0/middleware/0 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a dangling reference at /flows/0/path/0 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > rejects a flow whose route is registered twice 0ms
+ ✓ src/gt-schema.test.ts > ground-truth schema > has at least 5 invalid examples 0ms
+ ✓ src/score.test.ts > test data is valid 4ms
+ ✓ src/score.test.ts > hand-computed scores > perfect prediction 2ms
+ ✓ src/score.test.ts > hand-computed scores > 2 false positives and 3 false negatives 1ms
+ ✓ src/score.test.ts > hand-computed scores > empty prediction 1ms
+ ✓ src/score.test.ts > a partial ground truth is scored only at its annotated call sites 1ms
+ ✓ src/score.test.ts > the random sample is scored on its own, by call site position 2ms
+ ✓ src/score.test.ts > a route with the wrong handler is missed, and a truncated flow is a prefix 1ms
+ ✓ src/score.test.ts > calls on one line are told apart and ordered by column 0ms
+ ✓ src/score.test.ts > rejects malformed predictions 0ms
+ ✓ src/score.test.ts > the Markdown report shows the numbers and lists every miss 0ms
+ ✓ src/score.test.ts > cases that would skew a score > edge order does not matter 1ms
+ ✓ src/score.test.ts > cases that would skew a score > a wrong target at another call site is a false positive, not a wrong line 0ms
+ ✓ src/score.test.ts > cases that would skew a score > partial ground truth gives no credit for a right edge at an unannotated line 0ms
+ ✓ src/score.test.ts > cases that would skew a score > a wrong file or start line is a source reference error 0ms
+ ✓ src/score.test.ts > cases that would skew a score > imports of external packages are ignored, wrong files are false positives 0ms
+ ✓ src/score.test.ts > cases that would skew a score > an edge reported with both confidences counts once, as confirmed 0ms
+ ✓ src/score.test.ts > cases that would skew a score > an inferred edge is not excused when the same line also misses a known call 0ms
+ ✓ src/score.test.ts > cases that would skew a score > a second handler for one route is reported and changes the flow 0ms
+ ✓ src/score.test.ts > cases that would skew a score > flows follow middleware order, order candidates by line and stop at cycles 0ms
+ ✓ src/sample.test.ts > reads only analyzed files of the pinned commit 3ms
+ ✓ src/sample.test.ts > finds every call at its called name, but no literal imports 7ms
+ ✓ src/sample.test.ts > the sample depends on the seed, not on input order 3ms
+
+ Test Files  4 passed (4)
+      Tests  47 passed (47)
+   Start at  15:52:56
+   Duration  496ms (import 63%, transform 29%, tests 6%, worker 2%)
+
+[exit 0]
+
+$ git -C <clones>/clickstack-api status --porcelain; rev-parse HEAD
+f85831ed98faca5107a74ea010de978f2848ad17
+grep exit 0 bytes 23816525
+$ ... | pnpm gt:sample clickstack-api --check
+$ pnpm --filter @play-anything/eval gt:sample clickstack-api --check
+$ node src/gt-sample.ts clickstack-api --check
+✓ clickstack-api: same 100 of 11172 call sites
+[exit 0]
+two runs byte-identical, sha256 c277ab87a8530012e6e8384341589784576b4c77134bc24102ad54ff29bf4974  -
+independent compare of output vs GT sample: True 100
+
+$ git -C <clones>/verdaccio status --porcelain; rev-parse HEAD
+9ada3b9062bf02dca26e387d27d2ee57e3df8fa1
+grep exit 0 bytes 44590717
+$ ... | pnpm gt:sample verdaccio --check
+$ pnpm --filter @play-anything/eval gt:sample verdaccio --check
+$ node src/gt-sample.ts verdaccio --check
+✓ verdaccio: same 100 of 5569 call sites
+[exit 0]
+two runs byte-identical, sha256 4a9af6bf7608de1501d5a7b11dee35491a38b334d671e1d985bae53b228841e8  -
+independent compare of output vs GT sample: True 100
+
+$ git -C <clones>/actual-sync-server status --porcelain; rev-parse HEAD
+20b629eb05a7dcecb9543621228fee1b93347bbf
+grep exit 0 bytes 3948289
+$ ... | pnpm gt:sample actual-sync-server --check
+$ pnpm --filter @play-anything/eval gt:sample actual-sync-server --check
+$ node src/gt-sample.ts actual-sync-server --check
+✓ actual-sync-server: same 100 of 2984 call sites
+[exit 0]
+two runs byte-identical, sha256 234b27e636e2edb8adb762460b11028b11a0d7e63a0ed400aae66391c5a6f979  -
+independent compare of output vs GT sample: True 100
+
+===== 2. Hand-written predictions against the real GT =====
+Hand-computed values in /tmp/claude-1000/s/680361949485/scratchpad/validation/expect.py were written before running eval. (hits,total); pc/pi = precision confirmed/inferred, ra/rc/ri = recall all/confirmed/inferred.
+
+$ pnpm eval clickstack-api < pred-clickstack-api.json
+# Eval: clickstack-api
+
+Ground truth: partial; 1 predicted calls outside the annotated call sites were not scored
+
+| Metric | Value |
+|---|---|
+| Call precision, confirmed | 0.500 (5/10) |
+| Call precision, inferred | 0.500 (1/2) |
+| Call recall, all | 0.078 (6/77) |
+| Call recall, confirmed | 0.078 (6/77) |
+| Call recall, inferred | n/a (0/0) |
+| Random sample precision, confirmed | 0.250 (1/4) |
+| Random sample precision, inferred | 0.500 (1/2) |
+| Random sample recall, all | 0.133 (2/15) |
+| Random sample recall, confirmed | 0.133 (2/15) |
+| Random sample recall, inferred | n/a (0/0) |
+| Import precision, confirmed | not scored (partial) |
+| Import precision, inferred | not scored (partial) |
+| Import recall | not scored (partial) |
+| Route recall | 0.000 (0/8) |
+| Flow path, exact | 0.000 (0/8) |
+| Flow path, prefix or exact | 0.000 (0/8) |
+| Source reference accuracy | 1.000 (6/6) |
+
+## Call false positives
+
+- `packages/api/src/opamp/models/agent.ts:53 sym:packages/api/src/opamp/models/agent.ts#AgentStore.upsertAgent -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+- `packages/api/src/mcp/tools/alerts/deleteAlert.ts:33 sym:packages/api/src/mcp/tools/alerts/deleteAlert.ts#registerDeleteAlert -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+- `packages/api/src/routers/api/connections.ts:76 sym:packages/api/src/routers/api/connections.ts#<anonymous>@72 -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+- `packages/api/src/utils/tokenEncryption.ts:200 sym:packages/api/src/utils/tokenEncryption.ts#createAesGcmProvider -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+- `packages/api/src/mcp/tools/dashboards/variables.ts:127 sym:packages/api/src/mcp/tools/dashboards/variables.ts#x -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+- `packages/api/src/tasks/usageStats.ts:81 sym:packages/api/src/tasks/usageStats.ts#UsageStatsExporter.export -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (inferred)`
+
+## Inferred at unknown call sites (not scored)
+
+- `packages/api/src/utils/tokenEncryption.ts:200 sym:packages/api/src/utils/tokenEncryption.ts#createAesGcmProvider -> sym:packages/api/src/utils/instrumentation.ts#getServerSpan`
+
+## Random sample false positives
+
+- `packages/api/src/mcp/tools/alerts/deleteAlert.ts:33 sym:packages/api/src/mcp/tools/alerts/deleteAlert.ts#registerDeleteAlert -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+- `packages/api/src/opamp/models/agent.ts:53 sym:packages/api/src/opamp/models/agent.ts#AgentStore.upsertAgent -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+- `packages/api/src/tasks/usageStats.ts:81 sym:packages/api/src/tasks/usageStats.ts#UsageStatsExporter.export -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (inferred)`
+- `packages/api/src/utils/tokenEncryption.ts:200 sym:packages/api/src/utils/tokenEncryption.ts#createAesGcmProvider -> sym:packages/api/src/utils/instrumentation.ts#getActiveTraceId (confirmed)`
+
+[exit 0]
+
+$ pnpm eval actual-sync-server < pred-actual-sync-server.json
+# Eval: actual-sync-server
+
+Ground truth: partial; 0 predicted calls outside the annotated call sites were not scored
+
+| Metric | Value |
+|---|---|
+| Call precision, confirmed | 0.750 (3/4) |
+| Call precision, inferred | 0.667 (4/6) |
+| Call recall, all | 0.054 (7/129) |
+| Call recall, confirmed | 0.016 (2/123) |
+| Call recall, inferred | 0.833 (5/6) |
+| Random sample precision, confirmed | 0.500 (1/2) |
+| Random sample precision, inferred | 0.800 (4/5) |
+| Random sample recall, all | 0.179 (5/28) |
+| Random sample recall, confirmed | 0.000 (0/22) |
+| Random sample recall, inferred | 0.833 (5/6) |
+| Import precision, confirmed | not scored (partial) |
+| Import precision, inferred | not scored (partial) |
+| Import recall | not scored (partial) |
+| Route recall | 0.000 (0/6) |
+| Flow path, exact | 0.000 (0/6) |
+| Flow path, prefix or exact | 0.000 (0/6) |
+| Source reference accuracy | 1.000 (7/7) |
+
+## Call false positives
+
+- `packages/sync-server/src/app-simplefin/app-simplefin.ts:79 sym:packages/sync-server/src/app-simplefin/app-simplefin.ts#<module> -> sym:packages/sync-server/src/account-db.js#isAdmin (confirmed)`
+- `packages/sync-server/src/app-gocardless/services/gocardless-service.ts:291 sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions -> sym:packages/sync-server/src/account-db.js#isAdmin (inferred)`
+- `packages/sync-server/src/services/user-service.ts:120 sym:packages/sync-server/src/services/user-service.ts#transferAllFilesFromUser -> sym:packages/sync-server/src/account-db.js#isAdmin (inferred)`
+
+## Confirmed, but only inferred in the ground truth
+
+- `packages/sync-server/src/app-gocardless/services/gocardless-service.ts:291 sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions -> sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.sortTransactions`
+
+## Inferred at unknown call sites (not scored)
+
+- `packages/sync-server/src/services/user-service.ts:89 sym:packages/sync-server/src/services/user-service.ts#deleteUser -> sym:packages/sync-server/src/account-db.js#isAdmin`
+
+## Random sample false positives
+
+- `packages/sync-server/src/app-gocardless/services/gocardless-service.ts:291 sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions -> sym:packages/sync-server/src/account-db.js#isAdmin (inferred)`
+- `packages/sync-server/src/app-simplefin/app-simplefin.ts:79 sym:packages/sync-server/src/app-simplefin/app-simplefin.ts#<module> -> sym:packages/sync-server/src/account-db.js#isAdmin (confirmed)`
+
+[exit 0]
+
+clickstack-api
+  calls.pc   hand=(5, 10) eval=(5, 10) OK
+  calls.pi   hand=(1, 2) eval=(1, 2) OK
+  calls.ra   hand=(6, 77) eval=(6, 77) OK
+  calls.rc   hand=(6, 77) eval=(6, 77) OK
+  calls.ri   hand=(0, 0) eval=(0, 0) OK
+  sample.pc  hand=(1, 4) eval=(1, 4) OK
+  sample.pi  hand=(1, 2) eval=(1, 2) OK
+  sample.ra  hand=(2, 15) eval=(2, 15) OK
+  sample.rc  hand=(2, 15) eval=(2, 15) OK
+  sample.ri  hand=(0, 0) eval=(0, 0) OK
+  oos        hand=1 eval=1 OK
+  iau        hand=1 eval=1 OK
+  over       hand=0 eval=0 OK
+actual-sync-server
+  calls.pc   hand=(3, 4) eval=(3, 4) OK
+  calls.pi   hand=(4, 6) eval=(4, 6) OK
+  calls.ra   hand=(7, 129) eval=(7, 129) OK
+  calls.rc   hand=(2, 123) eval=(2, 123) OK
+  calls.ri   hand=(5, 6) eval=(5, 6) OK
+  sample.pc  hand=(1, 2) eval=(1, 2) OK
+  sample.pi  hand=(4, 5) eval=(4, 5) OK
+  sample.ra  hand=(5, 28) eval=(5, 28) OK
+  sample.rc  hand=(0, 22) eval=(0, 22) OK
+  sample.ri  hand=(5, 6) eval=(5, 6) OK
+  oos        hand=0 eval=0 OK
+  iau        hand=1 eval=1 OK
+  over       hand=1 eval=1 OK
+
+----- predictions (/tmp/claude-1000/s/680361949485/scratchpad/validation/pred.py) -----
+import json
+# Hand-written predictions; every edge is spelled out here, GT is not read.
+def e(f,t,file,l,c,conf): return dict(kind='calls',**{'from':f},to=t,confidence=conf,evidence=[{'location':dict(file=file,startLine=l,startCol=c)}])
+P='packages/api/src/'
+s=lambda x:'sym:'+P+x
+A=[ # clickstack-api
+ e(s('controllers/alertsPage.ts#buildAlertsPageFilter'),s('controllers/alertsPage.ts#applyCursor'),P+'controllers/alertsPage.ts',144,5,'confirmed'),   # A sampled internal, right
+ e(s('server.ts#Server.start'),s('server.ts#Server.createAppServer'),P+'server.ts',55,27,'inferred'),                                               # B sampled internal, right
+ e(s('opamp/models/agent.ts#AgentStore.upsertAgent'),s('utils/instrumentation.ts#getActiveTraceId'),P+'opamp/models/agent.ts',53,33,'confirmed'),    # C sampled internal, wrong target
+ e(s('mcp/tools/alerts/deleteAlert.ts#registerDeleteAlert'),s('utils/instrumentation.ts#getActiveTraceId'),P+'mcp/tools/alerts/deleteAlert.ts',33,0,'confirmed'), # D sampled external
+ e(s('tasks/usageStats.ts#UsageStatsExporter.export'),s('utils/instrumentation.ts#getActiveTraceId'),P+'tasks/usageStats.ts',81,0,'inferred'),       # E sampled external (with)
+ e(s('tasks/usageStats.ts#UsageStatsExporter.export'),s('tasks/usageStats.ts#postUsageStats'),P+'tasks/usageStats.ts',81,50,'confirmed'),            # F same line, not sampled, right
+ e(s('mcp/tools/query/serviceHealth/source.ts#sourceNotFound'),s('mcp/utils/sources.ts#getMcpSources'),P+'mcp/tools/query/serviceHealth/source.ts',21,26,'confirmed'), # G same line, right
+ e(s('routers/api/connections.ts#<anonymous>@72'),s('middleware/auth.ts#getNonNullUserWithTeam'),P+'routers/api/connections.ts',74,26,'confirmed'), # H flow only, right
+ e(s('routers/api/connections.ts#<anonymous>@72'),s('utils/instrumentation.ts#getActiveTraceId'),P+'routers/api/connections.ts',76,32,'confirmed'), # I flow only, wrong
+ e(s('utils/tokenEncryption.ts#createAesGcmProvider'),s('utils/instrumentation.ts#getActiveTraceId'),P+'utils/tokenEncryption.ts',200,9,'confirmed'),# J1 sampled unknown, confirmed
+ e(s('utils/tokenEncryption.ts#createAesGcmProvider'),s('utils/instrumentation.ts#getServerSpan'),P+'utils/tokenEncryption.ts',200,9,'inferred'),    # J2 sampled unknown, inferred
+ e(s('controllers/connection.ts#getConnectionById'),s('utils/instrumentation.ts#getActiveTraceId'),P+'controllers/connection.ts',55,21,'confirmed'),# K line not annotated
+ e(s('controllers/promql.ts#evaluatePromqlQuery'),s('controllers/promql.ts#clickhousePrometheusRequest'),P+'controllers/promql.ts',786,1,'confirmed'),# L right line, wrong column
+ e(s('mcp/tools/dashboards/variables.ts#x'),s('utils/instrumentation.ts#getActiveTraceId'),P+'mcp/tools/dashboards/variables.ts',127,19,'confirmed'), # M sampled line, other (unsampled) external call
+]
+A[3]['evidence'][0]['location']['startCol']=30; A[4]['evidence'][0]['location']['startCol']=8
+Q='packages/sync-server/src/'; q=lambda x:'sym:'+Q+x; B='app-gocardless/banks/'; G='app-gocardless/services/gocardless-service.ts'
+gf=q(G+'#goCardlessService.getNormalizedTransactions'); so=lambda b:q(B+b+'.ts#default.sortTransactions')
+B2=[ # actual-sync-server
+ *[e('GFROM',so(b),Q+G,291,40,'inferred') for b in ('abnamro_abnanl2a','easybank_bawaatww','ing_ingddeff','ing_pl_ingbplpw')], # 4 right, inferred
+ e('GFROM',so('integration-bank'),Q+G,291,40,'confirmed'),                                          # right, overconfident
+ e('GFROM',q('account-db.js#isAdmin'),Q+G,291,40,'inferred'),                                       # wrong target
+ e('file:'+Q+'app-simplefin/app-simplefin.ts',q('account-db.js#isAdmin'),Q+'app-simplefin/app-simplefin.ts',79,5,'confirmed'), # sampled external at module level
+ e(q(B+'boursobank_bousfrppxxx.ts#default.normalizeTransaction'),'TITLE',Q+B+'boursobank_bousfrppxxx.ts',73,29,'confirmed'), # same line as sampled external, right
+ e(q('services/user-service.ts#deleteUser'),q('account-db.js#getAccountDb'),Q+'services/user-service.ts',89,10,'confirmed'), # same line as sampled unknown, right
+ e(q('services/user-service.ts#deleteUser'),q('account-db.js#isAdmin'),Q+'services/user-service.ts',89,25,'inferred'),       # sampled unknown, inferred: not scored
+ e(q('services/user-service.ts#transferAllFilesFromUser'),q('account-db.js#isAdmin'),Q+'services/user-service.ts',120,22,'inferred'), # sampled unknown, inferred; getAccountDb on line missed
+]
+import sys
+gfrom,title=sys.argv[1:3]
+for x in B2:
+    x['from']=gfrom if x['from']=='GFROM' else x['from']; x['to']=title if x['to']=='TITLE' else x['to']
+V=sys.argv[3]
+json.dump(dict(nodes=[],edges=A),open(V+'/pred-clickstack-api.json','w'),indent=1)
+json.dump(dict(nodes=[],edges=B2),open(V+'/pred-actual-sync-server.json','w'),indent=1)
+
+----- expected values (/tmp/claude-1000/s/680361949485/scratchpad/validation/expect.py) -----
+import json,sys
+V=sys.argv[1]
+exp={
+'clickstack-api':{'calls.pc':(5,10),'calls.pi':(1,2),'calls.ra':(6,77),'calls.rc':(6,77),'calls.ri':(0,0),'sample.pc':(1,4),'sample.pi':(1,2),'sample.ra':(2,15),'sample.rc':(2,15),'sample.ri':(0,0),'oos':1,'iau':1,'over':0},
+'actual-sync-server':{'calls.pc':(3,4),'calls.pi':(4,6),'calls.ra':(7,129),'calls.rc':(2,123),'calls.ri':(5,6),'sample.pc':(1,2),'sample.pi':(4,5),'sample.ra':(5,28),'sample.rc':(0,22),'sample.ri':(5,6),'oos':0,'iau':1,'over':1}}
+for n,x in exp.items():
+    r=json.load(open(f'{V}/{n}.eval.json')); t=lambda d:(d['hits'],d['total'])
+    a={}
+    for k in('calls','sample'):
+        a[k+'.pc']=t(r[k]['precision']['confirmed']);a[k+'.pi']=t(r[k]['precision']['inferred'])
+        for q,w in(('ra','all'),('rc','confirmed'),('ri','inferred')): a[k+'.'+q]=t(r[k]['recall'][w])
+    a['oos']=r['calls']['outOfScope'];a['iau']=len(r['calls']['inferredAtUnknown']);a['over']=len(r['calls']['overconfident'])
+    print(n)
+    for k in x: print(f'  {k:10} hand={x[k]} eval={a[k]}', 'OK' if x[k]==a[k] else 'MISMATCH')
+
+===== 3. Annotation method =====
+$ wc -l of analyzer packages (git ls-files; no spikes/ directory exists)
+ 309 total
+  25 packages/analyzer-core/package.json
+   6 packages/analyzer-core/src/index.test.ts
+   1 packages/analyzer-core/src/index.ts
+   4 packages/analyzer-core/tsconfig.build.json
+   8 packages/analyzer-core/tsconfig.json
+  25 packages/lang-typescript/package.json
+   6 packages/lang-typescript/src/index.test.ts
+   1 packages/lang-typescript/src/index.ts
+   4 packages/lang-typescript/tsconfig.build.json
+   8 packages/lang-typescript/tsconfig.json
+  88 total
+actual-sync-server scope partial sample 100 entrypoints 6 flows 6
+  note: 標註方法：人工閱讀釘選 commit 的原始碼逐點判定；只用語法層級的小工具列出 call site、行號與 range，沒有使用本專案 analyzer 或任何型別檢查器的輸出。
+  note: flows 的 route 為人工挑選（涵蓋不同寫法與深度），不是隨機樣本，不能代表整個 repo；隨機部分只有 sample。
+  note: accountDb 等資料庫物件的宣告型別為 any（或由未標型別的 js 函式取得而無法靜態決定）時，其呼叫為 unknown。
+clickstack-api scope partial sample 100 entrypoints 8 flows 8
+  note: 標註方法：人工閱讀釘選 commit 的原始碼逐點判定；只用語法層級的小工具列出 call site、行號與 range，沒有使用本專案 analyzer 或任何型別檢查器的輸出。
+  note: flows 的 route 為人工挑選（涵蓋不同寫法與深度），不是隨機樣本，不能代表整個 repo；隨機部分只有 sample。
+  note: parseBody 與 parsePublicBody 是 express 內建 parser 的陣列，defaultCors 與 expressLogger 由 npm 套件建立，都屬第三方 middleware，不列入 middleware。
+  note: @hyperdx/common-utils 在 scope 外，視為外部；InconclusiveProbeError 沒有 constructor，目標為 class。
+verdaccio scope partial sample 100 entrypoints 6 flows 6
+  note: 標註方法：人工閱讀釘選 commit 的原始碼逐點判定；只用語法層級的小工具列出 call site、行號與 range，沒有使用本專案 analyzer 或任何型別檢查器的輸出。
+  note: flows 的 route 為人工挑選（涵蓋不同寫法與深度），不是隨機樣本，不能代表整個 repo；隨機部分只有 sample。
+  note: 動態載入的 plugin 所註冊的 middleware（含隨附的 verdaccio-audit）無法靜態列出，entrypoints 的 middleware 未包含。
+  note: Auth.apiJWTmiddleware 在 plugin 自帶 apiJWTmiddleware 時會改回傳 plugin 的 middleware，這裡只列 repo 內建的那一個。
+  note: getDefaultPluginMethods 回傳的物件字面值與結構相容但未宣告 implements 的 class，不算 interface 的實作。
+  note: repo 的 Logger interface 沒有宣告實作，經由它的呼叫為 unknown。
+  note: route path 來自 enum 常數，因此 dynamic 為 true，以原始表達式表示。
+
+===== 4. GT consistency with source (clones read as text only) =====
+Every GT call has a syntactic call on its line; a prediction derived from the GT reproduces every flow path.
+clickstack-api: GT calls without a syntactic call on the line: 0; GT-derived prediction: flow exact 8/8, sample recall 15/15, sample FP 0, call recall 77/77
+verdaccio: GT calls without a syntactic call on the line: 0; GT-derived prediction: flow exact 6/6, sample recall 32/32, sample FP 0, call recall 281/281
+actual-sync-server: GT calls without a syntactic call on the line: 0; GT-derived prediction: flow exact 6/6, sample recall 28/28, sample FP 0, call recall 129/129
+Manual spot check against source, no disagreement found:
+- 51 randomly drawn sample items (24 external, 18 internal, 9 unknown; seed 20261217), plus a scan of the source line of all 216 external items.
+- Flows read end to end: clickstack-api PUT /connections/:id, actual-sync-server POST /api-keys. verdaccio: middleware order in server.ts and api/index.ts, and log.ts / auth.ts calls.
+- gocardless-service.ts:291 (6 inferred targets) equals the 6 repo implementations of IBank.sortTransactions.
+- Unannotated callees inside flow symbols were listed; the ones suspected to be repo-internal (clampAlert*, supportsPrometheus*, parseJSON, sanitzers, statPromise, lfLock, log.ts helpers) were checked: external, or called only by symbols outside the flow.
+
+finished: 2026-12-17T15:55:36+08:00
+git status --porcelain after run:
+?? reports/validation/T-P1-06-2026-12-17.txt

@@ -1,0 +1,2411 @@
+{
+  "gtVersion": 1,
+  "repo": {
+    "name": "actual-sync-server",
+    "commit": "20b629eb05a7dcecb9543621228fee1b93347bbf"
+  },
+  "scope": "partial",
+  "symbols": [
+    {
+      "id": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "kind": "function",
+      "range": [17, 24]
+    },
+    {
+      "id": "sym:packages/sync-server/src/account-db.js#bootstrap",
+      "kind": "function",
+      "range": [86, 147]
+    },
+    {
+      "id": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "kind": "function",
+      "range": [149, 151]
+    },
+    {
+      "id": "sym:packages/sync-server/src/account-db.js#hasPermission",
+      "kind": "function",
+      "range": [153, 155]
+    },
+    {
+      "id": "sym:packages/sync-server/src/account-db.js#getSession",
+      "kind": "function",
+      "range": [225, 234]
+    },
+    {
+      "id": "sym:packages/sync-server/src/account-db.js#getUserPermission",
+      "kind": "function",
+      "range": [241, 250]
+    },
+    {
+      "id": "sym:packages/sync-server/src/account-db.js#getServerPrefs",
+      "kind": "function",
+      "range": [252, 260]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/openid.ts#bootstrapOpenId",
+      "kind": "function",
+      "range": [30, 80]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/openid.ts#loginWithOpenIdFinalize",
+      "kind": "function",
+      "range": [185, 351]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/openid.ts#isValidRedirectUrl",
+      "kind": "function",
+      "range": [370, 392]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+      "kind": "function",
+      "range": [17, 19]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/password.js#hashPassword",
+      "kind": "function",
+      "range": [21, 26]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/password.js#verifyPassword",
+      "kind": "function",
+      "range": [28, 44]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/password.js#loginWithPassword",
+      "kind": "function",
+      "range": [82, 163]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "kind": "function",
+      "range": [165, 206]
+    },
+    {
+      "id": "sym:packages/sync-server/src/accounts/password.js#checkPassword",
+      "kind": "function",
+      "range": [208, 224]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-account.js#<anonymous>@81",
+      "kind": "function",
+      "range": [81, 136]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
+      "kind": "function",
+      "range": [148, 188]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-account.js#<anonymous>@215",
+      "kind": "function",
+      "range": [215, 248]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "kind": "function",
+      "range": [236, 289]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@20",
+      "kind": "function",
+      "range": [20, 23]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "kind": "function",
+      "range": [25, 79]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-cors-proxy.ts#fetchAllowlist",
+      "kind": "function",
+      "range": [41, 68]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-cors-proxy.ts#<anonymous>@128",
+      "kind": "function",
+      "range": [128, 270]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@146",
+      "kind": "function",
+      "range": [146, 217]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@488",
+      "kind": "function",
+      "range": [488, 589]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@488.safeReject",
+      "kind": "function",
+      "range": [534, 538]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts#request",
+      "kind": "function",
+      "range": [135, 198]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts#enableBankingService.getAspsps",
+      "kind": "method",
+      "range": [395, 398]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/abnamro_abnanl2a.ts#default.sortTransactions",
+      "kind": "method",
+      "range": [33, 38]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/berliner_sparkasse_beladebexxx.ts#default.calculateStartingBalance",
+      "kind": "method",
+      "range": [54, 65]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/boursobank_bousfrppxxx.ts#default.normalizeTransaction",
+      "kind": "method",
+      "range": [22, 93]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/cbc_cregbebb.ts#default.normalizeTransaction",
+      "kind": "method",
+      "range": [14, 33]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/easybank_bawaatww.ts#default.sortTransactions",
+      "kind": "method",
+      "range": [14, 21]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/ing_ingbrobu.ts#default.normalizeTransaction",
+      "kind": "method",
+      "range": [9, 69]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/ing_ingddeff.ts#default.sortTransactions",
+      "kind": "method",
+      "range": [25, 36]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/ing_pl_ingbplpw.ts#default.sortTransactions",
+      "kind": "method",
+      "range": [19, 26]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/ing_pl_ingbplpw.ts#default.calculateStartingBalance",
+      "kind": "method",
+      "range": [28, 46]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.normalizeTransaction",
+      "kind": "method",
+      "range": [43, 77]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.sortTransactions",
+      "kind": "method",
+      "range": [79, 81]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/banks/mbank_retail_brexplpw.ts#default.sortTransactions",
+      "kind": "method",
+      "range": [33, 37]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/errors.ts#ResourceSuspended.constructor",
+      "kind": "method",
+      "range": [73, 78]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.#request",
+      "kind": "method",
+      "range": [103, 174]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.generateToken",
+      "kind": "method",
+      "range": [176, 186]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.exchangeToken",
+      "kind": "method",
+      "range": [188, 199]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#getGocardlessClient",
+      "kind": "function",
+      "range": [49, 64]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#handleGoCardlessError",
+      "kind": "function",
+      "range": [82, 109]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getRequisitionWithAccounts",
+      "kind": "method",
+      "range": [153, 198]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions",
+      "kind": "method",
+      "range": [249, 301]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getDetailedAccount",
+      "kind": "method",
+      "range": [400, 421]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-gocardless/utils.ts#amountToInteger",
+      "kind": "function",
+      "range": [46, 47]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-openid.ts#<anonymous>@67",
+      "kind": "function",
+      "range": [67, 97]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-secrets.ts#canManageGlobalSecrets",
+      "kind": "function",
+      "range": [20, 22]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-secrets.ts#isBudgetFileOwner",
+      "kind": "function",
+      "range": [25, 30]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-secrets.ts#canManagePerBudgetFileSecrets",
+      "kind": "function",
+      "range": [32, 37]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-secrets.ts#<anonymous>@39",
+      "kind": "function",
+      "range": [39, 84]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-simplefin/app-simplefin.ts#getTransactions",
+      "kind": "function",
+      "range": [532, 543]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-simplefin/app-simplefin.ts#getAccounts",
+      "kind": "function",
+      "range": [553, 639]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@48",
+      "kind": "function",
+      "range": [48, 65]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync.ts#verifyFileExists",
+      "kind": "function",
+      "range": [114, 141]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync.ts#requireFileOwner",
+      "kind": "function",
+      "range": [143, 150]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync.ts#requireFileAccess",
+      "kind": "function",
+      "range": [152, 160]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@335",
+      "kind": "function",
+      "range": [335, 457]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "kind": "function",
+      "range": [595, 630]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/errors.ts#FileNotFound.constructor",
+      "kind": "method",
+      "range": [4, 7]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/errors.ts#GenericFileError.constructor",
+      "kind": "method",
+      "range": [13, 16]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileBase.constructor",
+      "kind": "method",
+      "range": [22, 42]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#File.constructor",
+      "kind": "method",
+      "range": [61, 85]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileUpdate.constructor",
+      "kind": "method",
+      "range": [94, 116]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#boolToInt",
+      "kind": "function",
+      "range": [119, 121]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.constructor",
+      "kind": "method",
+      "range": [145, 147]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.get",
+      "kind": "method",
+      "range": [149, 156]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "kind": "method",
+      "range": [222, 277]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.getRaw",
+      "kind": "method",
+      "range": [279, 281]
+    },
+    {
+      "id": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "kind": "method",
+      "range": [294, 322]
+    },
+    {
+      "id": "sym:packages/sync-server/src/config-file-env.ts#readFileEnv",
+      "kind": "function",
+      "range": [12, 28]
+    },
+    {
+      "id": "sym:packages/sync-server/src/config-file-env.ts#applyFileEnv",
+      "kind": "function",
+      "range": [34, 47]
+    },
+    {
+      "id": "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+      "kind": "method",
+      "range": [7, 9]
+    },
+    {
+      "id": "sym:packages/sync-server/src/db.ts#WrappedDatabase.all",
+      "kind": "method",
+      "range": [11, 14]
+    },
+    {
+      "id": "sym:packages/sync-server/src/db.ts#WrappedDatabase.first",
+      "kind": "method",
+      "range": [16, 19]
+    },
+    {
+      "id": "sym:packages/sync-server/src/db.ts#WrappedDatabase.mutate",
+      "kind": "method",
+      "range": [25, 32]
+    },
+    {
+      "id": "sym:packages/sync-server/src/db.ts#openDatabase",
+      "kind": "function",
+      "range": [43, 45]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/secrets-service.ts#getSecretKey",
+      "kind": "function",
+      "range": [26, 28]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.open",
+      "kind": "method",
+      "range": [39, 41]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.set",
+      "kind": "method",
+      "range": [43, 54]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.reset",
+      "kind": "method",
+      "range": [69, 82]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.get",
+      "kind": "method",
+      "range": [97, 99]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.set",
+      "kind": "method",
+      "range": [108, 110]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.reset",
+      "kind": "method",
+      "range": [112, 114]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#getUserById",
+      "kind": "function",
+      "range": [15, 22]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#getFileById",
+      "kind": "function",
+      "range": [24, 32]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#getOwnerCount",
+      "kind": "function",
+      "range": [39, 44]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#deleteUser",
+      "kind": "function",
+      "range": [88, 99]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#transferAllFilesFromUser",
+      "kind": "function",
+      "range": [110, 128]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "kind": "function",
+      "range": [161, 167]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+      "kind": "function",
+      "range": [169, 185]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#countUserAccess",
+      "kind": "function",
+      "range": [187, 200]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#checkFilePermission",
+      "kind": "function",
+      "range": [202, 211]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#addUserAccess",
+      "kind": "function",
+      "range": [213, 233]
+    },
+    {
+      "id": "sym:packages/sync-server/src/services/user-service.ts#getOpenIDConfig",
+      "kind": "function",
+      "range": [287, 292]
+    },
+    {
+      "id": "sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware",
+      "kind": "function",
+      "range": [39, 51]
+    },
+    {
+      "id": "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+      "kind": "function",
+      "range": [12, 14]
+    },
+    {
+      "id": "sym:packages/sync-server/src/util/paths.ts#isValidGroupId",
+      "kind": "function",
+      "range": [16, 18]
+    },
+    {
+      "id": "sym:packages/sync-server/src/util/title/index.ts#title",
+      "kind": "function",
+      "range": [31, 59]
+    },
+    {
+      "id": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "kind": "function",
+      "range": [12, 51]
+    },
+    {
+      "id": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateGlobalBankSyncSession",
+      "kind": "function",
+      "range": [78, 91]
+    },
+    {
+      "id": "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+      "kind": "function",
+      "range": [10, 42]
+    }
+  ],
+  "imports": [],
+  "calls": [
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "to": "sym:packages/sync-server/src/db.ts#openDatabase",
+      "callSiteLine": 20,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#bootstrap",
+      "to": "sym:packages/sync-server/src/accounts/openid.ts#bootstrapOpenId",
+      "callSiteLine": 134,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "to": "sym:packages/sync-server/src/account-db.js#hasPermission",
+      "callSiteLine": 150,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#hasPermission",
+      "to": "sym:packages/sync-server/src/account-db.js#getUserPermission",
+      "callSiteLine": 154,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#getSession",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 226,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#getSession",
+      "callSiteLine": 227,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#getUserPermission",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 242,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/account-db.js#getUserPermission",
+      "callSiteLine": 243,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/openid.ts#loginWithOpenIdFinalize",
+      "callSiteLine": 276,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#hashPassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+      "callSiteLine": 22,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#verifyPassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+      "callSiteLine": 29,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#loginWithPassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#verifyPassword",
+      "callSiteLine": 97,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 166,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+      "callSiteLine": 168,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "callSiteLine": 172,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#verifyPassword",
+      "callSiteLine": 180,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#hashPassword",
+      "callSiteLine": 184,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "callSiteLine": 185,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "callSiteLine": 188,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "callSiteLine": 193,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "callSiteLine": 200,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "callSiteLine": 201,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#checkPassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+      "callSiteLine": 209,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#checkPassword",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 213,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#checkPassword",
+      "callSiteLine": 215,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/accounts/password.js#checkPassword",
+      "to": "sym:packages/sync-server/src/accounts/password.js#verifyPassword",
+      "callSiteLine": 223,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@81",
+      "to": "sym:packages/sync-server/src/accounts/openid.ts#isValidRedirectUrl",
+      "callSiteLine": 105,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
+      "to": "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+      "callSiteLine": 149,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
+      "to": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "callSiteLine": 152,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
+      "to": "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+      "callSiteLine": 170,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
+      "to": "sym:packages/sync-server/src/accounts/password.js#changePassword",
+      "callSiteLine": 177,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-account.js#<anonymous>@215",
+      "to": "sym:packages/sync-server/src/account-db.js#getServerPrefs",
+      "callSiteLine": 244,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "to": "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+      "callSiteLine": 238,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#checkFilePermission",
+      "callSiteLine": 242,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "to": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "callSiteLine": 249,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#getFileById",
+      "callSiteLine": 258,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#countUserAccess",
+      "callSiteLine": 277,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#addUserAccess",
+      "callSiteLine": 286,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "to": "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+      "callSiteLine": 36,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "callSiteLine": 44,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 54,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "callSiteLine": 55,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "callSiteLine": 56,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "callSiteLine": 62,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "callSiteLine": 68,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-cors-proxy.ts#<anonymous>@128",
+      "to": "sym:packages/sync-server/src/app-cors-proxy.ts#fetchAllowlist",
+      "callSiteLine": 159,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@146",
+      "callSiteLine": 205,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@488",
+      "to": "sym:packages/sync-server/src/app-enablebanking/app-enablebanking.ts#<anonymous>@488.safeReject",
+      "callSiteLine": 564,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts#enableBankingService.getAspsps",
+      "to": "sym:packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts#request",
+      "callSiteLine": 397,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/banks/berliner_sparkasse_beladebexxx.ts#default.calculateStartingBalance",
+      "to": "sym:packages/sync-server/src/app-gocardless/utils.ts#amountToInteger",
+      "callSiteLine": 63,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/banks/boursobank_bousfrppxxx.ts#default.normalizeTransaction",
+      "to": "sym:packages/sync-server/src/util/title/index.ts#title",
+      "callSiteLine": 73,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/banks/cbc_cregbebb.ts#default.normalizeTransaction",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.normalizeTransaction",
+      "callSiteLine": 32,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/banks/ing_ingbrobu.ts#default.normalizeTransaction",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.normalizeTransaction",
+      "callSiteLine": 68,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/banks/ing_pl_ingbplpw.ts#default.calculateStartingBalance",
+      "to": "sym:packages/sync-server/src/app-gocardless/utils.ts#amountToInteger",
+      "callSiteLine": 41,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.generateToken",
+      "to": "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.#request",
+      "callSiteLine": 177,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.exchangeToken",
+      "to": "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.#request",
+      "callSiteLine": 193,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#getGocardlessClient",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.get",
+      "callSiteLine": 51,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#handleGoCardlessError",
+      "to": "sym:packages/sync-server/src/app-gocardless/errors.ts#ResourceSuspended.constructor",
+      "callSiteLine": 99,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getRequisitionWithAccounts",
+      "to": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getDetailedAccount",
+      "callSiteLine": 172,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/abnamro_abnanl2a.ts#default.sortTransactions",
+      "callSiteLine": 291,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/easybank_bawaatww.ts#default.sortTransactions",
+      "callSiteLine": 291,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/ing_ingddeff.ts#default.sortTransactions",
+      "callSiteLine": 291,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/ing_pl_ingbplpw.ts#default.sortTransactions",
+      "callSiteLine": 291,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.sortTransactions",
+      "callSiteLine": 291,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getNormalizedTransactions",
+      "to": "sym:packages/sync-server/src/app-gocardless/banks/mbank_retail_brexplpw.ts#default.sortTransactions",
+      "callSiteLine": 291,
+      "expect": "inferred"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-openid.ts#<anonymous>@67",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#getOwnerCount",
+      "callSiteLine": 68,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-openid.ts#<anonymous>@67",
+      "to": "sym:packages/sync-server/src/accounts/password.js#checkPassword",
+      "callSiteLine": 75,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-openid.ts#<anonymous>@67",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#getOpenIDConfig",
+      "callSiteLine": 80,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#canManageGlobalSecrets",
+      "to": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "callSiteLine": 21,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#isBudgetFileOwner",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#checkFilePermission",
+      "callSiteLine": 26,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#canManagePerBudgetFileSecrets",
+      "to": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "callSiteLine": 36,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#canManagePerBudgetFileSecrets",
+      "to": "sym:packages/sync-server/src/app-secrets.ts#isBudgetFileOwner",
+      "callSiteLine": 36,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#<anonymous>@39",
+      "to": "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+      "callSiteLine": 54,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#<anonymous>@39",
+      "to": "sym:packages/sync-server/src/app-secrets.ts#canManagePerBudgetFileSecrets",
+      "callSiteLine": 63,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#<anonymous>@39",
+      "to": "sym:packages/sync-server/src/app-secrets.ts#canManageGlobalSecrets",
+      "callSiteLine": 71,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-secrets.ts#<anonymous>@39",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.set",
+      "callSiteLine": 81,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-simplefin/app-simplefin.ts#getTransactions",
+      "to": "sym:packages/sync-server/src/app-simplefin/app-simplefin.ts#getAccounts",
+      "callSiteLine": 542,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@48",
+      "to": "sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware",
+      "callSiteLine": 58,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@48",
+      "to": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "callSiteLine": 60,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#verifyFileExists",
+      "to": "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+      "callSiteLine": 124,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#verifyFileExists",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.get",
+      "callSiteLine": 130,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#requireFileOwner",
+      "to": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "callSiteLine": 145,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@335",
+      "to": "sym:packages/sync-server/src/app-sync.ts#requireFileAccess",
+      "callSiteLine": 389,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 607,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.constructor",
+      "callSiteLine": 608,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/app-sync.ts#verifyFileExists",
+      "callSiteLine": 609,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/app-sync.ts#requireFileOwner",
+      "callSiteLine": 614,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "callSiteLine": 621,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "callSiteLine": 622,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileUpdate.constructor",
+      "callSiteLine": 622,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+      "callSiteLine": 623,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.reset",
+      "callSiteLine": 625,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#File.constructor",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileBase.constructor",
+      "callSiteLine": 73,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileUpdate.constructor",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileBase.constructor",
+      "callSiteLine": 105,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.get",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.getRaw",
+      "callSiteLine": 150,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.get",
+      "to": "sym:packages/sync-server/src/app-sync/errors.ts#FileNotFound.constructor",
+      "callSiteLine": 152,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.get",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "callSiteLine": 155,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#boolToInt",
+      "callSiteLine": 257,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "to": "sym:packages/sync-server/src/db.ts#WrappedDatabase.mutate",
+      "callSiteLine": 264,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "to": "sym:packages/sync-server/src/app-sync/errors.ts#GenericFileError.constructor",
+      "callSiteLine": 267,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.getRaw",
+      "callSiteLine": 272,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "to": "sym:packages/sync-server/src/app-sync/errors.ts#GenericFileError.constructor",
+      "callSiteLine": 274,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "callSiteLine": 276,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.getRaw",
+      "to": "sym:packages/sync-server/src/db.ts#WrappedDatabase.first",
+      "callSiteLine": 280,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "to": "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+      "callSiteLine": 296,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "to": "sym:packages/sync-server/src/app-sync/errors.ts#GenericFileError.constructor",
+      "callSiteLine": 297,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "to": "sym:packages/sync-server/src/util/paths.ts#isValidGroupId",
+      "callSiteLine": 302,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "to": "sym:packages/sync-server/src/app-sync/errors.ts#GenericFileError.constructor",
+      "callSiteLine": 303,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+      "to": "sym:packages/sync-server/src/app-sync/services/files-service.ts#File.constructor",
+      "callSiteLine": 310,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/config-file-env.ts#applyFileEnv",
+      "to": "sym:packages/sync-server/src/config-file-env.ts#readFileEnv",
+      "callSiteLine": 40,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/db.ts#WrappedDatabase.first",
+      "to": "sym:packages/sync-server/src/db.ts#WrappedDatabase.all",
+      "callSiteLine": 17,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/db.ts#openDatabase",
+      "to": "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+      "callSiteLine": 44,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.open",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 40,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.set",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.open",
+      "callSiteLine": 45,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.set",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#getSecretKey",
+      "callSiteLine": 48,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.set",
+      "to": "sym:packages/sync-server/src/db.ts#WrappedDatabase.mutate",
+      "callSiteLine": 50,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.reset",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.open",
+      "callSiteLine": 71,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.reset",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#getSecretKey",
+      "callSiteLine": 74,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.reset",
+      "to": "sym:packages/sync-server/src/db.ts#WrappedDatabase.mutate",
+      "callSiteLine": 75,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.set",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.set",
+      "callSiteLine": 109,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.reset",
+      "to": "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.reset",
+      "callSiteLine": 113,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getUserById",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 20,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getUserById",
+      "callSiteLine": 20,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getFileById",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 29,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getFileById",
+      "callSiteLine": 29,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getOwnerCount",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 40,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getOwnerCount",
+      "callSiteLine": 40,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#deleteUser",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 89,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#deleteUser",
+      "callSiteLine": 89,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#transferAllFilesFromUser",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 120,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#transferAllFilesFromUser",
+      "callSiteLine": 120,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 162,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "callSiteLine": 162,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "to": "sym:packages/sync-server/src/account-db.js#isAdmin",
+      "callSiteLine": 166,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#countUserAccess",
+      "callSiteLine": 166,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 170,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+      "callSiteLine": 171,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+      "callSiteLine": 175,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "callSiteLine": 180,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+      "callSiteLine": 182,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#countUserAccess",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 189,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#countUserAccess",
+      "callSiteLine": 189,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#checkFilePermission",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 204,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#checkFilePermission",
+      "callSiteLine": 204,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#addUserAccess",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#getUserById",
+      "callSiteLine": 218,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#addUserAccess",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#getFileById",
+      "callSiteLine": 219,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#addUserAccess",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 223,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#addUserAccess",
+      "callSiteLine": 223,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getOpenIDConfig",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 289,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/services/user-service.ts#getOpenIDConfig",
+      "callSiteLine": 289,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware",
+      "to": "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+      "callSiteLine": 44,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "to": "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+      "callSiteLine": 15,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 20,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "callSiteLine": 20,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 33,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "callSiteLine": 33,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "to": "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+      "callSiteLine": 39,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "to": "sym:packages/sync-server/src/account-db.js#getAccountDb",
+      "callSiteLine": 46,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "callSiteLine": 46,
+      "expect": "unknown"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateGlobalBankSyncSession",
+      "to": "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+      "callSiteLine": 83,
+      "expect": "confirmed"
+    },
+    {
+      "from": "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+      "to": "sym:packages/sync-server/src/account-db.js#getSession",
+      "callSiteLine": 17,
+      "expect": "confirmed"
+    }
+  ],
+  "entrypoints": [
+    {
+      "method": "POST",
+      "path": "/secret",
+      "handler": "sym:packages/sync-server/src/app-secrets.ts#<anonymous>@39",
+      "middleware": ["sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware"]
+    },
+    {
+      "method": "POST",
+      "path": "/account/change-password",
+      "handler": "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
+      "middleware": []
+    },
+    {
+      "method": "POST",
+      "path": "/admin/access",
+      "handler": "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+      "middleware": []
+    },
+    {
+      "method": "POST",
+      "path": "/sync/delete-user-file",
+      "handler": "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+      "middleware": ["sym:packages/sync-server/src/app-sync.ts#<anonymous>@48"]
+    },
+    {
+      "method": "POST",
+      "path": "/api-keys",
+      "handler": "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+      "middleware": [
+        "sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware",
+        "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@20"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/openid/config",
+      "handler": "sym:packages/sync-server/src/app-openid.ts#<anonymous>@67",
+      "middleware": []
+    }
+  ],
+  "flows": [
+    {
+      "entry": "POST /secret",
+      "path": [
+        "sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware",
+        "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+        "sym:packages/sync-server/src/account-db.js#getSession",
+        "sym:packages/sync-server/src/account-db.js#getAccountDb",
+        "sym:packages/sync-server/src/db.ts#openDatabase",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+        "sym:packages/sync-server/src/app-secrets.ts#<anonymous>@39",
+        "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+        "sym:packages/sync-server/src/app-secrets.ts#canManagePerBudgetFileSecrets",
+        "sym:packages/sync-server/src/account-db.js#isAdmin",
+        "sym:packages/sync-server/src/account-db.js#hasPermission",
+        "sym:packages/sync-server/src/account-db.js#getUserPermission",
+        "sym:packages/sync-server/src/app-secrets.ts#isBudgetFileOwner",
+        "sym:packages/sync-server/src/services/user-service.ts#checkFilePermission",
+        "sym:packages/sync-server/src/app-secrets.ts#canManageGlobalSecrets",
+        "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.set",
+        "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.set",
+        "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.open",
+        "sym:packages/sync-server/src/services/secrets-service.ts#getSecretKey",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.mutate"
+      ]
+    },
+    {
+      "entry": "POST /account/change-password",
+      "path": [
+        "sym:packages/sync-server/src/app-account.js#<anonymous>@148",
+        "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+        "sym:packages/sync-server/src/account-db.js#getSession",
+        "sym:packages/sync-server/src/account-db.js#getAccountDb",
+        "sym:packages/sync-server/src/db.ts#openDatabase",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+        "sym:packages/sync-server/src/account-db.js#isAdmin",
+        "sym:packages/sync-server/src/account-db.js#hasPermission",
+        "sym:packages/sync-server/src/account-db.js#getUserPermission",
+        "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+        "sym:packages/sync-server/src/accounts/password.js#changePassword",
+        "sym:packages/sync-server/src/accounts/password.js#verifyPassword",
+        "sym:packages/sync-server/src/accounts/password.js#hashPassword"
+      ]
+    },
+    {
+      "entry": "POST /admin/access",
+      "path": [
+        "sym:packages/sync-server/src/app-admin.ts#<anonymous>@236",
+        "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+        "sym:packages/sync-server/src/account-db.js#getSession",
+        "sym:packages/sync-server/src/account-db.js#getAccountDb",
+        "sym:packages/sync-server/src/db.ts#openDatabase",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+        "sym:packages/sync-server/src/services/user-service.ts#checkFilePermission",
+        "sym:packages/sync-server/src/account-db.js#isAdmin",
+        "sym:packages/sync-server/src/account-db.js#hasPermission",
+        "sym:packages/sync-server/src/account-db.js#getUserPermission",
+        "sym:packages/sync-server/src/services/user-service.ts#getFileById",
+        "sym:packages/sync-server/src/services/user-service.ts#countUserAccess",
+        "sym:packages/sync-server/src/services/user-service.ts#addUserAccess",
+        "sym:packages/sync-server/src/services/user-service.ts#getUserById"
+      ]
+    },
+    {
+      "entry": "POST /sync/delete-user-file",
+      "path": [
+        "sym:packages/sync-server/src/app-sync.ts#<anonymous>@48",
+        "sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware",
+        "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+        "sym:packages/sync-server/src/account-db.js#getSession",
+        "sym:packages/sync-server/src/account-db.js#getAccountDb",
+        "sym:packages/sync-server/src/db.ts#openDatabase",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+        "sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession",
+        "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+        "sym:packages/sync-server/src/account-db.js#isAdmin",
+        "sym:packages/sync-server/src/account-db.js#hasPermission",
+        "sym:packages/sync-server/src/account-db.js#getUserPermission",
+        "sym:packages/sync-server/src/services/user-service.ts#countUserAccess",
+        "sym:packages/sync-server/src/app-sync.ts#<anonymous>@595",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.constructor",
+        "sym:packages/sync-server/src/app-sync.ts#verifyFileExists",
+        "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.get",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.getRaw",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.first",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.all",
+        "sym:packages/sync-server/src/app-sync/errors.ts#FileNotFound.constructor",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.validate",
+        "sym:packages/sync-server/src/app-sync/errors.ts#GenericFileError.constructor",
+        "sym:packages/sync-server/src/util/paths.ts#isValidGroupId",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#File.constructor",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileBase.constructor",
+        "sym:packages/sync-server/src/app-sync.ts#requireFileOwner",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#FilesService.update",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#boolToInt",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.mutate",
+        "sym:packages/sync-server/src/app-sync/services/files-service.ts#FileUpdate.constructor",
+        "sym:packages/sync-server/src/services/user-service.ts#revokeApiKeysWithoutBudgetAccess",
+        "sym:packages/sync-server/src/services/secrets-service.ts#secretsService.reset",
+        "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.reset",
+        "sym:packages/sync-server/src/services/secrets-service.ts#SecretsDb.open",
+        "sym:packages/sync-server/src/services/secrets-service.ts#getSecretKey"
+      ]
+    },
+    {
+      "entry": "POST /api-keys",
+      "path": [
+        "sym:packages/sync-server/src/util/middlewares.ts#validateSessionMiddleware",
+        "sym:packages/sync-server/src/util/validate-user.ts#validateSession",
+        "sym:packages/sync-server/src/account-db.js#getSession",
+        "sym:packages/sync-server/src/account-db.js#getAccountDb",
+        "sym:packages/sync-server/src/db.ts#openDatabase",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+        "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@20",
+        "sym:packages/sync-server/src/app-api-keys.ts#<anonymous>@25",
+        "sym:packages/sync-server/src/util/paths.ts#isValidFileId",
+        "sym:packages/sync-server/src/services/user-service.ts#canAccessActiveFile",
+        "sym:packages/sync-server/src/account-db.js#isAdmin",
+        "sym:packages/sync-server/src/account-db.js#hasPermission",
+        "sym:packages/sync-server/src/account-db.js#getUserPermission",
+        "sym:packages/sync-server/src/services/user-service.ts#countUserAccess"
+      ]
+    },
+    {
+      "entry": "POST /openid/config",
+      "path": [
+        "sym:packages/sync-server/src/app-openid.ts#<anonymous>@67",
+        "sym:packages/sync-server/src/services/user-service.ts#getOwnerCount",
+        "sym:packages/sync-server/src/account-db.js#getAccountDb",
+        "sym:packages/sync-server/src/db.ts#openDatabase",
+        "sym:packages/sync-server/src/db.ts#WrappedDatabase.constructor",
+        "sym:packages/sync-server/src/accounts/password.js#checkPassword",
+        "sym:packages/sync-server/src/accounts/password.js#isValidPassword",
+        "sym:packages/sync-server/src/accounts/password.js#verifyPassword",
+        "sym:packages/sync-server/src/services/user-service.ts#getOpenIDConfig"
+      ]
+    }
+  ],
+  "sample": [
+    {
+      "file": "packages/sync-server/src/account-db.js",
+      "line": 37,
+      "col": 33,
+      "callee": "get",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/account-db.js",
+      "line": 77,
+      "col": 12,
+      "callee": "get",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/account-db.js",
+      "line": 134,
+      "col": 31,
+      "callee": "bootstrapOpenId",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/accounts/openid.ts#bootstrapOpenId"]
+    },
+    {
+      "file": "packages/sync-server/src/accounts/openid.ts",
+      "line": 144,
+      "col": 13,
+      "callee": "error",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/accounts/openid.ts",
+      "line": 201,
+      "col": 25,
+      "callee": "parse",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/accounts/openid.ts",
+      "line": 276,
+      "col": 21,
+      "callee": "mutate",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/sync-server/src/accounts/password.js",
+      "line": 97,
+      "col": 27,
+      "callee": "verifyPassword",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/accounts/password.js#verifyPassword"]
+    },
+    {
+      "file": "packages/sync-server/src/app-account.js",
+      "line": 105,
+      "col": 12,
+      "callee": "isValidRedirectUrl",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/accounts/openid.ts#isValidRedirectUrl"]
+    },
+    {
+      "file": "packages/sync-server/src/app-account.js",
+      "line": 138,
+      "col": 5,
+      "callee": "post",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-account.js",
+      "line": 152,
+      "col": 8,
+      "callee": "isAdmin",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/account-db.js#isAdmin"]
+    },
+    {
+      "file": "packages/sync-server/src/app-account.js",
+      "line": 195,
+      "col": 21,
+      "callee": "send",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-account.js",
+      "line": 244,
+      "col": 16,
+      "callee": "getServerPrefs",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/account-db.js#getServerPrefs"]
+    },
+    {
+      "file": "packages/sync-server/src/app-admin.ts",
+      "line": 250,
+      "col": 9,
+      "callee": "status",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-admin.ts",
+      "line": 359,
+      "col": 9,
+      "callee": "status",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-akahu/app-akahu.ts",
+      "line": 60,
+      "col": 5,
+      "callee": "use",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-akahu/app-akahu.ts",
+      "line": 79,
+      "col": 5,
+      "callee": "post",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-akahu/app-akahu.ts",
+      "line": 137,
+      "col": 11,
+      "callee": "send",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-akahu/app-akahu.ts",
+      "line": 183,
+      "col": 32,
+      "callee": "listTransactions",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-akahu/app-akahu.ts",
+      "line": 237,
+      "col": 15,
+      "callee": "push",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-akahu/app-akahu.ts",
+      "line": 336,
+      "col": 26,
+      "callee": "UTC",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-akahu/app-akahu.ts",
+      "line": 367,
+      "col": 35,
+      "callee": "DateTimeFormat",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-cors-proxy.ts",
+      "line": 57,
+      "col": 37,
+      "callee": "json",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-cors-proxy.ts",
+      "line": 159,
+      "col": 11,
+      "callee": "fetchAllowlist",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-cors-proxy.ts#fetchAllowlist"]
+    },
+    {
+      "file": "packages/sync-server/src/app-cors-proxy.ts",
+      "line": 239,
+      "col": 11,
+      "callee": "set",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/app-enablebanking.ts",
+      "line": 48,
+      "col": 32,
+      "callee": "toString",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/app-enablebanking.ts",
+      "line": 205,
+      "col": 15,
+      "callee": "reject",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/app-enablebanking.ts",
+      "line": 245,
+      "col": 26,
+      "callee": "Map",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/app-enablebanking.ts",
+      "line": 413,
+      "col": 11,
+      "callee": "send",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/app-enablebanking.ts",
+      "line": 564,
+      "col": 28,
+      "callee": "Error",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/app-enablebanking.ts",
+      "line": 638,
+      "col": 47,
+      "callee": "split",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/app-enablebanking.ts",
+      "line": 728,
+      "col": 15,
+      "callee": "send",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/banks/ing_it.ts",
+      "line": 44,
+      "col": 45,
+      "callee": "match",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/banks/ing_it.ts",
+      "line": 47,
+      "col": 36,
+      "callee": "trim",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts",
+      "line": 256,
+      "col": 19,
+      "callee": "set",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts",
+      "line": 397,
+      "col": 12,
+      "callee": "request",
+      "target": "internal",
+      "to": [
+        "sym:packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts#request"
+      ]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/bank_of_ireland_b365_bofiie2d.ts",
+      "line": 27,
+      "col": 69,
+      "callee": "trim",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/berliner_sparkasse_beladebexxx.ts",
+      "line": 63,
+      "col": 7,
+      "callee": "amountToInteger",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-gocardless/utils.ts#amountToInteger"]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/boursobank_bousfrppxxx.ts",
+      "line": 59,
+      "col": 71,
+      "callee": "join",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/boursobank_bousfrppxxx.ts",
+      "line": 73,
+      "col": 43,
+      "callee": "replace",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/cbc_cregbebb.ts",
+      "line": 32,
+      "col": 21,
+      "callee": "normalizeTransaction",
+      "target": "internal",
+      "to": [
+        "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.normalizeTransaction"
+      ]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/commerzbank_cobadeff.ts",
+      "line": 50,
+      "col": 8,
+      "callee": "filter",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/ing_ingbrobu.ts",
+      "line": 68,
+      "col": 21,
+      "callee": "normalizeTransaction",
+      "target": "internal",
+      "to": [
+        "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.normalizeTransaction"
+      ]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/ing_pl_ingbplpw.ts",
+      "line": 41,
+      "col": 14,
+      "callee": "amountToInteger",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-gocardless/utils.ts#amountToInteger"]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/lhv_lhvbee22.ts",
+      "line": 30,
+      "col": 30,
+      "callee": "format",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/nbg_ethngraaxxx.ts",
+      "line": 29,
+      "col": 9,
+      "callee": "substring",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/banks/spk_karlsruhe_karsde66.ts",
+      "line": 55,
+      "col": 37,
+      "callee": "find",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-api.ts",
+      "line": 124,
+      "col": 21,
+      "callee": "URL",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-api.ts",
+      "line": 177,
+      "col": 29,
+      "callee": "#request",
+      "target": "internal",
+      "to": [
+        "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.#request"
+      ]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-api.ts",
+      "line": 193,
+      "col": 29,
+      "callee": "#request",
+      "target": "internal",
+      "to": [
+        "sym:packages/sync-server/src/app-gocardless/services/gocardless-api.ts#GoCardlessApi.#request"
+      ]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-service.ts",
+      "line": 51,
+      "col": 30,
+      "callee": "get",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/services/secrets-service.ts#secretsService.get"]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-service.ts",
+      "line": 99,
+      "col": 17,
+      "callee": "ResourceSuspended",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-gocardless/errors.ts#ResourceSuspended.constructor"]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-service.ts",
+      "line": 122,
+      "col": 30,
+      "callee": "parse",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-service.ts",
+      "line": 172,
+      "col": 49,
+      "callee": "getDetailedAccount",
+      "target": "internal",
+      "to": [
+        "sym:packages/sync-server/src/app-gocardless/services/gocardless-service.ts#goCardlessService.getDetailedAccount"
+      ]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-service.ts",
+      "line": 291,
+      "col": 40,
+      "callee": "sortTransactions",
+      "target": "internal",
+      "to": [
+        "sym:packages/sync-server/src/app-gocardless/banks/abnamro_abnanl2a.ts#default.sortTransactions",
+        "sym:packages/sync-server/src/app-gocardless/banks/easybank_bawaatww.ts#default.sortTransactions",
+        "sym:packages/sync-server/src/app-gocardless/banks/ing_ingddeff.ts#default.sortTransactions",
+        "sym:packages/sync-server/src/app-gocardless/banks/ing_pl_ingbplpw.ts#default.sortTransactions",
+        "sym:packages/sync-server/src/app-gocardless/banks/integration-bank.ts#default.sortTransactions",
+        "sym:packages/sync-server/src/app-gocardless/banks/mbank_retail_brexplpw.ts#default.sortTransactions"
+      ]
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-service.ts",
+      "line": 403,
+      "col": 62,
+      "callee": "all",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/services/gocardless-service.ts",
+      "line": 406,
+      "col": 8,
+      "callee": "catch",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-gocardless/utils.ts",
+      "line": 23,
+      "col": 30,
+      "callee": "Date",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-openid.ts",
+      "line": 31,
+      "col": 9,
+      "callee": "status",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-pluggyai/app-pluggyai.ts",
+      "line": 34,
+      "col": 32,
+      "callee": "Router",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-pluggyai/pluggyai-service.ts",
+      "line": 65,
+      "col": 36,
+      "callee": "get",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-pluggyai/pluggyai-service.ts",
+      "line": 98,
+      "col": 15,
+      "callee": "error",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-simplefin/app-simplefin.ts",
+      "line": 79,
+      "col": 5,
+      "callee": "use",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-simplefin/app-simplefin.ts",
+      "line": 410,
+      "col": 14,
+      "callee": "push",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-simplefin/app-simplefin.ts",
+      "line": 542,
+      "col": 16,
+      "callee": "getAccounts",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-simplefin/app-simplefin.ts#getAccounts"]
+    },
+    {
+      "file": "packages/sync-server/src/app-simplefin/app-simplefin.ts",
+      "line": 563,
+      "col": 36,
+      "callee": "from",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-sync.ts",
+      "line": 68,
+      "col": 5,
+      "callee": "use",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-sync.ts",
+      "line": 80,
+      "col": 5,
+      "callee": "use",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-sync.ts",
+      "line": 269,
+      "col": 5,
+      "callee": "post",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-sync.ts",
+      "line": 389,
+      "col": 7,
+      "callee": "requireFileAccess",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-sync.ts#requireFileAccess"]
+    },
+    {
+      "file": "packages/sync-server/src/app-sync.ts",
+      "line": 599,
+      "col": 21,
+      "callee": "send",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-sync/errors.ts",
+      "line": 14,
+      "col": 5,
+      "callee": "super",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-sync/services/files-service.ts",
+      "line": 152,
+      "col": 17,
+      "callee": "FileNotFound",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-sync/errors.ts#FileNotFound.constructor"]
+    },
+    {
+      "file": "packages/sync-server/src/app-sync/services/files-service.ts",
+      "line": 256,
+      "col": 15,
+      "callee": "push",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app-sync/services/files-service.ts",
+      "line": 297,
+      "col": 17,
+      "callee": "GenericFileError",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/app-sync/errors.ts#GenericFileError.constructor"]
+    },
+    {
+      "file": "packages/sync-server/src/app.ts",
+      "line": 26,
+      "col": 24,
+      "callee": "createDebug",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app.ts",
+      "line": 134,
+      "col": 21,
+      "callee": "uptime",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/app.ts",
+      "line": 181,
+      "col": 33,
+      "callee": "get",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/config-file-env.ts",
+      "line": 40,
+      "col": 17,
+      "callee": "readFileEnv",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/config-file-env.ts#readFileEnv"]
+    },
+    {
+      "file": "packages/sync-server/src/db.ts",
+      "line": 29,
+      "col": 26,
+      "callee": "prepare",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/load-config.js",
+      "line": 367,
+      "col": 33,
+      "callee": "get",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/load-config.js",
+      "line": 375,
+      "col": 27,
+      "callee": "repeat",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/migrations.ts",
+      "line": 26,
+      "col": 28,
+      "callee": "keys",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/migrations.ts",
+      "line": 30,
+      "col": 8,
+      "callee": "slice",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/scripts/disable-openid.ts",
+      "line": 34,
+      "col": 13,
+      "callee": "log",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/scripts/health-check.ts",
+      "line": 37,
+      "col": 13,
+      "callee": "exit",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/scripts/reset-password.ts",
+      "line": 34,
+      "col": 15,
+      "callee": "log",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/scripts/run-migrations.ts",
+      "line": 9,
+      "col": 11,
+      "callee": "exit",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/services/user-service.ts",
+      "line": 89,
+      "col": 25,
+      "callee": "transaction",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/sync-server/src/services/user-service.ts",
+      "line": 120,
+      "col": 22,
+      "callee": "mutate",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/sync-server/src/services/user-service.ts",
+      "line": 126,
+      "col": 15,
+      "callee": "Error",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/services/user-service.ts",
+      "line": 289,
+      "col": 20,
+      "callee": "first",
+      "target": "unknown"
+    },
+    {
+      "file": "packages/sync-server/src/util/paths.ts",
+      "line": 13,
+      "col": 19,
+      "callee": "test",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/server-listen.ts",
+      "line": 11,
+      "col": 14,
+      "callee": "Promise",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/server-listen.ts",
+      "line": 12,
+      "col": 12,
+      "callee": "once",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/ssrf.ts",
+      "line": 99,
+      "col": 14,
+      "callee": "isValid",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/ssrf.ts",
+      "line": 130,
+      "col": 19,
+      "callee": "parseCIDR",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/ssrf.ts",
+      "line": 141,
+      "col": 14,
+      "callee": "EnvHttpProxyAgent",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/ssrf.ts",
+      "line": 154,
+      "col": 15,
+      "callee": "callback",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/validate-budget-session.ts",
+      "line": 62,
+      "col": 30,
+      "callee": "includes",
+      "target": "external"
+    },
+    {
+      "file": "packages/sync-server/src/util/validate-budget-session.ts",
+      "line": 83,
+      "col": 19,
+      "callee": "validateBudgetSession",
+      "target": "internal",
+      "to": ["sym:packages/sync-server/src/util/validate-budget-session.ts#validateBudgetSession"]
+    }
+  ],
+  "notes": [
+    "標註方法：人工閱讀釘選 commit 的原始碼逐點判定；只用語法層級的小工具列出 call site、行號與 range，沒有使用本專案 analyzer 或任何型別檢查器的輸出。",
+    "flows 的 route 為人工挑選（涵蓋不同寫法與深度），不是隨機樣本，不能代表整個 repo；隨機部分只有 sample。",
+    "accountDb 等資料庫物件的宣告型別為 any（或由未標型別的 js 函式取得而無法靜態決定）時，其呼叫為 unknown。"
+  ]
+}

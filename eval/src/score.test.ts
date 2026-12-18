@@ -107,6 +107,62 @@ test('a partial ground truth is scored only at its annotated call sites', () => 
   expect(score(partial, wrong).calls.precision.confirmed).toEqual(of(1, 2));
 });
 
+test('the random sample is scored on its own, by call site position', () => {
+  const load = 'sym:src/svc.ts#load';
+  const put = ['sym:src/repo.ts#A.put', 'sym:src/repo.ts#B.put'];
+  const sampled: GroundTruth = {
+    ...gt,
+    scope: 'partial',
+    sample: [
+      { file: 'src/app.ts', line: 11, col: 3, callee: 'load', target: 'internal', to: [load] },
+      { file: 'src/svc.ts', line: 9, col: 3, callee: 'put', target: 'internal', to: put },
+      { file: 'src/app.ts', line: 19, col: 3, callee: 'cb', target: 'unknown' },
+      { file: 'src/app.ts', line: 13, col: 5, callee: 'json', target: 'external' },
+    ],
+  };
+  expect(gtErrors(sampled)).toEqual([]);
+  expect(score(gt, perfect).sample).toBeNull();
+  expect(score(sampled, perfect).sample).toEqual({
+    sites: 4,
+    precision: { confirmed: of(1, 1), inferred: of(2, 2) },
+    recall: { all: of(3, 3), confirmed: of(1, 1), inferred: of(2, 2) },
+    falsePositives: [],
+    falseNegatives: [],
+  });
+
+  const p = structuredClone(perfect) as Prediction;
+  const add = (from: string, to: string, startLine: number, startCol: number, confidence: string) =>
+    p.edges.push({
+      kind: 'calls',
+      from,
+      to,
+      confidence,
+      evidence: [{ location: { file: 'src/app.ts', startLine, startCol } }],
+    });
+  // load is missed; a call elsewhere on its line does not make up for it.
+  p.edges = p.edges.filter((e) => e.kind !== 'calls' || e.to !== load);
+  add('sym:src/app.ts#list', load, 11, 20, 'confirmed');
+  p.edges.find((e) => e.to === put[0])!.confidence = 'confirmed';
+  // Unknown site: confirmed is wrong, inferred is not scored. External site: any edge is wrong.
+  add('sym:src/app.ts#create', load, 19, 3, 'confirmed');
+  add('sym:src/app.ts#create', 'sym:src/svc.ts#log', 19, 3, 'inferred');
+  add('sym:src/app.ts#list', load, 13, 5, 'confirmed');
+  const s = score(sampled, p);
+  expect(s.sample).toMatchObject({
+    precision: { confirmed: of(1, 3), inferred: of(1, 1) },
+    recall: { all: of(2, 3), confirmed: of(0, 1), inferred: of(2, 2) },
+  });
+  expect(s.sample!.falsePositives).toHaveLength(2);
+  expect(s.sample!.falseNegatives).toEqual([
+    `src/app.ts:11 sym:src/app.ts#list -> ${load} (confirmed)`,
+  ]);
+  // The edge at the external call also counts against the overall call precision.
+  expect(s.calls.falsePositives).toContain(
+    `src/app.ts:13 sym:src/app.ts#list -> ${load} (confirmed)`,
+  );
+  expect(toMarkdown(s)).toContain('| Random sample precision, confirmed | 0.333 (1/3) |');
+});
+
 test('a route with the wrong handler is missed, and a truncated flow is a prefix', () => {
   const p = structuredClone(perfect) as Prediction;
   p.edges.find((e) => e.kind === 'handles')!.to = 'sym:src/app.ts#create';

@@ -1,4 +1,4 @@
-import type { GroundTruth } from './gt-schema.ts';
+import { sampledCall, type GroundTruth } from './gt-schema.ts';
 import type { Confidence, Prediction } from './prediction.ts';
 
 /** `value` is null when there is nothing to divide by, e.g. the precision of an empty output. */
@@ -23,6 +23,14 @@ export interface Score {
     /** Partial ground truth only: predicted calls at call sites that were not annotated. */
     outOfScope: number;
   };
+  /** The random call sites only, matched by position; null without a sample. */
+  sample: {
+    sites: number;
+    precision: Record<Confidence, Ratio>;
+    recall: Record<Confidence | 'all', Ratio>;
+    falsePositives: string[];
+    falseNegatives: string[];
+  } | null;
   /** Null for partial ground truth, which does not list every import. */
   imports: {
     precision: Record<Confidence, Ratio>;
@@ -67,6 +75,7 @@ export function score(gt: GroundTruth, prediction: Prediction): Score {
     repo: gt.repo.name,
     scope: gt.scope,
     calls: calls.result,
+    sample: scoreSample(gt, predicted),
     imports: gt.scope === 'complete' ? scoreImports(gt, prediction) : null,
     routes: scoreRoutes(gt, prediction),
     flows: scoreFlows(gt, prediction, calls.flowCalls),
@@ -111,6 +120,8 @@ function scoreCalls(gt: GroundTruth, predicted: Call[]) {
     if (call.expect === 'unknown') unknownSites.add(`${call.from}:${call.callSiteLine}`);
     else open.add(call);
   }
+  // Every call on a sampled line is annotated, so an edge at an external call is a false positive.
+  for (const { file, line } of gt.sample ?? []) annotatedLines.add(`${file}:${line}`);
 
   const matches: { call: Call; expected: GroundTruth['calls'][number] }[] = [];
   const take = (call: Call, sameLine: boolean) => {
@@ -167,6 +178,50 @@ function scoreCalls(gt: GroundTruth, predicted: Call[]) {
         .map((m) => showCall(m.call, m.call.line)),
       outOfScope,
     },
+  };
+}
+
+/** Unlike `calls`, leaves out other calls on the same line and calls annotated only for a flow. */
+function scoreSample(gt: GroundTruth, predicted: Call[]): Score['sample'] {
+  if (!gt.sample) return null;
+  const position = (c: { file: string; line: number; col: number }) =>
+    `${c.file}:${c.line}:${c.col}`;
+  const bySite = Map.groupBy(predicted, position);
+  const hits: { confidence: Confidence; expect: string }[] = [];
+  const wrong: Call[] = [];
+  const missed: GroundTruth['calls'] = [];
+  for (const site of gt.sample) {
+    const reported = new Set(bySite.get(position(site)));
+    for (const to of site.to ?? []) {
+      const expected = sampledCall(gt, site, to)!;
+      const call = [...reported].find((c) => c.from === expected.from && c.to === to);
+      if (!call) {
+        missed.push(expected);
+        continue;
+      }
+      reported.delete(call);
+      hits.push({ confidence: call.confidence, expect: expected.expect });
+    }
+    for (const call of reported) {
+      // Inferred edges at unknown sites are not scored (CR-008).
+      if (site.target !== 'unknown' || call.confidence === 'confirmed') wrong.push(call);
+    }
+  }
+
+  const precision = (confidence: Confidence) => {
+    const right = hits.filter((h) => h.confidence === confidence).length;
+    return ratio(right, right + wrong.filter((c) => c.confidence === confidence).length);
+  };
+  const recall = (expect?: Confidence) => {
+    const found = hits.filter((h) => !expect || h.expect === expect).length;
+    return ratio(found, found + missed.filter((c) => !expect || c.expect === expect).length);
+  };
+  return {
+    sites: gt.sample.length,
+    precision: { confirmed: precision('confirmed'), inferred: precision('inferred') },
+    recall: { all: recall(), confirmed: recall('confirmed'), inferred: recall('inferred') },
+    falsePositives: wrong.map((c) => `${showCall(c, c.line)} (${c.confidence})`),
+    falseNegatives: missed.map((c) => `${showCall(c, c.callSiteLine)} (${c.expect})`),
   };
 }
 

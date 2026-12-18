@@ -4,7 +4,7 @@
 > 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
 > **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
 
-最後更新：2026-12-16
+最後更新：2026-12-17
 
 ## 1. 授權狀態
 
@@ -51,15 +51,17 @@
 - 依賴規則的 npm 網路／檔案系統套件是 denylist，無法完整（如 `cross-fetch`、`isomorphic-ws` 不在清單）；packages 有 runtime 依賴後改為逐 package 的 allowlist。全域 `fetch` 由 T-P0-09 處理（3b9fb4c 的 commit 訊息說已由 557e5cb 涵蓋，該規則後來移除，以 CR-002 / T-P0-09 為準）。
 - `exports` 的 `source` 條件指向 `src/`，不在 `files: ["dist"]` 內；packages 目前皆為 private，P8 發布前需重新檢查。
 - CODEOWNERS 需開啟 branch protection 的「Require review from Code Owners」才生效；單一維護者自己的 PR 需管理員略過。
+- 真實 repo 的隨機抽樣中，目標在 repo 內的只有 70 點（ClickStack 15、verdaccio 32、Actual 23）；recall 約 0.80 時誤差約 ±9 個百分點。T-P2-08 判定 C1 / C2 時須三個 repo 合併計算並附信賴區間，必要時加抽。
 
 ## 6. 下一個 Task
 
-**T-P1-06 真實 repo 部分 GT**；之後為 T-P1-09。標註前必讀 `eval/GT-CONVENTIONS.md`。
+**T-P1-09 GT 人工核對**：需要負責人抽查 ≥ 20%。優先核對 verdaccio 的 DELETE dist-tag 與 PUT reset_password 兩條 flow 的深層部分（T-P1-06 審查未逐行讀完）。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-17 | P1 Session | T-P1-06 COMPLETED（PR #11，疊在 PR #10 上，#10 須負責人同意後先合併）：20 條 route、300 個抽樣點；Reviewer 兩輪，修正 7 筆呼叫來源；Validator PASS。CR-009：GT 新增 `sample`，`pnpm eval` 單獨回報隨機抽樣 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-05 COMPLETED：選定 ClickStack api、verdaccio、Actual sync-server；負責人選定以不含註解的行數換算效能門檻（134 / 269 秒，CR-005）。驗證報告中的 3ecfae1 為合併前的本機 commit；其後只改文字說明，行數與門檻未變 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-08 COMPLETED：`fixtures/malicious/` 涵蓋 §6 全部 8 列（Reviewer 兩輪，修正 3 個測不出防護缺失的 fixture）。P3 的 serve 測試必須先跑 `serve-requests.json` 的 `control` 請求 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-07 COMPLETED：`pnpm eval`（Reviewer 三輪，修正 4 個 major 計分問題；Validator 手算一致）。真實 repo 的 C1 / C2 須等 T-P1-06 支援隨機樣本單獨計分後才能判定 | 見本 commit |
