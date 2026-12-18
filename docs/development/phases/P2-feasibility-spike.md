@@ -24,7 +24,7 @@
 | C3 Express route recall | ≥ 0.95 | 0.85–0.95 | < 0.85 |
 | C4 Flow path 完全相符率（真實 repo 標註的 flow） | ≥ 0.70 | 0.50–0.70 | < 0.50 |
 | C5 執行過程未建立任何子程序 | 必須 | — | 任何一次 |
-| C6 ~100k LOC repo 分析時間 | ≤ 300 秒 | ≤ 600 秒（P8 優化） | > 600 秒 |
+| C6 ~100k LOC repo 分析時間（基準 repo 未達 100k 時三欄門檻皆依 `eval/repos.json` 的 `codeEstimate`（不含註解與空白的行數）線性換算：134 / 269 秒，見 CR-005） | ≤ 300 秒 | ≤ 600 秒（P8 優化） | > 600 秒 |
 
 門檻依據：C1–C3 見 `acceptance-criteria.md` §3；C2 的 No-Go 線 0.65 參考 PyCG 的 ~0.70 recall（Python 靜態分析的強基準），TS 有型別資訊不應明顯低於此；C4 是 C1–C3 的組合結果，暫定值，以 spike 量測後修正（修正須 L2 變更並記錄）。
 

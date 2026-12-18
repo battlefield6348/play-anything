@@ -1,0 +1,103 @@
+{
+  "selectedAt": "2026-12-16",
+  "criteria": "docs/product/mvp-scope.md §4: permissive license (MIT/Apache), Express + TypeScript, 2k–100k LOC, maintained within 2 years, clear layering; performance benchmark per CR-005.",
+  "locMethod": "Substitute for cloc (CR-005): `loc` = non-blank lines of non-test .ts/.js files under `scope`, minus `exclude` directories (comments included, an upper bound of cloc code lines); `codeEstimate` additionally drops lines starting with //, /* or * (heuristic, not cloc). Run from the root of the cloned repository, with paths relative to it: find <scope> -type f \\( -name '*.ts' -o -name '*.js' \\) ! -path '*/node_modules/*' ! -path '*/__tests__/*' ! -path '*/test/*' ! -path '*/tests/*' ! -name '*.test.*' ! -name '*.spec.*' [! -path '<exclude>/*' for each exclude entry] | xargs grep -cv '^\\s*$' | awk -F: '{s+=$NF} END{print s}' (codeEstimate: xargs grep -hvE '^\\s*$|^\\s*(//|/\\*|\\*)' | wc -l).",
+  "repos": [
+    {
+      "name": "clickstack-api",
+      "url": "https://github.com/ClickHouse/ClickStack",
+      "commit": "f85831ed98faca5107a74ea010de978f2848ad17",
+      "lastCommitDate": "2026-12-14",
+      "scope": "packages/api/src",
+      "license": "MIT",
+      "licenseEvidence": "LICENSE (MIT License, Copyright (c) 2023 DeploySentinel, Inc.); packages/api/package.json \"license\": \"MIT\"; GitHub API spdx_id MIT",
+      "express": "^4.19.2",
+      "files": 233,
+      "loc": 59471,
+      "routerFiles": 26,
+      "layering": "src/routers → src/controllers → src/models, plus src/middleware",
+      "role": "mid-size layered app; performance benchmark (largest selected repo, below the nominal 100k; time threshold scaled by `codeEstimate`, see CR-005)",
+      "codeEstimate": 44795,
+      "typescriptEvidence": "packages/api/tsconfig.json; typescript ^6.0.3 in packages/api/package.json; 233/233 files .ts",
+      "workspaceDeps": "@hyperdx/common-utils (sibling package, ~280 imports) is outside scope"
+    },
+    {
+      "name": "verdaccio",
+      "url": "https://github.com/verdaccio/verdaccio",
+      "commit": "9ada3b9062bf02dca26e387d27d2ee57e3df8fa1",
+      "lastCommitDate": "2026-12-13",
+      "scope": "packages",
+      "exclude": ["packages/ui-components", "packages/plugins/ui-theme", "packages/tools"],
+      "license": "MIT",
+      "licenseEvidence": "LICENSE (MIT License, Copyright (c) 2025 Verdaccio contributors); packages/api/package.json \"license\": \"MIT\"; GitHub API spdx_id MIT",
+      "express": "5.3.0",
+      "files": 241,
+      "loc": 22279,
+      "routerFiles": 15,
+      "layering": "HTTP routes in packages/api and packages/web → packages/auth and packages/store; shared packages/middleware; app assembly in packages/server/express",
+      "role": "multi-package app: calls cross workspace packages inside scope",
+      "codeEstimate": 18895,
+      "typescriptEvidence": "packages/api/tsconfig.json, packages/server/express/tsconfig.json; typescript 7.0.2 in the monorepo root package.json; 239/241 files .ts",
+      "workspaceDeps": "one import of the excluded @verdaccio/ui-theme; all other @verdaccio/* packages are in scope"
+    },
+    {
+      "name": "actual-sync-server",
+      "url": "https://github.com/actualbudget/actual",
+      "commit": "20b629eb05a7dcecb9543621228fee1b93347bbf",
+      "lastCommitDate": "2026-12-14",
+      "scope": "packages/sync-server/src",
+      "license": "MIT",
+      "licenseEvidence": "LICENSE.txt (MIT permission text, Copyright James Long); packages/sync-server/package.json \"license\": \"MIT\"; GitHub API spdx_id MIT",
+      "express": "^5.3.0",
+      "files": 113,
+      "loc": 11847,
+      "routerFiles": 5,
+      "layering": "app-* feature modules mounted in app.ts as routers or Express sub-apps; larger modules have service files",
+      "role": "small app organized by feature instead of by layer, for contrast with the other two",
+      "codeEstimate": 10658,
+      "typescriptEvidence": "packages/sync-server/tsconfig.json; typescript ^6.0.3 in the monorepo root package.json; 109/113 files .ts",
+      "workspaceDeps": "@actual-app/crdt (sibling package, 3 imports) is outside scope"
+    }
+  ],
+  "rejected": [
+    {
+      "url": "https://github.com/ether/etherpad",
+      "reason": "Routes registered through plugin hooks on the app (no Router files); layering criterion only partly met"
+    },
+    {
+      "url": "https://github.com/FlowiseAI/Flowise",
+      "reason": "Archived; license NOASSERTION"
+    },
+    {
+      "url": "https://github.com/gothinkster/node-express-realworld-example-app",
+      "reason": "No license; last push 2024-05-01"
+    },
+    {
+      "url": "GitHub search \"express typescript\" (top results)",
+      "reason": "Boilerplates/starters well below 2k LOC"
+    },
+    {
+      "url": "https://github.com/medusajs/medusa",
+      "reason": "License NOASSERTION on GitHub (MIT plus enterprise-licensed parts)"
+    },
+    {
+      "url": "https://github.com/parse-community/parse-server",
+      "reason": "Mostly JavaScript (4 of 197 source files are .ts)"
+    },
+    {
+      "url": "https://github.com/backstage/backstage",
+      "reason": "Many small backend plugins (largest ~21k lines), not one Express app"
+    },
+    {
+      "url": "https://github.com/lightdash/lightdash",
+      "reason": "Backend far above 100k lines; packages/backend/src/ee is not MIT"
+    },
+    {
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "reason": "api/ is JavaScript; packages/api is ~400k lines"
+    }
+  ],
+  "notes": [
+    "T-P1-06 must decide and record how call sites into out-of-scope workspace packages (workspaceDeps) are labelled, since dependencies are never installed."
+  ]
+}

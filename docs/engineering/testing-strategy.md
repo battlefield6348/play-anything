@@ -101,7 +101,7 @@ pnpm eval express-basic --json < prediction.json > reports/eval/<date>-express-b
 
 | 量測 | 輸入 | 方法 |
 |---|---|---|
-| analyze 時間 / peak RSS | fixture + 3 個真實 repo（含 1 個 ~100k LOC） | `/usr/bin/time -v`，5 次取中位數，CI 標準 runner |
+| analyze 時間 / peak RSS | fixture + 3 個真實 repo（含 1 個效能基準 repo；未達 100k LOC 時時間門檻依 CR-005 換算） | `/usr/bin/time -v`，5 次取中位數，CI 標準 runner |
 | Viewer 初次可互動時間 | 5k 節點的 graph（真實或合成） | Playwright performance trace |
 | 平移/縮放 fps | 同上 | Playwright + `requestAnimationFrame` 計數 |
 
