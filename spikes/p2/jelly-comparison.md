@@ -30,7 +30,7 @@
 | actual-sync-server | 1.000 (123/123) / 0.991 (116/117) | 1.000 (129/129) / 0.899 (116/129) | 1.000 (28/28) / 0.750 (21/28) |
 | 三個真實 repo 合併 | 1.000 (482/482) / 0.960 (361/376) | 1.000 (497/497) / 0.726 (361/497) | 1.000 (75/75) / 0.747 (56/75) |
 
-分析時間（Jelly 自報，不含容器啟動）：clickstack-api 3.4 s、verdaccio 1.8 s、actual-sync-server 1.2 s；TS spike 見 `perf.md`。
+分析時間（Jelly 自報，不含容器啟動）：clickstack-api 約 2.4–3.4 s、verdaccio 約 1.6–2.4 s、actual-sync-server 約 0.9–1.2 s（多次執行的範圍）；TS spike 見 `perf.md`。
 
 ## 解讀
 
