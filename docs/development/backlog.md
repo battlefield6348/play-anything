@@ -64,7 +64,7 @@
 | T-P2-04 | 對照基準：Jelly ∥ | 對相同語料執行 Jelly，轉換為預測格式 | P1 | P1 | 轉換腳本、eval 報告 | 報告並列 TS API 與 Jelly 的 precision / recall | `pnpm eval` 報告 | 1 | NOT_STARTED | |
 | T-P2-05 | 有 / 無依賴的差異 | 在隔離容器中以 `npm ci --ignore-scripts` 安裝真實 repo 的依賴（只用於量測，不是產品行為），比較 recall | T-P2-01 | P1 | 量測報告 | 報告列出兩種情況的 recall 差距與主要遺漏原因（至少分類 10 個 FN） | 報告 + 命令 | 0.5 | NOT_STARTED | |
 | T-P2-06 | TS 7 / Compiler API 未來性調查 ∥ | 查官方 TypeScript repo / blog：5.x/6.x API 支援計畫、TS 7 程式化 API 現況 | — | P1 | `spikes/p2/ts-api-future.md`（附來源 URL 與查證日期） | 回答：(1) 目前 API 可用到何時；(2) 遷移路徑；(3) 對 A-11 的結論 | Reviewer 檢查來源 | 0.5 | COMPLETED | 02137bf, 1ede50c；Reviewer 來源檢查 APPROVE（`spikes/p2/ts-api-future.md`） |
-| T-P2-07 | 效能粗量測 | 對 ~100k LOC repo 量測時間與 peak RSS | T-P2-01 | P1 | 量測結果 | 記錄 5 次中位數與環境；與依 CR-005 換算後的產品門檻比較 | `/usr/bin/time -v` 輸出 | 0.5 | NOT_STARTED | |
+| T-P2-07 | 效能粗量測 | 對 ~100k LOC repo 量測時間與 peak RSS | T-P2-01 | P1 | 量測結果 | 記錄 5 次中位數與環境；與依 CR-005 換算後的產品門檻比較 | `/usr/bin/time -v` 輸出 | 0.5 | COMPLETED | bf9546b, 48fc6b0, f33d5f3；`spikes/p2/perf.md`、`reports/validation/T-P2-07-2026-12-18.txt` |
 | T-P2-08 | Spike 報告與門檻凍結 | 彙整結果、提出凍結的技術門檻（`acceptance-criteria.md` §3 的「暫定」項）、Go/No-Go 建議 | T-P2-01..07 | P0 | `acceptance-reports/P2-report.md` | 依 `phases/P2-feasibility-spike.md` 的 Go/No-Go 表逐條判定；門檻提案附量測依據 | Validator 重跑 eval 得到相同數字 | 1 | NOT_STARTED | |
 
 ## P3 IR 與 Analyzer 核心

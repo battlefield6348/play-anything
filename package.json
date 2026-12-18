@@ -23,7 +23,8 @@
     "gt:sample": "pnpm --filter @play-anything/eval gt:sample",
     "gt:validate": "pnpm --filter @play-anything/eval gt:validate",
     "spike:p2:extract": "sh spikes/p2/extract.sh",
-    "spike:p2:eval": "sh spikes/p2/eval.sh"
+    "spike:p2:eval": "sh spikes/p2/eval.sh",
+    "spike:p2:bench": "sh spikes/p2/bench.sh"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

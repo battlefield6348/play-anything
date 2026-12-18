@@ -1,0 +1,28 @@
+# T-P2-07 raw output, 2026-12-18; spike code as of 48fc6b0; Intel i7-14700, 23 GiB, Linux 6.6.87.2-microsoft-standard-WSL2, Node v24.13.0, git 2.43.0 (not the reference machine)
+== clickstack-api
+sandbox control: subprocess and outside read refused
+run 1: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.49 Maximum resident set size (kbytes): 480192 
+run 2: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.11 Maximum resident set size (kbytes): 479912 
+run 3: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.08 Maximum resident set size (kbytes): 480304 
+run 4: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.21 Maximum resident set size (kbytes): 478696 
+run 5: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.65 Maximum resident set size (kbytes): 480592 
+median wall s: 2.21
+median peak RSS MiB: 468
+== verdaccio
+sandbox control: subprocess and outside read refused
+run 1: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.11 Maximum resident set size (kbytes): 517660 
+run 2: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.03 Maximum resident set size (kbytes): 518704 
+run 3: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.91 Maximum resident set size (kbytes): 517656 
+run 4: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.13 Maximum resident set size (kbytes): 517448 
+run 5: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.43 Maximum resident set size (kbytes): 518948 
+median wall s: 2.11
+median peak RSS MiB: 505
+== actual-sync-server
+sandbox control: subprocess and outside read refused
+run 1: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.90 Maximum resident set size (kbytes): 258624 
+run 2: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.02 Maximum resident set size (kbytes): 255560 
+run 3: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.88 Maximum resident set size (kbytes): 259456 
+run 4: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.93 Maximum resident set size (kbytes): 258904 
+run 5: Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.91 Maximum resident set size (kbytes): 259828 
+median wall s: 0.91
+median peak RSS MiB: 252
