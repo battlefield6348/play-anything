@@ -10,7 +10,7 @@
 | Phase / 版本 | P1（Milestone M1），未發布版本 |
 | 報告日期 | 2026-12-18（草稿） |
 | 驗收 commit | 草稿驗證於 `feat/t-p1-09-gt-review` @ `619e3ca`（`main` @ `2fc029c` + T-P1-09）；定稿時改為 PR #12 合併後的 `main` |
-| 環境 | 本機 Linux WSL2、Node 24.13.0、pnpm 12.29.0。main CI：https://github.com/battlefield6348/play-anything/actions/runs/50229683291 ；PR #12 CI：https://github.com/battlefield6348/play-anything/actions/runs/50229746981 |
+| 環境 | 本機 Linux WSL2、Node 24.13.0、pnpm 12.29.0。main CI：https://github.com/battlefield6348/play-anything/actions/runs/50229683291 ；PR #12 CI：定稿時填入合併後 main 的 CI run |
 
 ## 2. 原始階段目標
 

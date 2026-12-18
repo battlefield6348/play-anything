@@ -1,3 +1,15 @@
+# P1 phase acceptance (draft) — Validator run, saved by the main session
+commit: 619e3ca6ee80d3cd5bd43b7d342efcf7ca36d23c
+branch: feat/t-p1-09-gt-review (main 2fc029c + T-P1-09)
+os: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+node: v24.13.0 pnpm: 12.29.0
+run: 2026-12-18T13:09:19+08:00 -> 13:10:54+08:00
+git status --porcelain before and after run: (empty)
+Note: the "== perfect/flawed/empty" scores, the per-category spot-check counts and the
+LOC/license recount came from Validator scratch scripts that were not saved; the
+expected scores are hard-coded in eval/src/score.test.ts (run above via vitest).
+Real-repo clones were read as text only (git grep), at the commits in eval/repos.json.
+
 $ pnpm --filter @play-anything/eval gt:validate
 $ node src/gt-validate.ts
 ✓ eval/gt/actual-sync-server.json
@@ -87,10 +99,7 @@ verdaccio files=241 loc=22279 codeEstimate=18895 lastCommit=2026-12-13 license=M
 actual-sync-server files=113 loc=11847 codeEstimate=10658 lastCommit=2026-12-14 license=Copyright James Long
 $ node src/gt-sample.ts clickstack-api --check
 ✓ clickstack-api: same 100 of 11172 call sites
-exit=0
 $ node src/gt-sample.ts verdaccio --check
 ✓ verdaccio: same 100 of 5569 call sites
-exit=0
 $ node src/gt-sample.ts actual-sync-server --check
 ✓ actual-sync-server: same 100 of 2984 call sites
-exit=0
