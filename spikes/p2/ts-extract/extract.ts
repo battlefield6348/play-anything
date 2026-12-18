@@ -46,13 +46,18 @@ for (const file of corpus.keys()) {
   for (let d = file.slice(0, file.lastIndexOf('/')); d; d = d.slice(0, d.lastIndexOf('/')))
     dirs.add(d);
 }
+// T-P2-05 measurement only (not product behavior): with PA_DEPS set, installed dependencies
+// under node_modules are read from that checkout on disk; the sandbox must allow reading it.
+const deps = process.env.PA_DEPS;
+const onDisk = (f: string) => !!deps && `${f}/`.includes('/node_modules/');
 const sys = {
   useCaseSensitiveFileNames: true,
-  fileExists: (f: string) => corpus.has(f),
-  readFile: (f: string) => corpus.get(f),
-  directoryExists: (d: string) => dirs.has(d.replace(/\/$/, '') || '/'),
+  fileExists: (f: string) => (onDisk(f) ? ts.sys.fileExists(deps + f) : corpus.has(f)),
+  readFile: (f: string) => (onDisk(f) ? ts.sys.readFile(deps + f) : corpus.get(f)),
+  directoryExists: (d: string) =>
+    onDisk(d) ? ts.sys.directoryExists(deps + d) : dirs.has(d.replace(/\/$/, '') || '/'),
   getDirectories: () => [],
-  realpath: (f: string) => f,
+  realpath: (f: string) => (onDisk(f) ? ts.sys.realpath!(deps + f).slice(deps!.length) : f),
   getCurrentDirectory: () => '/',
   readDirectory: () => [],
 };
@@ -79,7 +84,7 @@ const options: ts.CompilerOptions = {
   pathsBasePath: base.pathsBasePath,
   allowJs: true,
   lib: ['lib.es2023.d.ts'],
-  types: [],
+  types: deps ? ['node'] : [], // PA_DEPS: Node's globals from @types/node
   noEmit: true,
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -151,6 +156,7 @@ function packageImport(spec: string, from: string) {
 function resolve(spec: string, from: string): string | undefined {
   const found = ts.resolveModuleName(spec, from, options, sys).resolvedModule?.resolvedFileName;
   if (found && corpus.has(found) && !found.endsWith('.d.ts')) return found;
+  if (found && onDisk(found)) return found; // PA_DEPS: an installed package's types
   if (spec.startsWith('#')) return packageImport(spec, from);
   const pkg = [...packages.keys()]
     .filter((p) => spec === p || spec.startsWith(`${p}/`))
@@ -167,10 +173,10 @@ const libDir = dirname(ts.getDefaultLibFilePath(options));
 const host: ts.CompilerHost = {
   ...sys,
   useCaseSensitiveFileNames: () => true,
-  fileExists: (f) => (f.startsWith(libDir) ? ts.sys.fileExists(f) : corpus.has(f)),
+  fileExists: (f) => (f.startsWith(libDir) ? ts.sys.fileExists(f) : sys.fileExists(f)),
   // Built-in types (Array, Promise, …) come from the installed TypeScript package, never from the corpus.
   getSourceFile: (f, language) => {
-    const t = f.startsWith(libDir) ? ts.sys.readFile(f) : corpus.get(f);
+    const t = f.startsWith(libDir) ? ts.sys.readFile(f) : sys.readFile(f);
     return t === undefined ? undefined : ts.createSourceFile(f, t, language, true);
   },
   getDefaultLibFileName: (o) => ts.getDefaultLibFilePath(o),
@@ -194,6 +200,10 @@ const host: ts.CompilerHost = {
 };
 const program = ts.createProgram([...analyzed], options, host);
 const checker = program.getTypeChecker();
+if (deps) {
+  const n = program.getSourceFiles().filter((f) => f.fileName.includes('/node_modules/')).length;
+  console.error(`PA_DEPS: ${n} declaration files from node_modules`);
+}
 const files = program.getSourceFiles().filter((sf) => analyzed.has(sf.fileName));
 
 // ---- symbols
@@ -512,6 +522,15 @@ for (const sf of files) {
             : [];
       const { line, character } = sf.getLineAndCharacterOfPosition(site.getStart(sf));
       const from = owner(n);
+      // T-P2-05 measurement: call sites whose callee has type any (shown as unknown by the product).
+      if (
+        process.env.PA_LIST &&
+        !found.length &&
+        checker.getTypeAtLocation(e).flags & ts.TypeFlags.Any
+      )
+        console.error(
+          `ANY ${file}:${line + 1}:${character + 1} ${e.getText().replace(/\s+/g, ' ').slice(0, 80)}`,
+        );
       for (const [to, confidence] of found) {
         const key = `calls ${from} ${to} ${confidence}`;
         const edge =
