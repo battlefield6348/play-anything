@@ -4,7 +4,7 @@
 > 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
 > **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
 
-最後更新：2026-12-17
+最後更新：2026-12-18
 
 ## 1. 授權狀態
 
@@ -37,7 +37,8 @@
 
 | ID | 阻塞 | 影響 | 負責人 | 解除條件 |
 |---|---|---|---|---|
-| — | 目前沒有阻塞 | | | |
+| B-1 | T-P1-09 需負責人抽查 `eval/gt-review.md` §3 的 229 筆並簽核 | P1 無法完成，P2 無法開始 | 負責人 | §2.1 不一致率 ≤ 2% 且 §2.3 簽核 |
+| B-2 | PR #10、#11 待負責人同意合併（T-P1-09 疊在 #11 上） | 後續 PR 無法合併至 main | 負責人 | 負責人同意 |
 
 ## 5. 已知問題 / 技術債
 
@@ -55,12 +56,13 @@
 
 ## 6. 下一個 Task
 
-**T-P1-09 GT 人工核對**：需要負責人抽查 ≥ 20%。優先核對 verdaccio 的 DELETE dist-tag 與 PUT reset_password 兩條 flow 的深層部分（T-P1-06 審查未逐行讀完）。
+**T-P1-09 負責人抽查**：第二位核對者已完成（Reviewer APPROVE）。負責人依 `eval/gt-review.md` §3 抽查 229 筆，填 §2.1–2.3；不一致由 Agent 修正後交 Validator。§1.2 的 17 個慣例未明之處是否補進 `GT-CONVENTIONS.md` 由負責人決定（不影響本 Task 驗收）。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P1 Session | T-P1-09 IN_REVIEW：5 個 reviewer 逐條核對 1722 筆 GT，verdaccio 漏標 11 筆工廠呼叫（0.64%）已補；修正經 Reviewer APPROVE。待負責人抽查 229 筆（20.6%）並簽核 | 8bc84d5 |
 | 2026-12-17 | P1 Session | T-P1-06 COMPLETED（PR #11，疊在 PR #10 上，#10 須負責人同意後先合併）：20 條 route、300 個抽樣點；Reviewer 兩輪，修正 7 筆呼叫來源；Validator PASS。CR-009：GT 新增 `sample`，`pnpm eval` 單獨回報隨機抽樣 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-05 COMPLETED：選定 ClickStack api、verdaccio、Actual sync-server；負責人選定以不含註解的行數換算效能門檻（134 / 269 秒，CR-005）。驗證報告中的 3ecfae1 為合併前的本機 commit；其後只改文字說明，行數與門檻未變 | 見本 commit |
 | 2026-12-16 | P1 Session | T-P1-08 COMPLETED：`fixtures/malicious/` 涵蓋 §6 全部 8 列（Reviewer 兩輪，修正 3 個測不出防護缺失的 fixture）。P3 的 serve 測試必須先跑 `serve-requests.json` 的 `control` 請求 | 見本 commit |
