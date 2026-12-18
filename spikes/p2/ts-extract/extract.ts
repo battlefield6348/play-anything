@@ -6,6 +6,7 @@
 import { text } from 'node:stream/consumers';
 import ts from 'typescript';
 import repos from '../../../eval/repos.json' with { type: 'json' };
+import { detectRoutes } from '../express/routes.ts';
 
 const name = process.argv[2] ?? '';
 const repo = repos.repos.find((r) => r.name === name);
@@ -529,4 +530,10 @@ const nodes = symbols.map(({ id, file, start, end }) => ({
   kind: 'symbol',
   location: { file, startLine: start, endLine: end },
 }));
-console.log(JSON.stringify({ nodes, edges: [...edges.values()] }));
+const routes = detectRoutes({ checker, files, idOf, inScope, unwrap, returnsOf });
+console.log(
+  JSON.stringify({
+    nodes: [...nodes, ...routes.nodes],
+    edges: [...edges.values(), ...routes.edges],
+  }),
+);

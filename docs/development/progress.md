@@ -55,15 +55,17 @@
 
 - T-P2-01 的分數是**樣本內**：擷取器以同一份語料調校，GT 慣例也隨這些 repo 演進（CR-009），沒有保留測試集。T-P2-08 須如此標示，並附 n 與 95% 下界（Wilson）：隨機抽樣 recall 合併 n=75、下界約 0.95，各 repo 約 0.80–0.89；confirmed precision 合併 n=482、下界約 0.99。只有標註行上的 edge 被計分（clickstack 約 3%）。擷取器不輸出 `unknown`，C2「遺漏以 unknown 呈現」尚無法驗證。凍結門檻前建議以新 seed 抽樣、先標註再執行，作為保留測試集（需 L2，負責人決定）。
 - T-P2-01 spike 的已知遺漏（P3 移植時處理）：`const g = load; g()` 不產生 edge；回傳非 middleware 函式字面值的工廠不產生 edge；`ts.extensionFromPath` 不在 TS 公開型別內，T-P3-06 不可沿用。
+- T-P2-02 route 偵測同為樣本內（GT route 共 35 條）；partial GT 不計 route precision，預測總數與字面註冊數的對照（clickstack 125/≈127、verdaccio 53/≈59、actual 68/≈56）不可當作 precision 證據。已知限制（T-P4-01 處理）：class 欄位上的 app（`this.app = express()`）不追蹤，整個 server 產生 0 條 route；無法追蹤的 router 靜默略過，未產生 diagnostic（§4 要求）；`next('router')` 只認無條件呼叫；dry run 成本為 O(creator 數 × 程式規模)，T-P2-07 效能量測須含此段。verdaccio 2 條 web flow 缺 `Auth.webUIJWTmiddleware`，因 `auth` 參數無型別（any）且不追蹤 class 實例值。
 
 ## 6. 下一個 Task
 
-**P2**：T-P2-02（Express route / middleware 擷取）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-01 完成後 T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
+**P2**：T-P2-03（簡易 Flow；`pnpm eval` 已由預測的 route + call 計算 flow 分數，先確認是否仍需 `spikes/p2/flow`）、T-P2-04（Jelly 對照）、T-P2-06（TS API 未來性調查）可平行；T-P2-05、T-P2-07 已可開始。GT 已凍結於 `gt-v1`。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-18 | P2 Session | T-P2-02 COMPLETED：Express route / middleware 偵測（`spikes/p2/express`，抽象執行 setup 程式碼 + Express dispatch 模擬）；6 份 GT route recall 1.000（35/35），flow exact 1.000，verdaccio 4/6（無型別參數，見 §5）；Reviewer APPROVE（2 major 已修），Validator PASS | 583fad6 |
 | 2026-12-18 | P2 Session | T-P2-01 COMPLETED：TS Compiler API 擷取器（`spikes/p2`），以 Node 權限模型執行（CR-011，負責人決定）；6 份 GT 的 call / import / 抽樣皆 1.000（樣本內，見 §5）；Reviewer APPROVE，Validator PASS | f00883f |
 | 2026-12-18 | P1 Session | P1 驗收 PASS（main @ 3ca8d0e，Validator 最終重跑），負責人簽核；GT 打 tag `gt-v1`，P2 開始 | 見本 commit |
 | 2026-12-18 | P1 Session | T-P1-09 COMPLETED：負責人抽查 229 / 1112（CR-010）0 筆不一致並簽核（Session 回覆轉錄）；Validator PASS。P1 報告草稿已備，待 #12 合併後定稿 | 7b4b73a |

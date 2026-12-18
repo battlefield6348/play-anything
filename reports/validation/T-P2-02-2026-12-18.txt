@@ -1,0 +1,125 @@
+# T-P2-02 validation — Validator PASS, 2026-12-18
+# commit 583fad6, Node v24.13.0, Linux WSL2; fresh clones via spikes/p2/clone.sh
+
+Fri Dec 18 07:47:42 UTC 2026
+Linux PC-1A01-251001 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+v24.13.0
+583fad61c93eeeb8de805b64838365dec7ad9378
+clickstack-api f85831ed98faca5107a74ea010de978f2848ad17
+verdaccio 9ada3b9062bf02dca26e387d27d2ee57e3df8fa1
+actual-sync-server 20b629eb05a7dcecb9543621228fee1b93347bbf
+== extract
+$ sh spikes/p2/extract.sh
+sandbox control: subprocess and outside read refused
+wrote spikes/p2/out
+== eval
+$ sh spikes/p2/eval.sh
+$ node src/gt-eval.ts actual-sync-server
+## actual-sync-server
+| Call precision, confirmed | 1.000 (123/123) |
+| Call precision, inferred | 1.000 (6/6) |
+| Call recall, all | 1.000 (129/129) |
+| Call recall, confirmed | 1.000 (123/123) |
+| Call recall, inferred | 1.000 (6/6) |
+| Random sample precision, confirmed | 1.000 (22/22) |
+| Random sample precision, inferred | 1.000 (6/6) |
+| Random sample recall, all | 1.000 (28/28) |
+| Random sample recall, confirmed | 1.000 (22/22) |
+| Random sample recall, inferred | 1.000 (6/6) |
+| Route recall | 1.000 (6/6) |
+| Flow path, exact | 1.000 (6/6) |
+| Flow path, prefix or exact | 1.000 (6/6) |
+| Source reference accuracy | 1.000 (236/236) |
+$ node src/gt-eval.ts clickstack-api
+## clickstack-api
+| Call precision, confirmed | 1.000 (77/77) |
+| Call recall, all | 1.000 (77/77) |
+| Call recall, confirmed | 1.000 (77/77) |
+| Random sample precision, confirmed | 1.000 (15/15) |
+| Random sample recall, all | 1.000 (15/15) |
+| Random sample recall, confirmed | 1.000 (15/15) |
+| Route recall | 1.000 (8/8) |
+| Flow path, exact | 1.000 (8/8) |
+| Flow path, prefix or exact | 1.000 (8/8) |
+| Source reference accuracy | 1.000 (158/158) |
+$ node src/gt-eval.ts express-basic
+## express-basic
+| Call precision, confirmed | 1.000 (9/9) |
+| Call recall, all | 1.000 (9/9) |
+| Call recall, confirmed | 1.000 (9/9) |
+| Import precision, confirmed | 1.000 (14/14) |
+| Import recall | 1.000 (14/14) |
+| Route recall | 1.000 (7/7) |
+| Flow path, exact | 1.000 (7/7) |
+| Flow path, prefix or exact | 1.000 (7/7) |
+| Source reference accuracy | 1.000 (33/33) |
+$ node src/gt-eval.ts express-hard
+## express-hard
+| Call precision, confirmed | 1.000 (25/25) |
+| Call precision, inferred | 1.000 (1/1) |
+| Call recall, all | 1.000 (26/26) |
+| Call recall, confirmed | 1.000 (25/25) |
+| Call recall, inferred | 1.000 (1/1) |
+| Import precision, confirmed | 1.000 (29/29) |
+| Import recall | 1.000 (29/29) |
+| Route recall | 1.000 (4/4) |
+| Flow path, exact | 1.000 (4/4) |
+| Flow path, prefix or exact | 1.000 (4/4) |
+| Source reference accuracy | 1.000 (69/69) |
+$ node src/gt-eval.ts express-layered
+## express-layered
+| Call precision, confirmed | 1.000 (26/26) |
+| Call precision, inferred | 1.000 (4/4) |
+| Call recall, all | 1.000 (30/30) |
+| Call recall, confirmed | 1.000 (26/26) |
+| Call recall, inferred | 1.000 (4/4) |
+| Import precision, confirmed | 1.000 (37/37) |
+| Import recall | 1.000 (37/37) |
+| Route recall | 1.000 (4/4) |
+| Flow path, exact | 1.000 (4/4) |
+| Flow path, prefix or exact | 1.000 (4/4) |
+| Source reference accuracy | 1.000 (82/82) |
+$ node src/gt-eval.ts verdaccio
+## verdaccio
+| Call precision, confirmed | 1.000 (282/282) |
+| Call precision, inferred | 1.000 (9/9) |
+| Call recall, all | 1.000 (291/291) |
+| Call recall, confirmed | 1.000 (282/282) |
+| Call recall, inferred | 1.000 (9/9) |
+| Random sample precision, confirmed | 1.000 (31/31) |
+| Random sample precision, inferred | 1.000 (1/1) |
+| Random sample recall, all | 1.000 (32/32) |
+| Random sample recall, confirmed | 1.000 (31/31) |
+| Random sample recall, inferred | 1.000 (1/1) |
+| Route recall | 1.000 (6/6) |
+| Flow path, exact | 0.667 (4/6) |
+| Flow path, prefix or exact | 0.667 (4/6) |
+| Source reference accuracy | 1.000 (522/522) |
+exit=0
+
+== md route recall
+spikes/p2/out/actual-sync-server.md: 1
+spikes/p2/out/clickstack-api.md: 1
+spikes/p2/out/express-basic.md: 1
+spikes/p2/out/express-hard.md: 1
+spikes/p2/out/express-layered.md: 1
+spikes/p2/out/verdaccio.md: 1
+== pred structure
+<repo>/spikes/p2/out/actual-sync-server.json entry 68 handles 68 mw 65 mwWithOrder 65
+<repo>/spikes/p2/out/clickstack-api.json entry 125 handles 125 mw 258 mwWithOrder 258
+<repo>/spikes/p2/out/express-basic.json entry 7 handles 7 mw 10 mwWithOrder 10
+<repo>/spikes/p2/out/express-hard.json entry 4 handles 4 mw 2 mwWithOrder 2
+<repo>/spikes/p2/out/express-layered.json entry 8 handles 8 mw 14 mwWithOrder 14
+<repo>/spikes/p2/out/verdaccio.json entry 53 handles 53 mw 540 mwWithOrder 540
+== NODE_OPTIONS check
+4:# git reads the pinned commit; node then runs under the permission model: no subprocesses,
+11:sandbox="--permission --allow-fs-read=$PWD"
+== lint
+$ eslint .
+lint exit=
+Checking formatting...
+All matched files use Prettier code style!
+== git status
+(end status)
+== gt diff
+(end gt diff)
