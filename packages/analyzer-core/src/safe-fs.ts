@@ -94,7 +94,14 @@ const kindOf = (stat: {
 
 export function createSafeFs(
   root: string,
-  { maxFileSize = DEFAULT_MAX_FILE_SIZE }: { maxFileSize?: number } = {},
+  {
+    maxFileSize = DEFAULT_MAX_FILE_SIZE,
+    allowHardLinks = false,
+  }: {
+    maxFileSize?: number;
+    /** Only for trusted trees we installed ourselves (pnpm hard-links package files); never a repository. */
+    allowHardLinks?: boolean;
+  } = {},
 ): SafeFs {
   const base = realpathSync(root);
   const inside = base.endsWith(sep) ? base : base + sep;
@@ -137,7 +144,7 @@ export function createSafeFs(
       if (!before.isFile()) throw new SafeFsError('not-a-file', path);
       if (before.size > maxFileSize) throw new SafeFsError('too-large', path);
       // A hard link can share content with a file outside the root, and nothing shows where the other name is.
-      if (before.nlink > 1) throw new SafeFsError('hard-link', path);
+      if (before.nlink > 1 && !allowHardLinks) throw new SafeFsError('hard-link', path);
       // O_NOFOLLOW refuses a last component that became a symlink after the checks; O_NONBLOCK keeps
       // a file swapped for a FIFO from blocking (both 0 on Windows). A concurrent swap of a parent
       // directory is not covered: the threat model assumes nobody writes the tree during analysis.
@@ -151,7 +158,7 @@ export function createSafeFs(
         const stat = native(path, () => fstatSync(fd));
         if (!stat.isFile()) throw new SafeFsError('not-a-file', path);
         if (stat.size > maxFileSize) throw new SafeFsError('too-large', path);
-        if (stat.nlink > 1) throw new SafeFsError('hard-link', path);
+        if (stat.nlink > 1 && !allowHardLinks) throw new SafeFsError('hard-link', path);
         // Read at most one byte past fstat's size, so a file that grew past the limit is caught.
         const buffer = Buffer.alloc(stat.size + 1);
         let length = 0;

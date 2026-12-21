@@ -135,6 +135,10 @@ test('refuses a hard link, which may share a file outside the root', async () =>
     refused(() => repo.readText('linked.txt'), 'hard-link');
     expect(opened.count).toBe(before);
     expect(repo.readText('plain.txt')).toBe('plain');
+    // Only a tree we installed ourselves may opt out (TypeScript's lib under pnpm).
+    expect(createSafeFs(join(dir, 'repo'), { allowHardLinks: true }).readText('linked.txt')).toBe(
+      'secret',
+    );
   } finally {
     real.rmSync(dir, { recursive: true, force: true });
   }
