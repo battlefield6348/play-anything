@@ -1,0 +1,24 @@
+T-P2-05 validation
+date: 2026-12-21T02:06Z; commit f0d1bbe (feat/t-p2-05-deps); Linux 6.6.87.2-microsoft-standard-WSL2 x86_64; node v24.13.0
+deps: /tmp/.../scratchpad/p205/deps, installed 2026-12-21 in Docker (node:24-slim), scripts disabled, lockfiles as-is
+
+RESULT: PASS
+
+$ DEPS=<deps> sh spikes/p2/deps.sh    EXIT=0
+network control: refused
+sandbox control: subprocess and outside read refused
+clickstack-api: any-typed call sites 6341 without dependencies, 979 with; PA_DEPS: 1188 declaration files from node_modules
+verdaccio: any-typed call sites 2564 without dependencies, 332 with; PA_DEPS: 755 declaration files from node_modules
+actual-sync-server: any-typed call sites 1296 without dependencies, 137 with; PA_DEPS: 726 declaration files from node_modules
+
+| AC1 | recall gap listed | PASS | deps.md table matches output; gap 0 |
+| AC2 | >=10 classified (CR-013: unknown-with-deps when FN=0) | PASS | FN 0; 12 sites classified A-E |
+| C1 | network + sandbox controls first | PASS | |
+| C2 | with-deps numbers | PASS | clickstack 77/77, 15/15, route 8/8, flow 8/8; verdaccio 291/291, 32/32, 6/6, flow 4/6; actual 129/129, 28/28, 6/6, 6/6 |
+| C3 | any / declaration counts | PASS | as above; 0 sites any only with deps (comm -23) |
+| C4 | 12 classified sites present at file:line:col | PASS | all 12 found in out/deps/<name>.deps.any |
+| C5 | without-deps numbers equal spike:p2:eval | PASS | identical; verdaccio unscored predicted 1440 vs 1441 (edges 1467 -> 1468) |
+| C6 | install logs succeed; yarnPath null, builtin plugins only, enableScripts false | PASS | |
+| C7 | clones 0 tracked changes, HEAD = pinned commit | PASS | f85831ed, 9ada3b90, 20b629eb |
+
+Not checked: install command flags (not in logs; 0 tracked changes is the indirect evidence); A-E reasons against source; spike:p2:eval not rerun by Validator (compared with outputs generated 1 min earlier).
