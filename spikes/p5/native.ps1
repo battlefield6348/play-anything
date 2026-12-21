@@ -59,6 +59,8 @@ foreach ($v in $variants) {
     } finally {
       Start-Sleep -Milliseconds 500
       if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+      # Chrome's child processes carry the profile path on their command line.
+      Get-CimInstance Win32_Process -Filter "Name = 'chrome.exe'" | Where-Object { $_.CommandLine -like "*$profile*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
       Start-Sleep -Milliseconds 500
       Remove-Item -Recurse -Force $profile -ErrorAction SilentlyContinue
     }

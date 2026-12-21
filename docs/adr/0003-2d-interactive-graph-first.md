@@ -16,7 +16,7 @@ README 願景是遊戲世界。研究顯示：空間隱喻對結構 / 指標型�
 3. 3D 世界（Three.js / Babylon.js / Godot）
 
 ## Decision
-選項 1。遊戲元素只保留承載資訊的部分：穩定佈局、Quest 進度、快速傳送、已探索標記。渲染函式庫為 Cytoscape.js（canvas 渲染器，compound node），備援 Sigma.js。T-P5-01 以 5k 節點合成 graph 量測（`spikes/p5/report.md`）：原生 Windows Chrome、Intel 內顯下 Cytoscape.js 2.7 秒可互動、45.7 fps，Sigma.js 2.0 秒、60 fps，兩者都達到門檻，依原定規則維持 Cytoscape.js；無 GPU 加速時 Cytoscape.js 仍有 48 fps，Sigma.js 只有約 3 fps。Cytoscape.js 的實驗性 WebGL 模式未達門檻，不使用。佈局座標存在 IR，讓未來的「世界皮膚」可以重用。
+選項 1。遊戲元素只保留承載資訊的部分：穩定佈局、Quest 進度、快速傳送、已探索標記。渲染函式庫為 Cytoscape.js（canvas 渲染器，compound node），備援 Sigma.js。T-P5-01 以 5k 節點合成 graph 量測（`spikes/p5/report.md`）：原生 Windows Chrome、Intel 內顯下 Cytoscape.js 2.7 秒可互動、45.7 fps，Sigma.js 2.0 秒、60 fps，兩者都達到門檻，依原定規則維持 Cytoscape.js；無 GPU 加速時 Cytoscape.js 仍有 42.8 fps（可互動時間同樣接近 3 秒），Sigma.js 只有約 3 fps。Cytoscape.js 的實驗性 WebGL 模式未達門檻，不使用。佈局座標存在 IR，讓未來的「世界皮膚」可以重用。
 
 ## Rationale
 負責人決定遊戲世界是專案核心（D3），但 MVP 先交付 2D 互動圖（D2）：先以最低成本驗證分析正確性與流程導覽的價值，遊戲世界（P9）建構在同一份 IR 與佈局座標上，避免在分析基礎未驗證前投入遊戲開發。遊戲元素的設計以 RQ3 比較研究驗證效益。

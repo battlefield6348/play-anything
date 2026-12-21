@@ -47,12 +47,12 @@
 ## 3. 選定理由
 
 1. 在最接近「中階筆電」的量測（§2.1，原生 Chrome、內顯）中，Cytoscape.js canvas 與 Sigma.js 都達到兩項門檻。依 ADR-0003 的規則（暫定 Cytoscape.js，量測後確認，備援 Sigma.js），維持 Cytoscape.js；它的 compound node 可以直接表示 file／module 區域，不必自己畫一層區域框。
-2. 沒有 GPU 加速時（遠端桌面、部分 VM、驅動被 Chromium 列入黑名單），Cytoscape.js canvas 仍有 42.8 fps；Sigma.js 只有 3.2 fps（§2.2）。Cytoscape.js 在兩種環境都達標，比較穩定。
+2. 沒有 GPU 加速時（遠端桌面、部分 VM、驅動被 Chromium 列入黑名單），Cytoscape.js canvas 仍有 42.8 fps；Sigma.js 只有 3.2 fps（§2.2）。Cytoscape.js 在兩種環境的 fps 都達標，比較穩定；可互動時間在兩種環境都接近門檻（見 §4）。
 3. Cytoscape.js 的實驗性 WebGL 模式在三種環境都未達 30 fps，不使用。
 
 ## 4. 風險與限制
 
-- **可互動時間餘裕小**：原生 5 次中最慢 2,958 ms，門檻 3,000 ms。T-P5-10 以最終 Viewer 重量。若超過，先用語意縮放（T-P5-03）減少初次繪製的元素（例如初次只畫 module 層級），仍不足再評估 Sigma.js（初次可互動約 2.0 秒）。
+- **可互動時間餘裕小**：原生 5 次中最慢 2,958 ms，門檻 3,000 ms；軟體繪製下 5 次最慢 2,994 ms，審查時單次重跑曾到 3,481 ms。原生量測每次冷啟動 Chrome（新 profile），瀏覽器初始化可能與頁面載入重疊而墊高數字（同一顆 GPU 上 Sigma.js 原生 2,037 ms、WSL 558 ms），未驗證；兩個渲染器受影響方向相同，不改變選擇。T-P5-10 以最終 Viewer 重量。若超過，先用語意縮放（T-P5-03）減少初次繪製的元素（例如初次只畫 module 層級），仍不足再評估 Sigma.js（初次可互動約 2.0 秒）。
 - **只量了一台機器**：Intel UHD 770 內顯（桌機 CPU）。較弱的筆電 CPU 對 canvas 繪製與可互動時間影響較大。
 - **合成 graph**：真實 Express 專案 5k 節點的 edge 數可能不同；本 spike 沒有量測 edge 數的敏感度。
 - **門檻仍為「待確認」**：本次以現有數值判定；負責人若修改 D7 門檻，需要重新檢視。
