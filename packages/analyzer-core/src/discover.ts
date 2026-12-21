@@ -208,6 +208,8 @@ function wildmatch<P, T>(
   return p === pattern.length;
 }
 
+// shortcut: steps through code points where git steps through bytes, so `?` or a bracket on a
+// non-ASCII name can differ from git; only changes which file counts as generated.
 // One path segment, git wildmatch syntax: `*`, `?`, `[...]` with ranges and `[:class:]`, `\` escapes.
 function glob(pattern: string, name: string): boolean {
   const tokens = tokenize(pattern);
@@ -231,7 +233,8 @@ function tokenize(pattern: string): Token[] | undefined {
     if (c === '*') {
       if (tokens.at(-1) !== '*') tokens.push('*');
     } else if (c === '?') tokens.push(() => true);
-    else if (c === '\\' && i + 1 < pattern.length) {
+    else if (c === '\\') {
+      if (i + 1 === pattern.length) return undefined; // git: a trailing backslash matches nothing
       const literal = pattern[++i]!;
       tokens.push((x) => x === literal);
     } else if (c === '[') {

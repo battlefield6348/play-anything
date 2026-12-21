@@ -98,6 +98,7 @@ test.each([
   ['[!a]y', 'ay', false],
   ['[]]w', ']w', true],
   ['k[[:bogus:]]', 'kb', false],
+  ['f\\', 'f\\', false],
 ] as const)('gitattributes pattern %s on %s is %s, as in git', (pattern, path, expected) => {
   expect(attributeMatcher(pattern)(path)).toBe(expected);
 });
