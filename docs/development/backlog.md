@@ -82,13 +82,14 @@
 | T-P3-09 | 安全測試套件 ∥ | P1 惡意 fixture 的斷言（analyze 範圍內） | T-P3-07 | P0 | `tests/security/` | `testing-strategy.md` §6 中 analyze 相關的每一列都有通過的測試 | `pnpm test:security` | 1 | NOT_STARTED | |
 | T-P3-10 | 確定性 ∥ | 相同輸入兩次執行輸出相同 | T-P3-07 | P1 | 測試 | 兩次執行 graph.json 除 `analysis.startedAt` 外 byte-identical | 測試 | 0.25 | NOT_STARTED | |
 | T-P3-11 | 保留測試集 ∥（CR-015） | 3 個真實 repo 各以新 seed 隨機抽 100 個 call site（排除 `gt-v1` 的 calls／sample 已標註的 call site），並各新增 3–5 條未標註過的 route 完整 flow；先標註（GT-CONVENTIONS）、打 tag `gt-holdout-v1`，之後才可執行任何擷取器；以 P2 spike 在其上量測一次 | P2 | P0 | `eval/gt/*-holdout.json`、`eval/gt-review.md` 新增一節、量測報告 | gt:validate 通過；tag 早於任何擷取器輸出（git 紀錄可證）；第二位核對者逐條核對；負責人抽查 ≥ 20% 且不一致率 ≤ 2%；報告列出 C1–C4 在保留測試集上的點估計與 Wilson 95% 下界 | `pnpm gt:validate`、git tag、核對紀錄 | 2 | READY | |
+| T-P3-12 | 呼叫點分類（CR-017） | 無法解析的呼叫點依 GT-CONVENTIONS 分為外部（不輸出）與無法判斷（`unresolved-call` diagnostic + `UnresolvedReason`）；回傳非 middleware 函式字面值的工廠：先在 GT-CONVENTIONS 定義其回傳函式是否為 symbol，再實作 | T-P3-06 | P0 | `lang-typescript/extract` | fixture 與 GT 語料中所有 `expect: unknown` 的位置都有 `unresolved-call`（=100%）且 reason 與 GT-CONVENTIONS 對應；GT 隨機抽樣中標為外部的 call site 被誤報為 `unresolved-call` 的比例另行報告；另報告保留測試集上的同一數字與 Wilson 95% 下界（CR-015） | `pnpm eval` + 單元 | 1 | NOT_STARTED | |
 
 ## P4 Express 偵測與 Flow Builder
 
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-P4-01 | Express 偵測器 | `repository-analysis.md` §4 全部模式 | P3 | P0 | `lang-typescript/frameworks/express` | GT 語料 route recall ≥ 凍結門檻；middleware 順序與 GT 完全一致的比例 ≥ 凍結門檻；另報告保留測試集上的 route recall 與 Wilson 95% 下界（CR-015） | `pnpm eval` | 2 | NOT_STARTED | |
-| T-P4-02 | Flow Builder | 停止條件、cycle、truncated、unresolved、inferred 折疊 | P3 | P0 | `analyzer-core/flow` | flow path accuracy ≥ 凍結門檻；GT 中所有 `expect: unknown` 的位置出現在 `flow.unresolved`（=100%）；另報告保留測試集上的 flow 分數與 Wilson 95% 下界（CR-015） | `pnpm eval` + 單元 | 2 | NOT_STARTED | |
+| T-P4-02 | Flow Builder | 停止條件、cycle、truncated、unresolved、inferred 折疊 | P3, T-P3-12 | P0 | `analyzer-core/flow` | flow path accuracy ≥ 凍結門檻；GT 中所有 `expect: unknown` 的位置出現在 `flow.unresolved`（=100%）；另報告保留測試集上的 flow 分數與 Wilson 95% 下界（CR-015） | `pnpm eval` + 單元 | 2 | NOT_STARTED | |
 | T-P4-03 | 簽章型別 ∥ | flow 步驟的參數 / 回傳型別字串 | T-P4-02 | P1 | | fixture 中 10 個指定函式的型別字串與預期一致 | 單元 | 0.5 | NOT_STARTED | |
 | T-P4-04 | Module 分組 ∥ | workspace → 第一層目錄 → 檔案；設定覆寫 | P3 | P0 | `analyzer-core/modules` | 3 個 fixture 的分組與 golden 一致 | golden | 0.5 | NOT_STARTED | |
 | T-P4-05 | 佈局 | 地圖與 flow 佈局（elkjs，依 D10），座標寫入 IR | T-P4-02, T-P4-04 | P0 | `packages/layout` | 確定性：兩次座標相同；節點不重疊（自動檢查 bounding box）；100k LOC repo 佈局時間 ≤ 30 秒 | 單元 + bench | 2 | NOT_STARTED | |

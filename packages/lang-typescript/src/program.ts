@@ -28,6 +28,16 @@ export interface RepoProgram {
   /** Repo-relative path of a program file, or undefined for TypeScript's own lib files. */
   relative: (fileName: string) => string | undefined;
   diagnostics: Diagnostic[];
+  /**
+   * The program file `specifier` names from `fileName`, as the program itself resolved it.
+   * `guessed` when TypeScript could not and the fallback found it: a workspace package by name
+   * (its `main` points at unbuilt `dist/`), or a `package.json#imports` entry TypeScript's module
+   * resolution ignores. Such imports are inferred.
+   */
+  resolveModule: (
+    specifier: string,
+    fileName: string,
+  ) => { fileName: string; guessed: boolean } | undefined;
 }
 
 export interface RepoProgramOptions {
@@ -150,8 +160,121 @@ export function createRepoProgram(
     writeFile: () => {},
   };
 
+  // ---- module resolution: TypeScript's own first, then the fallback for unbuilt workspaces.
+  const moduleHost: ts.ModuleResolutionHost = {
+    fileExists: exists,
+    readFile: readAny,
+    directoryExists: (d) => kind(d) === 'directory',
+    realpath: (f) => f,
+    getCurrentDirectory: () => VIRTUAL_ROOT,
+  };
+  const json = (path: string): Record<string, unknown> | undefined => {
+    const text = kind(path) === 'file' ? read(path) : undefined;
+    try {
+      const data: unknown = text === undefined ? undefined : JSON.parse(text);
+      return data && typeof data === 'object' ? (data as Record<string, unknown>) : undefined;
+    } catch {
+      return undefined; // malformed package.json: no name, no import map
+    }
+  };
+  const packages = new Map<string, string>();
+  for (const f of files) {
+    if (posix.basename(f) !== 'package.json') continue;
+    const name = json(`${VIRTUAL_ROOT}/${f}`)?.name;
+    if (typeof name === 'string' && !packages.has(name))
+      packages.set(name, posix.dirname(`${VIRTUAL_ROOT}/${f}`));
+  }
+  const source = (p: string) =>
+    [
+      p,
+      p.replace(/\.[cm]?js$/, '.ts'),
+      `${p}.ts`,
+      `${p}.tsx`,
+      `${p}.js`,
+      `${p}/index.ts`,
+      `${p}/index.js`,
+    ].find((f) => CODE.test(f) && !f.endsWith('.d.ts') && discovered.has(f));
+  const importMap = (spec: string, from: string) => {
+    for (let d = posix.dirname(from); d.startsWith(VIRTUAL_ROOT); d = posix.dirname(d)) {
+      const imports = json(`${d}/package.json`)?.imports;
+      if (imports === undefined) continue;
+      if (!imports || typeof imports !== 'object') return undefined;
+      for (const [key, value] of Object.entries(imports)) {
+        const target =
+          typeof value === 'string'
+            ? value
+            : value && typeof value === 'object'
+              ? ['import', 'default', 'node']
+                  .map((c) => (value as Record<string, unknown>)[c])
+                  .find((v) => typeof v === 'string')
+              : undefined;
+        if (typeof target !== 'string') continue;
+        const star = key.indexOf('*');
+        const hit =
+          star < 0
+            ? key === spec
+            : spec.length >= key.length - 1 &&
+              spec.startsWith(key.slice(0, star)) &&
+              spec.endsWith(key.slice(star + 1));
+        if (!hit) continue;
+        const part = star < 0 ? '' : spec.slice(star, spec.length - (key.length - star - 1));
+        return source(posix.join(d, target.replace('*', part)));
+      }
+      return undefined;
+    }
+    return undefined;
+  };
+  const workspace = (spec: string) => {
+    const name = [...packages.keys()]
+      .filter((p) => spec === p || spec.startsWith(`${p}/`))
+      .sort((a, b) => b.length - a.length)[0];
+    if (name === undefined) return undefined;
+    const dir = packages.get(name)!;
+    const sub = spec.slice(name.length + 1);
+    return sub
+      ? (source(`${dir}/src/${sub}`) ?? source(`${dir}/${sub}`))
+      : (source(`${dir}/src/index`) ?? source(`${dir}/index`));
+  };
+  const EXTENSIONS: [string, ts.Extension][] = [
+    ['.d.ts', ts.Extension.Dts],
+    ['.tsx', ts.Extension.Tsx],
+    ['.ts', ts.Extension.Ts],
+    ['.mts', ts.Extension.Mts],
+    ['.cts', ts.Extension.Cts],
+    ['.jsx', ts.Extension.Jsx],
+    ['.js', ts.Extension.Js],
+    ['.mjs', ts.Extension.Mjs],
+    ['.cjs', ts.Extension.Cjs],
+  ];
+  const resolveModule = (spec: string, containingFile: string, opts = compilerOptions) => {
+    const found = ts.resolveModuleName(spec, containingFile, opts, moduleHost).resolvedModule;
+    if (found) return { fileName: found.resolvedFileName, guessed: false, found };
+    const file = spec.startsWith('#') ? importMap(spec, containingFile) : workspace(spec);
+    return file === undefined ? undefined : { fileName: file, guessed: true, found: undefined };
+  };
+  host.resolveModuleNameLiterals = (literals, containingFile, _redirect, resolveOptions) =>
+    literals.map((literal) => {
+      const hit = resolveModule(literal.text, containingFile, resolveOptions);
+      if (!hit) return { resolvedModule: undefined };
+      return {
+        resolvedModule: hit.found ?? {
+          resolvedFileName: hit.fileName,
+          extension: EXTENSIONS.find(([e]) => hit.fileName.endsWith(e))![1],
+          isExternalLibraryImport: false,
+        },
+      };
+    });
+
   const program = ts.createProgram(roots, compilerOptions, host);
-  return { program, relative, diagnostics };
+  return {
+    program,
+    relative,
+    diagnostics,
+    resolveModule: (spec, fileName) => {
+      const hit = resolveModule(spec, fileName);
+      return hit && { fileName: hit.fileName, guessed: hit.guessed };
+    },
+  };
 
   function readConfig(path: string): ts.CompilerOptions {
     if (fs.kindOf(path) !== 'file') {

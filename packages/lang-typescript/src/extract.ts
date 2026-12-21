@@ -30,10 +30,15 @@ const unwrap = (e: ts.Expression): ts.Expression =>
     : e;
 const isFn = (e: ts.Node | undefined): e is ts.ArrowFunction | ts.FunctionExpression =>
   !!e && (ts.isArrowFunction(e) || ts.isFunctionExpression(e));
+/** Names go into ids; a name over 200 characters (security-design §4 rule 4) is cut and hashed. */
+const cap = (name: string) =>
+  name.length <= 200
+    ? name
+    : `${name.slice(0, 180)}~${createHash('sha256').update(name).digest('hex').slice(0, 16)}`;
 const memberName = (n: ts.Node): string | undefined => {
   const nm = (n as { name?: ts.Node }).name;
   return nm && (ts.isIdentifier(nm) || ts.isStringLiteral(nm) || ts.isPrivateIdentifier(nm))
-    ? nm.text
+    ? cap(nm.text)
     : undefined;
 };
 function returnsOf(fn: ts.SignatureDeclaration): ts.Expression[] {
@@ -55,28 +60,37 @@ const middlewareLike = (fn: ts.SignatureDeclaration): boolean =>
   returnsOf(fn).some((r) => isFn(r) && middlewareLike(r));
 
 /**
- * A wrapper's returned function (`asyncHandler(fn)` returning `(req, …) => fn(req, …)`) is not a
- * symbol (GT-CONVENTIONS); a factory's is. shortcut: decided from the declaration (the returned
- * function passes its own first parameter on to a parameter of `outer`); T-P4-01 decides it at the
- * call site.
+ * A wrapper's returned function (`asyncHandler(fn)` returning `(req, res, next) => fn(req, res, next)`)
+ * is not a symbol (GT-CONVENTIONS); a factory's is, even when it calls a predicate parameter with
+ * `req`. shortcut: decided from the declaration (the returned function hands all its parameters,
+ * in order, to a parameter of `outer`); T-P4-01 decides it at the call site.
  */
 function forwardsToParameter(fn: ts.SignatureDeclaration, outer: ts.Node): boolean {
-  const first = fn.parameters[0]?.name;
-  if (!first || !ts.isIdentifier(first) || !ts.isFunctionLike(outer)) return false;
+  const own = fn.parameters.map((p) => (ts.isIdentifier(p.name) ? p.name.text : undefined));
+  if (!own.length || own.includes(undefined) || !ts.isFunctionLike(outer)) return false;
   const params = new Set(
     outer.parameters.flatMap((p) => (ts.isIdentifier(p.name) ? [p.name.text] : [])),
   );
+  const same = (args: readonly ts.Expression[]) =>
+    args.length === own.length && args.every((a, i) => ts.isIdentifier(a) && a.text === own[i]);
+  const forwards = (c: ts.CallExpression): boolean => {
+    const e = c.expression;
+    if (ts.isIdentifier(e)) return params.has(e.text) && same(c.arguments);
+    // fn.call(this, req, res, next) / fn.apply(this, arguments)
+    if (!ts.isPropertyAccessExpression(e) || !ts.isIdentifier(e.expression)) return false;
+    if (!params.has(e.expression.text)) return false;
+    if (e.name.text === 'call') return same(c.arguments.slice(1));
+    const list = c.arguments[1];
+    return (
+      e.name.text === 'apply' &&
+      !!list &&
+      ((ts.isIdentifier(list) && list.text === 'arguments') ||
+        (ts.isArrayLiteralExpression(list) && same(list.elements)))
+    );
+  };
   let found = false;
   const walk = (n: ts.Node): void => {
-    if (
-      ts.isCallExpression(n) &&
-      ts.isIdentifier(n.expression) &&
-      params.has(n.expression.text) &&
-      n.arguments[0] !== undefined &&
-      ts.isIdentifier(n.arguments[0]) &&
-      n.arguments[0].text === first.text
-    )
-      found = true;
+    if (ts.isCallExpression(n) && forwards(n)) found = true;
     if (!found && !ts.isFunctionLike(n)) ts.forEachChild(n, walk);
   };
   const body = (fn as { body?: ts.Node }).body;
@@ -88,7 +102,10 @@ const edgeId = (key: string) =>
   `edge:${createHash('sha256').update(key).digest('hex').slice(0, 20)}`;
 
 /** Extracts file and symbol nodes with contains, imports and calls edges for `files`. */
-export function extract({ program, relative }: RepoProgram, files: readonly string[]): Extracted {
+export function extract(
+  { program, relative, resolveModule }: RepoProgram,
+  files: readonly string[],
+): Extracted {
   const checker = program.getTypeChecker();
   const analyzed = new Set(files.filter((f) => !f.endsWith('.d.ts')));
   const sources = program
@@ -134,6 +151,7 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
   // ---- symbols
   const idOf = new Map<ts.Node, string>();
   const seen = new Set<string>();
+  const kindOf = new Map<string, SymbolKind>();
   /** Classes and top-level object literals with a declared contract (implements / annotation / satisfies). */
   const implementers: { members: readonly ts.Node[]; contracts: ts.Node[] }[] = [];
 
@@ -161,6 +179,7 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
       // One node per id: a getter/setter pair or overloaded signatures share it.
       if (!seen.has(id)) {
         seen.add(id);
+        kindOf.set(id, symbolKind);
         const loc = location(sf, range);
         nodes.push({
           id,
@@ -178,7 +197,6 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
       return n;
     };
     // Members are contained by their class; everything else by the file (the IR allows only class→method).
-    const classOf = new Map<string, string>();
     const anonymous = (owner: string | undefined, fn: ts.Node) => {
       const at = line(fn.getStart(sf));
       const k = (used.get(at) ?? 0) + 1;
@@ -199,8 +217,9 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
       }
     };
     const classMembers = (node: ts.ClassLikeDeclaration, cn: string) => {
-      const classId = `sym:${file}#${cn}`;
-      classOf.set(cn, classId);
+      // A class merged with an earlier interface or function keeps that node; its members then
+      // belong to the file, since only a class may contain a method.
+      const classId = kindOf.get(`sym:${file}#${cn}`) === 'class' ? `sym:${file}#${cn}` : undefined;
       const contracts = node.heritageClauses?.flatMap((h) => h.types) ?? [];
       if (contracts.length) implementers.push({ members: node.members, contracts });
       for (const m of node.members) {
@@ -226,28 +245,39 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
       ts.canHaveModifiers(n) &&
       !!ts.getModifiers(n)?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword);
 
+    // shortcut: namespace bodies are not owners, so `N.C` and `M.C` share the id `C`, as in the
+    // spike; give namespaces an owner segment when a GT repository uses them.
     function visit(node: ts.Node, owner: string | undefined): void {
       if (ts.isFunctionDeclaration(node)) {
-        const n = node.name ? q(owner, node.name.text) : isDefault(node) ? 'default' : undefined;
+        const n = node.name
+          ? q(owner, cap(node.name.text))
+          : isDefault(node)
+            ? 'default'
+            : undefined;
         if (n && node.body) visitFn(node, add(n, 'function', node, undefined, node));
         return;
       }
       if (ts.isClassDeclaration(node)) {
-        const cn = node.name ? q(owner, node.name.text) : isDefault(node) ? 'default' : undefined;
+        const cn = node.name
+          ? q(owner, cap(node.name.text))
+          : isDefault(node)
+            ? 'default'
+            : undefined;
         if (!cn) return visitFn(node, owner);
         add(cn, 'class', node, undefined, node);
         return classMembers(node, cn);
       }
       if (ts.isInterfaceDeclaration(node)) {
-        add(node.name.text, 'interface', node, undefined, node);
+        add(cap(node.name.text), 'interface', node, undefined, node);
         for (const m of node.members) {
           const mn = memberName(m);
           // Interface members are contained by the file: the IR allows symbol→symbol only class→method.
-          // Methods only (GT-CONVENTIONS): a data property is not a symbol.
+          // Methods only (GT-CONVENTIONS): a data property is not a symbol. shortcut: a property
+          // typed by a function alias (`handler: Handler`) is not a method; settle it in GT-CONVENTIONS.
           const method =
             ts.isMethodSignature(m) ||
             (ts.isPropertySignature(m) && !!m.type && ts.isFunctionTypeNode(m.type));
-          if (mn && method) add(q(node.name.text, mn), 'method', m, undefined, m);
+          if (mn && method) add(q(cap(node.name.text), mn), 'method', m, undefined, m);
         }
         return;
       }
@@ -263,10 +293,10 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
         if (isFn(init))
           return visitFn(
             init,
-            add(q(owner, node.name.text), 'function', range, undefined, node, init),
+            add(q(owner, cap(node.name.text)), 'function', range, undefined, node, init),
           );
         if (!top) return visitFn(node, owner);
-        add(node.name.text, 'variable', range, undefined, node);
+        add(cap(node.name.text), 'variable', range, undefined, node);
         const contract =
           node.type ??
           (node.initializer && ts.isSatisfiesExpression(node.initializer)
@@ -274,7 +304,7 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
             : undefined);
         if (init && ts.isObjectLiteralExpression(init)) {
           if (contract) implementers.push({ members: init.properties, contracts: [contract] });
-          return objectMembers(init, node.name.text);
+          return objectMembers(init, cap(node.name.text));
         }
         return visitFn(node, owner);
       }
@@ -310,7 +340,7 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
         // Named function expressions are symbols only inside a function (GT-CONVENTIONS).
         const n =
           ts.isFunctionExpression(node) && node.name && owner
-            ? q(owner, node.name.text)
+            ? q(owner, cap(node.name.text))
             : routeArg || returned
               ? anonymous(owner, node)
               : undefined;
@@ -363,6 +393,7 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
   function targets(
     call: ts.CallExpression | ts.NewExpression,
     callee: ts.Node,
+    depth = 0,
   ): [string, 'confirmed' | 'inferred'][] {
     if (callee.kind === ts.SyntaxKind.SuperKeyword) {
       let cls: ts.Node = call;
@@ -390,8 +421,23 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
       ) {
         for (const id of implementations(d)) out.push([id, 'inferred']);
       } else if (ts.isVariableDeclaration(d) && !isFn(d.initializer && unwrap(d.initializer))) {
-        const id = factoryProduct(d);
-        if (id) out.push([id, 'confirmed']);
+        const init = d.initializer && unwrap(d.initializer);
+        // `const g = load; g()` calls load (P2 debt); `let` may be reassigned, so it is not followed.
+        const alias =
+          init &&
+          ts.isVariableDeclarationList(d.parent) &&
+          d.parent.flags & ts.NodeFlags.Const &&
+          !d.type &&
+          (ts.isIdentifier(init) || ts.isPropertyAccessExpression(init))
+            ? ts.isPropertyAccessExpression(init)
+              ? init.name
+              : init
+            : undefined;
+        if (alias && depth < 8) out.push(...targets(call, alias, depth + 1));
+        else {
+          const id = factoryProduct(d);
+          if (id) out.push([id, 'confirmed']);
+        }
       } else if (!(ts.isFunctionDeclaration(d) && !d.body)) {
         const id = idOf.get(d);
         if (id) out.push([id, 'confirmed']);
@@ -417,15 +463,18 @@ export function extract({ program, relative }: RepoProgram, files: readonly stri
     };
     const importsFrom = (spec: ts.Expression | undefined, at: ts.Node) => {
       if (!spec || !ts.isStringLiteralLike(spec)) return;
-      const target = checker.getSymbolAtLocation(spec)?.declarations?.find(ts.isSourceFile);
-      const path = target && relative(target.fileName);
+      // Resolved by path, as the program did: `require` in a .ts file is not an import to the checker.
+      const hit = resolveModule(spec.text, sf.fileName);
+      const path = hit && relative(hit.fileName);
       if (path && analyzed.has(path)) {
+        // Found only by the workspace / import-map fallback: inferred (P2-report §13).
+        const guess = hit.guessed;
         addEdge(
           'imports',
           fileId,
           `file:${path}`,
-          'confirmed',
-          evidence('semantic', location(sf, at)),
+          guess ? 'inferred' : 'confirmed',
+          evidence(guess ? 'heuristic' : 'semantic', location(sf, at)),
         );
       }
     };
