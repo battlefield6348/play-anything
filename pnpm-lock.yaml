@@ -236,7 +236,17 @@ importers:
 
   packages/cli: {}
 
-  packages/lang-typescript: {}
+  packages/lang-typescript:
+    dependencies:
+      '@play-anything/analyzer-core':
+        specifier: workspace:*
+        version: link:../analyzer-core
+      '@play-anything/model':
+        specifier: workspace:*
+        version: link:../model
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
 
   packages/layout: {}
 
