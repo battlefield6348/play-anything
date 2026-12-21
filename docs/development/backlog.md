@@ -103,7 +103,7 @@
 | T-P5-02 | Viewer 骨架 ∥ | React + Vite；載入 graph.json；schema major 不符時提示 | P3 | P0 | `packages/viewer` | 載入所有 golden file 無錯誤；載入 major 不同的檔案顯示提示（E2E） | Playwright | 1 | COMPLETED | 3d06ae1, 85d8876；`reports/validation/T-P5-02-2026-12-21.txt`；Reviewer 第二輪 APPROVE；golden file 以 fixture 即時輸出代替（CR-019），T-P3-08 後重跑 E2E |
 | T-P5-03 | 地圖視圖 | module 區域、語意縮放、入口與 external | T-P5-01, T-P5-02, P4 | P0 | | 各縮放層級同時顯示的節點數 ≤ `game-world-generation.md` §4 上限（E2E 斷言）；confidence 以線型 + 標籤呈現 | Playwright | 2 | NOT_STARTED | |
 | T-P5-04 | Flow 視圖 + 步驟列表 | | T-P5-03 | P0 | | 每個 fixture flow 的步驟列表與 IR 一致；unknown 步驟顯示「?」與原因 | Playwright | 1.5 | NOT_STARTED | |
-| T-P5-05 | Inspect 面板 | 原始碼範圍、evidence、呼叫者 / 被呼叫者 | T-P5-02 | P0 | | 點擊 20 個隨機抽樣節點，面板顯示的行號範圍與 IR evidence 一致（=100%） | Playwright | 1.5 | NOT_STARTED | |
+| T-P5-05 | Inspect 面板 | 原始碼範圍、evidence、呼叫者 / 被呼叫者 | T-P5-02 | P0 | | 點擊 20 個隨機抽樣節點，面板顯示的行號範圍與 IR evidence 一致（=100%） | Playwright | 1.5 | IN_REVIEW | |
 | T-P5-06 | Quest | 模板生成、排序、進度（localStorage） | T-P5-04 | P0 | | 每個 entrypoint 一個 Quest；完成所有步驟後狀態為完成且重新整理後保留 | Playwright + 單元 | 1 | NOT_STARTED | |
 | T-P5-07 | 搜尋與快速傳送 ∥ | symbol / 檔案 / route 搜尋；鍵盤操作 | T-P5-03 | P0 | | 搜尋任一 GT symbol 名稱，首頁結果包含它（fixture 上 100%）；所有主要操作可只用鍵盤完成（E2E 以鍵盤腳本執行） | Playwright | 1 | NOT_STARTED | |
 | T-P5-08 | `serve` ∥ | node:http；token、Host 檢查、檔案白名單 | T-P5-02 | P0 | | `testing-strategy.md` §6 serve 相關列全通過 | `pnpm test:security` | 1 | COMPLETED | 73ce28b, f439e79, 0dfe1f1；`reports/validation/T-P5-08-2026-12-21.txt`；Reviewer 第二輪 APPROVE；合併須負責人同意（CR-006，安全邊界） |
@@ -111,6 +111,7 @@
 | T-P5-10 | E2E 與效能測試 | 首次使用流程 E2E；效能門檻 | T-P5-03..09 | P0 | Playwright 套件 | 首次使用流程 E2E 通過；5k 節點初次可互動 ≤ 3 秒、fps ≥ 30（或 D7 修改後的值） | CI | 1 | NOT_STARTED | |
 | T-P5-11 | 人工驗收腳本 | 負責人執行 `phases/P5-viewer-prototype.md` 的腳本 | T-P5-10 | P0 | 簽核紀錄 | 腳本所有步驟在時限內完成 | 簽核 | 0.5 | NOT_STARTED | |
 | T-P5-12 | CodeTour 匯出 | Quest → `.tour` | T-P5-06 | P2 | | 匯出檔符合 CodeTour schema；每步 file/line 與 IR 一致 | 單元 | 0.5 | NOT_STARTED | |
+| T-P5-13 | 臨時地圖（CR-021） | Cytoscape compound：file 包含 symbol；cose 版面；檔案清單可用鍵盤選取；點擊節點開 Inspect | T-P5-02 | P0 | `packages/viewer` | 所有 node 與非 contains edge 都畫出；在地圖上點擊節點，Inspect 顯示該節點而非其外層檔案（E2E）；CSP 下無錯誤 | Playwright | 0.5 | IN_REVIEW | |
 
 ## P6 理解成效 Pilot（Gate G-B）
 

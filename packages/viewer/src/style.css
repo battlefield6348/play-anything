@@ -23,3 +23,108 @@ body {
   border-left: 4px solid #c62828;
   padding-left: 1rem;
 }
+
+/* Explorer: summary on top; outline, graph and inspect side by side. */
+body:has(.explorer) {
+  padding: 0;
+}
+.explorer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.summary {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #ddd;
+}
+.summary h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.summary .meta {
+  margin: 0;
+}
+.summary .counts {
+  grid-template-columns: repeat(4, max-content max-content);
+}
+.panes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr) 24rem;
+  min-height: 0;
+}
+.outline,
+.inspect {
+  overflow: auto;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+}
+.outline {
+  border-right: 1px solid #ddd;
+}
+.outline ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0.75rem;
+}
+.outline button,
+.inspect button {
+  border: 0;
+  background: none;
+  padding: 0.1rem 0.25rem;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  color: #1d4f91;
+}
+.outline button.selected {
+  background: #ffe8c2;
+}
+.kind,
+.muted {
+  color: #777;
+  font-size: 0.75rem;
+}
+.graph {
+  min-width: 0;
+  min-height: 0;
+}
+.inspect {
+  border-left: 1px solid #ddd;
+}
+.inspect h2 {
+  font-size: 1.1rem;
+  margin: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+.inspect h3 {
+  font-size: 0.875rem;
+  margin: 0.75rem 0 0.25rem;
+}
+.inspect ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+.source {
+  background: #f3f3f3;
+  padding: 0.5rem;
+  overflow: auto;
+  font-size: 0.75rem;
+  counter-reset: line;
+}
+.source code {
+  display: block;
+}
+.source code::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 3em;
+  color: #999;
+}
+/* Cytoscape's container rule, which it would otherwise inject inline (see index.html). */
+.__________cytoscape_container {
+  position: relative;
+}

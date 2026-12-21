@@ -1,6 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Graph } from '@play-anything/model';
+import { GraphView } from './GraphView.js';
+import { indexGraph, toElements } from './graphIndex.js';
+import { Inspect } from './Inspect.js';
 import { loadGraph, type LoadResult } from './load.js';
+import { Outline } from './Outline.js';
 
 export function App({ load = loadGraph }: { load?: () => Promise<LoadResult> }) {
   const [result, setResult] = useState<LoadResult | undefined>();
@@ -26,22 +30,38 @@ export function App({ load = loadGraph }: { load?: () => Promise<LoadResult> }) 
         </p>
       </div>
     );
-  return <Summary graph={result.graph} />;
+  return <Explorer graph={result.graph} />;
+}
+
+function Explorer({ graph }: { graph: Graph }) {
+  const index = useMemo(() => indexGraph(graph), [graph]);
+  const elements = useMemo(() => toElements(graph, index), [graph, index]);
+  const [selected, setSelected] = useState<string | undefined>();
+  return (
+    <div className="explorer">
+      <Summary graph={graph} />
+      <div className="panes">
+        <Outline index={index} selected={selected} onSelect={setSelected} />
+        <GraphView elements={elements} selected={selected} onSelect={setSelected} />
+        <Inspect index={index} id={selected} onSelect={setSelected} />
+      </div>
+    </div>
+  );
 }
 
 function Summary({ graph }: { graph: Graph }) {
   const count = (severity: string) =>
     graph.diagnostics.filter((d) => d.severity === severity).length;
   return (
-    <main>
-      <header>
+    <header className="summary">
+      <div>
         <h1>{graph.repository.name}</h1>
         <p className="meta">
           {graph.repository.commit ? `commit ${graph.repository.commit.slice(0, 12)} · ` : ''}
           analyzed {graph.analysis.startedAt} · schema {graph.schemaVersion}
           {graph.analysis.partial ? ' · partial: a limit was reached' : ''}
         </p>
-      </header>
+      </div>
       <dl className="counts">
         <dt>Nodes</dt>
         <dd data-testid="nodes">{graph.nodes.length}</dd>
@@ -52,6 +72,6 @@ function Summary({ graph }: { graph: Graph }) {
         <dt>Warnings</dt>
         <dd data-testid="warnings">{count('warning') + count('error')}</dd>
       </dl>
-    </main>
+    </header>
   );
 }
