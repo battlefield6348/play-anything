@@ -177,6 +177,10 @@ export function createRepoProgram(
       return undefined; // malformed package.json: no name, no import map
     }
   };
+  // Only package.json files Discover kept (an ignored one neither names a package nor maps imports).
+  const manifests = new Set(
+    files.filter((f) => posix.basename(f) === 'package.json').map((f) => `${VIRTUAL_ROOT}/${f}`),
+  );
   const packages = new Map<string, string>();
   for (const f of files) {
     if (posix.basename(f) !== 'package.json') continue;
@@ -196,6 +200,7 @@ export function createRepoProgram(
     ].find((f) => CODE.test(f) && !f.endsWith('.d.ts') && discovered.has(f));
   const importMap = (spec: string, from: string) => {
     for (let d = posix.dirname(from); d.startsWith(VIRTUAL_ROOT); d = posix.dirname(d)) {
+      if (!manifests.has(`${d}/package.json`)) continue;
       const imports = json(`${d}/package.json`)?.imports;
       if (imports === undefined) continue;
       if (!imports || typeof imports !== 'object') return undefined;

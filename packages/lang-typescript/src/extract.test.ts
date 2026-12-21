@@ -258,3 +258,19 @@ test('a name over 200 characters is cut and hashed in the id', () => {
   expect(ids.some((id) => id.startsWith(`sym:a.ts#o.${'k'.repeat(180)}~`))).toBe(true);
   expect(invariantErrors(graphOf(nodes, edges))).toEqual([]);
 });
+
+test('an import map in a package.json Discover did not keep is ignored', () => {
+  const files = {
+    'package.json': JSON.stringify({ imports: { '#x': './x.ts' } }),
+    'x.ts': 'export function x() {}\n',
+    'a.ts': 'import { x } from "#x";\nx();\n',
+  };
+  const fs: SafeFs = {
+    root: '/memory',
+    readText: (p) => files[p as keyof typeof files],
+    readDir: () => [],
+    kindOf: (p) => (p in files ? 'file' : undefined),
+  };
+  const kept = ['x.ts', 'a.ts'];
+  expect(importsOf(extract(createRepoProgram(fs, kept), kept).edges)).toEqual([]);
+});

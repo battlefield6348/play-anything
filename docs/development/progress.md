@@ -62,6 +62,8 @@
 - Discover（T-P3-03）只讀取程式碼檔；其他檔案的大小上限在後續階段經 SafeFs 讀取時才檢查。
 - Pipeline（T-P3-04）：分析階段多為同步，SIGINT handler 在同步階段執行中無法執行；T-P3-07 的 handler 須設旗標，由 `ctx.checkpoint()` 讀取（或改由 checkpoint 檢查），Ctrl-C 才會在下一個 checkpoint 生效。`writeFileAtomic` 的輸出路徑必須來自使用者（T-P3-07 審查須確認）。
 - `writeFileAtomic`：被強制終止的執行會留下 `.<檔名>.<pid>.<hex>.tmp`，不會阻擋之後的寫入，但沒有清理；T-P3-07 可在寫入前清除同目錄中舊的暫存檔（只刪符合此格式且非本程序者）。
+- T-P3-06：`createRepoProgram` 只讀根目錄 `tsconfig.json`；clickstack-api 的設定在 `packages/api/tsconfig.json`，T-P3-07 須決定 tsconfig 的選法（例如由分析範圍往上找最近的一個），否則其 `paths` 不生效。
+- T-P3-06：只轉交部分參數的包裝函式（`(req, res, next) => fn(req, res).catch(next)`）仍被當成 symbol（`shortcut:`，T-P4-01 改在呼叫點判斷）。
 
 ## 6. 下一個 Task
 
