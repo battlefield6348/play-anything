@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
-import { discover } from './discover.js';
-import { createSafeFs } from './safe-fs.js';
+import { attributeMatcher, discover } from './discover.js';
+import { createSafeFs, SafeFsError, type SafeFs } from './safe-fs.js';
 import golden from '../test-data/discover.golden.json' with { type: 'json' };
 
 const fixture = (name: string) =>
@@ -32,6 +32,9 @@ test('every excluded fixture file exists, so the golden is not passing by accide
     'src/gen/client.ts',
     'src/header.ts',
     'src/long.ts',
+    'src/other.tmp.ts',
+    'src/nested/anchored.ts',
+    'src/nested/marked.ts',
   ])
     expect(fs.kindOf(path), path).toBe('file');
   expect(fs.kindOf('src/link.ts')).toBe('symlink');
@@ -59,4 +62,86 @@ test('records one diagnostic per symlink and reads nothing behind it', () => {
     result.diagnostics.filter((d) => d.code === 'symlink-skipped').map((d) => d.location?.file),
   ).toEqual(['src/linked-dir', 'src/linked-file.ts']);
   expect(result.files.some((f) => f.includes('linked'))).toBe(false);
+});
+
+test('a negative limit lists nothing', () => {
+  expect(discover(fs, { maxFiles: -1 })).toMatchObject({ files: [], partial: true });
+});
+
+// Expected values from `git check-attr linguist-generated` (git 2.43) on the same patterns.
+test.each([
+  ['gen/', 'gen/a.ts', false],
+  ['gen2', 'gen2/b.ts', false],
+  ['gen2', 'gen2', true],
+  ['src/gen/**', 'src/gen/c.ts', true],
+  ['src/gen/**', 'src/gen/d/e.ts', true],
+  ['*.pb.ts', 'x/y.pb.ts', true],
+  ['/top.ts', 'top.ts', true],
+  ['/top.ts', 'sub/top.ts', false],
+  ['a/**/z.ts', 'a/z.ts', true],
+  ['a/**/z.ts', 'a/b/c/z.ts', true],
+  ['f[0-9].ts', 'f1.ts', true],
+  ['f[0-9].ts', 'fa.ts', false],
+  ['q?.ts', 'qa.ts', true],
+  ['q?.ts', 'qab.ts', false],
+  ['x[.ts', 'x[.ts', false],
+] as const)('gitattributes pattern %s on %s is %s, as in git', (pattern, path, expected) => {
+  expect(attributeMatcher(pattern)(path)).toBe(expected);
+});
+
+const stub = (overrides: Partial<SafeFs>): SafeFs => ({
+  root: '/stub',
+  readText: () => {
+    throw new SafeFsError('not-found', 'x');
+  },
+  readDir: (path) =>
+    path === '.'
+      ? [
+          { name: '.git', kind: 'file' },
+          { name: 'a.ts', kind: 'file' },
+        ]
+      : [],
+  kindOf: () => undefined,
+  ...overrides,
+});
+
+test('excludes a .git file, as submodules and worktrees have', () => {
+  const result = discover(
+    stub({ readText: (path) => (path === 'a.ts' ? 'export {};' : stub({}).readText(path)) }),
+  );
+  expect(result.files).toEqual(['a.ts']);
+});
+
+test('rethrows an error that is not a SafeFsError', () => {
+  expect(() =>
+    discover(
+      stub({
+        readText: () => {
+          throw new Error('bug');
+        },
+      }),
+    ),
+  ).toThrow('bug');
+});
+
+test('never opens an excluded directory', () => {
+  const opened: string[] = [];
+  discover({
+    ...fs,
+    readDir: (path) => {
+      opened.push(path);
+      return fs.readDir(path);
+    },
+  });
+  expect(opened).toEqual(expect.arrayContaining(['.', 'src', 'src/nested', 'packages/lib']));
+  for (const excluded of [
+    'node_modules',
+    'dist',
+    'build',
+    'coverage',
+    'vendor',
+    'logs',
+    'packages/lib/dist',
+  ])
+    expect(opened).not.toContain(excluded);
 });

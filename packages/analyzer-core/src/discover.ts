@@ -19,7 +19,7 @@ export interface DiscoverResult {
 // repository-analysis.md §1: always excluded, at any depth.
 const ALWAYS_EXCLUDED = ignore().add([
   'node_modules/',
-  '.git/',
+  '.git', // a folder, or the file a submodule or worktree has instead
   'dist/',
   'build/',
   'coverage/',
@@ -39,6 +39,12 @@ const MAX_AVERAGE_LINE = 300;
 interface Rules {
   base: string;
   rules: Ignore;
+}
+
+interface AttributeRule {
+  base: string;
+  matches: (relative: string) => boolean;
+  value: boolean;
 }
 
 /** Lists the files to analyze (repository-analysis.md §1); never follows a symlink. */
@@ -67,13 +73,18 @@ export function discover(fs: SafeFs, options: DiscoverOptions = {}): DiscoverRes
     }
   };
 
-  const generated = generatedRules(read('.gitattributes'));
   // Iterative, so a deeply nested tree cannot overflow the stack.
-  const pending: { dir: string; rules: Rules[] }[] = [{ dir: '', rules: [] }];
+  const pending: { dir: string; rules: Rules[]; attributes: AttributeRule[] }[] = [
+    { dir: '', rules: [], attributes: [] },
+  ];
   let partial = false;
 
   walk: while (pending.length > 0) {
-    const { dir, rules: inherited } = pending.pop()!;
+    const { dir, rules: inherited, attributes: inheritedAttributes } = pending.pop()!;
+    const attributes = [
+      ...inheritedAttributes,
+      ...attributeRules(dir, read(join(dir, '.gitattributes'))),
+    ];
     const gitignore = read(join(dir, '.gitignore'));
     const rules =
       gitignore === undefined
@@ -104,13 +115,15 @@ export function discover(fs: SafeFs, options: DiscoverOptions = {}): DiscoverRes
       }
       if (kind !== 'file') continue;
       // A code file is read now, so one SafeFs refuses (too large, hard link…) is dropped with a diagnostic.
-      const text = CODE.test(path) && !isGenerated(generated, path) ? read(path) : '';
+      // shortcut: other files are listed unread, so their size limit is enforced when a later stage reads them.
+      const marked = isGenerated(attributes, path);
+      const text = CODE.test(path) && !marked ? read(path) : '';
       if (text === undefined) continue;
-      if (isGenerated(generated, path) || looksGenerated(text)) {
+      if (marked || looksGenerated(text)) {
         note('generated-file', 'info', 'Generated file skipped', path);
         continue;
       }
-      if (files.length === maxFiles) {
+      if (files.length >= maxFiles) {
         note('file-limit', 'warning', `File limit ${maxFiles} reached; analysis is partial`);
         partial = true;
         break walk;
@@ -118,7 +131,7 @@ export function discover(fs: SafeFs, options: DiscoverOptions = {}): DiscoverRes
       files.push(path);
     }
     // Reversed so the stack pops them in sorted order.
-    for (const sub of subdirs.reverse()) pending.push({ dir: sub, rules });
+    for (const sub of subdirs.reverse()) pending.push({ dir: sub, rules, attributes });
   }
 
   return { files: files.sort(), diagnostics, partial };
@@ -137,26 +150,60 @@ function ignored(rules: Rules[], path: string): boolean {
   return result;
 }
 
-// Root .gitattributes `linguist-generated`; the last matching line wins, as in git.
-function generatedRules(text: string | undefined): { rules: Ignore; value: boolean }[] {
-  const out: { rules: Ignore; value: boolean }[] = [];
+// `linguist-generated` in a .gitattributes file. `-x`, `!x` and `x=false` all clear it.
+function attributeRules(base: string, text: string | undefined): AttributeRule[] {
+  const out: AttributeRule[] = [];
   for (const line of text?.split(/\r?\n/) ?? []) {
     const [pattern, ...attributes] = line.trim().split(/\s+/);
     if (!pattern || pattern.startsWith('#')) continue;
     for (const attribute of attributes) {
-      if (/^linguist-generated(=true)?$/.test(attribute))
-        out.push({ rules: ignore().add(pattern), value: true });
-      if (/^(-linguist-generated|linguist-generated=false)$/.test(attribute)) {
-        out.push({ rules: ignore().add(pattern), value: false });
+      const set = /^linguist-generated(=true)?$/.test(attribute);
+      if (set || /^([-!]linguist-generated|linguist-generated=false)$/.test(attribute)) {
+        out.push({ base, matches: attributeMatcher(pattern), value: set });
       }
     }
   }
   return out;
 }
 
-function isGenerated(rules: { rules: Ignore; value: boolean }[], path: string): boolean {
-  for (let i = rules.length - 1; i >= 0; i--)
-    if (rules[i]!.rules.ignores(path)) return rules[i]!.value;
+// gitattributes patterns match the path itself, never a parent folder (unlike .gitignore),
+// and a pattern ending in `/` matches no file.
+export function attributeMatcher(pattern: string): (relative: string) => boolean {
+  if (pattern.endsWith('/')) return () => false;
+  const anchored = pattern.includes('/');
+  const glob = pattern.replace(/^\//, '');
+  let source = '';
+  for (let i = 0; i < glob.length; i++) {
+    const c = glob[i]!;
+    if (glob.startsWith('**/', i)) {
+      source += '(?:.*/)?';
+      i += 2;
+    } else if (glob.startsWith('/**', i) && i + 3 === glob.length) {
+      source += '/.*';
+      i += 2;
+    } else if (c === '*') source += '[^/]*';
+    else if (c === '?') source += '[^/]';
+    else if (c === '[') {
+      const end = glob.indexOf(']', i + 2);
+      if (end < 0) return () => false; // git: an unclosed bracket matches nothing
+      source += `[${glob
+        .slice(i + 1, end)
+        .replace(/^!/, '^')
+        .replace(/\\/g, '\\\\')}]`;
+      i = end;
+    } else source += c.replace(/[.+^${}()|[\\\]]/g, '\\$&');
+  }
+  const regex = new RegExp(`^${source}$`);
+  return (relative) =>
+    regex.test(anchored ? relative : relative.slice(relative.lastIndexOf('/') + 1));
+}
+
+// Deeper files come later; the last matching line wins, as in git.
+function isGenerated(rules: AttributeRule[], path: string): boolean {
+  for (let i = rules.length - 1; i >= 0; i--) {
+    const { base, matches, value } = rules[i]!;
+    if (matches(base === '' ? path : path.slice(base.length + 1))) return value;
+  }
   return false;
 }
 

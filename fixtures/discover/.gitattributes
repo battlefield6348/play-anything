@@ -1,2 +1,5 @@
 src/gen/** linguist-generated
 src/gen/keep.ts -linguist-generated
+src/gen/unset.ts !linguist-generated
+gendir/ linguist-generated
+gen2 linguist-generated
