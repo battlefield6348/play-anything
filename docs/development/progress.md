@@ -65,7 +65,7 @@
 
 ## 6. 下一個 Task
 
-**P3**：T-P3-11（等負責人抽查 `eval/gt-holdout-review.md` §3，之後打 tag `gt-holdout-v1` 並量測）∥ T-P3-04（Pipeline 與 diagnostics）→ T-P3-06（擷取，移植 spike）。
+**P3**：T-P3-11（等負責人抽查 `eval/gt-holdout-review.md` §3，之後打 tag `gt-holdout-v1` 並量測）∥ T-P3-06（擷取，移植 spike）→ T-P3-07（CLI）。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
