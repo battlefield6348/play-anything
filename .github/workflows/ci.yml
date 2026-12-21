@@ -40,6 +40,7 @@ jobs:
       - run: pnpm test:tools
       - run: pnpm gt:validate
       - run: pnpm gt:coverage
+      - run: pnpm schema:check
 
   licenses:
     name: Licenses and audit
