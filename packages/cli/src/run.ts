@@ -62,6 +62,17 @@ const positive = (value: string | undefined, flag: string) => {
   return n;
 };
 
+const SERVE_OPTIONS = new Set(['graph', 'port']);
+const ANALYZE_OPTIONS = new Set([
+  'out',
+  'tsconfig',
+  'include',
+  'exclude',
+  'max-files',
+  'max-file-size',
+  'time-limit',
+]);
+
 export async function run(argv: string[], io: Io): Promise<number> {
   let args;
   try {
@@ -95,6 +106,13 @@ export async function run(argv: string[], io: Io): Promise<number> {
   if (values.help || command === undefined) {
     (values.help ? io.stdout : io.stderr)(USAGE);
     return values.help ? 0 : 1;
+  }
+  // Each command takes only its own options, so a typo or a misplaced flag is not silently ignored.
+  const own = command === 'serve' ? SERVE_OPTIONS : ANALYZE_OPTIONS;
+  const foreign = Object.keys(values).filter((k) => !own.has(k) && k !== 'help' && k !== 'version');
+  if (foreign.length > 0 && (command === 'serve' || command === 'analyze')) {
+    io.stderr(`${command} does not take --${foreign.join(', --')}\n\n${USAGE}`);
+    return 1;
   }
   if (command === 'serve' && extra.length === 0) {
     let server;

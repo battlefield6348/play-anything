@@ -192,3 +192,11 @@ test('--version prints the package version', async () => {
   expect(streams.out).toEqual([pkg.version]);
   expect(version).toBe(pkg.version);
 });
+
+test('each command refuses the options of the other', async () => {
+  const lines: string[] = [];
+  const io = { stdout: () => {}, stderr: (l: string) => lines.push(l), env: {}, cwd: '/' };
+  expect(await run(['serve', '--out', 'x'], io)).toBe(1);
+  expect(await run(['analyze', '--port', '1'], io)).toBe(1);
+  expect(lines[0]).toContain('serve does not take --out');
+});

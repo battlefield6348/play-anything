@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSafeFs, readUserFile, SafeFsError, type SafeFs } from '@play-anything/analyzer-core';
-import type { Graph } from '@play-anything/model';
+import { ID_PREFIX, type Graph } from '@play-anything/model';
 import { startServer, type Server } from './server.js';
 
 const MAX_GRAPH = 512 * 1024 * 1024;
@@ -45,6 +45,8 @@ export async function serve(args: ServeArgs): Promise<Server> {
         ? repo.readText('.play-anything/graph.json')
         : readUserFile(args.graph, MAX_GRAPH);
   } catch (error) {
+    if (error instanceof SafeFsError && error.code === 'not-found')
+      throw new Error('No graph at .play-anything/graph.json; run play-anything analyze first');
     const reason = error instanceof SafeFsError ? error.code : (error as Error).message;
     throw new Error(`Cannot read the graph: ${reason}`);
   }
@@ -55,11 +57,14 @@ export async function serve(args: ServeArgs): Promise<Server> {
   } catch {
     throw new Error('The graph is not valid JSON; run play-anything analyze again');
   }
-  // The Viewer itself checks the schema version; the server only needs the file list.
+  // The Viewer itself checks the schema version; the server only needs the file list. A file
+  // node's path is its id after the prefix (file nodes carry no location). The list is only as
+  // trustworthy as the graph; SafeFs still keeps every read inside the repository.
+  const prefix = `${ID_PREFIX.file}:`;
   const files = new Set<string>();
   for (const node of Array.isArray(graph.nodes) ? graph.nodes : [])
-    if (node?.kind === 'file' && typeof node.location?.file === 'string')
-      files.add(node.location.file);
+    if (node?.kind === 'file' && typeof node.id === 'string' && node.id.startsWith(prefix))
+      files.add(node.id.slice(prefix.length));
 
   const server = await startServer({
     repo: createSafeFs(args.root), // source files: the normal size limit
