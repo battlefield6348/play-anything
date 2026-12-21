@@ -72,7 +72,7 @@
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-P3-01 | IR 型別與 schema | `codebase-model.md` 的 v0（★ 項目）；TS 型別 → `schemas/graph.schema.json`；不變式檢查函式 | P2 | P0 | `packages/model` | schema 與型別一致（CI 重新產生後 `git diff --exit-code`）；不變式檢查對 6 種違規範例各回報錯誤 | `pnpm --filter model test && pnpm schema:check` | 1.5 | COMPLETED | dce514f, 0690924, f952e1d；`reports/validation/T-P3-01-2026-12-21.txt`；Reviewer 第二輪 APPROVE |
-| T-P3-02 | SafeFs ∥ | realpath 限制、symlink 政策、大小上限、只讀 | P2 | P0 | `analyzer-core/src/safe-fs` | 對 symlink 逃逸、`../`、絕對路徑、超大檔各有測試且皆拒絕；正常檔案可讀 | `pnpm --filter analyzer-core test safe-fs` | 1 | IN_VALIDATION | |
+| T-P3-02 | SafeFs ∥ | realpath 限制、symlink 政策、大小上限、只讀 | P2 | P0 | `analyzer-core/src/safe-fs` | 對 symlink 逃逸、`../`、絕對路徑、超大檔各有測試且皆拒絕；正常檔案可讀 | `pnpm --filter analyzer-core test safe-fs` | 1 | COMPLETED | 3217d86, 3a7f0cc, f0b84b7；`reports/validation/T-P3-02-2026-12-21.txt`；Reviewer 第二輪 APPROVE |
 | T-P3-03 | Discover | 排除規則、`.gitignore`、生成檔偵測、檔數上限 | T-P3-02 | P0 | discover 模組 | 對 fixture 的檔案清單與預期清單（golden）完全一致；超過上限時產生 diagnostic | 單元 + golden | 1 | NOT_STARTED | |
 | T-P3-04 | Pipeline 與 diagnostics | 階段編排、AbortSignal、資源限制、原子寫入、`partial` 標記 | T-P3-01, T-P3-03 | P0 | pipeline 模組 | 取消時不寫檔；總時間上限觸發時輸出 partial 並有 diagnostic；寫入中斷不留下損壞檔（模擬測試） | 單元 + 整合測試 | 1.5 | NOT_STARTED | |
 | T-P3-05 | TS Program 安全建立 | tsconfig 解析（`extends` 限 repo 內）、無 plugin、`types: []` | T-P3-02 | P0 | `lang-typescript/program` | 惡意 tsconfig fixture 不讀取 repo 外檔案；缺少 tsconfig 時以預設值繼續並有 diagnostic | 單元 + 安全測試 | 1 | NOT_STARTED | |

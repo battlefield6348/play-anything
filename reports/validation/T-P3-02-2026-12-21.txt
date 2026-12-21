@@ -1,0 +1,18 @@
+T-P3-02 validation
+date: 2026-12-21T11:51+08:00; commit f0b84b7 (feat/t-p3-02-safefs), clean tree; Ubuntu 24.04.1 on WSL2 (Linux 6.6.87.2); node v24.13.0; pnpm 12.29.0; vitest 5.1.2
+
+RESULT: PASS
+
+$ pnpm --filter analyzer-core test safe-fs    EXIT=0
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+| symlink escape refused | PASS | "never follows a symlink": linked-file.ts, linked-dir/canary.ts, readDir(linked-dir) -> 'symlink' |
+| ../ refused | PASS | "refuses paths that leave the root": '../_outside/canary.ts', 'src/../../_outside/canary.ts', readDir('..') -> 'outside-root' |
+| absolute path refused | PASS | "refuses absolute paths": absolute canary path, '/etc/hostname', 'C:/Windows/win.ini' -> 'absolute-path' |
+| oversized file refused | PASS | "refuses files above the size limit": maxFileSize = size reads; size - 1 -> 'too-large' |
+| normal file readable | PASS | "reads a normal file and lists a directory" |
+
+Fixture: git mode 120000 for src/linked-dir and src/linked-file.ts, resolving to fixtures/malicious/_outside (outside the test root).
+Mutation checks (scratch copy): removing the symlink check, symlink + realpath checks, the ../ check, the absolute-path check, or all three size checks each fails a test; removing only the pre-open size check does not (fstat and post-read checks remain).
+Not checked: Windows; a real > 1 MiB file with the default limit.
