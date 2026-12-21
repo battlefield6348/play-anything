@@ -14,7 +14,20 @@ vi.mock('node:fs', async (importOriginal) => {
     },
   };
 });
+// Predictable temporary names: the nth name ends in the hex of n (0 = random, as in production).
+const names = vi.hoisted(() => ({ predictable: false, next: 0 }));
+vi.mock('node:crypto', async (importOriginal) => {
+  const original = await importOriginal<{ randomBytes: (n: number) => Buffer }>();
+  return {
+    ...original,
+    randomBytes: (n: number) =>
+      names.predictable ? Buffer.alloc(n, names.next++) : original.randomBytes(n),
+  };
+});
 import { writeFileAtomic } from './safe-fs.js';
+
+const tempName = (n: number) =>
+  `.graph.json.${process.pid}.${Buffer.alloc(6, n).toString('hex')}.tmp`;
 
 // Spelled out: a `typeof import('node:fs')` type would count as an fs dependency (check:deps).
 interface RealFs {
@@ -25,6 +38,7 @@ interface RealFs {
   rmSync(path: string, options: { recursive: boolean; force: boolean }): void;
   chmodSync(path: string, mode: number): void;
   statSync(path: string): { mode: number };
+  symlinkSync(target: string, path: string): void;
 }
 let real: RealFs;
 let dir: string;
@@ -33,6 +47,8 @@ beforeEach(async () => {
   dir = real.mkdtempSync(join(tmpdir(), 'atomic-'));
   failure.atWrite = 0;
   failure.writes = 0;
+  names.predictable = false;
+  names.next = 0;
 });
 afterEach(() => real.rmSync(dir, { recursive: true, force: true }));
 
@@ -64,4 +80,28 @@ test('keeps the mode of the file it replaces', () => {
   real.chmodSync(path, 0o600);
   writeFileAtomic(path, 'new');
   expect(real.statSync(path).mode & 0o777).toBe(0o600);
+});
+
+test('never writes through a file or symlink planted at the temporary name', () => {
+  const path = join(dir, 'graph.json');
+  const outside = join(dir, 'outside.txt');
+  real.writeFileSync(outside, 'outside');
+  names.predictable = true;
+  real.writeFileSync(join(dir, tempName(0)), 'planted');
+  real.symlinkSync(outside, join(dir, tempName(1)));
+  writeFileAtomic(path, 'new');
+  expect(real.readFileSync(path, 'utf8')).toBe('new');
+  expect(real.readFileSync(join(dir, tempName(0)), 'utf8')).toBe('planted');
+  expect(real.readFileSync(outside, 'utf8')).toBe('outside');
+});
+
+test('gives up after five taken names and leaves everything as it was', () => {
+  const path = join(dir, 'graph.json');
+  real.writeFileSync(path, 'previous');
+  names.predictable = true;
+  for (let n = 0; n < 5; n++) real.writeFileSync(join(dir, tempName(n)), `planted ${n}`);
+  expect(() => writeFileAtomic(path, 'new')).toThrow(/EEXIST/);
+  expect(real.readFileSync(path, 'utf8')).toBe('previous');
+  for (let n = 0; n < 5; n++)
+    expect(real.readFileSync(join(dir, tempName(n)), 'utf8')).toBe(`planted ${n}`);
 });
