@@ -1,0 +1,25 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1d1d1f;
+  background: #fafafa;
+}
+body {
+  margin: 0;
+  padding: 1.5rem;
+}
+.meta {
+  color: #555;
+}
+.counts {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 0.25rem 1rem;
+}
+.counts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.problem {
+  border-left: 4px solid #c62828;
+  padding-left: 1rem;
+}
