@@ -1,0 +1,28 @@
+Task: T-P3-05 TS Program, built safely (lang-typescript/program)
+RESULT: PASS
+Commit: a3f7827 (feat/t-p3-05-program), clean tree before and after; Linux 6.6.87.2 WSL2; Node v24.13.0; pnpm 12.29.0; typescript 6.0.3; 2026-12-21T13:45–13:48+08:00
+
+Acceptance criteria (backlog T-P3-05)
+  AC1 The malicious tsconfig fixtures read no file outside the repository.
+  AC2 With no tsconfig, analysis continues with default options and a diagnostic.
+
+A. Commands (each exit 0)
+  pnpm --filter @play-anything/lang-typescript test -> Tests 12 passed (12)
+  pnpm format:check, lint, typecheck, build, test
+  pnpm check:deps -> no dependency violations found (34 modules, 40 dependencies cruised)
+  pnpm test:lint-rules -> Tests 10 passed (10)
+  pnpm check:licenses -> All production dependency licenses are allowed (typescript 6.0.3 Apache-2.0)
+
+B. AC1, checked separately from the unit tests (scratch script on the built dists)
+  B1 Node permission model, reads allowed only for the fixture dir, package dists, node_modules and the script; _outside and /etc not allowed:
+     tsconfig-extends: exit 0; program files (non-lib) [/__repo__/src/index.ts]; no CANARY-OUTSIDE-REPO in the program; 3 x tsconfig-outside (one per extends entry); no `paths` merged from outside.
+     tsconfig-paths: exit 0; program files [/__repo__/src/index.ts]; no canary; 2 x tsconfig-outside (paths target, include).
+     No read was denied (no file-unreadable diagnostic). Control: a direct read of _outside/canary.ts under the same flags gives ERR_ACCESS_DENIED.
+  B2 node:fs call trace (preload hook wrapping open/read/stat/lstat/realpath/readdir/exists/access): 399 calls per fixture; 0 under _outside; 0 under /etc.
+
+C. AC2: fixtures/discover (no tsconfig) and a scratch repo both build with forced default options, a tsconfig-missing warning, and a working type checker (0 semantic diagnostics). Unit test passes.
+
+D. Mutations (scratch copy): removing the extends outside filter fails "tsconfig extends outside the repository"; removing the Discover gate fails "imports cannot pull in files Discover left out". Even with both removed, the trace shows 0 outside reads: the virtual root plus SafeFs blocks them on their own.
+
+AC1 PASS (B1, B2, unit tests, D). AC2 PASS (C, unit test).
+Not checked: raw syscalls (no strace; the permission model covers the native layer); Windows.
