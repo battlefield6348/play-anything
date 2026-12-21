@@ -13,6 +13,8 @@ import type {
 import type { RepoProgram } from './program.js';
 
 export const ANALYZER_ID = 'ts-compiler';
+/** The analyzer's version is the TypeScript compiler's. */
+export const ANALYZER_VERSION = ts.version;
 
 export interface Extracted {
   nodes: (FileNode | SymbolNode)[];

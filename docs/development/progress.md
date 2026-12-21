@@ -60,10 +60,11 @@
 - T-P2-02 route 偵測同為樣本內（GT route 共 35 條）；partial GT 不計 route precision，預測總數與字面註冊數的對照（clickstack 125/≈127、verdaccio 53/≈59、actual 68/≈56）不可當作 precision 證據。已知限制（T-P4-01 處理）：class 欄位上的 app（`this.app = express()`）不追蹤，整個 server 產生 0 條 route；無法追蹤的 router 靜默略過，未產生 diagnostic（§4 要求）；`next('router')` 只認無條件呼叫；dry run 成本為 O(creator 數 × 程式規模)，T-P2-07 效能量測須含此段。verdaccio 2 條 web flow 缺 `Auth.webUIJWTmiddleware`，因 `auth` 參數無型別（any）且不追蹤 class 實例值。
 - typecheck 經 `customConditions: ["source"]` 直接讀其他 workspace package 的 `src`；vitest 沒有設定該條件，執行期 import 其他 package 時會載入 `dist`（需先 build，CI 已先 build）。第一個跨 package 的執行期 import 出現時，加共用 vitest 設定 `resolve.conditions`。
 - Discover（T-P3-03）只讀取程式碼檔；其他檔案的大小上限在後續階段經 SafeFs 讀取時才檢查。
-- Pipeline（T-P3-04）：分析階段多為同步，SIGINT handler 在同步階段執行中無法執行；T-P3-07 的 handler 須設旗標，由 `ctx.checkpoint()` 讀取（或改由 checkpoint 檢查），Ctrl-C 才會在下一個 checkpoint 生效。`writeFileAtomic` 的輸出路徑必須來自使用者（T-P3-07 審查須確認）。
+- Pipeline（T-P3-04）：分析階段多為同步，SIGINT 只能在階段之間生效（T-P3-07 在每個階段開始前讓出事件迴圈，再由 `ctx.checkpoint()` 讀取取消）；大型 repo 的單一階段（例如建立 TS Program）執行期間按 Ctrl-C，要等該階段結束才停止，第二次 Ctrl-C 立即結束。
 - `writeFileAtomic`：被強制終止的執行會留下 `.<檔名>.<pid>.<hex>.tmp`，不會阻擋之後的寫入，但沒有清理；T-P3-07 可在寫入前清除同目錄中舊的暫存檔（只刪符合此格式且非本程序者）。
-- T-P3-06：`createRepoProgram` 只讀根目錄 `tsconfig.json`；clickstack-api 的設定在 `packages/api/tsconfig.json`，T-P3-07 須決定 tsconfig 的選法（例如由分析範圍往上找最近的一個），否則其 `paths` 不生效。
+- tsconfig 選擇（T-P3-07）：`--tsconfig` 或設定檔指定；否則用根目錄 `tsconfig.json`，沒有時用 Discover 保留的最淺 `tsconfig.json`（diagnostic `tsconfig-selected`）。一個 repo 只建一個 Program；monorepo 有多個 tsconfig 時，其他 package 經 workspace fallback 解析（inferred）。
 - T-P3-06：只轉交部分參數的包裝函式（`(req, res, next) => fn(req, res).catch(next)`）仍被當成 symbol（`shortcut:`，T-P4-01 改在呼叫點判斷）。
+- T-P3-07：`repository.dirty` 一律為 `false`，並附 diagnostic `dirty-unchecked`：不對被分析的 repo 執行 `git status`（repo 設定可讓它執行命令）。之後可用 `git` 固定參數白名單並停用 fsmonitor 與 filter 補上（`shortcut:` 在 `cli/src/analyze.ts`）。
 
 ## 6. 下一個 Task
 

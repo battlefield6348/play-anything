@@ -6,6 +6,10 @@ export const DEFAULT_MAX_FILES = 50_000;
 
 export interface DiscoverOptions {
   maxFiles?: number;
+  /** gitignore-syntax patterns; when non-empty, only files matching one are kept. */
+  include?: readonly string[];
+  /** gitignore-syntax patterns excluded on top of the repository's own rules; a repo `!` cannot undo them. */
+  exclude?: readonly string[];
 }
 
 export interface DiscoverResult {
@@ -50,6 +54,8 @@ interface AttributeRule {
 /** Lists the files to analyze (repository-analysis.md §1); never follows a symlink. */
 export function discover(fs: SafeFs, options: DiscoverOptions = {}): DiscoverResult {
   const maxFiles = options.maxFiles ?? DEFAULT_MAX_FILES;
+  const include = options.include?.length ? ignore().add([...options.include]) : undefined;
+  const exclude = ignore().add([...(options.exclude ?? [])]);
   const files: string[] = [];
   const diagnostics: Diagnostic[] = [];
   const note = (code: string, severity: Diagnostic['severity'], message: string, file?: string) =>
@@ -104,7 +110,7 @@ export function discover(fs: SafeFs, options: DiscoverOptions = {}): DiscoverRes
     for (const { name, kind } of entries) {
       const path = join(dir, name);
       const test = kind === 'directory' ? `${path}/` : path;
-      if (ALWAYS_EXCLUDED.ignores(test) || ignored(rules, test)) continue;
+      if (ALWAYS_EXCLUDED.ignores(test) || exclude.ignores(test) || ignored(rules, test)) continue;
       if (kind === 'directory') {
         subdirs.push(path);
         continue;
@@ -113,7 +119,7 @@ export function discover(fs: SafeFs, options: DiscoverOptions = {}): DiscoverRes
         note('symlink-skipped', 'info', 'Symlink not followed', path);
         continue;
       }
-      if (kind !== 'file') continue;
+      if (kind !== 'file' || (include && !include.ignores(path))) continue;
       // A code file is read now, so one SafeFs refuses (too large, hard link…) is dropped with a diagnostic.
       // shortcut: other files are listed unread, so their size limit is enforced when a later stage reads them.
       const marked = isGenerated(attributes, path);

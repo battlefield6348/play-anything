@@ -1,5 +1,6 @@
 // The only module that touches the file system (security-design §4 rule 3). SafeFs is read-only;
-// the one write is writeFileAtomic, for the analysis output at a path the user chose.
+// the one write is writeFileAtomic, for the analysis output at a path the user chose
+// (prepareOutputDir creates its folder).
 // Paths are repo-relative; symlinks are never followed; every path must stay inside the root
 // after realpath; files above the size limit are refused. Errors carry a code so callers can
 // write a diagnostic and go on (rule 7) instead of crashing.
@@ -8,6 +9,7 @@ import {
   constants,
   fstatSync,
   lstatSync,
+  mkdirSync,
   openSync,
   readdirSync,
   readSync,
@@ -196,6 +198,17 @@ export function createSafeFs(
       }
     },
   };
+}
+
+/**
+ * Creates the output folder if it is missing, then refuses it unless it is a real folder: the
+ * default `.play-anything/` sits inside the analyzed repository, which could commit it as a
+ * symlink to send the write elsewhere.
+ */
+export function prepareOutputDir(dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  const stat = lstatSync(dir);
+  if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error(`Not a folder: ${dir}`);
 }
 
 /**
