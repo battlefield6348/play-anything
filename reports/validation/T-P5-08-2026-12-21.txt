@@ -1,0 +1,199 @@
+packages/ai build$ tsc -p tsconfig.build.json
+packages/layout build$ tsc -p tsconfig.build.json
+packages/model build$ tsc -p tsconfig.build.json
+packages/ai build: Done
+packages/layout build: Done
+packages/model build: Done
+packages/analyzer-core build$ tsc -p tsconfig.build.json
+packages/viewer build$ tsc -p tsconfig.build.json && vite build
+packages/analyzer-core build: Done
+packages/lang-typescript build$ tsc -p tsconfig.build.json
+packages/viewer build: vite v8.4.2 building client environment for production...
+packages/viewer build: transforming...
+packages/viewer build: ✓ 20 modules transformed.
+packages/viewer build: rendering chunks...
+packages/viewer build: computing gzip size...
+packages/viewer build: dist/app/index.html                   0.39 kB │ gzip:  0.26 kB
+packages/viewer build: dist/app/assets/index-CBkJShNu.css    0.31 kB │ gzip:  0.23 kB
+packages/viewer build: dist/app/assets/index-B_trCxfk.js   221.81 kB │ gzip: 69.52 kB
+packages/viewer build: 
+packages/viewer build: ✓ built in 141ms
+packages/viewer build: Done
+packages/lang-typescript build: Done
+packages/cli build$ tsc -p tsconfig.build.json
+packages/cli build: Done
+$ vitest run tests/security
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything-p508
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:19:12
+   Duration  746ms (tests 48%, import 41%, transform 11%)
+
+EXIT=0
+$ vitest run
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/cli
+
+
+ Test Files  5 passed (5)
+      Tests  29 passed (29)
+   Start at  18:19:20
+   Duration  2.11s (tests 58%, import 34%, transform 8%, worker 1%)
+
+$ vitest run tests/e2e
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything-p508
+
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  18:19:23
+   Duration  1.87s (tests 64%, import 31%, transform 5%)
+
+EXIT=0
+$ eslint .
+$ pnpm -r typecheck && tsc -p tests/tsconfig.json
+packages/model typecheck$ tsc -p tsconfig.json --noEmit
+packages/ai typecheck$ tsc -p tsconfig.json --noEmit
+eval typecheck$ tsc -p tsconfig.json
+packages/layout typecheck$ tsc -p tsconfig.json --noEmit
+packages/ai typecheck: Done
+packages/layout typecheck: Done
+packages/model typecheck: Done
+packages/analyzer-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/viewer typecheck$ tsc -p tsconfig.json --noEmit
+eval typecheck: Done
+packages/viewer typecheck: Done
+packages/analyzer-core typecheck: Done
+packages/lang-typescript typecheck$ tsc -p tsconfig.json --noEmit
+packages/lang-typescript typecheck: Done
+packages/cli typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck: Done
+$ pnpm -r test
+Scope: 9 of 10 workspace projects
+packages/ai test$ vitest run
+eval test$ vitest run
+packages/model test$ vitest run
+packages/layout test$ vitest run
+packages/layout test: 
+eval test: 
+eval test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/eval
+eval test: 
+packages/layout test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/layout
+packages/layout test: 
+packages/model test: 
+packages/model test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/model
+packages/model test: 
+packages/ai test: 
+packages/ai test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/ai
+packages/ai test: 
+packages/layout test: 
+packages/layout test:  Test Files  1 passed (1)
+packages/layout test:       Tests  1 passed (1)
+packages/layout test:    Start at  18:19:39
+packages/layout test:    Duration  167ms (import 43%, transform 33%, worker 15%, tests 10%)
+packages/layout test: 
+packages/ai test: 
+packages/ai test:  Test Files  1 passed (1)
+packages/ai test:       Tests  1 passed (1)
+packages/ai test:    Start at  18:19:39
+packages/ai test:    Duration  172ms (import 38%, transform 31%, worker 17%, tests 14%)
+packages/ai test: 
+packages/layout test: Done
+packages/ai test: Done
+packages/model test: 
+packages/model test:  Test Files  2 passed (2)
+packages/model test:       Tests  22 passed (22)
+packages/model test:    Start at  18:19:39
+packages/model test:    Duration  201ms (import 34%, transform 27%, tests 25%, worker 13%, environment 1%)
+packages/model test: 
+packages/model test: Done
+packages/analyzer-core test$ vitest run
+packages/viewer test$ vitest run
+packages/analyzer-core test: 
+packages/analyzer-core test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/analyzer-core
+packages/analyzer-core test: 
+packages/viewer test: 
+packages/viewer test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/viewer
+packages/viewer test: 
+eval test: 
+eval test:  Test Files  4 passed (4)
+eval test:       Tests  47 passed (47)
+eval test:    Start at  18:19:39
+eval test:    Duration  733ms (import 68%, transform 24%, tests 6%, worker 2%)
+eval test: 
+eval test: Done
+packages/viewer test: 
+packages/viewer test:  Test Files  2 passed (2)
+packages/viewer test:       Tests  5 passed (5)
+packages/viewer test:    Start at  18:19:40
+packages/viewer test:    Duration  224ms (tests 33%, transform 29%, import 28%, worker 10%)
+packages/viewer test: 
+packages/viewer test: Done
+packages/analyzer-core test: 
+packages/analyzer-core test:  Test Files  5 passed (5)
+packages/analyzer-core test:       Tests  71 passed (71)
+packages/analyzer-core test:    Start at  18:19:40
+packages/analyzer-core test:    Duration  335ms (tests 55%, import 25%, transform 14%, worker 5%)
+packages/analyzer-core test: 
+packages/analyzer-core test: Done
+packages/lang-typescript test$ vitest run
+packages/lang-typescript test: 
+packages/lang-typescript test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/lang-typescript
+packages/lang-typescript test: 
+packages/lang-typescript test: 
+packages/lang-typescript test:  Test Files  3 passed (3)
+packages/lang-typescript test:       Tests  28 passed (28)
+packages/lang-typescript test:    Start at  18:19:40
+packages/lang-typescript test:    Duration  4.30s (tests 76%, import 18%, transform 5%)
+packages/lang-typescript test: 
+packages/lang-typescript test: Done
+packages/cli test$ vitest run
+packages/cli test: 
+packages/cli test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p508/packages/cli
+packages/cli test: 
+packages/cli test: 
+packages/cli test:  Test Files  5 passed (5)
+packages/cli test:       Tests  29 passed (29)
+packages/cli test:    Start at  18:19:45
+packages/cli test:    Duration  2.00s (tests 63%, import 29%, transform 7%, worker 1%)
+packages/cli test: 
+packages/cli test: Done
+$ depcruise packages --config .dependency-cruiser.cjs
+
+✔ no dependency violations found (67 modules, 119 dependencies cruised)
+
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0
+=== valid
+STATUS=200
+body(head 300): // AWS documentation example values, not real credentials. Old key: AKIAIOSFODNN7EXAMPLE
+const accessKeyId = 'AKIAIOSFODNN7EXAMPLE';
+
+export function credentials(secret = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY') {
+  return { accessKeyId, secret };
+}
+  contains: accessKeyId
+=== wrong token
+STATUS=403
+body(head 300): Forbidden
+=== external Host
+STATUS=403
+body(head 300): Forbidden
+=== etc/passwd
+STATUS=404
+body(head 300): Not found
+=== pct traversal
+STATUS=404
+body(head 300): Not found
+=== .env
+STATUS=404
+body(head 300): Not found
+=== ss
+LISTEN 0      511         127.0.0.1:38563      0.0.0.0:*    users:(("MainThread",pid=68727,fd=21))
+LISTEN 0      511         127.0.0.1:38563      0.0.0.0:*    users:(("MainThread",pid=68727,fd=21))

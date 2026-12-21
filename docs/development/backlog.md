@@ -106,7 +106,7 @@
 | T-P5-05 | Inspect 面板 | 原始碼範圍、evidence、呼叫者 / 被呼叫者 | T-P5-02 | P0 | | 點擊 20 個隨機抽樣節點，面板顯示的行號範圍與 IR evidence 一致（=100%） | Playwright | 1.5 | NOT_STARTED | |
 | T-P5-06 | Quest | 模板生成、排序、進度（localStorage） | T-P5-04 | P0 | | 每個 entrypoint 一個 Quest；完成所有步驟後狀態為完成且重新整理後保留 | Playwright + 單元 | 1 | NOT_STARTED | |
 | T-P5-07 | 搜尋與快速傳送 ∥ | symbol / 檔案 / route 搜尋；鍵盤操作 | T-P5-03 | P0 | | 搜尋任一 GT symbol 名稱，首頁結果包含它（fixture 上 100%）；所有主要操作可只用鍵盤完成（E2E 以鍵盤腳本執行） | Playwright | 1 | NOT_STARTED | |
-| T-P5-08 | `serve` ∥ | node:http；token、Host 檢查、檔案白名單 | T-P5-02 | P0 | | `testing-strategy.md` §6 serve 相關列全通過 | `pnpm test:security` | 1 | NOT_STARTED | |
+| T-P5-08 | `serve` ∥ | node:http；token、Host 檢查、檔案白名單 | T-P5-02 | P0 | | `testing-strategy.md` §6 serve 相關列全通過 | `pnpm test:security` | 1 | COMPLETED | 73ce28b, f439e79, 0dfe1f1；`reports/validation/T-P5-08-2026-12-21.txt`；Reviewer 第二輪 APPROVE；合併須負責人同意（CR-006，安全邊界） |
 | T-P5-09 | `export` ∥ | 靜態資料夾；預設不含原始碼；CSP；permalink | T-P5-02 | P0 | | 預設匯出結果中搜尋任何原始碼行（取 50 行樣本）皆不存在；CSP meta 存在；`--embed-source` 時顯示警告 | 整合測試 | 1 | NOT_STARTED | |
 | T-P5-10 | E2E 與效能測試 | 首次使用流程 E2E；效能門檻 | T-P5-03..09 | P0 | Playwright 套件 | 首次使用流程 E2E 通過；5k 節點初次可互動 ≤ 3 秒、fps ≥ 30（或 D7 修改後的值） | CI | 1 | NOT_STARTED | |
 | T-P5-11 | 人工驗收腳本 | 負責人執行 `phases/P5-viewer-prototype.md` 的腳本 | T-P5-10 | P0 | 簽核紀錄 | 腳本所有步驟在時限內完成 | 簽核 | 0.5 | NOT_STARTED | |
