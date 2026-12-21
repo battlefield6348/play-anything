@@ -30,6 +30,15 @@ test('follows a branch to its loose ref, then to packed-refs', () => {
   expect(readHead(createSafeFs(dir))).toBe(A);
 });
 
+test('branch names git allows, such as + @ and non-ASCII', () => {
+  for (const branch of ['fix+1', 'user@x', 'función']) {
+    real.mkdirSync(join(dir, '.git/refs/heads'), { recursive: true });
+    put('.git/HEAD', `ref: refs/heads/${branch}`);
+    put(`.git/refs/heads/${branch}`, A);
+    expect(readHead(createSafeFs(dir)), branch).toBe(A);
+  }
+});
+
 test('a detached HEAD is the commit itself', () => {
   put('.git/HEAD', `${A}\n`);
   expect(readHead(createSafeFs(dir))).toBe(A);

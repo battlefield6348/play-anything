@@ -57,8 +57,8 @@ export function parseUserConfig(text: string, source: string): SettingsPatch {
   for (const key of Object.keys(raw)) {
     if (!USER_KEYS.has(key)) throw new ConfigError(`${source}: unknown setting "${key}"`);
   }
-  if ('include' in raw) out.include = patterns(raw.include, `${source}: include`);
-  if ('exclude' in raw) out.exclude = patterns(raw.exclude, `${source}: exclude`);
+  if ('include' in raw) out.include = checkPatterns(raw.include, `${source}: include`);
+  if ('exclude' in raw) out.exclude = checkPatterns(raw.exclude, `${source}: exclude`);
   if ('tsconfig' in raw) {
     if (!isRelativePath(raw.tsconfig))
       throw new ConfigError(`${source}: tsconfig must be a path inside the repository`);
@@ -120,7 +120,7 @@ export function parseRepoConfig(text: string): {
   return { settings, diagnostics };
 }
 
-function patterns(value: unknown, source: string): string[] {
+export function checkPatterns(value: unknown, source: string): string[] {
   if (!isPatterns(value))
     throw new ConfigError(`${source} must be a list of at most ${MAX_PATTERNS} non-empty patterns`);
   return value;

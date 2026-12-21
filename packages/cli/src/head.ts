@@ -4,7 +4,8 @@
 import { SafeFsError, type SafeFs } from '@play-anything/analyzer-core';
 
 const SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
-const BRANCH = /^refs\/heads\/[\w./-]{1,200}$/;
+// git's own rules (git check-ref-format), minus `..`, which is checked below.
+const BRANCH = /^refs\/heads\/[^\0-\x20\x7f~^:?*[\\]{1,200}$/;
 
 /** HEAD's commit, or undefined outside git, for a worktree / submodule (.git is a file) or an odd layout. */
 export function readHead(fs: SafeFs): string | undefined {

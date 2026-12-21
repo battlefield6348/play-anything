@@ -91,17 +91,6 @@ test('a missing path, a file, an unknown command or a bad flag exit 1', async ()
   expect(real.existsSync(join(dir, '.play-anything'))).toBe(false);
 });
 
-test('SIGINT during analysis exits 130 and writes nothing', async () => {
-  const out = join(dir, 'graph.json');
-  const streams = io((line) => {
-    if (line === 'program…') process.emit('SIGINT');
-  });
-  expect(await run(['analyze', fixture('express-basic'), '--out', out], streams)).toBe(130);
-  expect(real.existsSync(out)).toBe(false);
-  expect(streams.err).toContain('Interrupted; nothing written');
-  expect(process.listenerCount('SIGINT')).toBe(0);
-});
-
 test('a repository config that tries to relax limits is ignored with a warning', async () => {
   const repo = copy('express-basic');
   real.writeFileSync(
@@ -138,6 +127,39 @@ test('refuses a .play-anything folder the repository made a symlink', async () =
   real.symlinkSync(join(dir, 'elsewhere'), join(repo, '.play-anything'));
   expect(await run(['analyze', repo], io())).toBe(1);
   expect(real.readdirSync(join(dir, 'elsewhere'))).toEqual([]);
+});
+
+test('a long repository path in a diagnostic still gives a schema-valid graph', async () => {
+  const deep = join(dir, 'deep', ...Array<string>(6).fill('abcdefghijklmnopqrstuvwxyz'));
+  real.cpSync(fixture('express-basic'), deep, { recursive: true });
+  const out = join(dir, 'graph.json');
+  expect(await run(['analyze', join(dir, 'deep'), '--out', out], io())).toBe(0);
+  const graph = readGraph(out);
+  expect(validate(graph), JSON.stringify(validate.errors)).toBe(true);
+  expect(graph.diagnostics.some((d) => d.code === 'tsconfig-selected')).toBe(true);
+});
+
+test('pattern flags are checked like config patterns', async () => {
+  const out = join(dir, 'graph.json');
+  expect(
+    await run(
+      ['analyze', fixture('express-basic'), '--out', out, '--exclude', 'x'.repeat(1025)],
+      io(),
+    ),
+  ).toBe(1);
+  expect(real.existsSync(out)).toBe(false);
+});
+
+test('a user config that is a symlink (dotfile managers) is followed', async () => {
+  real.mkdirSync(join(config, 'play-anything'), { recursive: true });
+  real.writeFileSync(join(dir, 'dotfile.json'), '{"limits":{"maxFiles":1}}');
+  real.symlinkSync(join(dir, 'dotfile.json'), join(config, 'play-anything/config.json'));
+  const out = join(dir, 'graph.json');
+  expect(await run(['analyze', fixture('express-basic'), '--out', out], io())).toBe(0);
+  expect(readGraph(out).analysis.partial).toBe(true);
+  real.rmSync(join(config, 'play-anything/config.json'), { recursive: false, force: true });
+  real.mkdirSync(join(config, 'play-anything/config.json'));
+  expect(await run(['analyze', fixture('express-basic'), '--out', out], io())).toBe(1); // a folder
 });
 
 test('picks the shallowest tsconfig.json when the root has none', async () => {

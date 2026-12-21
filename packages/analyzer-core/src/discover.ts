@@ -6,7 +6,10 @@ export const DEFAULT_MAX_FILES = 50_000;
 
 export interface DiscoverOptions {
   maxFiles?: number;
-  /** gitignore-syntax patterns; when non-empty, only files matching one are kept. */
+  /**
+   * gitignore-syntax patterns; when non-empty, only code files matching one are kept. Other files
+   * (package.json, tsconfig.json) stay, since they still shape how the kept code resolves.
+   */
   include?: readonly string[];
   /** gitignore-syntax patterns excluded on top of the repository's own rules; a repo `!` cannot undo them. */
   exclude?: readonly string[];
@@ -119,7 +122,7 @@ export function discover(fs: SafeFs, options: DiscoverOptions = {}): DiscoverRes
         note('symlink-skipped', 'info', 'Symlink not followed', path);
         continue;
       }
-      if (kind !== 'file' || (include && !include.ignores(path))) continue;
+      if (kind !== 'file' || (include && CODE.test(path) && !include.ignores(path))) continue;
       // A code file is read now, so one SafeFs refuses (too large, hard link…) is dropped with a diagnostic.
       // shortcut: other files are listed unread, so their size limit is enforced when a later stage reads them.
       const marked = isGenerated(attributes, path);

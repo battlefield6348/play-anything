@@ -1,11 +1,14 @@
 // The `play-anything` command. Exit codes: 0 done (also when partial), 1 usage, path or config
-// error, 2 internal error, 130 interrupted (SIGINT; nothing is written).
+// error, 2 internal error. No SIGINT handler: a handler cannot run while a stage does synchronous
+// work, so Ctrl-C would wait for it; Node's default ends the process at once (shells report 130),
+// and nothing is written because the graph is written atomically after the last stage.
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   createSafeFs,
   prepareOutputDir,
+  readUserFile,
   SafeFsError,
   writeFileAtomic,
   type SafeFs,
@@ -13,6 +16,7 @@ import {
 import { invariantErrors, type Diagnostic } from '@play-anything/model';
 import { analyze } from './analyze.js';
 import {
+  checkPatterns,
   ConfigError,
   merge,
   parseRepoConfig,
@@ -47,22 +51,6 @@ const positive = (value: string | undefined, flag: string) => {
   if (!Number.isFinite(n) || n <= 0) throw new ConfigError(`${flag} must be a positive number`);
   return n;
 };
-
-/** Reads `name` in `dir` through SafeFs; undefined when the folder or file is absent. */
-function readOptional(dir: string, name: string): string | undefined {
-  let fs: SafeFs;
-  try {
-    fs = createSafeFs(dir);
-  } catch {
-    return undefined; // no such folder
-  }
-  try {
-    return fs.readText(name);
-  } catch (error) {
-    if (error instanceof SafeFsError && error.code === 'not-found') return undefined;
-    throw error;
-  }
-}
 
 export async function run(argv: string[], io: Io): Promise<number> {
   let args;
@@ -102,17 +90,10 @@ export async function run(argv: string[], io: Io): Promise<number> {
   }
 
   const root = resolve(io.cwd, target);
-  const controller = new AbortController();
-  const onSigint = () => {
-    if (controller.signal.aborted) process.exit(130); // second Ctrl-C: stop now
-    io.stderr('Interrupted; stopping (Ctrl-C again to quit at once)');
-    controller.abort();
-  };
-  process.on('SIGINT', onSigint);
   try {
     const flags: SettingsPatch = {
-      ...(values.include ? { include: values.include } : {}),
-      ...(values.exclude ? { exclude: values.exclude } : {}),
+      ...(values.include ? { include: checkPatterns(values.include, '--include') } : {}),
+      ...(values.exclude ? { exclude: checkPatterns(values.exclude, '--exclude') } : {}),
       ...(values.tsconfig === undefined ? {} : { tsconfig: values.tsconfig }),
     };
     const limits = {
@@ -124,7 +105,12 @@ export async function run(argv: string[], io: Io): Promise<number> {
       if (value !== undefined) Object.assign(flags, { [key]: value });
 
     const configDir = join(io.env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'play-anything');
-    const userText = readOptional(configDir, 'config.json');
+    let userText: string | undefined;
+    try {
+      userText = readUserFile(join(configDir, 'config.json'));
+    } catch (error) {
+      throw new ConfigError(`${join(configDir, 'config.json')}: ${(error as Error).message}`);
+    }
     const user =
       userText === undefined ? {} : parseUserConfig(userText, join(configDir, 'config.json'));
 
@@ -171,7 +157,6 @@ export async function run(argv: string[], io: Io): Promise<number> {
       name: basename(root),
       settings,
       diagnostics,
-      signal: controller.signal,
       progress: io.stderr,
     });
     const errors = invariantErrors(graph);
@@ -181,7 +166,6 @@ export async function run(argv: string[], io: Io): Promise<number> {
       );
       return 2;
     }
-    if (controller.signal.aborted) return 130; // Ctrl-C after the last checkpoint: still write nothing
     try {
       prepareOutputDir(dirname(out));
       writeFileAtomic(out, `${JSON.stringify(graph, null, 2)}\n`);
@@ -196,17 +180,11 @@ export async function run(argv: string[], io: Io): Promise<number> {
     );
     return 0;
   } catch (error) {
-    if (controller.signal.aborted) {
-      io.stderr('Interrupted; nothing written');
-      return 130;
-    }
     if (error instanceof ConfigError) {
       io.stderr(error.message);
       return 1;
     }
     io.stderr(`Internal error: ${(error as Error).stack ?? String(error)}`);
     return 2;
-  } finally {
-    process.off('SIGINT', onSigint);
   }
 }

@@ -1,5 +1,4 @@
 // `analyze`: Discover → TS Program → extract, then the Graph (system-design.md §6).
-import { setImmediate } from 'node:timers/promises';
 import { discover, runPipeline, type SafeFs, type Stage } from '@play-anything/analyzer-core';
 import {
   ANALYZER_ID,
@@ -28,12 +27,17 @@ export interface AnalyzeOptions {
   settings: Settings;
   /** Diagnostics from reading the config, kept in the graph. */
   diagnostics: Diagnostic[];
-  signal: AbortSignal;
+  /** Cancels the analysis (the pipeline then rejects); the CLI itself relies on SIGINT's default. */
+  signal?: AbortSignal;
   /** One line per stage, for progress on stderr. */
   progress: (line: string) => void;
 }
 
-const info = (code: string, message: string): Diagnostic => ({ code, severity: 'info', message });
+const info = (code: string, message: string): Diagnostic => ({
+  code,
+  severity: 'info',
+  message: message.slice(0, 200), // Label: a repository path inside must not break the schema
+});
 
 /**
  * The repository's own tsconfig.json at the root; otherwise the shallowest tsconfig.json
@@ -57,13 +61,9 @@ export function pickTsconfig(files: readonly string[]): { path?: string; diagnos
 export async function analyze(options: AnalyzeOptions): Promise<Graph> {
   const { fs, settings, progress } = options;
   const startedAt = new Date().toISOString();
-  // A stage runs synchronously; yielding first lets a pending SIGINT handler run, and
-  // ctx.checkpoint() then sees the cancel.
   const stage = (name: string, run: Stage<State>['run']): Stage<State> => ({
     name,
     async run(state, ctx) {
-      await setImmediate();
-      ctx.checkpoint();
       const began = performance.now();
       progress(`${name}…`);
       const next = await run(state, ctx);
@@ -107,7 +107,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Graph> {
   ];
 
   const result = await runPipeline<State>({ files: [] }, stages, {
-    signal: options.signal,
+    ...(options.signal ? { signal: options.signal } : {}),
     limits: {
       ...(settings.maxFiles === undefined ? {} : { maxFiles: settings.maxFiles }),
       ...(settings.timeLimit === undefined ? {} : { timeMs: settings.timeLimit * 1000 }),

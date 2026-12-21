@@ -47,10 +47,14 @@ test('stops at the file limit with a diagnostic and a partial result', () => {
   expect(result.diagnostics.filter((d) => d.code === 'file-limit')).toHaveLength(1);
 });
 
-test('include keeps only matching files; exclude wins over a repository `!` rule', () => {
-  expect(discover(fs, { include: ['packages/'] }).files).toEqual(['packages/lib/src/index.ts']);
-  expect(discover(fs, { include: ['*.ts'] }).files).toEqual(
-    golden.files.filter((f) => f.endsWith('.ts')),
+test('include keeps only matching code files and every other file; exclude wins over a repository `!` rule', () => {
+  const code = (f: string) => /\.(?:[cm]?[jt]s|[jt]sx)$/.test(f);
+  expect(discover(fs, { include: ['packages/'] }).files).toEqual(
+    golden.files.filter((f) => !code(f) || f.startsWith('packages/')),
+  );
+  expect(discover(fs, { include: ['packages/'] }).files).toContain('package.json');
+  expect(discover(fs, { include: ['src/nested/'] }).files.filter(code)).toEqual(
+    golden.files.filter((f) => code(f) && f.startsWith('src/nested/')),
   );
   // The fixture's src/nested/.gitignore re-includes keep.tmp.ts with `!`; a user exclude still drops it.
   const result = discover(fs, { exclude: ['*.tmp.ts', 'packages/'] });
