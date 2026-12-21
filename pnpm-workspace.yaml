@@ -2,3 +2,8 @@ packages:
   - 'packages/*'
   - 'eval'
   - 'spikes/p2'
+  - 'spikes/p5'
+
+# esbuild's postinstall only checks its binary, which its platform package already provides.
+allowBuilds:
+  esbuild: false

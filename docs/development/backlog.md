@@ -98,9 +98,9 @@
 
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T-P5-01 | 渲染選型 Spike | Cytoscape.js vs Sigma.js，5k 節點合成 graph | P3（schema） | P0 | `spikes/p5/` + 報告 | 報告含兩者的初次可互動時間與 fps（Playwright 量測，5 次中位數）；依 `acceptance-criteria.md` 門檻選定；結果寫入 ADR-0003 | Validator 重跑量測 | 1 | NOT_STARTED | |
+| T-P5-01 | 渲染選型 Spike | Cytoscape.js vs Sigma.js，5k 節點合成 graph | P3（schema） | P0 | `spikes/p5/` + 報告 | 報告含兩者的初次可互動時間與 fps（Playwright 量測，5 次中位數）；依 `acceptance-criteria.md` 門檻選定；結果寫入 ADR-0003 | Validator 重跑量測 | 1 | IN_REVIEW | |
 | T-P5-02 | Viewer 骨架 ∥ | React + Vite；載入 graph.json；schema major 不符時提示 | P3 | P0 | `packages/viewer` | 載入所有 golden file 無錯誤；載入 major 不同的檔案顯示提示（E2E） | Playwright | 1 | NOT_STARTED | |
-| T-P5-03 | 地圖視圖 | module 區域、語意縮放、入口與 external | T-P5-01, T-P5-02, P4 | P0 | | 各縮放層級同時顯示的節點數 ≤ `game-world-generation.md` §4 上限（E2E 斷言）；confidence 以線型 + 標籤呈現 | Playwright | 2 | NOT_STARTED | |
+| T-P5-03 | 地圖視圖 | module 區域（Sigma.js 下以 2D canvas 層繪製，CR-018）、語意縮放、入口與 external；偵測軟體 WebGL 時降低細節並提示 | T-P5-01, T-P5-02, P4 | P0 | | 各縮放層級同時顯示的節點數 ≤ `game-world-generation.md` §4 上限（E2E 斷言）；confidence 以線型 + 標籤呈現 | Playwright | 2.5 | NOT_STARTED | |
 | T-P5-04 | Flow 視圖 + 步驟列表 | | T-P5-03 | P0 | | 每個 fixture flow 的步驟列表與 IR 一致；unknown 步驟顯示「?」與原因 | Playwright | 1.5 | NOT_STARTED | |
 | T-P5-05 | Inspect 面板 | 原始碼範圍、evidence、呼叫者 / 被呼叫者 | T-P5-02 | P0 | | 點擊 20 個隨機抽樣節點，面板顯示的行號範圍與 IR evidence 一致（=100%） | Playwright | 1.5 | NOT_STARTED | |
 | T-P5-06 | Quest | 模板生成、排序、進度（localStorage） | T-P5-04 | P0 | | 每個 entrypoint 一個 Quest；完成所有步驟後狀態為完成且重新整理後保留 | Playwright + 單元 | 1 | NOT_STARTED | |
