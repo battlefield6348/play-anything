@@ -53,7 +53,7 @@ SSRF 與多租戶隔離：MVP 沒有伺服器端服務，**不適用**。若未�
 
 1. 不得建立子程序執行 repo 內容；唯一允許的子程序是使用者的 `git`（固定參數白名單）。
 2. 不得 `require` / `import` / `eval` repo 中的任何檔案。
-3. 所有檔案存取經過 `SafeFs`（集中實作 realpath 檢查、symlink 政策、大小上限）。禁止在其他模組直接使用 `fs`。以 lint 規則強制執行。例外（CR-003，負責人 2026-12-16 核准）：`eval/src/gt-*.ts`（GT 驗證）可直接讀取本 repo 自己的 GT 檔，仍禁止子程序、網路與動態載入；讀取第三方 repo 的工具必須經 SafeFs 或另開 CR。測試檔（`*.test.ts`）可經 `vi.importActual` / `vi.mock` 使用真實 fs 建立暫存 fixture，靜態 import 仍禁止（CR-016）。
+3. 所有檔案存取經過 `SafeFs`（集中實作 realpath 檢查、symlink 政策、大小上限）。唯一的寫入是同一模組的 `writeFileAtomic`（分析輸出；路徑由使用者指定，不來自被分析的 repo；暫存檔以 `O_EXCL` 建立後 rename）。禁止在其他模組直接使用 `fs`。以 lint 規則強制執行。例外（CR-003，負責人 2026-12-16 核准）：`eval/src/gt-*.ts`（GT 驗證）可直接讀取本 repo 自己的 GT 檔，仍禁止子程序、網路與動態載入；讀取第三方 repo 的工具必須經 SafeFs 或另開 CR。測試檔（`*.test.ts`）可經 `vi.importActual` / `vi.mock` 使用真實 fs 建立暫存 fixture，靜態 import 仍禁止（CR-016）。
 4. IR 不存原始碼本文（例外：route path 等用於識別的短字面值，上限 200 字元）。
 5. Viewer 不得使用 `innerHTML` / `dangerouslySetInnerHTML` 渲染 repo 衍生資料（lint 規則）。
 6. 任何對外網路請求只能在 `ai` 模組，且需使用者 opt-in。`viewer` 只能 fetch 同源資源（D14）：serve 與 export 頁面都必須送出 CSP `connect-src 'self'`，不得放寬。

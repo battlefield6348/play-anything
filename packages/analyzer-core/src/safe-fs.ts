@@ -1,4 +1,5 @@
-// The only module that touches the file system (security-design §4 rule 3). Read-only.
+// The only module that touches the file system (security-design §4 rule 3). SafeFs is read-only;
+// the one write is writeFileAtomic, for the analysis output at a path the user chose.
 // Paths are repo-relative; symlinks are never followed; every path must stay inside the root
 // after realpath; files above the size limit are refused. Errors carry a code so callers can
 // write a diagnostic and go on (rule 7) instead of crashing.
@@ -11,6 +12,10 @@ import {
   readdirSync,
   readSync,
   realpathSync,
+  renameSync,
+  rmSync,
+  fsyncSync,
+  writeSync,
 } from 'node:fs';
 import { basename, dirname, isAbsolute, join, normalize, sep } from 'node:path';
 
@@ -182,4 +187,29 @@ export function createSafeFs(
       }
     },
   };
+}
+
+/**
+ * Writes the analysis output (system-design.md §6, Write): a temporary file in the same folder,
+ * fsync, then rename, so an interrupted write never leaves a damaged file behind. `path` comes
+ * from the user (CLI flag or default), never from the analyzed repository.
+ */
+export function writeFileAtomic(path: string, data: string): void {
+  const temp = join(dirname(path), `.${basename(path)}.${process.pid}.tmp`);
+  // O_EXCL: never write through a file or symlink someone placed at the temporary name.
+  const fd = openSync(temp, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL, 0o644);
+  try {
+    try {
+      const buffer = Buffer.from(data, 'utf8');
+      for (let written = 0; written < buffer.length;)
+        written += writeSync(fd, buffer, written, buffer.length - written);
+      fsyncSync(fd);
+    } finally {
+      closeSync(fd);
+    }
+    renameSync(temp, path);
+  } catch (error) {
+    rmSync(temp, { force: true });
+    throw error;
+  }
 }
