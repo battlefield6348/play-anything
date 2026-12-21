@@ -4,19 +4,20 @@
 > 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
 > **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
 
-最後更新：2026-12-18
+最後更新：2026-12-21
 
 ## 1. 授權狀態
 
 | 範圍 | 狀態 | 授權者 / 日期 |
 |---|---|---|
 | 前期研究與規劃 | 完成，負責人已確認 D1–D6、D8 | 負責人 / 2026-12-15 |
-| P0–P2 開發 | **已授權**（D8）；P3 以後須待 P2 Gate G-A | 負責人 / 2026-12-15 |
-| P3 以後 | 未授權（建議在 G-A 後再授權） | — |
+| P0–P2 開發 | **已授權**（D8） | 負責人 / 2026-12-15 |
+| P3–P5 開發 | **已授權**（P2 Gate G-A 簽核後） | 負責人 / 2026-12-21 |
+| P6 以後 | 未授權 | — |
 
 ## 2. 目前階段
 
-**P0、P1 完成；P2 進行中。**
+**P0–P2 完成（Gate G-A 通過，M1）；P3 開始。**
 
 ## 3. Phase 狀態
 
@@ -24,8 +25,8 @@
 |---|---|---|---|
 | P0 | COMPLETED | `acceptance-reports/P0-report.md`（PASS，負責人 2026-12-15 簽核） | |
 | P1 | COMPLETED | `acceptance-reports/P1-report.md`（PASS，負責人 2026-12-18 簽核） | GT 分工：合成 fixture 由 Claude 標註；真實 repo 以隨機抽樣標註；負責人抽查 ≥ 20% |
-| P2 | IN_PROGRESS | — | Gate G-A |
-| P3 | NOT_STARTED | — | |
+| P2 | COMPLETED | `acceptance-reports/P2-report.md`（PASS（樣本內），負責人 2026-12-21 簽核） | Gate G-A；門檻已凍結（`acceptance-criteria.md` §3） |
+| P3 | IN_PROGRESS | — | 先做 T-P3-11 保留測試集（CR-015） |
 | P4 | NOT_STARTED | — | |
 | P5 | NOT_STARTED | — | |
 | P6 | NOT_STARTED | — | Gate G-B |
@@ -59,12 +60,14 @@
 
 ## 6. 下一個 Task
 
-**P2**：T-P2-04（Jelly 對照）、T-P2-05（有／無依賴）進行中（負責人同意 Docker 隔離、`--ignore-scripts`、分析時斷網，2026-12-18）；完成後 T-P2-08。GT 已凍結於 `gt-v1`。
+**P3**：T-P3-11（保留測試集，須先標註並打 tag，再執行任何擷取器；負責人抽查 ≥ 20%）∥ T-P3-01（IR 型別與 schema）∥ T-P3-02（SafeFs）。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-21 | P2 Session | 負責人簽核 P2 報告（Gate G-A、M1），同意 CR-014、門檻照初始值凍結、建立保留測試集（CR-015）、確認 analyze ≤ 300 秒／RSS ≤ 2 GB、D10 接受 elkjs，授權 P3–P5（Session 回覆轉錄）；PR #20 已合併 | a7ea4fd |
+| 2026-12-21 | P2 Session | T-P2-05 COMPLETED（PR #20）：Docker 重裝依賴（lockfile 逐項驗證）、分析斷網；recall 差距 0，unknown 候選 6.5–9.5 倍；CR-014（L3，spike 直接讀 node_modules）待負責人。T-P2-06 補 Validator PASS。T-P2-08 COMPLETED：P2 報告 PASS（樣本內），C3／C4 小樣本下界偏低，建議保留測試集；Reviewer 兩輪 APPROVE、Validator PASS | e9075ac |
 | 2026-12-18 | P2 Session | T-P2-04 COMPLETED：Jelly 0.13.0（Docker、靜態、斷網）同語意對照；三 repo 合併 Jelly confirmed precision 0.960、call recall 0.726、抽樣 recall 0.747（TS spike 皆 1.000，樣本內）；verdaccio 差距來自 workspace 套件指向未 build 的 `build/`；Reviewer 第一輪指出轉換低估 Jelly，已修，第二輪 APPROVE；Validator PASS | 3ec20e0 |
 | 2026-12-18 | P2 Session | T-P2-07 COMPLETED：clickstack-api 擷取中位數 2.21 s、peak RSS 468 MiB（門檻 134 s／2 GB）；本機非參考機器，結論依約 60 倍餘裕；未含 Flow Builder／layout／viewer；Reviewer APPROVE（第二輪），Validator PASS | f33d5f3 |
 | 2026-12-18 | P2 Session | T-P2-06 COMPLETED：6.0 API 仍可用、無官方終止日；7.1（npm 7.1.2）新 API 非 drop-in，預設 spawn Go 執行檔，與 C5／CR-011 衝突（遷移須 L3 或待 WebAssembly 版）；A-11「部分成立」，狀態於 T-P2-08 更新 | 1ede50c |
