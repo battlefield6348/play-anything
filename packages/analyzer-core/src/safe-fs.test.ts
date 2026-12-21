@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { platform } from 'node:os';
 import { expect, test } from 'vitest';
 import { createSafeFs, SafeFsError, type SafeFsErrorCode } from './safe-fs.js';
 
@@ -70,3 +71,36 @@ test('reports missing paths and wrong kinds', () => {
   refused(() => fs.readDir('src/index.ts'), 'not-a-directory');
   expect(fs.kindOf('src/missing.ts')).toBeUndefined();
 });
+
+test('maps every native failure to a SafeFsError', () => {
+  refused(() => fs.readText('src/index.ts/package.json'), 'not-found');
+  refused(() => fs.readText('src/a\0.ts'), 'not-found');
+  refused(() => fs.readText('a'.repeat(5000)), 'unreadable');
+  expect(fs.kindOf('src/index.ts/package.json')).toBeUndefined();
+  expect(fs.kindOf('src/a\0.ts')).toBeUndefined();
+  expect(fs.kindOf('a'.repeat(5000))).toBeUndefined();
+  expect(fs.kindOf('..')).toBeUndefined();
+  expect(fs.kindOf('src/missing/..')).toBe('directory');
+});
+
+// A FIFO or device must be refused before open, which could block forever on a FIFO.
+test.skipIf(platform() === 'win32')('refuses devices and FIFOs without opening them', () => {
+  const dev = createSafeFs('/dev');
+  refused(() => dev.readText('null'), 'not-a-file');
+  expect(dev.kindOf('null')).toBe('other');
+});
+
+const root0 = createSafeFs('/');
+test.skipIf(platform() === 'win32' || root0.kindOf('root') !== 'directory' || canList('root'))(
+  'reports an unreadable directory instead of crashing',
+  () => refused(() => root0.readDir('root'), 'unreadable'),
+);
+
+function canList(path: string) {
+  try {
+    root0.readDir(path);
+    return true;
+  } catch {
+    return false;
+  }
+}

@@ -53,71 +53,92 @@ export interface SafeFs {
   kindOf(path: string): DirEntry['kind'] | undefined;
 }
 
+/** Runs a native call, turning any failure into a SafeFsError so callers never see a raw error. */
+function native<T>(path: string, call: () => T): T {
+  try {
+    return call();
+  } catch (error) {
+    if (error instanceof SafeFsError) throw error;
+    const code = (error as NodeJS.ErrnoException).code;
+    throw new SafeFsError(
+      code === 'ENOENT' || code === 'ENOTDIR'
+        ? 'not-found'
+        : code === 'ELOOP'
+          ? 'symlink'
+          : 'unreadable',
+      path,
+    );
+  }
+}
+
+const kindOf = (stat: {
+  isFile(): boolean;
+  isDirectory(): boolean;
+  isSymbolicLink(): boolean;
+}): DirEntry['kind'] =>
+  stat.isSymbolicLink()
+    ? 'symlink'
+    : stat.isFile()
+      ? 'file'
+      : stat.isDirectory()
+        ? 'directory'
+        : 'other';
+
 export function createSafeFs(
   root: string,
   { maxFileSize = DEFAULT_MAX_FILE_SIZE }: { maxFileSize?: number } = {},
 ): SafeFs {
   const base = realpathSync(root);
+  const inside = base.endsWith(sep) ? base : base + sep;
 
-  /** Absolute path of a repo-relative one, after checking every component is a real directory or file. */
-  const resolve = (path: string): string => {
+  /** The checked, normalized form of a repo-relative path; refuses absolute and escaping ones. */
+  const relativeOf = (path: string): string => {
+    if (path.includes('\0')) throw new SafeFsError('not-found', path);
     if (isAbsolute(path) || /^[A-Za-z]:/.test(path)) throw new SafeFsError('absolute-path', path);
     const relative = normalize(path);
     if (relative === '..' || relative.startsWith(`..${sep}`))
       throw new SafeFsError('outside-root', path);
-    const parts = relative === '.' ? [] : relative.split(sep).filter(Boolean);
+    return relative;
+  };
+
+  /**
+   * Absolute path of a repo-relative one, after checking that no component is a symlink, and the
+   * lstat of its last component.
+   */
+  const resolve = (path: string) => {
+    const relative = relativeOf(path);
     let current = base;
-    for (const part of parts) {
+    let stat = native(path, () => lstatSync(base));
+    for (const part of relative === '.' ? [] : relative.split(sep).filter(Boolean)) {
       current = join(current, part);
-      let stat;
-      try {
-        stat = lstatSync(current);
-      } catch {
-        throw new SafeFsError('not-found', path);
-      }
+      stat = native(path, () => lstatSync(current));
       if (stat.isSymbolicLink()) throw new SafeFsError('symlink', path);
     }
     // Defense in depth: no component is a symlink, so realpath must equal the joined path.
-    let real;
-    try {
-      real = realpathSync(current);
-    } catch {
-      throw new SafeFsError('not-found', path);
-    }
-    if (real !== base && !real.startsWith(base + sep)) throw new SafeFsError('outside-root', path);
-    return real;
+    const real = native(path, () => realpathSync(current));
+    if (real !== base && !real.startsWith(inside)) throw new SafeFsError('outside-root', path);
+    return { absolute: real, stat };
   };
-
-  const kindOf = (stat: {
-    isFile(): boolean;
-    isDirectory(): boolean;
-    isSymbolicLink(): boolean;
-  }): DirEntry['kind'] =>
-    stat.isSymbolicLink()
-      ? 'symlink'
-      : stat.isFile()
-        ? 'file'
-        : stat.isDirectory()
-          ? 'directory'
-          : 'other';
 
   return {
     root: base,
 
     readText(path) {
-      const absolute = resolve(path);
-      let fd;
+      const { absolute, stat: before } = resolve(path);
+      // Checked before open: opening a FIFO or device could block forever.
+      if (!before.isFile()) throw new SafeFsError('not-a-file', path);
+      if (before.size > maxFileSize) throw new SafeFsError('too-large', path);
+      // O_NOFOLLOW refuses a last component that became a symlink after the checks; O_NONBLOCK keeps
+      // a file swapped for a FIFO from blocking (both 0 on Windows). A concurrent swap of a parent
+      // directory is not covered: the threat model assumes nobody writes the tree during analysis.
+      const fd = native(path, () =>
+        openSync(
+          absolute,
+          constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0),
+        ),
+      );
       try {
-        // O_NOFOLLOW closes the race where the file becomes a symlink after the check (0 on Windows).
-        fd = openSync(absolute, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
-      } catch (error) {
-        throw new SafeFsError(
-          (error as NodeJS.ErrnoException).code === 'ELOOP' ? 'symlink' : 'unreadable',
-          path,
-        );
-      }
-      try {
-        const stat = fstatSync(fd);
+        const stat = native(path, () => fstatSync(fd));
         if (!stat.isFile()) throw new SafeFsError('not-a-file', path);
         if (stat.size > maxFileSize) throw new SafeFsError('too-large', path);
         // Read at most one byte past fstat's size, so a file that grew past the limit is caught.
@@ -126,7 +147,7 @@ export function createSafeFs(
         for (
           let n;
           length < buffer.length &&
-          (n = readSync(fd, buffer, length, buffer.length - length, null));
+          (n = native(path, () => readSync(fd, buffer, length, buffer.length - length, null)));
         )
           length += n;
         if (length > stat.size) throw new SafeFsError('too-large', path);
@@ -137,22 +158,22 @@ export function createSafeFs(
     },
 
     readDir(path) {
-      const absolute = resolve(path);
-      if (!lstatSync(absolute).isDirectory()) throw new SafeFsError('not-a-directory', path);
-      return readdirSync(absolute, { withFileTypes: true })
+      const { absolute, stat } = resolve(path);
+      if (!stat.isDirectory()) throw new SafeFsError('not-a-directory', path);
+      return native(path, () => readdirSync(absolute, { withFileTypes: true }))
         .map((entry) => ({ name: entry.name, kind: kindOf(entry) }))
         .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     },
 
     kindOf(path) {
       try {
-        if (normalize(path) === '.') return 'directory';
+        const relative = relativeOf(path);
+        if (relative === '.') return 'directory';
         // Resolve the parent, then lstat the last component, so no symlink is ever followed.
-        const parent = resolve(dirname(normalize(path)));
-        return kindOf(lstatSync(join(parent, basename(path))));
+        const { absolute: parent } = resolve(dirname(relative));
+        return kindOf(native(path, () => lstatSync(join(parent, basename(relative)))));
       } catch (error) {
-        if (error instanceof SafeFsError || (error as NodeJS.ErrnoException).code === 'ENOENT')
-          return undefined;
+        if (error instanceof SafeFsError) return undefined;
         throw error;
       }
     },
