@@ -54,6 +54,7 @@
 - CODEOWNERS 需開啟 branch protection 的「Require review from Code Owners」才生效；單一維護者自己的 PR 需管理員略過。
 - 真實 repo 的隨機抽樣中，目標在 repo 內的只有 70 點（ClickStack 15、verdaccio 32、Actual 23）；recall 約 0.80 時誤差約 ±9 個百分點。T-P2-08 判定 C1 / C2 時須三個 repo 合併計算並附信賴區間，必要時加抽。
 
+- IR v0（T-P3-01）：沒有任何 evidence 類型能支撐 `confidence: unknown`，所以 node 與 edge 不會是 unknown；無法解析的呼叫一律寫入 `diagnostics`（`code: unresolved-call`、`reason`）與 `flow.unresolved`。T-P3-06 不得輸出 unknown 的 calls edge。`codebase-model.md` §4 的「generated 只能附在 node 描述欄位」在 v0 等於不允許 LLM 證據（v0 沒有描述欄位）。
 - T-P2-01 的分數是**樣本內**：擷取器以同一份語料調校，GT 慣例也隨這些 repo 演進（CR-009），沒有保留測試集。T-P2-08 須如此標示，並附 n 與 95% 下界（Wilson）：隨機抽樣 recall 合併 n=75、下界約 0.95，各 repo 約 0.80–0.89；confirmed precision 合併 n=482、下界約 0.99。只有標註行上的 edge 被計分（clickstack 約 3%）。擷取器不輸出 `unknown`，C2「遺漏以 unknown 呈現」尚無法驗證。凍結門檻前建議以新 seed 抽樣、先標註再執行，作為保留測試集（需 L2，負責人決定）。
 - T-P2-01 spike 的已知遺漏（P3 移植時處理）：`const g = load; g()` 不產生 edge；回傳非 middleware 函式字面值的工廠不產生 edge；`ts.extensionFromPath` 不在 TS 公開型別內，T-P3-06 不可沿用。
 - T-P2-02 route 偵測同為樣本內（GT route 共 35 條）；partial GT 不計 route precision，預測總數與字面註冊數的對照（clickstack 125/≈127、verdaccio 53/≈59、actual 68/≈56）不可當作 precision 證據。已知限制（T-P4-01 處理）：class 欄位上的 app（`this.app = express()`）不追蹤，整個 server 產生 0 條 route；無法追蹤的 router 靜默略過，未產生 diagnostic（§4 要求）；`next('router')` 只認無條件呼叫；dry run 成本為 O(creator 數 × 程式規模)，T-P2-07 效能量測須含此段。verdaccio 2 條 web flow 缺 `Auth.webUIJWTmiddleware`，因 `auth` 參數無型別（any）且不追蹤 class 實例值。
@@ -66,6 +67,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-21 | P3 Session | T-P3-01 COMPLETED：IR v0 型別為 `schemas/graph.schema.json` 的來源（`schema:check` 進 CI）；不變式 20 種；Reviewer 兩輪（第一輪 4 major：LLM edge、contains、partial、字串上限）APPROVE，Validator PASS。PR 涉及 `schemas/`，待負責人同意合併 | f952e1d |
 | 2026-12-21 | P2 Session | 負責人簽核 P2 報告（Gate G-A、M1），同意 CR-014、門檻照初始值凍結、建立保留測試集（CR-015）、確認 analyze ≤ 300 秒／RSS ≤ 2 GB、D10 接受 elkjs，授權 P3–P5（Session 回覆轉錄）；PR #20 已合併 | a7ea4fd |
 | 2026-12-21 | P2 Session | T-P2-05 COMPLETED（PR #20）：Docker 重裝依賴（lockfile 逐項驗證）、分析斷網；recall 差距 0，unknown 候選 6.5–9.5 倍；CR-014（L3，spike 直接讀 node_modules）待負責人。T-P2-06 補 Validator PASS。T-P2-08 COMPLETED：P2 報告 PASS（樣本內），C3／C4 小樣本下界偏低，建議保留測試集；Reviewer 兩輪 APPROVE、Validator PASS | e9075ac |
 | 2026-12-18 | P2 Session | T-P2-04 COMPLETED：Jelly 0.13.0（Docker、靜態、斷網）同語意對照；三 repo 合併 Jelly confirmed precision 0.960、call recall 0.726、抽樣 recall 0.747（TS spike 皆 1.000，樣本內）；verdaccio 差距來自 workspace 套件指向未 build 的 `build/`；Reviewer 第一輪指出轉換低估 Jelly，已修，第二輪 APPROVE；Validator PASS | 3ec20e0 |
