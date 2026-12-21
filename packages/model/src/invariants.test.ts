@@ -14,11 +14,7 @@ const violations: [string, (g: Graph) => void, string][] = [
     (g) => (g.nodes[0]!.id = 'mod:example-api'),
     'a repository id must start with repo:',
   ],
-  [
-    'edge to a missing node',
-    (g) => (g.edges[4]!.to = 'sym:src/gone.ts#x'),
-    'to sym:src/gone.ts#x is not a node',
-  ],
+  ['edge to a missing node', (g) => (g.edges[5]!.to = 'ext:gone'), 'to ext:gone is not a node'],
   [
     'edge between the wrong node kinds',
     (g) => (g.edges[2]!.from = 'file:src/app.ts'),
@@ -49,6 +45,46 @@ const violations: [string, (g: Graph) => void, string][] = [
     'flow entry that is not an entrypoint',
     (g) => (g.flows[0]!.entry = 'sym:src/app.ts#auth'),
     'is not an entrypoint',
+  ],
+  [
+    'contains in the wrong direction',
+    (g) => ([g.edges[0]!.from, g.edges[0]!.to] = ['file:src/app.ts', 'mod:src']),
+    'a contains edge cannot go from a file to a module',
+  ],
+  [
+    'order on a non-middleware edge',
+    (g) => (g.edges[4]!.order = 1),
+    'order is required on middleware edges and only there',
+  ],
+  [
+    'two middleware with the same order',
+    (g) => g.edges.push({ ...g.edges[3]!, id: 'e7', to: 'sym:src/orders.ts#save' }),
+    'middleware order 0 repeats',
+  ],
+  [
+    'a call edge created by an LLM',
+    (g) => (g.edges[4]!.evidence[0]!.type = 'llm'),
+    'an LLM cannot create a calls edge',
+  ],
+  [
+    'confidence above its evidence',
+    (g) => (g.edges[1]!.evidence[0]!.type = 'heuristic'),
+    'confidence confirmed does not match its evidence (inferred)',
+  ],
+  [
+    'flow step via an edge to another node',
+    (g) => (g.flows[0]!.steps[2]!.via = 'e3'),
+    'step via e3 does not lead to',
+  ],
+  [
+    'duplicate flow id',
+    (g) => g.flows.push({ ...g.flows[0]! }),
+    'flow flow:POST /orders: duplicate id',
+  ],
+  [
+    'unresolved call at an external',
+    (g) => (g.flows[0]!.unresolved[0]!.at = 'ext:pg'),
+    'which is not a symbol or file',
   ],
 ];
 

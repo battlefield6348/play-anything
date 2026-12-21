@@ -30,6 +30,10 @@
           "required": ["include", "exclude"],
           "type": "object"
         },
+        "partial": {
+          "description": "True when a resource limit stopped analysis early (system-design.md, resource limits).",
+          "type": "boolean"
+        },
         "startedAt": {
           "format": "date-time",
           "type": "string"
@@ -74,11 +78,15 @@
           "$ref": "#/definitions/Location"
         },
         "message": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         },
         "node": {
           "description": "Node id this concerns, if any.",
           "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/UnresolvedReason",
+          "description": "For `unresolved-call`: why, so flows can be rebuilt from graph.json alone."
         },
         "severity": {
           "enum": ["info", "warning", "error"],
@@ -170,15 +178,16 @@
           "$ref": "#/definitions/Location"
         },
         "method": {
-          "description": "HTTP method of an `http-route`.",
+          "description": "Upper-case HTTP method of an `http-route` (`ALL` for `app.all`).",
+          "pattern": "^[A-Z]+$",
           "type": "string"
         },
         "name": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         },
         "path": {
-          "description": "Full mounted path of an `http-route`; non-literal parts as `${<expression>}`.",
-          "type": "string"
+          "$ref": "#/definitions/Label",
+          "description": "Full mounted path of an `http-route`; non-literal parts as `${<expression>}`."
         }
       },
       "required": ["confidence", "entryKind", "evidence", "id", "kind", "name"],
@@ -192,7 +201,7 @@
           "type": "string"
         },
         "detail": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         },
         "location": {
           "$ref": "#/definitions/Location"
@@ -230,7 +239,7 @@
           "$ref": "#/definitions/Location"
         },
         "name": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         }
       },
       "required": ["confidence", "evidence", "id", "kind", "name"],
@@ -261,7 +270,7 @@
           "$ref": "#/definitions/Location"
         },
         "name": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         }
       },
       "required": ["confidence", "evidence", "id", "kind", "name"],
@@ -379,6 +388,11 @@
       ],
       "type": "object"
     },
+    "Label": {
+      "description": "A short identifier or label; the IR never stores source text (security-design §4 rule 4).",
+      "maxLength": 200,
+      "type": "string"
+    },
     "Location": {
       "additionalProperties": false,
       "description": "1-based, inclusive at both ends; `file` is repo-relative.",
@@ -392,6 +406,9 @@
           "type": "number"
         },
         "file": {
+          "description": "Repo-relative: no absolute path, drive letter or `..` segment (privacy).",
+          "maxLength": 1024,
+          "pattern": "^(?![A-Za-z]:|[\\\\/])(?!(.*[\\\\/])?\\.\\.([\\\\/]|$)).+$",
           "type": "string"
         },
         "startCol": {
@@ -431,7 +448,7 @@
           "$ref": "#/definitions/Location"
         },
         "name": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         }
       },
       "required": ["confidence", "evidence", "id", "kind", "name"],
@@ -471,7 +488,7 @@
           "type": "boolean"
         },
         "name": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         },
         "root": {
           "const": ".",
@@ -507,7 +524,7 @@
           "$ref": "#/definitions/Location"
         },
         "name": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         }
       },
       "required": ["confidence", "evidence", "id", "kind", "name"],
@@ -538,7 +555,7 @@
           "$ref": "#/definitions/Location"
         },
         "name": {
-          "type": "string"
+          "$ref": "#/definitions/Label"
         },
         "stableId": {
           "description": "False for overloads and anonymous functions, whose id uses a position-based disambiguator.",
@@ -557,26 +574,22 @@
       "description": "A call that exists but cannot be resolved; never dropped silently.",
       "properties": {
         "at": {
-          "description": "Node id of the caller.",
+          "description": "Node id of the caller: a symbol, or a file for module-level code.",
           "type": "string"
         },
         "callSite": {
           "$ref": "#/definitions/Location"
         },
         "reason": {
-          "enum": [
-            "dynamic-dispatch",
-            "dynamic-import",
-            "callback",
-            "any-typed",
-            "event",
-            "container"
-          ],
-          "type": "string"
+          "$ref": "#/definitions/UnresolvedReason"
         }
       },
       "required": ["at", "callSite", "reason"],
       "type": "object"
+    },
+    "UnresolvedReason": {
+      "enum": ["dynamic-dispatch", "dynamic-import", "callback", "any-typed", "event", "container"],
+      "type": "string"
     }
   }
 }

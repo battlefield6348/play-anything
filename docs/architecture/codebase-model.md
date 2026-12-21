@@ -55,7 +55,7 @@
 
 | kind | 來源 → 目標 | v0 |
 |---|---|---|
-| `contains` | module→file、file→symbol、class→method | ★ |
+| `contains` | repository→module、module→module（巢狀分組）、module→file、file→symbol、class→method | ★ |
 | `imports` | file → file / external | ★ |
 | `calls` | symbol → symbol；模組頂層的呼叫以 file 為來源 | ★ |
 | `handles` | entrypoint → symbol（route 到 handler） | ★ |

@@ -16,8 +16,11 @@ export interface Graph {
   diagnostics: Diagnostic[];
 }
 
+/** A short identifier or label; the IR never stores source text (security-design §4 rule 4). @maxLength 200 */
+export type Label = string;
+
 export interface Repository {
-  name: string;
+  name: Label;
   /** HEAD at analysis time; absent outside git. */
   commit?: string;
   /** True when the working tree had uncommitted changes. */
@@ -33,6 +36,8 @@ export interface Analysis {
   startedAt: string;
   analyzers: AnalyzerInfo[];
   config: { include: string[]; exclude: string[] };
+  /** True when a resource limit stopped analysis early (system-design.md, resource limits). */
+  partial?: boolean;
 }
 
 export interface AnalyzerInfo {
@@ -43,6 +48,11 @@ export interface AnalyzerInfo {
 
 /** 1-based, inclusive at both ends; `file` is repo-relative. */
 export interface Location {
+  /**
+   * Repo-relative: no absolute path, drive letter or `..` segment (privacy).
+   * @maxLength 1024
+   * @pattern ^(?![A-Za-z]:|[\\/])(?!(.*[\\/])?\.\.([\\/]|$)).+$
+   */
   file: string;
   /** @minimum 1 */
   startLine: number;
@@ -61,7 +71,7 @@ export interface Evidence {
   location: Location;
   /** An `analysis.analyzers[].id`. */
   analyzer: string;
-  detail?: string;
+  detail?: Label;
 }
 
 interface Fact {
@@ -73,7 +83,7 @@ interface Fact {
 interface NodeBase extends Fact {
   /** `<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`. */
   id: string;
-  name: string;
+  name: Label;
   location?: Location;
 }
 
@@ -95,10 +105,10 @@ export interface SymbolNode extends NodeBase {
 export interface EntrypointNode extends NodeBase {
   kind: 'entrypoint';
   entryKind: 'http-route' | 'cli-main' | 'job' | 'event-handler';
-  /** HTTP method of an `http-route`. */
+  /** Upper-case HTTP method of an `http-route` (`ALL` for `app.all`). @pattern ^[A-Z]+$ */
   method?: string;
   /** Full mounted path of an `http-route`; non-literal parts as `${<expression>}`. */
-  path?: string;
+  path?: Label;
   /** True when the path has a non-literal part. */
   dynamic?: boolean;
 }
@@ -163,17 +173,22 @@ export interface FlowStep {
 
 /** A call that exists but cannot be resolved; never dropped silently. */
 export interface Unresolved {
-  /** Node id of the caller. */
+  /** Node id of the caller: a symbol, or a file for module-level code. */
   at: string;
   callSite: Location;
-  reason: 'dynamic-dispatch' | 'dynamic-import' | 'callback' | 'any-typed' | 'event' | 'container';
+  reason: UnresolvedReason;
 }
+
+export type UnresolvedReason =
+  'dynamic-dispatch' | 'dynamic-import' | 'callback' | 'any-typed' | 'event' | 'container';
 
 export interface Diagnostic {
   /** Stable machine-readable code, such as `unresolved-call` or `file-too-large`. */
   code: string;
   severity: 'info' | 'warning' | 'error';
-  message: string;
+  message: Label;
+  /** For `unresolved-call`: why, so flows can be rebuilt from graph.json alone. */
+  reason?: UnresolvedReason;
   location?: Location;
   /** Node id this concerns, if any. */
   node?: string;
