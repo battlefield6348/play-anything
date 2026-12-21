@@ -8,3 +8,6 @@ export const c = import('node:fs/promises');
 export const d = import(`node:fs`);
 export { createRequire } from 'node:module';
 export const e = process.getBuiltinModule('node:fs');
+declare const vi: { importActual(m: string): unknown; mock(m: string): void };
+export const f = vi.importActual('node:fs');
+vi.mock('fs');
