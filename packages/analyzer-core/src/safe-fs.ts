@@ -1,4 +1,5 @@
-// The only module that touches the file system (security-design §4 rule 3). Read-only.
+// The only module that touches the file system (security-design §4 rule 3). SafeFs is read-only;
+// the one write is writeFileAtomic, for the analysis output at a path the user chose.
 // Paths are repo-relative; symlinks are never followed; every path must stay inside the root
 // after realpath; files above the size limit are refused. Errors carry a code so callers can
 // write a diagnostic and go on (rule 7) instead of crashing.
@@ -11,7 +12,13 @@ import {
   readdirSync,
   readSync,
   realpathSync,
+  renameSync,
+  rmSync,
+  fsyncSync,
+  writeSync,
 } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { platform } from 'node:os';
 import { basename, dirname, isAbsolute, join, normalize, sep } from 'node:path';
 
 /** Default per-file size limit (security-design T3). */
@@ -182,4 +189,61 @@ export function createSafeFs(
       }
     },
   };
+}
+
+/**
+ * Writes the analysis output (system-design.md §6, Write): a temporary file in the same folder,
+ * fsync, then rename, so an interrupted write never leaves a damaged file behind. `path` comes
+ * from the user (CLI flag or default), never from the analyzed repository.
+ */
+export function writeFileAtomic(path: string, data: string): void {
+  const folder = dirname(path);
+  // Keep the mode of the file being replaced (e.g. 0600); a symlink there is replaced, not followed.
+  let mode = 0o644;
+  try {
+    const existing = lstatSync(path);
+    if (existing.isFile()) mode = existing.mode & 0o777;
+  } catch {
+    // no file yet
+  }
+  // Random names, so a temporary file left by a killed run (PIDs repeat, e.g. PID 1 in containers)
+  // never blocks the next one; O_EXCL still refuses a planted file or symlink.
+  let temp = '';
+  let fd = -1;
+  for (let attempt = 0; fd < 0; attempt++) {
+    temp = join(folder, `.${basename(path)}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`);
+    try {
+      fd = openSync(temp, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL, mode);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || attempt >= 4) throw error;
+    }
+  }
+  try {
+    try {
+      const buffer = Buffer.from(data, 'utf8');
+      for (let written = 0; written < buffer.length;)
+        written += writeSync(fd, buffer, written, buffer.length - written);
+      fsyncSync(fd);
+    } finally {
+      closeSync(fd);
+    }
+    renameSync(temp, path);
+  } catch (error) {
+    rmSync(temp, { force: true });
+    throw error;
+  }
+  // Best effort: make the rename itself durable. Not possible on Windows; a failure here does not
+  // undo a write that already succeeded.
+  if (platform() !== 'win32') {
+    try {
+      const dir = openSync(folder, constants.O_RDONLY);
+      try {
+        fsyncSync(dir);
+      } finally {
+        closeSync(dir);
+      }
+    } catch {
+      // ignored, see above
+    }
+  }
 }
