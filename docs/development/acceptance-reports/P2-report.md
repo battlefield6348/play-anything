@@ -59,7 +59,7 @@ C1–C5 的命令：`CLONES=<dir> pnpm spike:p2:extract && pnpm spike:p2:eval`�
 | PR | Reviewer | 結論 | 未解決問題 |
 |---|---|---|---|
 | #14–#19 | reviewer subagent | 皆 APPROVE（見 `progress.md` 交接紀錄） | 無 |
-| #20（T-P2-05） | reviewer subagent | 第二輪 APPROVE | CR-014 待負責人決定 |
+| #20（T-P2-05） | reviewer subagent | 第二輪 APPROVE | CR-014 負責人已核准（2026-12-21） |
 | T-P2-08 | reviewer subagent | 見 PR | |
 
 ## 11. 已知限制
