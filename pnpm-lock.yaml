@@ -248,6 +248,9 @@ importers:
       '@play-anything/model':
         specifier: workspace:*
         version: link:../model
+      '@play-anything/viewer':
+        specifier: workspace:*
+        version: link:../viewer
     devDependencies:
       ajv:
         specifier: 8.20.0

@@ -28,7 +28,8 @@
   "dependencies": {
     "@play-anything/analyzer-core": "workspace:*",
     "@play-anything/lang-typescript": "workspace:*",
-    "@play-anything/model": "workspace:*"
+    "@play-anything/model": "workspace:*",
+    "@play-anything/viewer": "workspace:*"
   },
   "devDependencies": {
     "ajv": "8.20.0"

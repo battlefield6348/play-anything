@@ -135,10 +135,10 @@ interface FrameworkDetector {
 | 端點 | 說明 |
 |---|---|
 | `GET /` 等靜態檔 | Viewer |
-| `GET /graph.json` | IR |
+| `GET /graph.json?token=<啟動 token>` | IR（Viewer 把啟動 URL 的查詢字串帶給它） |
 | `GET /api/source?file=<repo 相對路徑>&token=<啟動 token>` | 回傳檔案文字。經 SafeFs；檔案必須是 IR 中的 file 節點（白名單） |
 
-安全：只綁 `127.0.0.1`、驗證 token、`Host` 必須是 `127.0.0.1:<port>` 或 `localhost:<port>`、CSP、唯讀。Export 模式沒有 API；原始碼連結改指向 remote 的 commit permalink（若可判定），或在 `--embed-source` 時讀內嵌資料。
+安全：只綁 `127.0.0.1`；`/graph.json` 與 `/api/source` 驗證 token（Viewer 的靜態檔不需要）；`Host` 必須是 `127.0.0.1:<port>` 或 `localhost:<port>`，有 `Origin` 時也必須是這兩者；每個回應都有 CSP（`default-src 'none'`、`connect-src 'self'`）與 `Referrer-Policy: no-referrer`（token 在 URL 中）；只接受 GET／HEAD。Export 模式沒有 API；原始碼連結改指向 remote 的 commit permalink（若可判定），或在 `--embed-source` 時讀內嵌資料。
 
 ## 9. 錯誤處理
 

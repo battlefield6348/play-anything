@@ -23,6 +23,8 @@ import {
   parseUserConfig,
   type SettingsPatch,
 } from './config.js';
+import { serve } from './serve/command.js';
+import type { Server } from './serve/server.js';
 import { version } from './version.js';
 
 export interface Io {
@@ -30,11 +32,14 @@ export interface Io {
   stderr: (line: string) => void;
   env: Record<string, string | undefined>;
   cwd: string;
+  /** Gets the started server (`serve`), so tests can close it; the CLI leaves it running. */
+  onServer?: (server: Server) => void;
 }
 
 const USAGE = `Usage: play-anything analyze [path] [options]
+       play-anything serve [path] [--graph <file>] [--port <n>]
 
-Options:
+analyze options:
   --out <file>            Where to write the graph (default: <path>/.play-anything/graph.json)
   --tsconfig <path>       tsconfig to use, relative to <path>
   --include <pattern>     Only analyze matching files (gitignore syntax; repeatable)
@@ -42,6 +47,11 @@ Options:
   --max-files <n>         File limit
   --max-file-size <bytes> Per-file size limit
   --time-limit <seconds>  Total time limit; the graph is then marked partial
+
+serve options:
+  --graph <file>          The graph to open (default: <path>/.play-anything/graph.json)
+  --port <n>              Port on 127.0.0.1 (default: any free port)
+
   -h, --help              Show this help
   -v, --version           Show the version`;
 
@@ -66,6 +76,8 @@ export async function run(argv: string[], io: Io): Promise<number> {
         'max-files': { type: 'string' },
         'max-file-size': { type: 'string' },
         'time-limit': { type: 'string' },
+        graph: { type: 'string' },
+        port: { type: 'string' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
       },
@@ -83,6 +95,26 @@ export async function run(argv: string[], io: Io): Promise<number> {
   if (values.help || command === undefined) {
     (values.help ? io.stdout : io.stderr)(USAGE);
     return values.help ? 0 : 1;
+  }
+  if (command === 'serve' && extra.length === 0) {
+    let server;
+    try {
+      const port = positive(values.port, '--port');
+      if (port !== undefined && (!Number.isInteger(port) || port > 65535))
+        throw new ConfigError('--port must be a port number');
+      server = await serve({
+        root: resolve(io.cwd, target),
+        ...(values.graph === undefined ? {} : { graph: resolve(io.cwd, values.graph) }),
+        ...(port === undefined ? {} : { port }),
+        stdout: io.stdout,
+        stderr: io.stderr,
+      });
+    } catch (error) {
+      io.stderr((error as Error).message);
+      return 1;
+    }
+    io.onServer?.(server);
+    return 0;
   }
   if (command !== 'analyze' || extra.length > 0) {
     io.stderr(`Unknown command: ${[command, ...extra].join(' ')}\n\n${USAGE}`);

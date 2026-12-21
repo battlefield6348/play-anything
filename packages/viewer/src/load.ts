@@ -41,19 +41,24 @@ export function checkGraph(value: unknown): LoadResult {
   return { kind: 'ok', graph: graph as Graph };
 }
 
-/** Fetches graph.json from the Viewer's own origin (serve or export; CSP connect-src 'self'). */
-export async function loadGraph(url = 'graph.json'): Promise<LoadResult> {
+/**
+ * Fetches graph.json from the Viewer's own origin (serve or export; CSP connect-src 'self'),
+ * passing on the page's query: serve's start URL carries the token graph.json needs.
+ */
+export async function loadGraph(
+  url = `graph.json${globalThis.location?.search ?? ''}`,
+): Promise<LoadResult> {
   let response: Response;
   try {
     response = await fetch(url);
   } catch {
-    return { kind: 'error', message: `Could not load ${url}` };
+    return { kind: 'error', message: 'Could not load graph.json' };
   }
   if (!response.ok)
-    return { kind: 'error', message: `Could not load ${url} (HTTP ${response.status})` };
+    return { kind: 'error', message: `Could not load graph.json (HTTP ${response.status})` };
   try {
     return checkGraph(await response.json());
   } catch {
-    return { kind: 'error', message: `${url} is not valid JSON` };
+    return { kind: 'error', message: 'graph.json is not valid JSON' };
   }
 }
