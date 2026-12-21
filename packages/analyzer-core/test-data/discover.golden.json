@@ -1,0 +1,65 @@
+{
+  "files": [
+    ".gitattributes",
+    ".gitignore",
+    "README.md",
+    "keep.log",
+    "package.json",
+    "packages/lib/src/index.ts",
+    "src/gen/keep.ts",
+    "src/index.ts",
+    "src/nested/.gitignore",
+    "src/nested/a.ts"
+  ],
+  "diagnostics": [
+    {
+      "code": "generated-file",
+      "severity": "info",
+      "message": "Generated file skipped",
+      "location": {
+        "file": "src/header.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "symlink-skipped",
+      "severity": "info",
+      "message": "Symlink not followed",
+      "location": {
+        "file": "src/link.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "generated-file",
+      "severity": "info",
+      "message": "Generated file skipped",
+      "location": {
+        "file": "src/long.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "generated-file",
+      "severity": "info",
+      "message": "Generated file skipped",
+      "location": {
+        "file": "src/gen/client.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    }
+  ],
+  "partial": false
+}
