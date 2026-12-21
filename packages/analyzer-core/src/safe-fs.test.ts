@@ -123,7 +123,7 @@ function canList(path: string) {
 
 test('refuses a hard link, which may share a file outside the root', async () => {
   // Git cannot store hard links, so the fixture is made here.
-  const real = await vi.importActual<typeof import('node:fs')>('node:fs');
+  const real = await vi.importActual<RealFs>('node:fs');
   const dir = real.mkdtempSync(join(tmpdir(), 'safefs-'));
   try {
     real.mkdirSync(join(dir, 'repo'));
@@ -139,3 +139,12 @@ test('refuses a hard link, which may share a file outside the root', async () =>
     real.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// Spelled out: a `typeof import('node:fs')` type would count as an fs dependency (check:deps).
+interface RealFs {
+  mkdtempSync(prefix: string): string;
+  mkdirSync(path: string): void;
+  writeFileSync(path: string, data: string): void;
+  linkSync(existing: string, link: string): void;
+  rmSync(path: string, options: { recursive: boolean; force: boolean }): void;
+}
