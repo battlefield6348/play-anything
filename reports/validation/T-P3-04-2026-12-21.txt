@@ -1,0 +1,36 @@
+T-P3-04 Pipeline and diagnostics — Validation Report
+RESULT: PASS
+HEAD fee4b0e (feat/t-p3-04-pipeline), clean before and after; Linux 6.6.87.2 WSL2; Node v24.13.0; pnpm 12.29.0; 2026-12-21T13:56+08:00
+
+Acceptance criteria (backlog T-P3-04)
+ 1. Nothing is written on cancel.
+ 2. When the total time limit triggers, the output is partial and carries a diagnostic.
+ 3. An interrupted write leaves no damaged file (simulated test).
+
+A. Commands (all exit 0)
+ pnpm --filter @play-anything/analyzer-core test -> Test Files 5 passed, Tests 67 passed
+ pnpm format:check, lint, typecheck, build, test (all packages pass)
+ pnpm check:deps -> no dependency violations found (32 modules, 39 dependencies cruised)
+ pnpm test:lint-rules -> Tests 10 passed
+
+B. Independent scratch checks against the built dist
+ (1) A stage calling ctx.checkpoint() in an async loop is cancelled after 50 ms, with writeFileAtomic chained after the pipeline:
+     rejected: AbortError: cancelled; output exists: false; dir entries: []
+ (2) 10 synchronous busy stages of 300 ms with checkpoints (about 3000 ms with no limit), timeMs=200:
+     elapsed 201 ms; partial: true; diagnostics [time-limit "... reached during s0; analysis is partial"]
+     5 stages of 100 ms with no checkpoint, timeMs=150: partial true, 2 of 5 completed, time-limit
+ (3) A forked child of the scratch script (no analyzed-repo code) loops writeFileAtomic(dest, 64 MiB) and is SIGKILLed at 8 different moments:
+     every round the destination is the OLD full content (1 MiB) or the NEW full content (64 MiB), never truncated or mixed;
+     with 7 leftover temp files the next write still succeeds.
+
+C. Mutations (scratch copies of dist)
+ M1 cancel in the catch path returns partial instead of rejecting -> (1) the output file is written: caught
+ M2 the clock check is disabled -> (2) 3002 ms, partial false, no diagnostic: caught
+ M3 writes straight to the destination with O_TRUNC -> (3) the destination is DAMAGED (0, 61218816, 26193920 bytes): caught
+
+D. Verdicts
+ 1 PASS: unit tests (4 cancel tests) + B(1) + M1
+ 2 PASS: unit tests (time limit, synchronous stages) + B(2) + M2
+ 3 PASS: unit tests (interrupted write, leftover temp) + B(3) + M3
+
+Notes: temp files left by a killed run are not cleaned up (they do not block later writes); the folder fsync and Windows behaviour were not tested.

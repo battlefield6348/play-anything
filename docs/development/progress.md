@@ -61,6 +61,7 @@
 - typecheck 經 `customConditions: ["source"]` 直接讀其他 workspace package 的 `src`；vitest 沒有設定該條件，執行期 import 其他 package 時會載入 `dist`（需先 build，CI 已先 build）。第一個跨 package 的執行期 import 出現時，加共用 vitest 設定 `resolve.conditions`。
 - Discover（T-P3-03）只讀取程式碼檔；其他檔案的大小上限在後續階段經 SafeFs 讀取時才檢查。
 - Pipeline（T-P3-04）：分析階段多為同步，SIGINT handler 在同步階段執行中無法執行；T-P3-07 的 handler 須設旗標，由 `ctx.checkpoint()` 讀取（或改由 checkpoint 檢查），Ctrl-C 才會在下一個 checkpoint 生效。`writeFileAtomic` 的輸出路徑必須來自使用者（T-P3-07 審查須確認）。
+- `writeFileAtomic`：被強制終止的執行會留下 `.<檔名>.<pid>.<hex>.tmp`，不會阻擋之後的寫入，但沒有清理；T-P3-07 可在寫入前清除同目錄中舊的暫存檔（只刪符合此格式且非本程序者）。
 
 ## 6. 下一個 Task
 
@@ -70,6 +71,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-21 | P3 Session | T-P3-04 COMPLETED：`runPipeline`（依序執行；取消時 reject 不寫檔；以時鐘判定總時間上限，各階段呼叫 `ctx.checkpoint()`，逾時回傳最後完成的狀態並標 partial + diagnostic）；`writeFileAtomic`（隨機暫存檔名 + `O_EXCL` + fsync + rename）。Reviewer 三輪（第一輪 blocker：計時器在同步階段永不觸發）APPROVE，Validator PASS（SIGKILL 測試）。屬安全邊界，PR 待負責人同意 | 72ac3fc |
 | 2026-12-21 | P3 Session | T-P3-03 COMPLETED：Discover（巢狀 `.gitignore`、固定排除、`.gitattributes` linguist-generated 以線性 wildmatch 比對並對照 `git check-attr`、生成檔偵測、symlink 不跟隨、檔數上限）。Reviewer 三輪（第二輪抓到惡意 pattern 造成例外與指數回溯）APPROVE，Validator PASS。PR #23、#24 已合併；硬連結拒絕（CR-016）PR #25 待負責人同意 | 4bbaff3 |
 | 2026-12-21 | P3 Session | T-P3-01 COMPLETED：IR v0 型別為 `schemas/graph.schema.json` 的來源（`schema:check` 進 CI）；不變式 20 種；Reviewer 兩輪（第一輪 4 major：LLM edge、contains、partial、字串上限）APPROVE，Validator PASS。PR 涉及 `schemas/`，待負責人同意合併 | f952e1d |
 | 2026-12-21 | P2 Session | 負責人簽核 P2 報告（Gate G-A、M1），同意 CR-014、門檻照初始值凍結、建立保留測試集（CR-015）、確認 analyze ≤ 300 秒／RSS ≤ 2 GB、D10 接受 elkjs，授權 P3–P5（Session 回覆轉錄）；PR #20 已合併 | a7ea4fd |
