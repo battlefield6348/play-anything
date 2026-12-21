@@ -1,0 +1,22 @@
+T-P2-06 validation (retroactive; the Validator step was skipped at completion)
+date: 2026-12-21T09:58:58+08:00
+commit: main 693d9bb (deliverable from c47ea70, PR #17); validated from 4ca8741, git status clean
+os: Linux 6.6.87.2-microsoft-standard-WSL2; node v24.13.0
+
+RESULT: PASS
+
+| # | Criterion | Result | Evidence |
+| D | spikes/p2/ts-api-future.md exists, with source URLs and a check date | PASS | "查證日期：2026-12-18"; F1-F10 each cite devblogs.microsoft.com, github.com/microsoft/TypeScript issues 63703/64709, npm view, or files in typescript@7.1.2 |
+| 1 | How long the current API stays usable | PASS | §(1): no official end date for 6.x (F2, F3); the 6.0 parser is frozen, so new syntax is the practical limit |
+| 2 | Migration path | PASS | §(2): 7.1 typescript/sync (F5), checker matches (F9), fs callbacks (F10); not drop-in (F6); subprocess conflicts with C5 / lint rule 1 / CR-011 |
+| 3 | Conclusion for A-11 | PASS | §(3): "部分成立"; keep typescript@~6.0.3 for P3-P8; migrate after v0.1.0 by L3 |
+
+Repo checks:
+$ node -p "require('typescript').version"   -> 6.0.3
+pins: package.json:34, spikes/p2/package.json:12, eval/package.json:22 = "~6.0.3"
+checker methods used in spikes/p2 = getAliasedSymbol, getShorthandAssignmentValueSymbol, getSymbolAtLocation, getTypeAtLocation, getTypeFromTypeNode (matches F9)
+npm view typescript dist-tags: latest 7.1.2, rc 7.1.1-rc; time 6.0.3 2026-04-16, 7.1.2 2026-12-17 (matches F3, F4)
+npm view @typescript/typescript6: 6.0.2, modified 2026-07-06, not deprecated
+
+Not checked: web quotes in F1, F2, F4, F6, F7 (no web tool); 7.1.2 package internals for F5, F8-F10.
+Notes: one check date for the whole document; assumption-register A-11 still UNVERIFIED, to be updated in T-P2-08.
