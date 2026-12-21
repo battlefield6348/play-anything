@@ -22,6 +22,7 @@ export type SafeFsErrorCode =
   | 'outside-root'
   | 'symlink'
   | 'too-large'
+  | 'hard-link'
   | 'not-found'
   | 'not-a-file'
   | 'not-a-directory'
@@ -128,6 +129,8 @@ export function createSafeFs(
       // Checked before open: opening a FIFO or device could block forever.
       if (!before.isFile()) throw new SafeFsError('not-a-file', path);
       if (before.size > maxFileSize) throw new SafeFsError('too-large', path);
+      // A hard link can share content with a file outside the root, and nothing shows where the other name is.
+      if (before.nlink > 1) throw new SafeFsError('hard-link', path);
       // O_NOFOLLOW refuses a last component that became a symlink after the checks; O_NONBLOCK keeps
       // a file swapped for a FIFO from blocking (both 0 on Windows). A concurrent swap of a parent
       // directory is not covered: the threat model assumes nobody writes the tree during analysis.
@@ -141,6 +144,7 @@ export function createSafeFs(
         const stat = native(path, () => fstatSync(fd));
         if (!stat.isFile()) throw new SafeFsError('not-a-file', path);
         if (stat.size > maxFileSize) throw new SafeFsError('too-large', path);
+        if (stat.nlink > 1) throw new SafeFsError('hard-link', path);
         // Read at most one byte past fstat's size, so a file that grew past the limit is caught.
         const buffer = Buffer.alloc(stat.size + 1);
         let length = 0;

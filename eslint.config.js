@@ -12,11 +12,20 @@ const FS_MSG = 'File access must go through SafeFs (security rule 3).';
 const CHILD_MSG = 'Subprocesses are only allowed in cli/src/git.ts (security rule 1).';
 
 // Dynamic import() and require() bypass no-restricted-imports, so ban them by syntax too.
-const dynamicLoad = (names, message) => {
+// vitest's vi.mock / vi.importActual load real modules too; only test files may use them on fs.
+const dynamicLoad = (names, message, { vitest = true } = {}) => {
   const re = `/^(${names.map((n) => n.replace('/', '\\/')).join('|')})$/`;
   return [
     { selector: `ImportExpression[source.value=${re}]`, message },
     { selector: `CallExpression[callee.name='require'][arguments.0.value=${re}]`, message },
+    ...(vitest
+      ? [
+          {
+            selector: `CallExpression[callee.object.name='vi'][callee.property.name=/^(mock|doMock|importActual|importMock)$/][arguments.0.value=${re}]`,
+            message,
+          },
+        ]
+      : []),
   ];
 };
 
@@ -26,6 +35,11 @@ const LOADER_MSG = 'Load modules with a static import (security rules 1–3).';
 const LOADERS = ['module', 'node:module'];
 const loaderSyntax = [
   { selector: "ImportExpression[source.type!='Literal']", message: LOADER_MSG },
+  {
+    selector:
+      "CallExpression[callee.object.name='vi'][callee.property.name=/^(mock|doMock|importActual|importMock)$/][arguments.0.type!='Literal']",
+    message: LOADER_MSG,
+  },
   {
     selector: 'MemberExpression[property.name=/^(getBuiltinModule|binding)$/]',
     message: LOADER_MSG,
@@ -47,7 +61,7 @@ const viewerSyntax = [
   { selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']", message: HTML_MSG },
 ];
 
-const rulesFor = ({ fs, child, viewer }) => ({
+const rulesFor = ({ fs, child, viewer, test }) => ({
   'no-restricted-imports': [
     'error',
     {
@@ -60,7 +74,7 @@ const rulesFor = ({ fs, child, viewer }) => ({
   ],
   'no-restricted-syntax': [
     'error',
-    ...(fs ? dynamicLoad(FS, FS_MSG) : []),
+    ...(fs ? dynamicLoad(FS, FS_MSG, { vitest: !test }) : []),
     ...(child ? dynamicLoad(CHILD, CHILD_MSG) : []),
     ...loaderSyntax,
     ...(viewer ? viewerSyntax : []),
@@ -114,6 +128,8 @@ export default tseslint.config(
     files: NET_ALLOWED,
     rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
   },
+  // Tests may build temp fixtures with the real fs through vitest (CR-016); static imports stay banned.
+  { files: ['**/*.test.ts'], rules: rulesFor({ fs: true, child: true, test: true }) },
   { files: [SAFE_FS], rules: rulesFor({ fs: false, child: true }) },
   // Ground-truth validation reads only this repository's own GT files (CR-003, L3).
   // Tools that read third-party repositories must use SafeFs or get their own CR.

@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
-import { platform } from 'node:os';
+import { platform, tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, test, vi } from 'vitest';
 
 // Counts opens, to prove a device is refused before open (opening a FIFO can block forever).
@@ -118,4 +119,32 @@ function canList(path: string) {
   } catch {
     return false;
   }
+}
+
+test('refuses a hard link, which may share a file outside the root', async () => {
+  // Git cannot store hard links, so the fixture is made here.
+  const real = await vi.importActual<RealFs>('node:fs');
+  const dir = real.mkdtempSync(join(tmpdir(), 'safefs-'));
+  try {
+    real.mkdirSync(join(dir, 'repo'));
+    real.writeFileSync(join(dir, 'secret.txt'), 'secret');
+    real.writeFileSync(join(dir, 'repo', 'plain.txt'), 'plain');
+    real.linkSync(join(dir, 'secret.txt'), join(dir, 'repo', 'linked.txt'));
+    const repo = createSafeFs(join(dir, 'repo'));
+    const before = opened.count;
+    refused(() => repo.readText('linked.txt'), 'hard-link');
+    expect(opened.count).toBe(before);
+    expect(repo.readText('plain.txt')).toBe('plain');
+  } finally {
+    real.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// Spelled out: a `typeof import('node:fs')` type would count as an fs dependency (check:deps).
+interface RealFs {
+  mkdtempSync(prefix: string): string;
+  mkdirSync(path: string): void;
+  writeFileSync(path: string, data: string): void;
+  linkSync(existing: string, link: string): void;
+  rmSync(path: string, options: { recursive: boolean; force: boolean }): void;
 }

@@ -10,13 +10,13 @@ async function count(file: string, text: string) {
 }
 
 describe('security lint rules flag deliberate violations', () => {
-  test('direct fs access: static, dynamic and getBuiltinModule', async () => {
-    expect(await count('tests/lint-fixtures/fs-violation.ts', 'SafeFs')).toBe(3);
+  test('direct fs access: static, dynamic, vitest loaders and getBuiltinModule', async () => {
+    expect(await count('tests/lint-fixtures/fs-violation.ts', 'SafeFs')).toBe(5);
   });
 
   test('module loaders that bypass import rules', async () => {
-    // template-literal import(), node:module (createRequire), getBuiltinModule
-    expect(await count('tests/lint-fixtures/fs-violation.ts', 'static import')).toBe(3);
+    // template-literal import() and vi.importActual(), node:module (createRequire), getBuiltinModule
+    expect(await count('tests/lint-fixtures/fs-violation.ts', 'static import')).toBe(4);
     expect(await count('tests/lint-fixtures/child-process-violation.ts', 'static import')).toBe(1);
   });
 
@@ -51,6 +51,16 @@ describe('exceptions apply only to their own file', () => {
   };
   const FS_SYNTAX = 'node:fs';
   const CHILD_SYNTAX = 'child_process';
+
+  const FS_VITEST = 'importMock)$/][arguments.0.value=/^(fs|';
+  test('test files may load fs through vitest only', async () => {
+    const r = await rules('packages/analyzer-core/src/safe-fs.test.ts');
+    expect(r.imports).toContain('"node:fs"');
+    expect(r.syntax).toContain(FS_SYNTAX);
+    expect(r.syntax).not.toContain(FS_VITEST);
+    expect((await rules('packages/analyzer-core/src/safe-fs.ts')).syntax).not.toContain(FS_VITEST);
+    expect((await rules('packages/analyzer-core/src/index.ts')).syntax).toContain(FS_VITEST);
+  });
 
   test('SafeFs may load fs but not child_process; loader bans stay', async () => {
     const r = await rules('packages/analyzer-core/src/safe-fs.ts');
