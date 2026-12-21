@@ -74,6 +74,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-21 | P5 Session | T-P5-08 COMPLETED（CR-020）：`play-anything serve`，只綁 127.0.0.1；graph.json 與 /api/source 需 token；檢查 Host／Origin；CSP；/api/source 只給 graph 中的檔案並經 SafeFs；`pnpm test:security` 跑 serve-requests.json。 |
 | 2026-12-21 | P5 Session | T-P5-02 COMPLETED（CR-019）：React + Vite Viewer 骨架，從同源載入 graph.json，schema major 不同時提示重新分析；E2E 以 Playwright 開啟 3 個 fixture 的 analyze 輸出，並斷言沒有對外請求；vite 固定 8.4.2（不放寬 pnpm 的 minimumReleaseAge）。 |
 | 2026-12-21 | P3 Session | T-P3-07 COMPLETED（疊在 T-P3-06 上，CR-018）：`play-anything analyze`；設定優先序 flags > 使用者設定 > repo 的 play-anything.json（只能設 include／exclude／tsconfig）；Ctrl-C 依 Node 預設立即結束、不寫檔；不對 repo 執行 git（commit 經 SafeFs 讀 .git）；預設輸出 `.play-anything/graph.json` 拒絕 symlink 資料夾。 |
 | 2026-12-21 | P3 Session | T-P3-04 COMPLETED：`runPipeline`（依序執行；取消時 reject 不寫檔；以時鐘判定總時間上限，各階段呼叫 `ctx.checkpoint()`，逾時回傳最後完成的狀態並標 partial + diagnostic）；`writeFileAtomic`（隨機暫存檔名 + `O_EXCL` + fsync + rename）。Reviewer 三輪（第一輪 blocker：計時器在同步階段永不觸發）APPROVE，Validator PASS（SIGKILL 測試）。屬安全邊界，PR 待負責人同意 | 72ac3fc |
