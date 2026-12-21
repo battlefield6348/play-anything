@@ -167,35 +167,125 @@ function attributeRules(base: string, text: string | undefined): AttributeRule[]
 }
 
 // gitattributes patterns match the path itself, never a parent folder (unlike .gitignore),
-// and a pattern ending in `/` matches no file.
+// and a pattern ending in `/` matches no file. Matched without RegExp: the pattern is repo input,
+// and a regex built from it could throw or backtrack exponentially (security rule 7).
 export function attributeMatcher(pattern: string): (relative: string) => boolean {
   if (pattern.endsWith('/')) return () => false;
   const anchored = pattern.includes('/');
-  const glob = pattern.replace(/^\//, '');
-  let source = '';
-  for (let i = 0; i < glob.length; i++) {
-    const c = glob[i]!;
-    if (glob.startsWith('**/', i)) {
-      source += '(?:.*/)?';
-      i += 2;
-    } else if (glob.startsWith('/**', i) && i + 3 === glob.length) {
-      source += '/.*';
-      i += 2;
-    } else if (c === '*') source += '[^/]*';
-    else if (c === '?') source += '[^/]';
-    else if (c === '[') {
-      const end = glob.indexOf(']', i + 2);
-      if (end < 0) return () => false; // git: an unclosed bracket matches nothing
-      source += `[${glob
-        .slice(i + 1, end)
-        .replace(/^!/, '^')
-        .replace(/\\/g, '\\\\')}]`;
-      i = end;
-    } else source += c.replace(/[.+^${}()|[\\\]]/g, '\\$&');
-  }
-  const regex = new RegExp(`^${source}$`);
+  const segments = pattern.replace(/^\//, '').split('/');
+  // `a/**` matches everything inside `a`, but not `a` itself.
+  if (segments.length > 1 && segments.at(-1) === '**') segments.splice(-1, 1, '*', '**');
   return (relative) =>
-    regex.test(anchored ? relative : relative.slice(relative.lastIndexOf('/') + 1));
+    anchored
+      ? wildmatch(segments, relative.split('/'), (p) => p === '**', glob)
+      : glob(pattern, relative.slice(relative.lastIndexOf('/') + 1));
+}
+
+// Two-pointer wildcard match: one backtrack point, so O(pattern × text), never exponential.
+function wildmatch<P, T>(
+  pattern: readonly P[],
+  text: readonly T[],
+  isStar: (p: P, t: T | undefined) => boolean,
+  one: (p: P, t: T) => boolean,
+): boolean {
+  let p = 0;
+  let t = 0;
+  let starP = -1;
+  let starT = 0;
+  while (t < text.length) {
+    if (p < pattern.length && isStar(pattern[p]!, text[t])) {
+      starP = p++;
+      starT = t;
+    } else if (p < pattern.length && one(pattern[p]!, text[t]!)) {
+      p++;
+      t++;
+    } else if (starP >= 0) {
+      p = starP + 1;
+      t = ++starT;
+    } else return false;
+  }
+  while (p < pattern.length && isStar(pattern[p]!, undefined)) p++;
+  return p === pattern.length;
+}
+
+// One path segment, git wildmatch syntax: `*`, `?`, `[...]` with ranges and `[:class:]`, `\` escapes.
+function glob(pattern: string, name: string): boolean {
+  const tokens = tokenize(pattern);
+  return (
+    tokens !== undefined &&
+    wildmatch(
+      tokens,
+      [...name],
+      (k) => k === '*',
+      (k, c) => k !== '*' && k(c),
+    )
+  );
+}
+
+type Token = '*' | ((c: string) => boolean);
+
+function tokenize(pattern: string): Token[] | undefined {
+  const tokens: Token[] = [];
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern[i]!;
+    if (c === '*') {
+      if (tokens.at(-1) !== '*') tokens.push('*');
+    } else if (c === '?') tokens.push(() => true);
+    else if (c === '\\' && i + 1 < pattern.length) {
+      const literal = pattern[++i]!;
+      tokens.push((x) => x === literal);
+    } else if (c === '[') {
+      const set = bracket(pattern, i);
+      if (!set) return undefined; // git: an unclosed or invalid bracket matches nothing
+      tokens.push(set.test);
+      i = set.end;
+    } else tokens.push((x) => x === c);
+  }
+  return tokens;
+}
+
+const CLASSES: Record<string, (c: string) => boolean> = {
+  alnum: (c) => /^[A-Za-z0-9]$/.test(c),
+  alpha: (c) => /^[A-Za-z]$/.test(c),
+  digit: (c) => /^[0-9]$/.test(c),
+  lower: (c) => /^[a-z]$/.test(c),
+  upper: (c) => /^[A-Z]$/.test(c),
+  space: (c) => /^\s$/.test(c),
+  xdigit: (c) => /^[0-9A-Fa-f]$/.test(c),
+  punct: (c) => /^[!-/:-@[-`{-~]$/.test(c),
+};
+
+// Mirrors git's wildmatch: each character also matches itself, so `[z-a]` matches `z`.
+function bracket(pattern: string, start: number) {
+  let i = start + 1;
+  const negate = pattern[i] === '!' || pattern[i] === '^';
+  if (negate) i++;
+  const parts: ((c: string) => boolean)[] = [];
+  for (let first = true; i < pattern.length; first = false, i++) {
+    let c = pattern[i]!;
+    if (c === ']' && !first) {
+      const test = (x: string) => parts.some((part) => part(x)) !== negate;
+      return { test, end: i };
+    }
+    if (c === '[' && pattern[i + 1] === ':') {
+      const close = pattern.indexOf(':]', i + 2);
+      const cls = close < 0 ? undefined : CLASSES[pattern.slice(i + 2, close)];
+      if (!cls) return undefined;
+      parts.push(cls);
+      i = close + 1;
+      continue;
+    }
+    if (c === '\\' && i + 1 < pattern.length) c = pattern[++i]!;
+    const low = c;
+    parts.push((x) => x === low);
+    if (pattern[i + 1] === '-' && i + 2 < pattern.length && pattern[i + 2] !== ']') {
+      let high = pattern[i + 2]!;
+      i += 2;
+      if (high === '\\' && i + 1 < pattern.length) high = pattern[++i]!;
+      parts.push((x) => x >= low && x <= high);
+    }
+  }
+  return undefined;
 }
 
 // Deeper files come later; the last matching line wins, as in git.

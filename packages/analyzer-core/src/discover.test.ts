@@ -85,6 +85,19 @@ test.each([
   ['q?.ts', 'qa.ts', true],
   ['q?.ts', 'qab.ts', false],
   ['x[.ts', 'x[.ts', false],
+  ['\\*.ts', '*.ts', true],
+  ['\\*.ts', 'a.ts', false],
+  ['[[:digit:]]x', '3x', true],
+  ['[[:digit:]]x', 'ax', false],
+  ['[z-a]', 'z', true],
+  ['[z-a]', 'a', false],
+  ['abc/**', 'abc', false],
+  ['abc/**', 'abc/d', true],
+  ['abc/**', 'abc/d/e', true],
+  ['[!a]y', 'by', true],
+  ['[!a]y', 'ay', false],
+  ['[]]w', ']w', true],
+  ['k[[:bogus:]]', 'kb', false],
 ] as const)('gitattributes pattern %s on %s is %s, as in git', (pattern, path, expected) => {
   expect(attributeMatcher(pattern)(path)).toBe(expected);
 });
@@ -144,4 +157,13 @@ test('never opens an excluded directory', () => {
     'packages/lib/dist',
   ])
     expect(opened).not.toContain(excluded);
+});
+
+test('a hostile gitattributes pattern neither throws nor backtracks', () => {
+  const name = 'a'.repeat(255);
+  const started = performance.now();
+  expect(attributeMatcher('*a*a*a*a*a*a*a*b')(name)).toBe(false);
+  expect(attributeMatcher('x/**/**/**/**/**/**/b')(`x/${'a/'.repeat(100)}c`)).toBe(false);
+  expect(performance.now() - started).toBeLessThan(50);
+  expect(attributeMatcher('[a-\\d]')('b')).toBe(true);
 });
