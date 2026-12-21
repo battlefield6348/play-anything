@@ -24,7 +24,7 @@ vi.mock('node:crypto', async (importOriginal) => {
       names.predictable ? Buffer.alloc(n, names.next++) : original.randomBytes(n),
   };
 });
-import { writeFileAtomic } from './safe-fs.js';
+import { prepareOutputDir, readUserFile, writeFileAtomic } from './safe-fs.js';
 
 const tempName = (n: number) =>
   `.graph.json.${process.pid}.${Buffer.alloc(6, n).toString('hex')}.tmp`;
@@ -39,6 +39,7 @@ interface RealFs {
   chmodSync(path: string, mode: number): void;
   statSync(path: string): { mode: number };
   symlinkSync(target: string, path: string): void;
+  mkdirSync(path: string): void;
 }
 let real: RealFs;
 let dir: string;
@@ -104,4 +105,29 @@ test('gives up after five taken names and leaves everything as it was', () => {
   expect(real.readFileSync(path, 'utf8')).toBe('previous');
   for (let n = 0; n < 5; n++)
     expect(real.readFileSync(join(dir, tempName(n)), 'utf8')).toBe(`planted ${n}`);
+});
+
+test('prepareOutputDir creates a missing folder and refuses a symlink or a file', () => {
+  prepareOutputDir(join(dir, 'a', '.play-anything'));
+  writeFileAtomic(join(dir, 'a', '.play-anything', 'graph.json'), '{}');
+  expect(real.readFileSync(join(dir, 'a', '.play-anything', 'graph.json'), 'utf8')).toBe('{}');
+  prepareOutputDir(join(dir, 'a', '.play-anything')); // already there: fine
+
+  real.mkdirSync(join(dir, 'elsewhere'));
+  real.symlinkSync(join(dir, 'elsewhere'), join(dir, 'link'));
+  expect(() => prepareOutputDir(join(dir, 'link'))).toThrow('Not a folder');
+  real.writeFileSync(join(dir, 'file'), 'x');
+  expect(() => prepareOutputDir(join(dir, 'file'))).toThrow();
+  expect(real.readdirSync(join(dir, 'elsewhere'))).toEqual([]);
+});
+
+test('readUserFile follows a symlink, and refuses a folder or a file over the limit', () => {
+  real.writeFileSync(join(dir, 'real.json'), '{}');
+  real.symlinkSync(join(dir, 'real.json'), join(dir, 'link.json'));
+  expect(readUserFile(join(dir, 'link.json'))).toBe('{}');
+  expect(readUserFile(join(dir, 'missing.json'))).toBeUndefined();
+  expect(readUserFile(join(dir, 'real.json', 'below'))).toBeUndefined();
+  real.mkdirSync(join(dir, 'folder'));
+  expect(() => readUserFile(join(dir, 'folder'))).toThrow('not a file');
+  expect(() => readUserFile(join(dir, 'real.json'), 1)).toThrow('larger than 1 bytes');
 });

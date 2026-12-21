@@ -1,5 +1,6 @@
 // The only module that touches the file system (security-design §4 rule 3). SafeFs is read-only;
-// the one write is writeFileAtomic, for the analysis output at a path the user chose.
+// the one write is writeFileAtomic, for the analysis output at a path the user chose
+// (prepareOutputDir creates its folder); readUserFile reads the user's own config, never a repository.
 // Paths are repo-relative; symlinks are never followed; every path must stay inside the root
 // after realpath; files above the size limit are refused. Errors carry a code so callers can
 // write a diagnostic and go on (rule 7) instead of crashing.
@@ -8,8 +9,11 @@ import {
   constants,
   fstatSync,
   lstatSync,
+  mkdirSync,
   openSync,
   readdirSync,
+  readFileSync,
+  statSync,
   readSync,
   realpathSync,
   renameSync,
@@ -196,6 +200,36 @@ export function createSafeFs(
       }
     },
   };
+}
+
+/**
+ * Reads a small file the user owns, such as their config file; undefined when it is absent.
+ * Unlike SafeFs it follows symlinks (dotfile managers link config files): never use it for a
+ * path inside a repository.
+ */
+export function readUserFile(path: string, maxSize = DEFAULT_MAX_FILE_SIZE): string | undefined {
+  let stat;
+  try {
+    stat = statSync(path);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT' || code === 'ENOTDIR') return undefined;
+    throw error;
+  }
+  if (!stat.isFile()) throw new Error('not a file');
+  if (stat.size > maxSize) throw new Error(`larger than ${maxSize} bytes`);
+  return readFileSync(path, 'utf8');
+}
+
+/**
+ * Creates the output folder if it is missing, then refuses it unless it is a real folder: the
+ * default `.play-anything/` sits inside the analyzed repository, which could commit it as a
+ * symlink to send the write elsewhere.
+ */
+export function prepareOutputDir(dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  const stat = lstatSync(dir);
+  if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error(`Not a folder: ${dir}`);
 }
 
 /**

@@ -234,7 +234,21 @@ importers:
         specifier: 7.0.18
         version: 7.0.18
 
-  packages/cli: {}
+  packages/cli:
+    dependencies:
+      '@play-anything/analyzer-core':
+        specifier: workspace:*
+        version: link:../analyzer-core
+      '@play-anything/lang-typescript':
+        specifier: workspace:*
+        version: link:../lang-typescript
+      '@play-anything/model':
+        specifier: workspace:*
+        version: link:../model
+    devDependencies:
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
 
   packages/lang-typescript:
     dependencies:

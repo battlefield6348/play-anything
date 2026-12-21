@@ -60,10 +60,11 @@
 - T-P2-02 route 偵測同為樣本內（GT route 共 35 條）；partial GT 不計 route precision，預測總數與字面註冊數的對照（clickstack 125/≈127、verdaccio 53/≈59、actual 68/≈56）不可當作 precision 證據。已知限制（T-P4-01 處理）：class 欄位上的 app（`this.app = express()`）不追蹤，整個 server 產生 0 條 route；無法追蹤的 router 靜默略過，未產生 diagnostic（§4 要求）；`next('router')` 只認無條件呼叫；dry run 成本為 O(creator 數 × 程式規模)，T-P2-07 效能量測須含此段。verdaccio 2 條 web flow 缺 `Auth.webUIJWTmiddleware`，因 `auth` 參數無型別（any）且不追蹤 class 實例值。
 - typecheck 經 `customConditions: ["source"]` 直接讀其他 workspace package 的 `src`；vitest 沒有設定該條件，執行期 import 其他 package 時會載入 `dist`（需先 build，CI 已先 build）。第一個跨 package 的執行期 import 出現時，加共用 vitest 設定 `resolve.conditions`。
 - Discover（T-P3-03）只讀取程式碼檔；其他檔案的大小上限在後續階段經 SafeFs 讀取時才檢查。
-- Pipeline（T-P3-04）：分析階段多為同步，SIGINT handler 在同步階段執行中無法執行；T-P3-07 的 handler 須設旗標，由 `ctx.checkpoint()` 讀取（或改由 checkpoint 檢查），Ctrl-C 才會在下一個 checkpoint 生效。`writeFileAtomic` 的輸出路徑必須來自使用者（T-P3-07 審查須確認）。
+- Pipeline（T-P3-04）：分析階段多為同步，JS 的 SIGINT handler 在同步階段執行中無法執行。所以 CLI（T-P3-07）不註冊 handler，交給 Node 預設行為：Ctrl-C 立即結束程序（shell 回報 130）。graph 在最後一個階段後才以原子方式寫入，因此不會寫出檔案；只有在寫入途中被中斷時才會留下暫存檔（見下一項）。`runPipeline` 的取消（AbortSignal）保留給之後的 serve 等呼叫者。
 - `writeFileAtomic`：被強制終止的執行會留下 `.<檔名>.<pid>.<hex>.tmp`，不會阻擋之後的寫入，但沒有清理；T-P3-07 可在寫入前清除同目錄中舊的暫存檔（只刪符合此格式且非本程序者）。
-- T-P3-06：`createRepoProgram` 只讀根目錄 `tsconfig.json`；clickstack-api 的設定在 `packages/api/tsconfig.json`，T-P3-07 須決定 tsconfig 的選法（例如由分析範圍往上找最近的一個），否則其 `paths` 不生效。
+- tsconfig 選擇（T-P3-07）：`--tsconfig` 或設定檔指定；否則用根目錄 `tsconfig.json`，沒有時用 Discover 保留的最淺 `tsconfig.json`（diagnostic `tsconfig-selected`）。一個 repo 只建一個 Program；monorepo 有多個 tsconfig 時，其他 package 經 workspace fallback 解析（inferred）。
 - T-P3-06：只轉交部分參數的包裝函式（`(req, res, next) => fn(req, res).catch(next)`）仍被當成 symbol（`shortcut:`，T-P4-01 改在呼叫點判斷）。
+- T-P3-07：`repository.dirty` 一律為 `false`，並附 diagnostic `dirty-unchecked`：不對被分析的 repo 執行 `git status`（repo 設定可讓它執行命令）。之後可用 `git` 固定參數白名單並停用 fsmonitor 與 filter 補上（`shortcut:` 在 `cli/src/analyze.ts`）。
 
 ## 6. 下一個 Task
 
@@ -73,6 +74,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-21 | P3 Session | T-P3-07 COMPLETED（疊在 T-P3-06 上，CR-018）：`play-anything analyze`；設定優先序 flags > 使用者設定 > repo 的 play-anything.json（只能設 include／exclude／tsconfig）；Ctrl-C 依 Node 預設立即結束、不寫檔；不對 repo 執行 git（commit 經 SafeFs 讀 .git）；預設輸出 `.play-anything/graph.json` 拒絕 symlink 資料夾。 |
 | 2026-12-21 | P3 Session | T-P3-04 COMPLETED：`runPipeline`（依序執行；取消時 reject 不寫檔；以時鐘判定總時間上限，各階段呼叫 `ctx.checkpoint()`，逾時回傳最後完成的狀態並標 partial + diagnostic）；`writeFileAtomic`（隨機暫存檔名 + `O_EXCL` + fsync + rename）。Reviewer 三輪（第一輪 blocker：計時器在同步階段永不觸發）APPROVE，Validator PASS（SIGKILL 測試）。屬安全邊界，PR 待負責人同意 | 72ac3fc |
 | 2026-12-21 | P3 Session | T-P3-05 COMPLETED：TS Program 經虛擬根目錄 `/__repo__` 建立，repo 與 TypeScript lib 都只經 SafeFs 讀取（不使用 `ts.sys`）；extends／paths／include／baseUrl／rootDirs 指向外部時拒絕並寫 diagnostic；import 不能載入 Discover 排除的檔案；plugins／types 關閉。Reviewer 兩輪（第一輪 3 major）APPROVE，Validator 以權限模型與 fs 追蹤確認 0 次外部讀取。屬安全邊界，PR 待負責人同意 | a3f7827 |
 | 2026-12-21 | P3 Session | T-P3-03 COMPLETED：Discover（巢狀 `.gitignore`、固定排除、`.gitattributes` linguist-generated 以線性 wildmatch 比對並對照 `git check-attr`、生成檔偵測、symlink 不跟隨、檔數上限）。Reviewer 三輪（第二輪抓到惡意 pattern 造成例外與指數回溯）APPROVE，Validator PASS。PR #23、#24 已合併；硬連結拒絕（CR-016）PR #25 待負責人同意 | 4bbaff3 |
