@@ -1,0 +1,18 @@
+{
+  "name": "@play-anything/spike-p5",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "P5 renderer spike (T-P5-01): throwaway code, not a product package.",
+  "scripts": {
+    "bench": "mkdir -p dist && node gen.ts > dist/graph.js && esbuild src/cy.ts src/sigma.ts --bundle --minify --format=iife --outdir=dist --log-level=warning && node measure.ts"
+  },
+  "devDependencies": {
+    "cytoscape": "3.35.1",
+    "esbuild": "0.28.2",
+    "graphology": "0.26.0",
+    "playwright": "1.66.1",
+    "sigma": "4.1.2"
+  }
+}
