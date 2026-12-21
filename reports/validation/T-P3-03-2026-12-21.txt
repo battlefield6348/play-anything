@@ -1,0 +1,25 @@
+T-P3-03 Discover — Validation Report
+RESULT: PASS
+
+Environment: commit 4bbaff3 (feat/t-p3-03-discover), clean tree before and after; Linux 6.6.87.2 WSL2; Node v24.13.0; pnpm 12.29.0; git 2.43.0; 2026-12-21T13:31+08:00
+
+Commands (all exit 0)
+1. pnpm --filter @play-anything/analyzer-core test   Test Files 3 passed (3) / Tests 49 passed (49)
+2. pnpm format:check   3. pnpm lint   4. pnpm typecheck   5. pnpm build
+6. pnpm check:deps   no dependency violations found (28 modules, 29 dependencies cruised)
+7. pnpm test:lint-rules   Tests 10 passed (10)
+8. pnpm check:licenses   All production dependency licenses are allowed (ignore 7.0.18, MIT)
+
+AC1 fixture file list equals the golden: PASS
+- Test "lists the fixture exactly as the golden file" passes.
+- Independent derivation from repository-analysis.md §1: git ls-files on a scratch git repo of the fixture (git's own .gitignore result, incl. nested files, negations, anchored and directory-only patterns), minus the fixed exclusions, the two symlinks, linguist-generated files per `git check-attr`, the @generated header file and the long-line file -> IDENTICAL to golden.files (18 files).
+- Golden diagnostics: 4 generated-file, 2 symlink-skipped, partial false.
+- Every excluded file exists in git (41 paths, force-added; symlinks mode 120000).
+- Mutations in a scratch copy: removing 'dist/' from fixed exclusions, or '!keep.log' from the fixture .gitignore, fails the golden test.
+
+AC2 file limit gives a diagnostic: PASS
+- Test "stops at the file limit with a diagnostic and a partial result" (maxFiles 3) asserts 3 files, partial true, one 'file-limit' diagnostic.
+- Mutations: deleting the diagnostic, or `partial = true`, fails it.
+- Defaults: DEFAULT_MAX_FILES 50_000, DEFAULT_MAX_FILE_SIZE 1 MiB, as in the spec.
+
+Not checked: full `pnpm test`; CI.

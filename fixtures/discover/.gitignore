@@ -1,0 +1,5 @@
+*.log
+!keep.log
+src/ignored.ts
+logs/
+*.tmp.ts

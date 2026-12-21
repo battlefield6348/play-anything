@@ -21,5 +21,9 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@play-anything/model": "workspace:*",
+    "ignore": "7.0.18"
   }
 }

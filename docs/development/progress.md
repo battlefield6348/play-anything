@@ -58,15 +58,18 @@
 - T-P2-01 的分數是**樣本內**：擷取器以同一份語料調校，GT 慣例也隨這些 repo 演進（CR-009），沒有保留測試集。T-P2-08 須如此標示，並附 n 與 95% 下界（Wilson）：隨機抽樣 recall 合併 n=75、下界約 0.95，各 repo 約 0.80–0.89；confirmed precision 合併 n=482、下界約 0.99。只有標註行上的 edge 被計分（clickstack 約 3%）。擷取器不輸出 `unknown`，C2「遺漏以 unknown 呈現」尚無法驗證。凍結門檻前建議以新 seed 抽樣、先標註再執行，作為保留測試集（需 L2，負責人決定）。
 - T-P2-01 spike 的已知遺漏（P3 移植時處理）：`const g = load; g()` 不產生 edge；回傳非 middleware 函式字面值的工廠不產生 edge；`ts.extensionFromPath` 不在 TS 公開型別內，T-P3-06 不可沿用。
 - T-P2-02 route 偵測同為樣本內（GT route 共 35 條）；partial GT 不計 route precision，預測總數與字面註冊數的對照（clickstack 125/≈127、verdaccio 53/≈59、actual 68/≈56）不可當作 precision 證據。已知限制（T-P4-01 處理）：class 欄位上的 app（`this.app = express()`）不追蹤，整個 server 產生 0 條 route；無法追蹤的 router 靜默略過，未產生 diagnostic（§4 要求）；`next('router')` 只認無條件呼叫；dry run 成本為 O(creator 數 × 程式規模)，T-P2-07 效能量測須含此段。verdaccio 2 條 web flow 缺 `Auth.webUIJWTmiddleware`，因 `auth` 參數無型別（any）且不追蹤 class 實例值。
+- typecheck 經 `customConditions: ["source"]` 直接讀其他 workspace package 的 `src`；vitest 沒有設定該條件，執行期 import 其他 package 時會載入 `dist`（需先 build，CI 已先 build）。第一個跨 package 的執行期 import 出現時，加共用 vitest 設定 `resolve.conditions`。
+- Discover（T-P3-03）只讀取程式碼檔；其他檔案的大小上限在後續階段經 SafeFs 讀取時才檢查。
 
 ## 6. 下一個 Task
 
-**P3**：T-P3-11（保留測試集，須先標註並打 tag，再執行任何擷取器；負責人抽查 ≥ 20%）∥ T-P3-01（IR 型別與 schema）∥ T-P3-02（SafeFs）。
+**P3**：T-P3-11（等負責人抽查 `eval/gt-holdout-review.md` §3，之後打 tag `gt-holdout-v1` 並量測）∥ T-P3-05（TS Program 安全建立，進行中）→ T-P3-04（Pipeline）、T-P3-06（擷取）。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-21 | P3 Session | T-P3-03 COMPLETED：Discover（巢狀 `.gitignore`、固定排除、`.gitattributes` linguist-generated 以線性 wildmatch 比對並對照 `git check-attr`、生成檔偵測、symlink 不跟隨、檔數上限）。Reviewer 三輪（第二輪抓到惡意 pattern 造成例外與指數回溯）APPROVE，Validator PASS。PR #23、#24 已合併；硬連結拒絕（CR-016）PR #25 待負責人同意 | 4bbaff3 |
 | 2026-12-21 | P3 Session | T-P3-01 COMPLETED：IR v0 型別為 `schemas/graph.schema.json` 的來源（`schema:check` 進 CI）；不變式 20 種；Reviewer 兩輪（第一輪 4 major：LLM edge、contains、partial、字串上限）APPROVE，Validator PASS。PR 涉及 `schemas/`，待負責人同意合併 | f952e1d |
 | 2026-12-21 | P2 Session | 負責人簽核 P2 報告（Gate G-A、M1），同意 CR-014、門檻照初始值凍結、建立保留測試集（CR-015）、確認 analyze ≤ 300 秒／RSS ≤ 2 GB、D10 接受 elkjs，授權 P3–P5（Session 回覆轉錄）；PR #20 已合併 | a7ea4fd |
 | 2026-12-21 | P2 Session | T-P2-05 COMPLETED（PR #20）：Docker 重裝依賴（lockfile 逐項驗證）、分析斷網；recall 差距 0，unknown 候選 6.5–9.5 倍；CR-014（L3，spike 直接讀 node_modules）待負責人。T-P2-06 補 Validator PASS。T-P2-08 COMPLETED：P2 報告 PASS（樣本內），C3／C4 小樣本下界偏低，建議保留測試集；Reviewer 兩輪 APPROVE、Validator PASS | e9075ac |

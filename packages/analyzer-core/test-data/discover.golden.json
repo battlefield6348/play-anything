@@ -1,0 +1,97 @@
+{
+  "files": [
+    ".gitattributes",
+    ".gitignore",
+    "README.md",
+    "keep.log",
+    "package.json",
+    "packages/lib/src/index.ts",
+    "src/build",
+    "src/gen/keep.ts",
+    "src/gen/unset.ts",
+    "src/gen2/b.ts",
+    "src/gendir/a.ts",
+    "src/index.ts",
+    "src/logs",
+    "src/nested/.gitattributes",
+    "src/nested/.gitignore",
+    "src/nested/a.ts",
+    "src/nested/deep/anchored.ts",
+    "src/nested/keep.tmp.ts"
+  ],
+  "diagnostics": [
+    {
+      "code": "generated-file",
+      "severity": "info",
+      "message": "Generated file skipped",
+      "location": {
+        "file": "src/header.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "symlink-skipped",
+      "severity": "info",
+      "message": "Symlink not followed",
+      "location": {
+        "file": "src/link.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "generated-file",
+      "severity": "info",
+      "message": "Generated file skipped",
+      "location": {
+        "file": "src/long.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "symlink-skipped",
+      "severity": "info",
+      "message": "Symlink not followed",
+      "location": {
+        "file": "src/aaa/link.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "generated-file",
+      "severity": "info",
+      "message": "Generated file skipped",
+      "location": {
+        "file": "src/gen/client.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    },
+    {
+      "code": "generated-file",
+      "severity": "info",
+      "message": "Generated file skipped",
+      "location": {
+        "file": "src/nested/marked.ts",
+        "startLine": 1,
+        "startCol": 1,
+        "endLine": 1,
+        "endCol": 1
+      }
+    }
+  ],
+  "partial": false
+}
