@@ -15,8 +15,8 @@ describe('security lint rules flag deliberate violations', () => {
   });
 
   test('module loaders that bypass import rules', async () => {
-    // template-literal import(), node:module (createRequire), getBuiltinModule
-    expect(await count('tests/lint-fixtures/fs-violation.ts', 'static import')).toBe(3);
+    // template-literal import() and vi.importActual(), node:module (createRequire), getBuiltinModule
+    expect(await count('tests/lint-fixtures/fs-violation.ts', 'static import')).toBe(4);
     expect(await count('tests/lint-fixtures/child-process-violation.ts', 'static import')).toBe(1);
   });
 

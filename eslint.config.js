@@ -36,6 +36,11 @@ const LOADERS = ['module', 'node:module'];
 const loaderSyntax = [
   { selector: "ImportExpression[source.type!='Literal']", message: LOADER_MSG },
   {
+    selector:
+      "CallExpression[callee.object.name='vi'][callee.property.name=/^(mock|doMock|importActual|importMock)$/][arguments.0.type!='Literal']",
+    message: LOADER_MSG,
+  },
+  {
     selector: 'MemberExpression[property.name=/^(getBuiltinModule|binding)$/]',
     message: LOADER_MSG,
   },

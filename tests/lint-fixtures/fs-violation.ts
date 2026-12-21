@@ -11,3 +11,4 @@ export const e = process.getBuiltinModule('node:fs');
 declare const vi: { importActual(m: string): unknown; mock(m: string): void };
 export const f = vi.importActual('node:fs');
 vi.mock('fs');
+export const g = vi.importActual(`node:fs`);
