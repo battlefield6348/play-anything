@@ -48,7 +48,8 @@ for (const file of corpus.keys()) {
 }
 // T-P2-05 measurement only (not product behavior): with PA_DEPS set, installed dependencies
 // under node_modules are read from that checkout on disk; the sandbox must allow reading it.
-const deps = process.env.PA_DEPS;
+// Resolved once: realpath below strips this prefix, so it must already be canonical.
+const deps = process.env.PA_DEPS && ts.sys.realpath!(process.env.PA_DEPS);
 const onDisk = (f: string) => !!deps && `${f}/`.includes('/node_modules/');
 const sys = {
   useCaseSensitiveFileNames: true,

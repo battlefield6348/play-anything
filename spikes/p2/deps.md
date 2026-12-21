@@ -1,14 +1,14 @@
 # T-P2-05 有／無依賴的差異
 
-量測日期：2026-12-18。命令：`DEPS=<已安裝依賴的 clone 目錄> sh spikes/p2/deps.sh`。輸出：`spikes/p2/out/deps/`（gitignored）。
+量測日期：2026-12-18；2026-12-21 依 Reviewer 意見重新安裝（lockfile 逐項驗證）並離線重跑，數字不變。命令：`DEPS=<已安裝依賴的 clone 目錄> sh spikes/p2/deps.sh`。輸出：`spikes/p2/out/deps/`（gitignored）。
 
 ## 安裝方式（只用於量測，不是產品行為）
 
-依負責人決定（2026-12-18）：在 clone 的另一份副本上安裝，原 clone 不動；安裝在 Docker（`node:24-slim`）內以非 root 執行，安裝階段連網，分析階段不在容器內。
+依負責人決定（2026-12-18）：在 clone 的另一份副本上安裝，原 clone 不動；安裝在 Docker（`node:24-slim`）內以非 root 執行，安裝階段連網。分析在主機上執行，但**斷網**：`deps.sh` 以 `unshare -rn` 在沒有網路介面的 network namespace 中重新執行自己，每次先做對照（DNS 查詢必須失敗），再以 Node 權限模型（CR-011）限制子程序與讀檔範圍。
 
 | Repo | 套件管理器 | 命令與防護 |
 |---|---|---|
-| clickstack-api | yarn 4.13.0 | `corepack yarn install --mode=skip-build`；`YARN_ENABLE_SCRIPTS=false` |
+| clickstack-api | yarn 4.13.0 | `corepack yarn install --mode=skip-build --immutable`；`YARN_ENABLE_SCRIPTS=false` |
 | actual-sync-server | yarn 4.19.0 | 同上 |
 | verdaccio | pnpm 12.3.4 | `corepack pnpm install --ignore-scripts --ignore-pnpmfile --frozen-lockfile` |
 
@@ -17,11 +17,12 @@
 ```sh
 # yarn（clickstack-api、actual-sync-server）；副本內先寫入 .pa-yarnrc.yml：
 #   nodeLinker: node-modules / enableScripts: false / enableGlobalCache: false
+#   compressionLevel: 與該 repo 的 yarn.lock 一致（cacheKey 10c0 → 0：clickstack-api；10 → mixed：actual-sync-server）
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e COREPACK_HOME=/tmp/corepack \
   -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -e YARN_IGNORE_PATH=1 -e YARN_RC_FILENAME=.pa-yarnrc.yml \
   -e YARN_ENABLE_SCRIPTS=false -e YARN_ENABLE_TELEMETRY=0 -v "<D>:/repo" -w /repo node:24-slim \
   sh -c 'corepack yarn config get yarnPath; corepack yarn plugin runtime; corepack yarn config get enableScripts;
-         corepack yarn install --mode=skip-build'
+         corepack yarn install --mode=skip-build --immutable'
 # pnpm（verdaccio）
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e COREPACK_HOME=/tmp/corepack \
   -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -v "<D>:/repo" -w /repo node:24-slim \
@@ -30,7 +31,7 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e COREPACK_HOME=/tmp/corepa
 
 檢查結果：兩個 yarn repo 的 `yarnPath` 皆為 null、`plugin runtime` 只列出 `@yarnpkg/*` 內建 plugin、`enableScripts` 為 false。容器使用預設網路（安裝需下載）；之後的分析在主機上以 Node 權限模型執行，不在容器內。
 
-**lockfile 未逐項驗證：** 自訂設定檔沒有帶入 repo 的 `compressionLevel: mixed`，且未加 `--immutable`；actual-sync-server 的 `yarn.lock` 因此被改寫了 `checksum:` 與 `cacheKey`（約 2,434 行），解析出的版本（`version:`、`resolution:`）沒有變。也就是說，該 repo 安裝的套件版本與 lockfile 相同，但 checksum 是重新計算而非比對。這只影響量測用的副本，不影響結論；若要重做，應在設定檔加入 `compressionLevel: mixed` 並使用 `--immutable`。
+**lockfile 逐項驗證：** 三個 repo 都以 lockfile 原樣安裝（yarn `--immutable`、pnpm `--frozen-lockfile`），安裝後 clone 的 tracked 檔案 0 處變更。yarn 的 `compressionLevel` 必須與 repo 的 lockfile 一致，否則 `--immutable` 會因 `cacheKey` 不同而拒絕安裝（clickstack-api 實測）。2026-12-18 的第一次安裝未帶 `compressionLevel` 也未用 `--immutable`，actual 的 checksum 因此被重新計算；2026-12-21 的重裝修正了這點，量測數字與第一次相同。
 
 backlog 原寫 `npm ci --ignore-scripts`；三個 repo 都不是 npm（lockfile 為 yarn.lock／pnpm-lock.yaml），改用各自的套件管理器，同樣不執行任何 script。
 
@@ -53,7 +54,7 @@ backlog 原寫 `npm ci --ignore-scripts`；三個 repo 都不是 npm（lockfile 
 
 **recall 差距為 0。** GT 只計 repo 內的呼叫，擷取器解析這些呼叫靠的是 repo 自己的原始碼，不需要第三方型別。call edge 總數幾乎不變（clickstack 1754 → 1754、verdaccio 1467 → 1468、actual 780 → 780）。這個結論同樣是樣本內（見 `progress.md` §5）。
 
-依賴真正影響的是**型別為 any 的呼叫點**（產品會顯示為 unknown，或無法分辨是否為外部呼叫）：
+依賴真正影響的是**型別為 any 且未解析的呼叫點**（被呼叫的運算式型別為 any，且擷取器沒有產生任何 edge；含 `new` 運算式）（產品會顯示為 unknown，或無法分辨是否為外部呼叫）：
 
 | Repo | 無依賴 | 有依賴 | 只在無依賴時為 any |
 |---|---|---|---|

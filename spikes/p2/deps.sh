@@ -4,7 +4,11 @@
 # Dependencies were installed in Docker without running any script (spikes/p2/deps.md). Only
 # measurement: the product never reads node_modules. Output: spikes/p2/out/deps/<name>.{json,md}.
 set -eu
+# Analysis runs offline (owner's condition, 2026-12-18): re-exec in a network namespace with no interfaces.
+[ -n "${PA_OFFLINE:-}" ] || PA_OFFLINE=1 exec unshare -rn sh "$0" "$@"
 cd "$(dirname "$0")/../.."
+node -e 'require("node:dns").lookup("registry.npmjs.org", (e) => { if (!e) process.exit(1); console.log("network control: refused") })' ||
+  { echo "network control FAILED: DNS lookup succeeded" >&2; exit 1; }
 out=spikes/p2/out/deps
 mkdir -p "$out"
 . spikes/p2/sandbox.sh
