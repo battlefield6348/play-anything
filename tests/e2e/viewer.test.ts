@@ -1,6 +1,7 @@
 // T-P5-02 E2E: the built Viewer (packages/viewer/dist/app; run `pnpm build` first) opens the graph
 // `play-anything analyze` writes for each fixture, and refuses another schema major. Files are
-// served by Playwright's page.route, so no server runs.
+// served by Playwright's page.route, so no server runs. It tests whatever `pnpm build` last made, and
+// the CLI it imports loads the other packages from their built dist.
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,6 +52,11 @@ async function open(graphJson: string): Promise<{ page: Page; errors: string[] }
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  // Same origin only (security rule 6): any other request is aborted and fails the test.
+  page.on('request', (r) => {
+    if (!r.url().startsWith('http://viewer.test/')) errors.push(`request to ${r.url()}`);
+  });
+  await page.route('**', (route) => route.abort());
   await page.route('http://viewer.test/**', (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === '/graph.json')

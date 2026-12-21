@@ -7,12 +7,14 @@ export type LoadResult =
   | { kind: 'incompatible'; found: string; expected: string }
   | { kind: 'error'; message: string };
 
-const major = (version: string) => /^(\d+)\.\d+\.\d+$/.exec(version)?.[1];
+// SemVer, pre-release and build suffixes included (a future 1.0.0-rc.1 still gets the re-analyze message).
+const major = (version: string) => /^(\d+)\.\d+\.\d+(?:[-+][\w.+-]*)?$/.exec(version)?.[1];
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** Checks what was parsed from graph.json: a version this Viewer reads, and the top-level shape. */
 export function checkGraph(value: unknown): LoadResult {
-  if (typeof value !== 'object' || value === null || Array.isArray(value))
-    return { kind: 'error', message: 'graph.json is not a JSON object' };
+  if (!isObject(value)) return { kind: 'error', message: 'graph.json is not a JSON object' };
   const graph = value as Partial<Graph>;
   const found = typeof graph.schemaVersion === 'string' ? graph.schemaVersion : undefined;
   if (found === undefined || major(found) === undefined)
@@ -22,8 +24,20 @@ export function checkGraph(value: unknown): LoadResult {
   for (const key of ['nodes', 'edges', 'flows', 'diagnostics'] as const)
     if (!Array.isArray(graph[key]))
       return { kind: 'error', message: `graph.json has no ${key} list` };
-  if (typeof graph.repository !== 'object' || typeof graph.analysis !== 'object')
-    return { kind: 'error', message: 'graph.json has no repository or analysis section' };
+  // What the Viewer reads before rendering; a file that fails here would otherwise blank the page.
+  const { repository, analysis, diagnostics } = value;
+  if (
+    !isObject(repository) ||
+    typeof repository.name !== 'string' ||
+    !['string', 'undefined'].includes(typeof repository.commit) ||
+    !isObject(analysis) ||
+    typeof analysis.startedAt !== 'string' ||
+    !(diagnostics as unknown[]).every((d) => isObject(d) && typeof d.severity === 'string')
+  )
+    return {
+      kind: 'error',
+      message: 'graph.json has a malformed repository, analysis or diagnostics section',
+    };
   return { kind: 'ok', graph: graph as Graph };
 }
 

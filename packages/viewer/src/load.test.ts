@@ -5,7 +5,7 @@ import { checkGraph, loadGraph } from './load.js';
 const graph = (schemaVersion: unknown = SCHEMA_VERSION) => ({
   schemaVersion,
   repository: { name: 'r', dirty: false, root: '.' },
-  analysis: {},
+  analysis: { startedAt: '2026-12-21T00:00:00Z' },
   nodes: [],
   edges: [],
   flows: [],
@@ -18,6 +18,7 @@ afterEach(() => vi.unstubAllGlobals());
 test('accepts the same major version, newer minors included', () => {
   expect(checkGraph(graph()).kind).toBe('ok');
   expect(checkGraph(graph(`${major}.${Number(minor) + 1}.0`)).kind).toBe('ok');
+  expect(checkGraph(graph(`${major}.${minor}.1-rc.1+build.5`)).kind).toBe('ok');
 });
 
 test('refuses another major version and says which', () => {
@@ -26,6 +27,7 @@ test('refuses another major version and says which', () => {
     found: `${Number(major) + 1}.0.0`,
     expected: SCHEMA_VERSION,
   });
+  expect(checkGraph(graph(`${Number(major) + 1}.0.0-rc.1`)).kind).toBe('incompatible');
 });
 
 test('reports a file that is not a graph', () => {
@@ -37,6 +39,11 @@ test('reports a file that is not a graph', () => {
     graph('v1'),
     { ...graph(), nodes: {} },
     { ...graph(), repository: undefined },
+    { ...graph(), repository: null },
+    { ...graph(), repository: { name: { x: 1 } } },
+    { ...graph(), repository: { name: 'r', commit: 1 } },
+    { ...graph(), analysis: null },
+    { ...graph(), diagnostics: [null] },
   ])
     expect(checkGraph(value).kind, JSON.stringify(value)).toBe('error');
 });
