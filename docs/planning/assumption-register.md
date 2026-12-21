@@ -14,7 +14,7 @@
 | A-06 | 遊戲世界（角色移動、世界化呈現）能在 2D 互動圖之上增加理解效益或持續使用動機 | 無直接證據；Code Park 有主觀偏好證據；seductive details 有反證 | **高**：這是負責人選定的核心差異化（D3）；若不成立，差異化退回「可驗證的流程導覽」 | P9 內的比較研究（RQ3：同一份 IR 的 2D 圖 vs 遊戲世界） | P9 | UNVERIFIED（核心假設） |
 | A-07 | 目標使用者願意安裝 Node 並執行 CLI | TS 開發者幾乎都有 Node | 低 | P6 / 公開後回饋 | P8 | ACCEPTED |
 | A-08 | AI 不是核心價值的必要條件 | 結構來自靜態分析；Quest 可用模板 | 中：若使用者只想要 AI 敘述，價值較低 | P6 不提供 AI 的條件 B 仍需達到 Go | P6 | UNVERIFIED |
-| A-09 | Cytoscape.js 在 5k 節點下達到效能門檻 | 函式庫成熟；語意縮放限制同時顯示節點數 | 低：有 Sigma.js 備援 | P5 前置 Spike | P5 | UNVERIFIED |
+| A-09 | Cytoscape.js 在 5k 節點下達到效能門檻 | 函式庫成熟；語意縮放限制同時顯示節點數 | 低：有 Sigma.js 備援 | P5 前置 Spike | P5 | SUPPORTED（T-P5-01：原生 Windows Chrome、Intel 內顯，5k 節點 2.7 秒可互動、45.7 fps；可互動時間餘裕小，T-P5-10 以最終 Viewer 重量；`spikes/p5/report.md`） |
 | A-10 | 佈局可確定性地重現 | ELK 為確定性演算法（固定輸入排序時） | 低 | 測試：同輸入兩次座標相同 | P3/P5 | UNVERIFIED |
 | A-11 | TS Compiler API（5.x）在可預見的未來仍可用 | Microsoft 的 TS 原生移植（TS 7）改變 API 型態，5.x/6.x API 的長期支援方式**未查證** | 中：可能需要遷移 | P2 任務 T-P2-06 調查 | P2 | SUPPORTED（部分成立：6.x 無官方終止日；7.x 新 API 非 drop-in 且預設 spawn 子程序，見 `spikes/p2/ts-api-future.md`） |
 | A-12 | 能招募 8–12 位受測者 | 需專案負責人的人脈或社群 | 中：P6 無法執行 | D9 | P5 前 | UNVERIFIED |

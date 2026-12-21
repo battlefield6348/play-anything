@@ -1,7 +1,7 @@
-// Measure each renderer RUNS times in headless Chromium, each run in a fresh browser context:
-// time from navigation start to an interactive first frame, and fps over BENCH_MS of pan/zoom.
+// Measure each renderer RUNS times in headless Chromium (a browser per renderer, a fresh context
+// per run): time from navigation start to an interactive first frame, and fps over BENCH_MS of pan/zoom.
 // Pages come from this directory and scripts from dist/, served by page.route (no server).
-// The first run of each renderer also saves a Playwright trace (dist/trace-<mode>-<name>.zip).
+// An extra, uncounted run per renderer saves a Playwright trace (dist/trace-<mode>-<name>.zip).
 // Prints a Markdown table, then the raw numbers as JSON.
 import { chromium } from 'playwright';
 
@@ -23,27 +23,34 @@ const FILES: Record<string, string> = {
 
 // GPU=d3d12: WSL2's GPU through Mesa's D3D12 driver; otherwise Chromium's software WebGL.
 const mode = process.env.GPU === 'd3d12' ? 'gpu' : 'sw';
-const browser = await chromium.launch(
-  mode === 'gpu'
-    ? {
-        args: ['--use-angle=gl', '--ignore-gpu-blocklist'],
-        env: { ...process.env, GALLIUM_DRIVER: 'd3d12', LD_LIBRARY_PATH: '/usr/lib/wsl/lib' },
-      }
-    : {},
-);
+const launch = () =>
+  chromium.launch(
+    mode === 'gpu'
+      ? {
+          args: ['--use-angle=gl', '--ignore-gpu-blocklist'],
+          env: { ...process.env, GALLIUM_DRIVER: 'd3d12', LD_LIBRARY_PATH: '/usr/lib/wsl/lib' },
+        }
+      : {},
+  );
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]!;
 const results: Record<string, { ready: number[]; fps: number[]; p95: number[] }> = {};
 let gpu = '';
 let size = '';
+let version = '';
 for (const variant of VARIANTS) {
+  // A browser per renderer, so one renderer's GPU-process state cannot slow the next.
+  const browser = await launch();
+  version = browser.version();
   const r = (results[variant.name] = {
     ready: [] as number[],
     fps: [] as number[],
     p95: [] as number[],
   });
-  for (let run = 0; run < RUNS; run++) {
+  // Run RUNS is an extra, traced run, left out of the numbers.
+  for (let run = 0; run <= RUNS; run++) {
+    const traced = run === RUNS;
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    if (run === 0) await context.tracing.start({ screenshots: false, snapshots: false });
+    if (traced) await context.tracing.start({ screenshots: false, snapshots: false });
     const page = await context.newPage();
     page.on('pageerror', (e) => console.error(variant.name, e.message));
     await page.route('http://spike.test/**', (route) => {
@@ -62,10 +69,13 @@ for (const variant of VARIANTS) {
       });
     const error = await page.evaluate(() => window.__error);
     if (error) throw new Error(`${variant.name}: ${error}`);
-    r.ready.push(await page.evaluate(() => window.__ready!));
+    const ready = await page.evaluate(() => window.__ready!);
     const bench = await page.evaluate((ms) => window.__bench!(ms), BENCH_MS);
-    r.fps.push(bench.fps);
-    r.p95.push(bench.p95);
+    if (!traced) {
+      r.ready.push(ready);
+      r.fps.push(bench.fps);
+      r.p95.push(bench.p95);
+    }
     gpu ||= await page.evaluate(() => {
       const gl = document.createElement('canvas').getContext('webgl');
       const info = gl?.getExtension('WEBGL_debug_renderer_info');
@@ -77,13 +87,12 @@ for (const variant of VARIANTS) {
       const g = JSON.parse(window.__graphJson!) as { nodes: unknown[]; edges: unknown[] };
       return `${g.nodes.length} nodes, ${g.edges.length} edges`;
     });
-    if (run === 0)
+    if (traced)
       await context.tracing.stop({ path: `${here}dist/trace-${mode}-${variant.name}.zip` });
     await context.close();
   }
+  await browser.close();
 }
-const version = browser.version();
-await browser.close();
 
 const round = (x: number) => Math.round(x * 10) / 10;
 console.log(
