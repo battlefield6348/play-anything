@@ -17,6 +17,8 @@ import {
   fsyncSync,
   writeSync,
 } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { platform } from 'node:os';
 import { basename, dirname, isAbsolute, join, normalize, sep } from 'node:path';
 
 /** Default per-file size limit (security-design T3). */
@@ -195,9 +197,27 @@ export function createSafeFs(
  * from the user (CLI flag or default), never from the analyzed repository.
  */
 export function writeFileAtomic(path: string, data: string): void {
-  const temp = join(dirname(path), `.${basename(path)}.${process.pid}.tmp`);
-  // O_EXCL: never write through a file or symlink someone placed at the temporary name.
-  const fd = openSync(temp, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL, 0o644);
+  const folder = dirname(path);
+  // Keep the mode of the file being replaced (e.g. 0600); a symlink there is replaced, not followed.
+  let mode = 0o644;
+  try {
+    const existing = lstatSync(path);
+    if (existing.isFile()) mode = existing.mode & 0o777;
+  } catch {
+    // no file yet
+  }
+  // Random names, so a temporary file left by a killed run (PIDs repeat, e.g. PID 1 in containers)
+  // never blocks the next one; O_EXCL still refuses a planted file or symlink.
+  let temp = '';
+  let fd = -1;
+  for (let attempt = 0; fd < 0; attempt++) {
+    temp = join(folder, `.${basename(path)}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`);
+    try {
+      fd = openSync(temp, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL, mode);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || attempt >= 4) throw error;
+    }
+  }
   try {
     try {
       const buffer = Buffer.from(data, 'utf8');
@@ -211,5 +231,19 @@ export function writeFileAtomic(path: string, data: string): void {
   } catch (error) {
     rmSync(temp, { force: true });
     throw error;
+  }
+  // Best effort: make the rename itself durable. Not possible on Windows; a failure here does not
+  // undo a write that already succeeded.
+  if (platform() !== 'win32') {
+    try {
+      const dir = openSync(folder, constants.O_RDONLY);
+      try {
+        fsyncSync(dir);
+      } finally {
+        closeSync(dir);
+      }
+    } catch {
+      // ignored, see above
+    }
   }
 }

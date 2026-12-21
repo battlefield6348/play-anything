@@ -23,6 +23,8 @@ interface RealFs {
   writeFileSync(path: string, data: string): void;
   readdirSync(path: string): string[];
   rmSync(path: string, options: { recursive: boolean; force: boolean }): void;
+  chmodSync(path: string, mode: number): void;
+  statSync(path: string): { mode: number };
 }
 let real: RealFs;
 let dir: string;
@@ -49,10 +51,17 @@ test('an interrupted write keeps the previous file intact and leaves no temporar
   expect(real.readdirSync(dir)).toEqual(['graph.json']);
 });
 
-test('never writes through a file already at the temporary name', () => {
+test('a temporary file left by a killed run does not block the next write', () => {
   const path = join(dir, 'graph.json');
-  const temp = join(dir, `.graph.json.${process.pid}.tmp`);
-  real.writeFileSync(temp, 'planted');
-  expect(() => writeFileAtomic(path, 'new')).toThrow();
-  expect(real.readFileSync(temp, 'utf8')).toBe('planted');
+  real.writeFileSync(join(dir, `.graph.json.${process.pid}.tmp`), 'left over');
+  writeFileAtomic(path, 'new');
+  expect(real.readFileSync(path, 'utf8')).toBe('new');
+});
+
+test('keeps the mode of the file it replaces', () => {
+  const path = join(dir, 'graph.json');
+  real.writeFileSync(path, 'old');
+  real.chmodSync(path, 0o600);
+  writeFileAtomic(path, 'new');
+  expect(real.statSync(path).mode & 0o777).toBe(0o600);
 });

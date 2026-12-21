@@ -5,7 +5,7 @@ import { DEFAULT_MAX_FILE_SIZE } from './safe-fs.js';
 export interface Limits {
   maxFileSize: number;
   maxFiles: number;
-  /** Total analysis time (system-design.md §11). */
+  /** Total analysis time in ms (system-design.md §11); `Infinity` for no limit. */
   timeMs: number;
 }
 
@@ -16,7 +16,12 @@ export const DEFAULT_LIMITS: Limits = {
 };
 
 export interface StageContext {
-  /** Aborts on cancel or when the time limit is reached; long stages check it every N files. */
+  /**
+   * Call every N files. Throws on cancel or once the time limit has passed. Stages are mostly
+   * synchronous, so a timer could never fire while they run: the limit is read from the clock.
+   */
+  checkpoint(): void;
+  /** Aborted once checkpoint() has seen cancel or the time limit, for async work. */
   signal: AbortSignal;
   limits: Limits;
   diagnostics: Diagnostic[];
@@ -36,7 +41,7 @@ export interface PipelineResult<S> {
 }
 
 export interface PipelineOptions {
-  /** Cancel (Ctrl-C): the pipeline rejects, so nothing is written. */
+  /** Cancel (Ctrl-C): the pipeline rejects with the signal's reason, so nothing is written. */
   signal?: AbortSignal;
   limits?: Partial<Limits>;
 }
@@ -52,14 +57,32 @@ export async function runPipeline<S>(
   options: PipelineOptions = {},
 ): Promise<PipelineResult<S>> {
   const limits = { ...DEFAULT_LIMITS, ...options.limits };
+  if (!(limits.timeMs > 0)) throw new RangeError(`timeMs must be positive, got ${limits.timeMs}`);
   const cancel = options.signal ?? new AbortController().signal;
-  const deadline = AbortSignal.timeout(limits.timeMs);
+  const deadline = new AbortController();
+  const deadlineAt = performance.now() + limits.timeMs;
+  const expire = () => {
+    if (!deadline.signal.aborted)
+      deadline.abort(new DOMException('Time limit reached', 'TimeoutError'));
+  };
+  const overdue = () => {
+    if (performance.now() >= deadlineAt) expire();
+    return deadline.signal.aborted;
+  };
   const ctx: StageContext = {
-    signal: AbortSignal.any([cancel, deadline]),
+    checkpoint() {
+      cancel.throwIfAborted();
+      if (overdue()) throw deadline.signal.reason;
+    },
+    signal: AbortSignal.any([cancel, deadline.signal]),
     limits,
     diagnostics: [],
     partial: false,
   };
+  // Also a timer, for stages that await I/O instead of calling checkpoint(); unref'd, cleared at the end.
+  const timer =
+    limits.timeMs <= 2 ** 31 - 1 ? setTimeout(expire, limits.timeMs).unref() : undefined;
+  let state = initial;
   const timedOut = (stage: string) => {
     ctx.diagnostics.push({
       code: 'time-limit',
@@ -69,19 +92,27 @@ export async function runPipeline<S>(
     return { state, diagnostics: ctx.diagnostics, partial: true };
   };
 
-  let state = initial;
-  for (const stage of stages) {
-    cancel.throwIfAborted();
-    if (deadline.aborted) return timedOut(stage.name);
-    try {
-      state = await stage.run(state, ctx);
-    } catch (error) {
-      cancel.throwIfAborted();
-      // A stage that gave up on the deadline loses its own work; earlier stages' state is kept.
-      if (deadline.aborted) return timedOut(stage.name);
-      throw error;
-    }
+  try {
+    return await run();
+  } finally {
+    clearTimeout(timer);
   }
-  cancel.throwIfAborted();
-  return { state, diagnostics: ctx.diagnostics, partial: ctx.partial };
+
+  async function run(): Promise<PipelineResult<S>> {
+    for (const stage of stages) {
+      cancel.throwIfAborted();
+      if (overdue()) return timedOut(stage.name);
+      try {
+        state = await stage.run(state, ctx);
+      } catch (error) {
+        cancel.throwIfAborted();
+        // Only the deadline's own reason is a timeout: a real bug after the deadline still surfaces.
+        if (deadline.signal.aborted && error === deadline.signal.reason)
+          return timedOut(stage.name);
+        throw error;
+      }
+    }
+    cancel.throwIfAborted();
+    return { state, diagnostics: ctx.diagnostics, partial: ctx.partial };
+  }
 }
