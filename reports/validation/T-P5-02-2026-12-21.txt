@@ -1,0 +1,263 @@
+T-P5-02 Viewer skeleton validation — RESULT: PASS
+Substitution (CR-019): golden files (T-P3-08) do not exist yet; live 'play-anything analyze' output of express-basic, express-layered, express-hard used instead. Re-run E2E after T-P3-08.
+
+===== env =====
+Mon Dec 21 10:12:41 UTC 2026
+04ddc75af251086a39a6be7456ce89d304767434
+Linux PC-1A01-251001 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+v24.13.0
+12.29.0
+
+===== build =====
+packages/layout build$ tsc -p tsconfig.build.json
+packages/ai build$ tsc -p tsconfig.build.json
+packages/model build$ tsc -p tsconfig.build.json
+packages/layout build: Done
+packages/ai build: Done
+packages/model build: Done
+packages/analyzer-core build$ tsc -p tsconfig.build.json
+packages/viewer build$ tsc -p tsconfig.build.json && vite build
+packages/analyzer-core build: Done
+packages/lang-typescript build$ tsc -p tsconfig.build.json
+packages/viewer build: vite v8.4.2 building client environment for production...
+packages/viewer build: transforming...
+packages/viewer build: ✓ 20 modules transformed.
+packages/viewer build: rendering chunks...
+packages/viewer build: computing gzip size...
+packages/viewer build: dist/app/index.html                   0.39 kB │ gzip:  0.26 kB
+packages/viewer build: dist/app/assets/index-CBkJShNu.css    0.31 kB │ gzip:  0.23 kB
+packages/viewer build: dist/app/assets/index-rtlMt0-z.js   221.76 kB │ gzip: 69.50 kB
+packages/viewer build: 
+packages/viewer build: ✓ built in 114ms
+packages/viewer build: Done
+packages/lang-typescript build: Done
+packages/cli build$ tsc -p tsconfig.build.json
+packages/cli build: Done
+
+===== e2e =====
+$ vitest run tests/e2e
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything-p502
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:12:44
+   Duration  1.80s (tests 69%, import 27%, transform 4%)
+
+
+===== e2e-verbose =====
+$ vitest run tests/e2e -- --reporter=verbose
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything-p502
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:12:49
+   Duration  2.08s (tests 73%, import 23%, transform 3%)
+
+
+===== viewer =====
+$ vitest run
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/viewer
+
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  18:12:46
+   Duration  114ms (tests 37%, import 29%, transform 24%, worker 10%)
+
+
+===== lint =====
+$ eslint .
+
+===== typecheck =====
+$ pnpm -r typecheck && tsc -p tests/tsconfig.json
+eval typecheck$ tsc -p tsconfig.json
+packages/ai typecheck$ tsc -p tsconfig.json --noEmit
+packages/layout typecheck$ tsc -p tsconfig.json --noEmit
+packages/model typecheck$ tsc -p tsconfig.json --noEmit
+packages/layout typecheck: Done
+packages/ai typecheck: Done
+packages/model typecheck: Done
+packages/analyzer-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/viewer typecheck$ tsc -p tsconfig.json --noEmit
+eval typecheck: Done
+packages/viewer typecheck: Done
+packages/analyzer-core typecheck: Done
+packages/lang-typescript typecheck$ tsc -p tsconfig.json --noEmit
+packages/lang-typescript typecheck: Done
+packages/cli typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck: Done
+
+===== test =====
+$ pnpm -r test
+Scope: 9 of 10 workspace projects
+eval test$ vitest run
+packages/ai test$ vitest run
+packages/layout test$ vitest run
+packages/model test$ vitest run
+eval test: 
+eval test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/eval
+eval test: 
+packages/layout test: 
+packages/layout test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/layout
+packages/layout test: 
+packages/ai test: 
+packages/ai test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/ai
+packages/ai test: 
+packages/model test: 
+packages/model test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/model
+packages/model test: 
+packages/ai test: 
+packages/ai test:  Test Files  1 passed (1)
+packages/ai test:       Tests  1 passed (1)
+packages/ai test:    Start at  18:13:06
+packages/ai test:    Duration  214ms (import 42%, transform 33%, worker 16%, tests 9%)
+packages/ai test: 
+packages/layout test: 
+packages/layout test:  Test Files  1 passed (1)
+packages/layout test:       Tests  1 passed (1)
+packages/layout test:    Start at  18:13:06
+packages/layout test:    Duration  220ms (import 37%, transform 35%, worker 19%, tests 9%)
+packages/layout test: 
+packages/ai test: Done
+packages/layout test: Done
+packages/model test: 
+packages/model test:  Test Files  2 passed (2)
+packages/model test:       Tests  22 passed (22)
+packages/model test:    Start at  18:13:06
+packages/model test:    Duration  239ms (import 34%, transform 28%, tests 26%, worker 12%, environment 1%)
+packages/model test: 
+packages/model test: Done
+packages/analyzer-core test$ vitest run
+packages/viewer test$ vitest run
+packages/analyzer-core test: 
+packages/analyzer-core test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/analyzer-core
+packages/analyzer-core test: 
+packages/viewer test: 
+packages/viewer test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/viewer
+packages/viewer test: 
+eval test: 
+eval test:  Test Files  4 passed (4)
+eval test:       Tests  47 passed (47)
+eval test:    Start at  18:13:06
+eval test:    Duration  725ms (import 64%, transform 27%, tests 7%, worker 2%)
+eval test: 
+eval test: Done
+packages/viewer test: 
+packages/viewer test:  Test Files  2 passed (2)
+packages/viewer test:       Tests  5 passed (5)
+packages/viewer test:    Start at  18:13:07
+packages/viewer test:    Duration  274ms (tests 39%, import 28%, transform 23%, worker 10%)
+packages/viewer test: 
+packages/viewer test: Done
+packages/analyzer-core test: 
+packages/analyzer-core test:  Test Files  5 passed (5)
+packages/analyzer-core test:       Tests  71 passed (71)
+packages/analyzer-core test:    Start at  18:13:07
+packages/analyzer-core test:    Duration  385ms (tests 52%, import 27%, transform 15%, worker 6%)
+packages/analyzer-core test: 
+packages/analyzer-core test: Done
+packages/lang-typescript test$ vitest run
+packages/lang-typescript test: 
+packages/lang-typescript test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/lang-typescript
+packages/lang-typescript test: 
+packages/lang-typescript test: 
+packages/lang-typescript test:  Test Files  3 passed (3)
+packages/lang-typescript test:       Tests  28 passed (28)
+packages/lang-typescript test:    Start at  18:13:07
+packages/lang-typescript test:    Duration  4.72s (tests 83%, import 13%, transform 3%)
+packages/lang-typescript test: 
+packages/lang-typescript test: Done
+packages/cli test$ vitest run
+packages/cli test: 
+packages/cli test:  RUN  v5.1.2 /home/ryan/projects/play-anything-p502/packages/cli
+packages/cli test: 
+packages/cli test: 
+packages/cli test:  Test Files  4 passed (4)
+packages/cli test:       Tests  21 passed (21)
+packages/cli test:    Start at  18:13:12
+packages/cli test:    Duration  1.95s (tests 62%, import 29%, transform 8%, worker 1%)
+packages/cli test: 
+packages/cli test: Done
+
+===== check:deps =====
+$ depcruise packages --config .dependency-cruiser.cjs
+
+✔ no dependency violations found (63 modules, 104 dependencies cruised)
+
+
+===== format:check =====
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+
+===== check:licenses =====
+$ pnpm licenses list --prod --json -r | node tools/check-licenses.mjs
+All production dependency licenses are allowed.
+
+===== independent =====
+PASS express-basic: schema=0.1.0 nodes ui=35 ir=35 edges ui=47 ir=47 h1=express-basic errors=[] external=[]
+PASS express-layered: schema=0.1.0 nodes ui=73 ir=73 edges ui=119 ir=119 h1=express-layered errors=[] external=[]
+PASS express-hard: schema=0.1.0 nodes ui=61 ir=61 edges ui=97 ir=97 h1=express-hard errors=[] external=[]
+1.0.0: alert="This graph was made by a different versionThe file uses schema 1.0.0; this Viewer reads 0.1.0. Run play-anything analyze again to create a new graph." nodesShown=0 errors=[] external=[]
+0.99.0: alert=null nodesShown=1 errors=[] external=[]
+INDEPENDENT CHECK: PASS
+
+===== independent check script (/tmp/claude-1000/s/365214424669/scratchpad/p502/check.mjs) =====
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, extname } from 'node:path';
+const W = '/home/ryan/projects/play-anything-p502', L = process.argv[2];
+const { chromium } = createRequire(W + '/package.json')('playwright');
+const app = W + '/packages/viewer/dist/app';
+let graphBody = '';
+const srv = createServer((req, res) => {
+  const p = new URL(req.url, 'http://x').pathname;
+  if (p === '/graph.json') { res.setHeader('content-type','application/json'); return res.end(graphBody); }
+  const f = join(app, p === '/' ? 'index.html' : p);
+  if (!f.startsWith(app) || !existsSync(f)) { res.statusCode = 404; return res.end(); }
+  res.setHeader('content-type', {'.html':'text/html','.js':'text/javascript','.css':'text/css'}[extname(f)] ?? 'application/octet-stream');
+  res.end(readFileSync(f));
+});
+await new Promise(r => srv.listen(0, '127.0.0.1', r));
+const origin = `http://127.0.0.1:${srv.address().port}`;
+const browser = await chromium.launch();
+let fail = 0;
+async function open(body) {
+  graphBody = body;
+  const page = await browser.newPage(); const errs = [], ext = [];
+  page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  page.on('console', m => m.type() === 'error' && errs.push('console: ' + m.text()));
+  page.on('request', r => { if (!r.url().startsWith(origin + '/')) ext.push(r.url()); });
+  await page.goto(origin + '/'); await page.waitForSelector('main, [role=alert]');
+  return { page, errs, ext };
+}
+for (const name of ['express-basic','express-layered','express-hard']) {
+  const out = `${L}/${name}.json`;
+  execFileSync('node', [W + '/packages/cli/dist/main.js', 'analyze', W + '/fixtures/' + name, '--out', out], { cwd: L, env: { ...process.env, XDG_CONFIG_HOME: L + '/cfg' }, stdio: 'pipe' });
+  const g = JSON.parse(readFileSync(out, 'utf8'));
+  const { page, errs, ext } = await open(readFileSync(out, 'utf8'));
+  const n = await page.getByTestId('nodes').textContent(), e = await page.getByTestId('edges').textContent(), h = await page.locator('h1').textContent();
+  const ok = n === String(g.nodes.length) && e === String(g.edges.length) && h === g.repository.name && h === name && !errs.length && !ext.length;
+  if (!ok) fail++;
+  console.log(`${ok?'PASS':'FAIL'} ${name}: schema=${g.schemaVersion} nodes ui=${n} ir=${g.nodes.length} edges ui=${e} ir=${g.edges.length} h1=${h} errors=${JSON.stringify(errs)} external=${JSON.stringify(ext)}`);
+  await page.close();
+}
+const g = JSON.parse(readFileSync(`${L}/express-basic.json`, 'utf8'));
+for (const bump of [`${+g.schemaVersion.split('.')[0]+1}.0.0`, `${g.schemaVersion.split('.')[0]}.99.0`]) {
+  const { page, errs, ext } = await open(JSON.stringify({ ...g, schemaVersion: bump }));
+  const alert = await page.getByRole('alert').count() ? await page.getByRole('alert').textContent() : null;
+  const nodes = await page.getByTestId('nodes').count();
+  console.log(`${bump}: alert=${JSON.stringify(alert)} nodesShown=${nodes} errors=${JSON.stringify(errs)} external=${JSON.stringify(ext)}`);
+  if (bump.endsWith('.0.0') && !(alert && /different version/.test(alert) && /play-anything analyze/.test(alert) && nodes === 0)) fail++;
+  await page.close();
+}
+await browser.close(); srv.close();
+console.log(fail ? `INDEPENDENT CHECK: FAIL (${fail})` : 'INDEPENDENT CHECK: PASS');
+process.exit(fail ? 1 : 0);
