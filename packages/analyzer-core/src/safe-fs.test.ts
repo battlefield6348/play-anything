@@ -1,6 +1,19 @@
 import { fileURLToPath } from 'node:url';
 import { platform } from 'node:os';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
+
+// Counts opens, to prove a device is refused before open (opening a FIFO can block forever).
+const opened = vi.hoisted(() => ({ count: 0 }));
+vi.mock('node:fs', async (importOriginal) => {
+  const original = await importOriginal<{ openSync: (...args: unknown[]) => number }>();
+  return {
+    ...original,
+    openSync: (...args: unknown[]) => {
+      opened.count++;
+      return original.openSync(...args);
+    },
+  };
+});
 import { createSafeFs, SafeFsError, type SafeFsErrorCode } from './safe-fs.js';
 
 // Checked-in symlinks: src/linked-file.ts -> ../../_outside/canary.ts, src/linked-dir -> ../../_outside.
@@ -86,7 +99,9 @@ test('maps every native failure to a SafeFsError', () => {
 // A FIFO or device must be refused before open, which could block forever on a FIFO.
 test.skipIf(platform() === 'win32')('refuses devices and FIFOs without opening them', () => {
   const dev = createSafeFs('/dev');
+  const before = opened.count;
   refused(() => dev.readText('null'), 'not-a-file');
+  expect(opened.count).toBe(before);
   expect(dev.kindOf('null')).toBe('other');
 });
 
