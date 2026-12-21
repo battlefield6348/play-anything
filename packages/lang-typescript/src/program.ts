@@ -84,7 +84,8 @@ export function createRepoProgram(
 
   // TypeScript's own lib.*.d.ts, read through a second SafeFs on the installed package; never ts.sys.
   const libDir = posix.dirname(ts.getDefaultLibFilePath({}));
-  const libFs = createSafeFs(libDir, { maxFileSize: MAX_LIB_SIZE });
+  // The installed TypeScript package, not the repository: pnpm hard-links its files from the store.
+  const libFs = createSafeFs(libDir, { maxFileSize: MAX_LIB_SIZE, allowHardLinks: true });
   const libName = (fileName: string) =>
     posix.dirname(fileName) === libDir && LIB.test(posix.basename(fileName))
       ? posix.basename(fileName)
