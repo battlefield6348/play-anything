@@ -91,6 +91,18 @@ test('a missing path, a file, an unknown command or a bad flag exit 1', async ()
   expect(real.existsSync(join(dir, '.play-anything'))).toBe(false);
 });
 
+// Ctrl-C relies on Node's default (end at once, exit 130, nothing written): a SIGINT listener
+// would hold Ctrl-C until a synchronous stage ends, so none may be added.
+test('registers no SIGINT listener while analyzing', async () => {
+  const counts: number[] = [];
+  const streams = io(() => counts.push(process.listenerCount('SIGINT')));
+  expect(
+    await run(['analyze', fixture('express-basic'), '--out', join(dir, 'g.json')], streams),
+  ).toBe(0);
+  expect(counts.length).toBeGreaterThan(3);
+  expect(new Set(counts)).toEqual(new Set([process.listenerCount('SIGINT')]));
+});
+
 test('a repository config that tries to relax limits is ignored with a warning', async () => {
   const repo = copy('express-basic');
   real.writeFileSync(
