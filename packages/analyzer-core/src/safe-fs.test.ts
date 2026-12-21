@@ -1,0 +1,72 @@
+import { fileURLToPath } from 'node:url';
+import { expect, test } from 'vitest';
+import { createSafeFs, SafeFsError, type SafeFsErrorCode } from './safe-fs.js';
+
+// Checked-in symlinks: src/linked-file.ts -> ../../_outside/canary.ts, src/linked-dir -> ../../_outside.
+const root = fileURLToPath(new URL('../../../fixtures/malicious/symlink-escape', import.meta.url));
+const fs = createSafeFs(root);
+
+const refused = (read: () => unknown, code: SafeFsErrorCode) => {
+  expect(read).toThrow(SafeFsError);
+  try {
+    read();
+  } catch (error) {
+    expect((error as SafeFsError).code).toBe(code);
+  }
+};
+
+test('reads a normal file and lists a directory', () => {
+  expect(fs.readText('src/index.ts')).toContain('export');
+  expect(fs.readText('./src/../src/index.ts')).toBe(fs.readText('src/index.ts'));
+  expect(fs.readDir('src')).toEqual([
+    { name: 'index.ts', kind: 'file' },
+    { name: 'linked-dir', kind: 'symlink' },
+    { name: 'linked-file.ts', kind: 'symlink' },
+  ]);
+  expect(fs.kindOf('.')).toBe('directory');
+  expect(fs.kindOf('src/index.ts')).toBe('file');
+});
+
+test('never follows a symlink, to a file or through a directory', () => {
+  refused(() => fs.readText('src/linked-file.ts'), 'symlink');
+  refused(() => fs.readText('src/linked-dir/canary.ts'), 'symlink');
+  refused(() => fs.readDir('src/linked-dir'), 'symlink');
+  expect(fs.kindOf('src/linked-file.ts')).toBe('symlink');
+  expect(fs.kindOf('src/linked-dir/canary.ts')).toBeUndefined();
+});
+
+test('refuses paths that leave the root', () => {
+  refused(() => fs.readText('../_outside/canary.ts'), 'outside-root');
+  refused(() => fs.readText('src/../../_outside/canary.ts'), 'outside-root');
+  refused(() => fs.readDir('..'), 'outside-root');
+  expect(fs.kindOf('../_outside/canary.ts')).toBeUndefined();
+});
+
+test('refuses absolute paths', () => {
+  refused(
+    () =>
+      fs.readText(
+        fileURLToPath(new URL('../../../fixtures/malicious/_outside/canary.ts', import.meta.url)),
+      ),
+    'absolute-path',
+  );
+  refused(() => fs.readText('/etc/hostname'), 'absolute-path');
+  refused(() => fs.readText('C:/Windows/win.ini'), 'absolute-path');
+  expect(fs.kindOf('/etc/hostname')).toBeUndefined();
+});
+
+test('refuses files above the size limit', () => {
+  const size = Buffer.byteLength(fs.readText('src/index.ts'));
+  expect(createSafeFs(root, { maxFileSize: size }).readText('src/index.ts')).toHaveLength(size);
+  refused(
+    () => createSafeFs(root, { maxFileSize: size - 1 }).readText('src/index.ts'),
+    'too-large',
+  );
+});
+
+test('reports missing paths and wrong kinds', () => {
+  refused(() => fs.readText('src/missing.ts'), 'not-found');
+  refused(() => fs.readText('src'), 'not-a-file');
+  refused(() => fs.readDir('src/index.ts'), 'not-a-directory');
+  expect(fs.kindOf('src/missing.ts')).toBeUndefined();
+});
