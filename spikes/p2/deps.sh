@@ -13,7 +13,7 @@ out=spikes/p2/out/deps
 mkdir -p "$out"
 . spikes/p2/sandbox.sh
 for name in clickstack-api verdaccio actual-sync-server; do
-  dir="${DEPS:?set DEPS}/$name"
+  dir=$(realpath "${DEPS:?set DEPS}/$name") # the permission model does not follow symlinks
   set -- $(node -e 'const r = require("./eval/repos.json").repos.find((x) => x.name === process.argv[1]); console.log(r.commit, r.scope)' "$name")
   src() { git -C "$dir" grep -I -z -n -e '' "$1" -- "$2" ':(glob)**/package.json' ':(glob)**/tsconfig*.json' ':(exclude,glob)**/node_modules/**'; }
   # Without dependencies (as extract.sh), then with them; stderr lists call sites typed any.
