@@ -48,13 +48,14 @@
 
 | 指標 | 初始值 | 狀態 | 依據 |
 |---|---|---|---|
-| `confirmed` 等級 call edge precision | ≥ 0.95 | 暫定 | 標為「確認」的資訊直接呈現為事實，錯誤成本高；TypeScript compiler 解析的直接呼叫理論上接近精確，0.95 預留 GT 標註誤差。P2 量測後凍結 |
-| 專案內直接呼叫 recall（TS） | ≥ 0.80 | 暫定 | 動態呼叫、callback、DI 在 TS 專案中常見，無法全部靜態解析；缺漏會標為 unknown，不會呈現為錯誤資訊。P2 量測後凍結 |
+| `confirmed` 等級 call edge precision | ≥ 0.95 | **正式**（P2 凍結，2026-12-21） | 標為「確認」的資訊直接呈現為事實，錯誤成本高；TypeScript compiler 解析的直接呼叫理論上接近精確，0.95 預留 GT 標註誤差。P2 量測後凍結 |
+| 專案內直接呼叫 recall（TS） | ≥ 0.80 | **正式**（P2 凍結，2026-12-21） | 動態呼叫、callback、DI 在 TS 專案中常見，無法全部靜態解析；缺漏會標為 unknown，不會呈現為錯誤資訊。P2 量測後凍結 |
 | `inferred` 等級 edge precision | 報告即可，不設門檻 | 暫定 | 推論 edge 在 UI 中明確標示，用途是線索而非事實 |
-| Express route recall | ≥ 0.95 | 暫定 | route 註冊是有限的語法模式；低於 0.95 代表核心使用情境（追蹤 request）無法成立 |
-| Source reference accuracy | = 1.00 | 暫定 | 位置資訊直接來自 parser，任何錯誤都是 bug，不是精度問題 |
-| Analyze 時間（100k LOC TS repo；較小的 repo 依 CR-005 換算） | ≤ 300 秒 | 產品門檻，待確認 | 首次使用可接受的等待時間；與 clone + `npm install` 的常見時間同數量級 |
-| Peak RSS（100k LOC TS repo；較小的 repo 不換算） | ≤ 2 GB | 產品門檻，待確認 | 8 GB 筆電仍可同時開 IDE 與瀏覽器 |
+| Express route recall | ≥ 0.95 | **正式**（P2 凍結，2026-12-21） | route 註冊是有限的語法模式；低於 0.95 代表核心使用情境（追蹤 request）無法成立 |
+| Flow path 完全相符率（真實 repo 標註的 flow） | ≥ 0.70 | **正式**（P2 凍結，2026-12-21；P4 以 Flow Builder 實際輸出重驗，CR-012） | P2 量測 0.900（n=20）；見 `acceptance-reports/P2-report.md` §14 |
+| Source reference accuracy | = 1.00 | **正式**（P2 凍結，2026-12-21） | 位置資訊直接來自 parser，任何錯誤都是 bug，不是精度問題 |
+| Analyze 時間（100k LOC TS repo；較小的 repo 依 CR-005 換算） | ≤ 300 秒 | 產品門檻，**已確認**（負責人 2026-12-21） | 首次使用可接受的等待時間；與 clone + `npm install` 的常見時間同數量級 |
+| Peak RSS（100k LOC TS repo；較小的 repo 不換算） | ≤ 2 GB | 產品門檻，**已確認**（負責人 2026-12-21） | 8 GB 筆電仍可同時開 IDE 與瀏覽器 |
 | Viewer 初次載入（5k 節點 graph） | ≤ 3 秒至可互動 | 產品門檻，待確認 | 一般網頁互動期望；以 Playwright trace 量測 |
 | Viewer 平移/縮放 | ≥ 30 fps（中階筆電） | 產品門檻，待確認 | 低於 30 fps 會明顯卡頓 |
 | AI claim grounding rate | = 1.00（自動驗證） | 暫定 | 引用無法解析的陳述一律不顯示；這是機制保證，不是統計目標 |

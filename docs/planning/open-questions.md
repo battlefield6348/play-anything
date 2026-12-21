@@ -11,10 +11,10 @@
 | D4 | ✅ | 第一個支援的語言與框架 | (a) TypeScript + Express；(b) Python + FastAPI；(c) Go + net/http | **(a)** | 語意分析可行性最高（官方 compiler API，不需執行）；與實作語言一致；使用者多 | 分析器、GT 語料 | **已決定 (a)**（負責人，2026-12-15） |
 | D5 | ✅ | 開源授權 | Apache-2.0 / MIT | **Apache-2.0** | 專利條款；企業採用 | LICENSE、依賴白名單 | 已決定 Apache-2.0（負責人，2026-12-15） |
 | D6 | ✅ | 主要實作語言 | TypeScript / Go / Rust / Python | **TypeScript** | 見 `research/technology-evaluation.md` §1 | 全部 | 已決定 TypeScript（負責人，2026-12-15） |
-| D7 | 🟡 | 產品門檻：分析時間 ≤ 5 分鐘 / 100k LOC、記憶體 ≤ 2 GB、Viewer 載入 ≤ 3 秒、P6 Go 條件 | 接受 / 修改 | 接受 | 見 `development/acceptance-criteria.md` §3、`engineering/evaluation-strategy.md` §4 | 驗收標準 | 待決（P5 結束前） |
+| D7 | 🟡 | 產品門檻：分析時間 ≤ 5 分鐘 / 100k LOC、記憶體 ≤ 2 GB、Viewer 載入 ≤ 3 秒、P6 Go 條件 | 接受 / 修改 | 接受 | 見 `development/acceptance-criteria.md` §3、`engineering/evaluation-strategy.md` §4 | 驗收標準 | 部分決定：分析時間 ≤ 300 秒／100k LOC、RSS ≤ 2 GB 已確認（負責人 2026-12-21）；Viewer 與 P6 條件待決（P5 結束前） |
 | D8 | ✅ | **開發授權範圍** | (a) 授權 P0–P2（治理、GT 語料、可行性 Spike），P2 Go/No-Go 後再授權下一段；(b) 授權到 MVP；(c) 暫不授權 | **(a)** | P2 是第一個可能改變方向的關卡 | 是否可開始寫程式 | 已決定 (a)（負責人，2026-12-15） |
 | D9 | 🟡 | P6 Pilot 受測者來源（8–12 位未接觸過目標 repo 的 TS 開發者） | 同事 / 社群招募 / 線上平台 | 視負責人資源 | 沒有受測者就無法驗證核心價值 | P6 可行性 | 待決（P4 結束前） |
-| D10 | 🟡 | 是否接受 elkjs（EPL-2.0，未修改依賴使用） | 接受 / 只用 dagre（MIT） | 接受 | ELK 的 layered + compound 佈局品質明顯較好；EPL-2.0 為檔案層級 weak copyleft | 佈局品質 | 待決（P3 前） |
+| D10 | ✅ | 是否接受 elkjs（EPL-2.0，未修改依賴使用） | 接受 / 只用 dagre（MIT） | 接受 | ELK 的 layered + compound 佈局品質明顯較好；EPL-2.0 為檔案層級 weak copyleft | 佈局品質 | **接受 elkjs**（負責人 2026-12-21） |
 | D11 | 🟢 | AI 摘要是否納入 v0.1.0 | 納入（P7）/ 延後至 v0.2 | 依 P6 結果決定 | 若 P6 顯示無 AI 也達標，延後可縮短上市時間 | 範圍 | 待決（P6 後） |
 | D15 | ✅ | 使用者取得方式 | (a) npm 發布，`npx play-anything` 執行；(b) `git clone` 後從原始碼執行 | **(a)** | 本機執行、免 clone 與 build | P8 發布、README 安裝說明 | 已決定 (a)（負責人，2026-12-15）；不提供 clone 執行的官方支援 |
 | D14 | ✅ | Viewer 能否發出網路請求 | (a) 只能 fetch 本機 serve API 與匯出站內檔案，以 CSP `connect-src 'self'` 限制，並修訂 system-design §5 規則 6 與 security-design §4 規則 6 的文字；(b) 維持「只有 ai 可連網」，viewer 資料改由 serve 注入頁面 | **(a)** | 目前文件寫只有 ai 可連網，但 serve API（system-design §7）需要 viewer 取資料；兩者矛盾。T-P0-04 Reviewer 發現 | lint / 依賴規則、CSP、viewer 架構 | 已決定 (a)（負責人，2026-12-15） |

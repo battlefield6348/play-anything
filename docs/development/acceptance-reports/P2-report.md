@@ -8,7 +8,7 @@
 |---|---|
 | Phase / 版本 | P2（Milestone M1），未發布版本 |
 | 報告日期 | 2026-12-21 |
-| 驗收 commit | 草稿驗證於 `feat/t-p2-08-report` @ `3bc75d6`（疊在 PR #20 上）；合併後的 `main` SHA 於定稿時填入 |
+| 驗收 commit | 數字驗證於 `3bc75d6`（PR #20 的內容）；PR #20 合併為 `main` @ `a7ea4fd`，其後本 PR 只有文件變更 |
 | 環境 | 本機 Linux WSL2、Intel i7-14700、Node 24.13.0、pnpm 12.29.0、TypeScript 6.0.3（非參考機器） |
 | 語料 | GT `gt-v1`（`git diff gt-v1 -- eval/ fixtures/` 無差異）；3 個合成 fixture + 3 個真實 repo（`eval/repos.json` 鎖定 commit） |
 
@@ -119,4 +119,4 @@ C1–C5 的命令：`CLONES=<dir> pnpm spike:p2:extract && pnpm spike:p2:eval`�
 
 判定依據：依 `phases/P2-feasibility-spike.md` 的整體判定規則，全部 Go 即 PASS。但這些分數全是樣本內，而且樣本小：C3 真實 repo 的 95% 下界 0.839 低於 No-Go 線，C4 的下界 0.699 落在有條件 Go 區間，C1 隨機抽樣的下界 0.947 略低於 Go。判定規則沒有要求信賴區間，所以這些不改變結論，但結論的可信度有限。建議負責人簽核時一併決定 §12 第 2 項（保留測試集）。
 
-簽核：Validator ＿＿＿　PM ＿＿＿　專案負責人 ＿＿＿
+簽核：Validator PASS（2026-12-21，`reports/validation/P2-acceptance-2026-12-21.txt`）　PM 主 Session（2026-12-21）　專案負責人 2026-12-21 簽核（Session 回覆轉錄）：同意 CR-014、§14.1 凍結值、建立保留測試集（CR-015 → T-P3-11）、確認產品門檻 300 秒／2 GB、授權 P3–P5

@@ -9,7 +9,7 @@
 | 前置依賴 / 進入條件 | P2 PASS / CONDITIONAL PASS；技術門檻已凍結；D10 已決定（P4 需要） |
 | 開發範圍 | `model`、`analyzer-core`（SafeFs、discover、pipeline）、`lang-typescript`（program、extract）、`cli analyze`、golden、eval CI、安全測試、確定性 |
 | 明確不包含 | Express 偵測、Flow、佈局（P4）；Viewer（P5） |
-| 工作順序 | (T-P3-01 ∥ T-P3-02) → (T-P3-03 ∥ T-P3-05) → (T-P3-04 ∥ T-P3-06) → T-P3-07 → (T-P3-08 ∥ T-P3-09 ∥ T-P3-10) |
+| 工作順序 | (T-P3-11 ∥ T-P3-01 ∥ T-P3-02) → (T-P3-03 ∥ T-P3-05) → (T-P3-04 ∥ T-P3-06) → T-P3-07 → (T-P3-08 ∥ T-P3-09 ∥ T-P3-10) |
 | 預期交付 | 可對 TS repo 產出合法 graph.json 的 CLI |
 | 技術風險 | IR 設計不足以支撐 P4/P5（以 schema minor 版本擴充緩解）；spike 程式移植時引入差異（以 eval 回歸檢查） |
 | 測試策略 | 單元、golden、contract、eval（CI）、安全、確定性（`testing-strategy.md`） |

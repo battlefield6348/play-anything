@@ -65,7 +65,7 @@
 | T-P2-05 | 有 / 無依賴的差異 | 在隔離容器中以各 repo 的套件管理器（停用 script）安裝真實 repo 的依賴（只用於量測，不是產品行為），比較 recall（CR-013） | T-P2-01 | P1 | 量測報告 | 報告列出兩種情況的 recall 差距與主要遺漏原因（至少分類 10 個 FN；FN 為 0 時改分類有依賴仍為 unknown 的呼叫點，CR-013） | 報告 + 命令 | 0.5 | COMPLETED | c23edbe, 42266ba, 4ca8741, 2079362, f0d1bbe；`spikes/p2/deps.md`、`reports/validation/T-P2-05-2026-12-21.txt`；合併待負責人決定 CR-014 |
 | T-P2-06 | TS 7 / Compiler API 未來性調查 ∥ | 查官方 TypeScript repo / blog：5.x/6.x API 支援計畫、TS 7 程式化 API 現況 | — | P1 | `spikes/p2/ts-api-future.md`（附來源 URL 與查證日期） | 回答：(1) 目前 API 可用到何時；(2) 遷移路徑；(3) 對 A-11 的結論 | Reviewer 檢查來源 | 0.5 | COMPLETED | 02137bf, 1ede50c；Reviewer 來源檢查 APPROVE（`spikes/p2/ts-api-future.md`）；Validator 補驗 `reports/validation/T-P2-06-2026-12-21.txt` |
 | T-P2-07 | 效能粗量測 | 對 ~100k LOC repo 量測時間與 peak RSS | T-P2-01 | P1 | 量測結果 | 記錄 5 次中位數與環境；與依 CR-005 換算後的產品門檻比較 | `/usr/bin/time -v` 輸出 | 0.5 | COMPLETED | bf9546b, 48fc6b0, f33d5f3；`spikes/p2/perf.md`、`reports/validation/T-P2-07-2026-12-18.txt` |
-| T-P2-08 | Spike 報告與門檻凍結 | 彙整結果、提出凍結的技術門檻（`acceptance-criteria.md` §3 的「暫定」項）、Go/No-Go 建議 | T-P2-01..07 | P0 | `acceptance-reports/P2-report.md` | 依 `phases/P2-feasibility-spike.md` 的 Go/No-Go 表逐條判定；門檻提案附量測依據 | Validator 重跑 eval 得到相同數字 | 1 | COMPLETED | e9075ac；`acceptance-reports/P2-report.md`、`reports/validation/P2-acceptance-2026-12-21.txt`；Reviewer 第二輪 APPROVE；Phase 簽核待負責人 |
+| T-P2-08 | Spike 報告與門檻凍結 | 彙整結果、提出凍結的技術門檻（`acceptance-criteria.md` §3 的「暫定」項）、Go/No-Go 建議 | T-P2-01..07 | P0 | `acceptance-reports/P2-report.md` | 依 `phases/P2-feasibility-spike.md` 的 Go/No-Go 表逐條判定；門檻提案附量測依據 | Validator 重跑 eval 得到相同數字 | 1 | COMPLETED | e9075ac；`acceptance-reports/P2-report.md`、`reports/validation/P2-acceptance-2026-12-21.txt`；Reviewer 第二輪 APPROVE；負責人 2026-12-21 簽核 |
 
 ## P3 IR 與 Analyzer 核心
 
@@ -76,18 +76,19 @@
 | T-P3-03 | Discover | 排除規則、`.gitignore`、生成檔偵測、檔數上限 | T-P3-02 | P0 | discover 模組 | 對 fixture 的檔案清單與預期清單（golden）完全一致；超過上限時產生 diagnostic | 單元 + golden | 1 | NOT_STARTED | |
 | T-P3-04 | Pipeline 與 diagnostics | 階段編排、AbortSignal、資源限制、原子寫入、`partial` 標記 | T-P3-01, T-P3-03 | P0 | pipeline 模組 | 取消時不寫檔；總時間上限觸發時輸出 partial 並有 diagnostic；寫入中斷不留下損壞檔（模擬測試） | 單元 + 整合測試 | 1.5 | NOT_STARTED | |
 | T-P3-05 | TS Program 安全建立 | tsconfig 解析（`extends` 限 repo 內）、無 plugin、`types: []` | T-P3-02 | P0 | `lang-typescript/program` | 惡意 tsconfig fixture 不讀取 repo 外檔案；缺少 tsconfig 時以預設值繼續並有 diagnostic | 單元 + 安全測試 | 1 | NOT_STARTED | |
-| T-P3-06 | 符號 / import / call 擷取（產品版） | 由 spike 移植並補上 evidence、confidence、ID 規則 | T-P3-01, T-P3-05 | P0 | `lang-typescript/extract` | 在 GT 語料上達到 P2 凍結門檻；每個 node/edge 都有 evidence（不變式檢查通過） | `pnpm eval`（CI） | 2.5 | NOT_STARTED | |
+| T-P3-06 | 符號 / import / call 擷取（產品版） | 由 spike 移植並補上 evidence、confidence、ID 規則 | T-P3-01, T-P3-05 | P0 | `lang-typescript/extract` | 在 GT 語料上達到 P2 凍結門檻；每個 node/edge 都有 evidence（不變式檢查通過）；另報告 T-P3-11 保留測試集上的分數與 Wilson 95% 下界（CR-015） | `pnpm eval`（CI） | 2.5 | NOT_STARTED | |
 | T-P3-07 | `play-anything analyze` | 參數、設定優先序（`system-design.md` §10）、進度輸出、exit code | T-P3-04, T-P3-06 | P0 | `packages/cli` | 對 fixture exit 0 且輸出通過 schema；不存在路徑 exit 1；SIGINT exit 130；repo 內設定檔嘗試放寬限制時被忽略並警告 | 整合測試 | 1 | NOT_STARTED | |
 | T-P3-08 | Golden file + eval 進 CI | golden 正規化、`eval/baseline.json`、回歸規則 | T-P3-07 | P0 | CI job | 指標下降 > 0.01 時 CI fail（以故意退化的分支驗證） | CI 連結 ×2 | 1 | NOT_STARTED | |
 | T-P3-09 | 安全測試套件 ∥ | P1 惡意 fixture 的斷言（analyze 範圍內） | T-P3-07 | P0 | `tests/security/` | `testing-strategy.md` §6 中 analyze 相關的每一列都有通過的測試 | `pnpm test:security` | 1 | NOT_STARTED | |
 | T-P3-10 | 確定性 ∥ | 相同輸入兩次執行輸出相同 | T-P3-07 | P1 | 測試 | 兩次執行 graph.json 除 `analysis.startedAt` 外 byte-identical | 測試 | 0.25 | NOT_STARTED | |
+| T-P3-11 | 保留測試集 ∥（CR-015） | 3 個真實 repo 各以新 seed 隨機抽 100 個 call site，並各新增 3–5 條未標註過的 route 完整 flow；先標註（GT-CONVENTIONS）、打 tag `gt-holdout-v1`，之後才可執行任何擷取器；以 P2 spike 在其上量測一次 | P2 | P0 | `eval/gt/*-holdout.json`、`eval/gt-review.md` 新增一節、量測報告 | gt:validate 通過；tag 早於任何擷取器輸出（git 紀錄可證）；第二位核對者逐條核對；負責人抽查 ≥ 20% 且不一致率 ≤ 2%；報告列出 C1–C4 在保留測試集上的點估計與 Wilson 95% 下界 | `pnpm gt:validate`、git tag、核對紀錄 | 2 | READY | |
 
 ## P4 Express 偵測與 Flow Builder
 
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T-P4-01 | Express 偵測器 | `repository-analysis.md` §4 全部模式 | P3 | P0 | `lang-typescript/frameworks/express` | GT 語料 route recall ≥ 凍結門檻；middleware 順序與 GT 完全一致的比例 ≥ 凍結門檻 | `pnpm eval` | 2 | NOT_STARTED | |
-| T-P4-02 | Flow Builder | 停止條件、cycle、truncated、unresolved、inferred 折疊 | P3 | P0 | `analyzer-core/flow` | flow path accuracy ≥ 凍結門檻；GT 中所有 `expect: unknown` 的位置出現在 `flow.unresolved`（=100%） | `pnpm eval` + 單元 | 2 | NOT_STARTED | |
+| T-P4-01 | Express 偵測器 | `repository-analysis.md` §4 全部模式 | P3 | P0 | `lang-typescript/frameworks/express` | GT 語料 route recall ≥ 凍結門檻；middleware 順序與 GT 完全一致的比例 ≥ 凍結門檻；另報告保留測試集上的 route recall 與 Wilson 95% 下界（CR-015） | `pnpm eval` | 2 | NOT_STARTED | |
+| T-P4-02 | Flow Builder | 停止條件、cycle、truncated、unresolved、inferred 折疊 | P3 | P0 | `analyzer-core/flow` | flow path accuracy ≥ 凍結門檻；GT 中所有 `expect: unknown` 的位置出現在 `flow.unresolved`（=100%）；另報告保留測試集上的 flow 分數與 Wilson 95% 下界（CR-015） | `pnpm eval` + 單元 | 2 | NOT_STARTED | |
 | T-P4-03 | 簽章型別 ∥ | flow 步驟的參數 / 回傳型別字串 | T-P4-02 | P1 | | fixture 中 10 個指定函式的型別字串與預期一致 | 單元 | 0.5 | NOT_STARTED | |
 | T-P4-04 | Module 分組 ∥ | workspace → 第一層目錄 → 檔案；設定覆寫 | P3 | P0 | `analyzer-core/modules` | 3 個 fixture 的分組與 golden 一致 | golden | 0.5 | NOT_STARTED | |
 | T-P4-05 | 佈局 | 地圖與 flow 佈局（elkjs，依 D10），座標寫入 IR | T-P4-02, T-P4-04 | P0 | `packages/layout` | 確定性：兩次座標相同；節點不重疊（自動檢查 bounding box）；100k LOC repo 佈局時間 ≤ 30 秒 | 單元 + bench | 2 | NOT_STARTED | |
