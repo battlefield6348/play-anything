@@ -1,6 +1,6 @@
 # Codebase Model（統一中間表示，IR）
 
-> 狀態：Proposed（ADR-0005）。P3 實作時凍結 v0 schema。
+> 狀態：v0 已實作（T-P3-01）：欄位的正式定義是 `packages/model/src/graph.ts`，`schemas/graph.schema.json` 由它產生（`pnpm schema:generate`，CI 以 `pnpm schema:check` 檢查一致）。本文件說明設計理由；兩者不一致時以型別為準。
 > SSOT：IR 的 Node / Edge 類型、Evidence、Confidence、Provenance、版本規則。
 
 ## 1. 為什麼需要統一 IR
@@ -55,7 +55,7 @@
 
 | kind | 來源 → 目標 | v0 |
 |---|---|---|
-| `contains` | module→file、file→symbol、class→method | ★ |
+| `contains` | repository→module、module→module（巢狀分組）、module→file、file→symbol、class→method | ★ |
 | `imports` | file → file / external | ★ |
 | `calls` | symbol → symbol；模組頂層的呼叫以 file 為來源 | ★ |
 | `handles` | entrypoint → symbol（route 到 handler） | ★ |
@@ -82,6 +82,7 @@ Flow 是從一個 `entrypoint` 出發、沿著 `handles` / `middleware` / `calls
 
 `id = <kind>:<repo-relative-path>#<qualified-name>[@<disambiguator>]`，例如 `sym:src/orders/service.ts#OrderService.create`。
 
+- 前綴依 node kind：`repo:`、`mod:`、`file:`、`sym:`、`ep:`、`ext:`（`ID_PREFIX`）。
 - 由路徑 + 限定名稱決定，**不含行號**，這樣在檔案編輯後 ID 仍保持穩定，可以做 diff 與增量分析。
 - 同名重載或匿名函式：用 disambiguator（宣告順序或起始行）區分，並標記 `stableId: false`。
 - 若未來引入 SCIP，保留 `scipSymbol` 欄位做對照，不取代我們自己的 ID。

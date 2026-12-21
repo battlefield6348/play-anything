@@ -1,0 +1,605 @@
+{
+  "$ref": "#/definitions/Graph",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Analysis": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzers": {
+          "items": {
+            "$ref": "#/definitions/AnalyzerInfo"
+          },
+          "type": "array"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "exclude": {
+              "items": {
+                "$ref": "#/definitions/Glob"
+              },
+              "type": "array"
+            },
+            "include": {
+              "items": {
+                "$ref": "#/definitions/Glob"
+              },
+              "type": "array"
+            }
+          },
+          "required": ["include", "exclude"],
+          "type": "object"
+        },
+        "partial": {
+          "description": "True when a resource limit stopped analysis early (system-design.md, resource limits).",
+          "type": "boolean"
+        },
+        "startedAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "tool": {
+          "const": "play-anything",
+          "type": "string"
+        },
+        "toolVersion": {
+          "type": "string"
+        }
+      },
+      "required": ["tool", "toolVersion", "startedAt", "analyzers", "config"],
+      "type": "object"
+    },
+    "AnalyzerInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id",
+          "description": "Referenced by `Evidence.analyzer`."
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "version"],
+      "type": "object"
+    },
+    "Confidence": {
+      "enum": ["confirmed", "inferred", "observed", "generated", "unknown"],
+      "type": "string"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/Label",
+          "description": "Stable machine-readable code, such as `unresolved-call` or `file-too-large`."
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "message": {
+          "$ref": "#/definitions/Label"
+        },
+        "node": {
+          "description": "Node id this concerns, if any.",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/UnresolvedReason",
+          "description": "For `unresolved-call`: why, so flows can be rebuilt from graph.json alone."
+        },
+        "severity": {
+          "enum": ["info", "warning", "error"],
+          "type": "string"
+        }
+      },
+      "required": ["code", "severity", "message"],
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "from": {
+          "description": "Node id.",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "kind": {
+          "$ref": "#/definitions/EdgeKind"
+        },
+        "order": {
+          "description": "Position in request order, for `middleware` edges only.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "to": {
+          "description": "Node id.",
+          "type": "string"
+        }
+      },
+      "required": ["confidence", "evidence", "from", "id", "kind", "to"],
+      "type": "object"
+    },
+    "EdgeKind": {
+      "enum": [
+        "contains",
+        "imports",
+        "calls",
+        "handles",
+        "middleware",
+        "uses-external",
+        "implements",
+        "extends"
+      ],
+      "type": "string"
+    },
+    "EntrypointNode": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "dynamic": {
+          "description": "True when the path has a non-literal part.",
+          "type": "boolean"
+        },
+        "entryKind": {
+          "enum": ["http-route", "cli-main", "job", "event-handler"],
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
+        },
+        "kind": {
+          "const": "entrypoint",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "method": {
+          "description": "Upper-case HTTP method of an `http-route` (`ALL` for `app.all`).",
+          "pattern": "^[A-Z]+$",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        },
+        "path": {
+          "$ref": "#/definitions/Label",
+          "description": "Full mounted path of an `http-route`; non-literal parts as `${<expression>}`."
+        }
+      },
+      "required": ["confidence", "entryKind", "evidence", "id", "kind", "name"],
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzer": {
+          "description": "An `analysis.analyzers[].id`.",
+          "type": "string"
+        },
+        "detail": {
+          "$ref": "#/definitions/Label"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "type": {
+          "enum": ["syntax", "semantic", "heuristic", "runtime", "llm"],
+          "type": "string"
+        }
+      },
+      "required": ["type", "location", "analyzer"],
+      "type": "object"
+    },
+    "ExternalNode": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
+        },
+        "kind": {
+          "const": "external",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        }
+      },
+      "required": ["confidence", "evidence", "id", "kind", "name"],
+      "type": "object"
+    },
+    "FileNode": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
+        },
+        "kind": {
+          "const": "file",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        }
+      },
+      "required": ["confidence", "evidence", "id", "kind", "name"],
+      "type": "object"
+    },
+    "Flow": {
+      "additionalProperties": false,
+      "description": "An ordered walk from one entrypoint, computed by the Flow Builder.",
+      "properties": {
+        "entry": {
+          "description": "Entrypoint node id.",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/definitions/FlowStep"
+          },
+          "type": "array"
+        },
+        "truncated": {
+          "additionalProperties": false,
+          "description": "Present when the walk stopped early; truncation is always explicit.",
+          "properties": {
+            "at": {
+              "type": "string"
+            },
+            "reason": {
+              "enum": ["max-depth", "max-nodes", "cycle"],
+              "type": "string"
+            }
+          },
+          "required": ["reason", "at"],
+          "type": "object"
+        },
+        "unresolved": {
+          "items": {
+            "$ref": "#/definitions/Unresolved"
+          },
+          "type": "array"
+        }
+      },
+      "required": ["id", "entry", "steps", "unresolved"],
+      "type": "object"
+    },
+    "FlowStep": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "description": "The handler is depth 1; middleware are 0.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "node": {
+          "description": "Node id.",
+          "type": "string"
+        },
+        "via": {
+          "description": "Edge id that led here; absent on the first step.",
+          "type": "string"
+        }
+      },
+      "required": ["node", "depth"],
+      "type": "object"
+    },
+    "Glob": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "Graph": {
+      "additionalProperties": false,
+      "description": "The whole analysis result, stored as `.play-anything/graph.json`.",
+      "properties": {
+        "analysis": {
+          "$ref": "#/definitions/Analysis"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/definitions/Diagnostic"
+          },
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/definitions/Edge"
+          },
+          "type": "array"
+        },
+        "flows": {
+          "items": {
+            "$ref": "#/definitions/Flow"
+          },
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/definitions/Node"
+          },
+          "type": "array"
+        },
+        "repository": {
+          "$ref": "#/definitions/Repository"
+        },
+        "schemaVersion": {
+          "pattern": "^0\\.\\d+\\.\\d+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "repository",
+        "analysis",
+        "nodes",
+        "edges",
+        "flows",
+        "diagnostics"
+      ],
+      "type": "object"
+    },
+    "Id": {
+      "description": "A node, edge or flow id.",
+      "maxLength": 1500,
+      "type": "string"
+    },
+    "Label": {
+      "description": "A short identifier or label; the IR never stores source text (security-design §4 rule 4).",
+      "maxLength": 200,
+      "type": "string"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "description": "1-based, inclusive at both ends; `file` is repo-relative.",
+      "properties": {
+        "endCol": {
+          "minimum": 1,
+          "type": "number"
+        },
+        "endLine": {
+          "minimum": 1,
+          "type": "number"
+        },
+        "file": {
+          "description": "Repo-relative: no absolute path, drive letter or `..` segment (privacy).",
+          "maxLength": 1024,
+          "pattern": "^(?![A-Za-z]:|[\\\\/])(?!(.*[\\\\/])?\\.\\.([\\\\/]|$)).+$",
+          "type": "string"
+        },
+        "startCol": {
+          "minimum": 1,
+          "type": "number"
+        },
+        "startLine": {
+          "minimum": 1,
+          "type": "number"
+        }
+      },
+      "required": ["file", "startLine", "startCol", "endLine", "endCol"],
+      "type": "object"
+    },
+    "ModuleNode": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
+        },
+        "kind": {
+          "const": "module",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        }
+      },
+      "required": ["confidence", "evidence", "id", "kind", "name"],
+      "type": "object"
+    },
+    "Node": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RepositoryNode"
+        },
+        {
+          "$ref": "#/definitions/ModuleNode"
+        },
+        {
+          "$ref": "#/definitions/FileNode"
+        },
+        {
+          "$ref": "#/definitions/SymbolNode"
+        },
+        {
+          "$ref": "#/definitions/EntrypointNode"
+        },
+        {
+          "$ref": "#/definitions/ExternalNode"
+        }
+      ]
+    },
+    "Repository": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "description": "HEAD at analysis time; absent outside git.",
+          "maxLength": 64,
+          "type": "string"
+        },
+        "dirty": {
+          "description": "True when the working tree had uncommitted changes.",
+          "type": "boolean"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        },
+        "root": {
+          "const": ".",
+          "description": "Always repo-relative; absolute paths are never stored (privacy).",
+          "type": "string"
+        }
+      },
+      "required": ["name", "dirty", "root"],
+      "type": "object"
+    },
+    "RepositoryNode": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
+        },
+        "kind": {
+          "const": "repository",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        }
+      },
+      "required": ["confidence", "evidence", "id", "kind", "name"],
+      "type": "object"
+    },
+    "SymbolNode": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
+        },
+        "kind": {
+          "const": "symbol",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        },
+        "stableId": {
+          "description": "False for overloads and anonymous functions, whose id uses a position-based disambiguator.",
+          "type": "boolean"
+        },
+        "symbolKind": {
+          "enum": ["function", "class", "method", "interface", "variable"],
+          "type": "string"
+        }
+      },
+      "required": ["confidence", "evidence", "id", "kind", "name", "symbolKind"],
+      "type": "object"
+    },
+    "Unresolved": {
+      "additionalProperties": false,
+      "description": "A call that exists but cannot be resolved; never dropped silently.",
+      "properties": {
+        "at": {
+          "description": "Node id of the caller: a symbol, or a file for module-level code.",
+          "type": "string"
+        },
+        "callSite": {
+          "$ref": "#/definitions/Location"
+        },
+        "reason": {
+          "$ref": "#/definitions/UnresolvedReason"
+        }
+      },
+      "required": ["at", "callSite", "reason"],
+      "type": "object"
+    },
+    "UnresolvedReason": {
+      "enum": ["dynamic-dispatch", "dynamic-import", "callback", "any-typed", "event", "container"],
+      "type": "string"
+    }
+  }
+}

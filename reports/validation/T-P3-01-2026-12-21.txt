@@ -1,0 +1,14 @@
+T-P3-01 validation
+date: 2026-12-21T11:44:08+08:00; commit 8a1f86f (feat/t-p3-01-ir), clean tree; Linux 6.6.87.2-microsoft-standard-WSL2; node v24.13.0; pnpm 12.29.0
+
+RESULT: PASS
+
+$ pnpm --filter @play-anything/model test && pnpm schema:check    EXIT=0
+packages/model:  Test Files  2 passed (2)   Tests  22 passed (22)
+$ pnpm schema:generate && git diff --exit-code -- schemas && test -z "$(git ls-files --others --exclude-standard -- schemas)" && vitest run tests/graph-schema.test.ts
+Test Files  1 passed (1)   Tests  3 passed (3)
+
+| 1 | schema and types agree; CI regenerates and fails on diff | PASS | ci.yml:43 runs pnpm schema:check. Scratch copy: field added to Graph without regenerating -> exit 1 (diff shows driftProbe); schema removed from git -> exit 1 (untracked check) |
+| 2 | invariant check reports each of >= 6 violation kinds | PASS | 20 kinds in invariants.test.ts (test.each), each asserting exactly one error with a specific message; example graph has 0 errors |
+
+Not checked: coverage of every codebase-model.md v0 item (outside the criteria; covered by Reviewer).
