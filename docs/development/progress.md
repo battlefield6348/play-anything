@@ -74,6 +74,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-21 | P3 Session | T-P3-07 COMPLETED（疊在 T-P3-06 上，CR-018）：`play-anything analyze`；設定優先序 flags > 使用者設定 > repo 的 play-anything.json（只能設 include／exclude／tsconfig）；Ctrl-C 依 Node 預設立即結束、不寫檔；不對 repo 執行 git（commit 經 SafeFs 讀 .git）；預設輸出 `.play-anything/graph.json` 拒絕 symlink 資料夾。 |
 | 2026-12-21 | P3 Session | T-P3-04 COMPLETED：`runPipeline`（依序執行；取消時 reject 不寫檔；以時鐘判定總時間上限，各階段呼叫 `ctx.checkpoint()`，逾時回傳最後完成的狀態並標 partial + diagnostic）；`writeFileAtomic`（隨機暫存檔名 + `O_EXCL` + fsync + rename）。Reviewer 三輪（第一輪 blocker：計時器在同步階段永不觸發）APPROVE，Validator PASS（SIGKILL 測試）。屬安全邊界，PR 待負責人同意 | 72ac3fc |
 | 2026-12-21 | P3 Session | T-P3-05 COMPLETED：TS Program 經虛擬根目錄 `/__repo__` 建立，repo 與 TypeScript lib 都只經 SafeFs 讀取（不使用 `ts.sys`）；extends／paths／include／baseUrl／rootDirs 指向外部時拒絕並寫 diagnostic；import 不能載入 Discover 排除的檔案；plugins／types 關閉。Reviewer 兩輪（第一輪 3 major）APPROVE，Validator 以權限模型與 fs 追蹤確認 0 次外部讀取。屬安全邊界，PR 待負責人同意 | a3f7827 |
 | 2026-12-21 | P3 Session | T-P3-03 COMPLETED：Discover（巢狀 `.gitignore`、固定排除、`.gitattributes` linguist-generated 以線性 wildmatch 比對並對照 `git check-attr`、生成檔偵測、symlink 不跟隨、檔數上限）。Reviewer 三輪（第二輪抓到惡意 pattern 造成例外與指數回溯）APPROVE，Validator PASS。PR #23、#24 已合併；硬連結拒絕（CR-016）PR #25 待負責人同意 | 4bbaff3 |

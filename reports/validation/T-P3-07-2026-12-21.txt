@@ -1,0 +1,15 @@
+T-P3-07 `play-anything analyze` — Validator 報告（2026-12-21）
+結果：PASS
+對象：feat/t-p3-07-cli @ 47b6058；WSL2 Linux 6.6.87.2，Node v24.13.0；git status 前後皆乾淨。
+
+命令
+- pnpm -r build && pnpm --filter play-anything test：exit 0，Test Files 4 / Tests 21 passed
+- pnpm lint && typecheck && test && check:deps && format:check && schema:check：exit 0（depcruise 53 modules / 93 dependencies 無違規）
+
+驗收標準（各以整合測試與建置後 CLI 實跑各驗一次）
+1. 對 fixture exit 0 且輸出通過 schema：PASS。analyze fixtures/express-basic → exit 0，35 nodes / 47 edges；ajv（tests/graph-schema.test.ts 設定）驗證 schemas/graph.schema.json：valid。
+2. 不存在路徑 exit 1：PASS。印出 "Not a folder: …"，exit 1，未建立輸出資料夾。
+3. SIGINT exit 130：PASS。真實程序 analyze .（380 檔），stderr 出現 "program…" 後約 350 ms 送 kill -INT，wait 得 exit 130；無 graph.json、無 .graph.json.*.tmp。測試 "registers no SIGINT listener while analyzing" 通過。
+4. repo 內設定檔嘗試放寬限制時被忽略並警告：PASS。play-anything.json = {"limits":{"maxFiles":1e9},"ai":true}，加 --max-files 2：exit 0，stderr 對 "ai"、"limits" 各一行 warning；只發現 2 檔且標 partial；graph diagnostics 含 2 個 config-ignored、1 個 file-limit、1 個 dirty-unchecked；輸出通過 schema。
+
+未驗證：SIGINT 只在 program 階段送出；extract 階段與寫檔當下未測。
