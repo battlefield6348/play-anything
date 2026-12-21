@@ -93,6 +93,7 @@ export function GraphView({
     if (node.empty()) return;
     node.select();
     // Zoomed out, a node is a few pixels wide; bring it to at least its drawn size.
+    cy.stop(true); // follow the latest selection, not a queue of earlier ones
     cy.animate({ center: { eles: node }, zoom: Math.max(cy.zoom(), 1) }, { duration: 200 });
   }, [selected, elements]);
 
@@ -101,7 +102,8 @@ export function GraphView({
       ref={container}
       className="graph"
       data-testid="graph"
-      aria-label="Graph of files and symbols"
+      role="img"
+      aria-label="Map of files and symbols; use the list of files to select one"
     />
   );
 }

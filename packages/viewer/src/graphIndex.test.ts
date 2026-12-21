@@ -93,3 +93,20 @@ test('ignores a second parent, a contains loop and edges to unknown nodes', () =
   expect(index.roots).toEqual(['f:a']);
   expect(index.out.size).toBe(0);
 });
+
+test('a repeated id is drawn and listed once (Cytoscape throws on a duplicate)', () => {
+  const g = graph(
+    [file('f:a', 'first'), file('f:a', 'second'), sym('s:x', 'x')],
+    [
+      edge('calls', 's:x', 'f:a'),
+      { ...edge('calls', 's:x', 'f:a') },
+      { ...edge('imports', 's:x', 'f:a'), id: 's:x' },
+    ],
+  );
+  const index = indexGraph(g);
+  expect(index.roots).toEqual(['f:a', 's:x']);
+  expect(index.byId.get('f:a')?.name).toBe('first');
+  const ids = toElements(g, index).map((e) => e.data.id);
+  expect(ids).toEqual([...new Set(ids)]);
+  expect(ids).toHaveLength(3);
+});

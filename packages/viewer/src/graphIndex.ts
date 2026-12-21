@@ -34,7 +34,8 @@ export const label = (node: Node) =>
     : node.name;
 
 export function indexGraph(graph: Graph): GraphIndex {
-  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  // The first node with an id wins, as on the map (see toElements).
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]).reverse() as [string, Node][]);
   const parent = new Map<string, string>();
   const children = new Map<string, string[]>();
   const out = new Map<string, Edge[]>();
@@ -61,10 +62,7 @@ export function indexGraph(graph: Graph): GraphIndex {
     );
   };
   for (const list of children.values()) list.sort(byName);
-  const roots = graph.nodes
-    .map((n) => n.id)
-    .filter((id) => !parent.has(id))
-    .sort(byName);
+  const roots = [...byId.keys()].filter((id) => !parent.has(id)).sort(byName);
   return { byId, parent, children, roots, out, in: incoming };
 }
 
@@ -76,16 +74,24 @@ export interface Element {
 
 /** Cytoscape elements: nodes nested by `contains` (compound), and the other edges. */
 export function toElements(graph: Graph, index: GraphIndex): Element[] {
-  const nodes: Element[] = graph.nodes.map((n) => {
-    const parent = index.parent.get(n.id);
-    return {
-      group: 'nodes',
-      data: { id: n.id, label: label(n), ...(parent === undefined ? {} : { parent }) },
-      classes: n.kind === 'symbol' ? `symbol ${n.symbolKind}` : n.kind,
-    };
-  });
+  // Cytoscape throws on a repeated id (nodes and edges share one id space); a hand-edited
+  // graph.json may have one, so only the first element with an id is drawn.
+  const seen = new Set<string>();
+  const first = (id: string) => !seen.has(id) && seen.add(id) !== undefined;
+  const nodes: Element[] = graph.nodes
+    .filter((n) => first(n.id))
+    .map((n) => {
+      const parent = index.parent.get(n.id);
+      return {
+        group: 'nodes',
+        data: { id: n.id, label: label(n), ...(parent === undefined ? {} : { parent }) },
+        classes: n.kind === 'symbol' ? `symbol ${n.symbolKind}` : n.kind,
+      };
+    });
   const edges: Element[] = graph.edges
-    .filter((e) => e.kind !== 'contains' && index.byId.has(e.from) && index.byId.has(e.to))
+    .filter(
+      (e) => e.kind !== 'contains' && index.byId.has(e.from) && index.byId.has(e.to) && first(e.id),
+    )
     .map((e) => ({
       group: 'edges',
       data: { id: e.id, source: e.from, target: e.to },

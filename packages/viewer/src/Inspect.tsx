@@ -1,6 +1,6 @@
 // Inspect panel (T-P5-05): what the IR says about one node: evidence with exact locations, the
 // nodes it calls and is called by, and its source lines when serve can provide them.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Edge, Location } from '@play-anything/model';
 import type { GraphIndex } from './graphIndex.js';
 import { loadSource } from './source.js';
@@ -20,6 +20,12 @@ export function Inspect({
   const location = node?.location ?? node?.evidence[0]?.location;
   const file = location?.file;
   const [source, setSource] = useState<{ file: string; lines: string[] } | undefined>();
+  const heading = useRef<HTMLHeadingElement>(null);
+  // A link in this panel replaces the panel; keep keyboard focus here instead of losing it to the page.
+  const follow = (to: string) => {
+    onSelect(to);
+    requestAnimationFrame(() => heading.current?.focus());
+  };
   useEffect(() => {
     let current = true;
     if (file !== undefined)
@@ -42,7 +48,7 @@ export function Inspect({
             const other = index.byId.get(e[end]);
             return (
               <li key={e.id}>
-                <button type="button" onClick={() => onSelect(e[end])}>
+                <button type="button" onClick={() => follow(e[end])}>
                   {other?.name ?? e[end]}
                 </button>{' '}
                 <span className="muted">
@@ -62,7 +68,9 @@ export function Inspect({
       : undefined;
   return (
     <aside className="inspect" aria-label="Inspect">
-      <h2 data-testid="inspect-name">{node.name}</h2>
+      <h2 data-testid="inspect-name" ref={heading} tabIndex={-1}>
+        {node.name}
+      </h2>
       <p className="muted">
         {node.kind === 'symbol' ? node.symbolKind : node.kind} · {node.confidence}
         {location ? (

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
 import { run } from '../../packages/cli/src/run.ts';
+import type { Graph } from '../../packages/model/src/graph.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const app = join(root, 'packages/viewer/dist/app');
@@ -93,5 +94,54 @@ test('a graph from another schema major shows the re-analyze message', async () 
 test('a damaged graph.json shows an error instead of a blank page', async () => {
   const { page } = await open('{');
   await expect.poll(() => page.getByRole('alert').textContent()).toContain('not valid JSON');
+  await page.close();
+});
+
+test('a graph over the cose limit is laid out as a grid without errors', async () => {
+  // 2 × 1100 generated nodes (files, each containing one function) on top of a fixture graph.
+  const graph = JSON.parse(graphs.get('express-basic')!) as Graph;
+  const evidence = graph.nodes[0]!.evidence;
+  for (let i = 0; i < 1100; i++) {
+    const file = `file:gen/f${i}.ts`;
+    const fn = `sym:gen/f${i}.ts#f`;
+    graph.nodes.push(
+      { id: file, name: `f${i}.ts`, kind: 'file', confidence: 'confirmed', evidence },
+      {
+        id: fn,
+        name: 'f',
+        kind: 'symbol',
+        symbolKind: 'function',
+        confidence: 'confirmed',
+        evidence,
+      },
+    );
+    graph.edges.push({
+      id: `contains:${file}>${fn}`,
+      kind: 'contains',
+      from: file,
+      to: fn,
+      confidence: 'confirmed',
+      evidence,
+    });
+  }
+  const { page, errors } = await open(JSON.stringify(graph));
+  await expect
+    .poll(() => page.getByTestId('nodes').textContent(), { timeout: 30_000 })
+    .toBe(String(graph.nodes.length));
+  await page.getByTestId('graph').locator('canvas').first().waitFor();
+  expect(await page.locator('.outline button').count()).toBe(graph.nodes.length);
+  expect(errors).toEqual([]);
+  await page.close();
+}, 60_000);
+
+test('a graph malformed below the top level shows an error instead of a blank page', async () => {
+  const graph = JSON.parse(graphs.get('express-basic')!) as {
+    nodes: { kind: string; name: unknown }[];
+  };
+  graph.nodes.find((n) => n.kind === 'symbol')!.name = { not: 'a string' };
+  const { page } = await open(JSON.stringify(graph));
+  await expect
+    .poll(() => page.getByRole('alert').textContent())
+    .toContain('Cannot show this graph');
   await page.close();
 });

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type Page } from 'playwright';
-import { afterAll, beforeAll, expect, test, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest';
 import type { Graph } from '../../packages/model/src/graph.ts';
 import { run } from '../../packages/cli/src/run.ts';
 import type { Server } from '../../packages/cli/src/serve/server.ts';
@@ -25,6 +25,28 @@ let server: Server | undefined;
 let page: Page;
 let graph: Graph;
 const errors: string[] = [];
+
+// Cytoscape keeps its instance on the container (`_cyreg`, private: cytoscape is pinned to 3.35.1).
+interface CyLike {
+  nodes(): { length: number };
+  edges(): { length: number };
+  animated(): boolean;
+  $(selector: string): { length: number };
+  zoom(level: number): void;
+  center(eles: unknown): void;
+  getElementById(id: string): {
+    renderedBoundingBox(o: object): { x1: number; x2: number; y1: number; y2: number };
+  };
+}
+const cyState = () =>
+  page.getByTestId('graph').evaluate((el) => {
+    const c = (el as unknown as { _cyreg: { cy: CyLike } })._cyreg.cy;
+    return {
+      nodes: c.nodes().length,
+      edges: c.edges().length,
+      settled: !c.animated() && c.$(':selected').length === 1,
+    };
+  });
 
 beforeAll(async () => {
   real = await vi.importActual<RealFs>('node:fs');
@@ -48,6 +70,10 @@ beforeAll(async () => {
   await page.goto(server!.url);
   await page.getByTestId('graph').locator('canvas').first().waitFor();
 }, 120_000);
+// CSP violations and other page errors fail the test they happen in.
+afterEach(() => {
+  expect(errors.splice(0)).toEqual([]);
+});
 afterAll(async () => {
   await browser?.close();
   await server?.close();
@@ -66,6 +92,12 @@ function sample<T>(items: T[], n: number, seed = 20261221): T[] {
   }
   return out;
 }
+
+test('the map draws every node and every edge other than contains', async () => {
+  const { nodes, edges } = await cyState();
+  expect(nodes).toBe(graph.nodes.length);
+  expect(edges).toBe(graph.edges.filter((e) => e.kind !== 'contains').length);
+});
 
 test('the panel shows each sampled node exactly as the IR says, source lines included', async () => {
   const where = (l: { file: string; startLine: number; endLine: number }) =>
@@ -88,7 +120,6 @@ test('the panel shows each sampled node exactly as the IR says, source lines inc
       text.slice(location.startLine - 1, location.endLine).map((l) => `${l}\n`),
     );
   }
-  expect(errors).toEqual([]);
 });
 
 test('callers and callees match the call edges, and clicking one moves the panel', async () => {
@@ -108,7 +139,7 @@ test('callers and callees match the call edges, and clicking one moves the panel
   ).toContain(from.name);
 });
 
-test('tapping a node on the map selects that node, not the file around it', async () => {
+test('clicking a node on the map selects that node, not the file around it', async () => {
   const target = graph.nodes.find(
     (n) =>
       n.kind === 'symbol' && !graph.edges.some((e) => e.kind === 'contains' && e.from === n.id),
@@ -117,13 +148,17 @@ test('tapping a node on the map selects that node, not the file around it', asyn
   expect(await other.getAttribute('data-id')).not.toBe(target.id);
   await other.click();
   await expect.poll(() => page.getByTestId('inspect-name').textContent()).not.toBe(target.name);
-  // Cytoscape keeps its instance on the container. The tap is emitted on the node, as Cytoscape does
-  // after its own hit test, which is not ours to test (and races with the camera animation).
-  await page.getByTestId('graph').evaluate((el, id) => {
-    interface Cy {
-      getElementById(id: string): { emit(event: string): void };
-    }
-    (el as unknown as { _cyreg: { cy: Cy } })._cyreg.cy.getElementById(id).emit('tap');
+  // Once the camera has settled on that selection, bring the target into view at full size (moving
+  // the camera only), and click the middle of it as drawn.
+  await expect.poll(async () => (await cyState()).settled, { timeout: 10_000 }).toBe(true);
+  const at = await page.getByTestId('graph').evaluate((el, id) => {
+    const c = (el as unknown as { _cyreg: { cy: CyLike } })._cyreg.cy;
+    c.zoom(1.5);
+    c.center(c.getElementById(id));
+    const b = c.getElementById(id).renderedBoundingBox({ includeLabels: false });
+    return { x: (b.x1 + b.x2) / 2, y: (b.y1 + b.y2) / 2 };
   }, target.id);
+  const box = (await page.getByTestId('graph').boundingBox())!;
+  await page.mouse.click(box.x + at.x, box.y + at.y);
   await expect.poll(() => page.getByTestId('inspect-name').textContent()).toBe(target.name);
 });

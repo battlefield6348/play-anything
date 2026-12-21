@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Component, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Graph } from '@play-anything/model';
 import { GraphView } from './GraphView.js';
 import { indexGraph, toElements } from './graphIndex.js';
@@ -30,7 +30,31 @@ export function App({ load = loadGraph }: { load?: () => Promise<LoadResult> }) 
         </p>
       </div>
     );
-  return <Explorer graph={result.graph} />;
+  return (
+    <Fallback>
+      <Explorer graph={result.graph} />
+    </Fallback>
+  );
+}
+
+/** A graph that passes the checks but is malformed deeper down shows a message, not a blank page. */
+class Fallback extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div role="alert" className="problem">
+        <h1>Cannot show this graph</h1>
+        <p>
+          Part of graph.json is malformed. Run <code>play-anything analyze</code> again to create a
+          new graph.
+        </p>
+      </div>
+    );
+  }
 }
 
 function Explorer({ graph }: { graph: Graph }) {
