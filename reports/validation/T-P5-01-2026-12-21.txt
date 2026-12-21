@@ -1,0 +1,22 @@
+T-P5-01 渲染選型 Spike — Validator 報告（2026-12-21）
+結果：PASS（附註）
+對象：feat/t-p5-01-render-spike @ 8c52469；WSL2 Linux 6.6.87.2，Node v24.13.0；git status 前後皆乾淨。
+
+重跑量測（5 次中位數）
+1. pnpm bench（軟體 WebGL，Playwright + Chromium 161 headless，SwiftShader），exit 0
+   cytoscape-canvas 2104 ms / 48.4 fps；cytoscape-webgl 3363 ms / 2.9 fps；sigma 980 ms / 3.3 fps
+2. sh native.sh（原生 Windows Chrome 159，ANGLE D3D11，Intel UHD 770），exit 0，15 行皆無錯誤
+   cytoscape-canvas 2402 ms（2147–2512）/ 50.3 fps；cytoscape-webgl 3644 ms / 21.5 fps；sigma 1866 ms / 60 fps
+3. GPU=d3d12 node measure.ts（WSL2 經 Mesa D3D12），exit 0
+   cytoscape-canvas 4473 ms / 10.9 fps；cytoscape-webgl 2723 ms / 21 fps；sigma 748 ms / 60 fps（報告 §2.3 已註明不作判定依據）
+
+驗收標準
+- 報告含兩者的初次可互動時間與 fps（Playwright 量測，5 次中位數）：PASS（report.md §2.1–2.3）
+- 依 acceptance-criteria.md 門檻選定（≤3 秒、≥30 fps）：PASS。原生環境兩者都達標，依 ADR-0003 規則維持 Cytoscape.js；無 GPU 時 cy-canvas 48.4 fps、sigma 3.3 fps；Cytoscape WebGL 三種環境皆未達標。
+- 結果寫入 ADR-0003：PASS
+- pnpm lint / format:check / test：PASS
+
+附註
+1. 判定依據的原生量測以 CDP（native.ps1）驅動，不是 Playwright；Playwright 量測（§2.2、§2.3）同樣涵蓋兩者並取 5 次中位數。報告 §1 已說明方法。
+2. Cytoscape.js 可互動時間餘裕小：軟體 WebGL 的 5 次中有 1 次 3084 ms（中位數仍達標）；原生最大 2512 ms。與報告 §4、ADR-0003 Consequences 一致，留給 T-P5-10。
+3. 只量一台機器（Intel UHD 770 桌機）；門檻仍為「待確認」。
