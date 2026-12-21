@@ -16,7 +16,6 @@ const DROPPED: (keyof ts.CompilerOptions)[] = [
   'outFile',
   'declarationDir',
   'rootDir',
-  'rootDirs',
   'generateTrace',
   'tsBuildInfoFile',
   'configFilePath',
@@ -94,8 +93,9 @@ export function createRepoProgram(
     try {
       return libFs.readText(name);
     } catch (error) {
-      if (error instanceof SafeFsError) return undefined;
-      throw error;
+      if (!(error instanceof SafeFsError)) throw error;
+      note(`lib-${error.code}`, 'error', `TypeScript lib file not loaded: ${error.code}`);
+      return undefined;
     }
   };
   // Code files outside Discover's list (excluded, generated, past the limit) stay out of the program.
@@ -125,6 +125,10 @@ export function createRepoProgram(
     composite: false,
   };
   for (const key of DROPPED) delete compilerOptions[key];
+  // rootDirs entries inside the repository still merge folders; outside ones are dropped (and reported).
+  if (compilerOptions.rootDirs) {
+    compilerOptions.rootDirs = compilerOptions.rootDirs.filter((d) => relative(d) !== undefined);
+  }
 
   const host: ts.CompilerHost = {
     useCaseSensitiveFileNames: () => true,

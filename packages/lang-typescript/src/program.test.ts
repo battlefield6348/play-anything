@@ -201,7 +201,8 @@ test('output and trace paths are dropped from the options', () => {
     ['a.ts'],
   );
   const options = result.program.getCompilerOptions();
-  for (const key of ['outDir', 'rootDirs', 'generateTrace', 'rootDir', 'tsBuildInfoFile'])
+  expect(options.rootDirs).toEqual([]);
+  for (const key of ['outDir', 'generateTrace', 'rootDir', 'tsBuildInfoFile'])
     expect(options[key], key).toBeUndefined();
   // baseUrl and the rootDirs entry are reported as outside.
   expect(result.diagnostics.filter((d) => d.code === 'tsconfig-outside')).toHaveLength(2);
@@ -218,4 +219,16 @@ test('extends a package config inside the repository', () => {
   );
   expect(result.program.getCompilerOptions().strict).toBe(true);
   expect(result.diagnostics).toEqual([]);
+});
+
+test('the largest lib file loads, so DOM types resolve', () => {
+  const result = createRepoProgram(
+    memory({
+      'a.ts': 'export const t: string = document.title;\n',
+      'tsconfig.json': JSON.stringify({ compilerOptions: { lib: ['dom', 'es2023'] } }),
+    }),
+    ['a.ts'],
+  );
+  expect(result.diagnostics).toEqual([]);
+  expect(result.program.getSemanticDiagnostics()).toEqual([]);
 });
