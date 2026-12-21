@@ -1,12 +1,28 @@
 import { posix } from 'node:path';
 import ts from 'typescript';
-import { SafeFsError, type SafeFs } from '@play-anything/analyzer-core';
+import { createSafeFs, SafeFsError, type SafeFs } from '@play-anything/analyzer-core';
 import type { Diagnostic } from '@play-anything/model';
 
 // TypeScript sees the repository under this virtual root and reaches it only through SafeFs.
 export const VIRTUAL_ROOT = '/__repo__';
 
 const CODE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
+const LIB = /^lib\.[\w.-]+\.d\.ts$/;
+// lib.dom.d.ts is about 2.3 MB.
+const MAX_LIB_SIZE = 4 * 1024 * 1024;
+// Settings that name output or trace paths; nothing is written, so they are dropped.
+const DROPPED: (keyof ts.CompilerOptions)[] = [
+  'outDir',
+  'outFile',
+  'declarationDir',
+  'rootDir',
+  'rootDirs',
+  'generateTrace',
+  'tsBuildInfoFile',
+  'configFilePath',
+  'mapRoot',
+  'sourceRoot',
+];
 
 export interface RepoProgram {
   program: ts.Program;
@@ -47,14 +63,19 @@ export function createRepoProgram(
       : fileName.startsWith(`${VIRTUAL_ROOT}/`)
         ? fileName.slice(VIRTUAL_ROOT.length + 1)
         : undefined;
+  const refused = new Set<string>();
   const read = (fileName: string): string | undefined => {
     const path = relative(fileName);
     if (path === undefined) return undefined;
     try {
       return fs.readText(path);
     } catch (error) {
-      if (error instanceof SafeFsError) return undefined;
-      throw error;
+      if (!(error instanceof SafeFsError)) throw error;
+      if (error.code !== 'not-found' && !refused.has(path)) {
+        refused.add(path);
+        note(`file-${error.code}`, 'warning', `Not analyzed: ${error.code}`, path);
+      }
+      return undefined;
     }
   };
   const kind = (fileName: string) => {
@@ -62,9 +83,33 @@ export function createRepoProgram(
     return path === undefined ? undefined : fs.kindOf(path);
   };
 
-  // The only files read outside SafeFs: TypeScript's own lib.*.d.ts, from the installed package.
+  // TypeScript's own lib.*.d.ts, read through a second SafeFs on the installed package; never ts.sys.
   const libDir = posix.dirname(ts.getDefaultLibFilePath({}));
-  const isLib = (fileName: string) => fileName.startsWith(`${libDir}/`);
+  const libFs = createSafeFs(libDir, { maxFileSize: MAX_LIB_SIZE });
+  const libName = (fileName: string) =>
+    posix.dirname(fileName) === libDir && LIB.test(posix.basename(fileName))
+      ? posix.basename(fileName)
+      : undefined;
+  const readLib = (name: string) => {
+    try {
+      return libFs.readText(name);
+    } catch (error) {
+      if (error instanceof SafeFsError) return undefined;
+      throw error;
+    }
+  };
+  // Code files outside Discover's list (excluded, generated, past the limit) stay out of the program.
+  const roots = files.filter((f) => CODE.test(f)).map((f) => `${VIRTUAL_ROOT}/${f}`);
+  const discovered = new Set(roots);
+  const allowed = (fileName: string) => !CODE.test(fileName) || discovered.has(fileName);
+  const exists = (f: string) => {
+    const lib = libName(f);
+    return lib !== undefined ? libFs.kindOf(lib) === 'file' : allowed(f) && kind(f) === 'file';
+  };
+  const readAny = (f: string) => {
+    const lib = libName(f);
+    return lib !== undefined ? readLib(lib) : allowed(f) ? read(f) : undefined;
+  };
 
   const config = readConfig(options.tsconfig ?? 'tsconfig.json');
   const compilerOptions: ts.CompilerOptions = {
@@ -79,8 +124,7 @@ export function createRepoProgram(
     incremental: false,
     composite: false,
   };
-  delete compilerOptions.tsBuildInfoFile;
-  delete compilerOptions.configFilePath;
+  for (const key of DROPPED) delete compilerOptions[key];
 
   const host: ts.CompilerHost = {
     useCaseSensitiveFileNames: () => true,
@@ -89,19 +133,18 @@ export function createRepoProgram(
     getNewLine: () => '\n',
     getDefaultLibFileName: (o) => ts.getDefaultLibFilePath(o),
     getDefaultLibLocation: () => libDir,
-    fileExists: (f) => (isLib(f) ? ts.sys.fileExists(f) : kind(f) === 'file'),
-    readFile: (f) => (isLib(f) ? ts.sys.readFile(f) : read(f)),
+    fileExists: exists,
+    readFile: readAny,
     directoryExists: (d) => kind(d) === 'directory',
     getDirectories: () => [],
     realpath: (f) => f,
     getSourceFile: (f, language) => {
-      const text = isLib(f) ? ts.sys.readFile(f) : read(f);
+      const text = readAny(f);
       return text === undefined ? undefined : ts.createSourceFile(f, text, language, true);
     },
     writeFile: () => {},
   };
 
-  const roots = files.filter((f) => CODE.test(f)).map((f) => `${VIRTUAL_ROOT}/${f}`);
   const program = ts.createProgram(roots, compilerOptions, host);
   return { program, relative, diagnostics };
 
@@ -114,18 +157,7 @@ export function createRepoProgram(
     const parseHost: ts.ParseConfigHost = {
       useCaseSensitiveFileNames: true,
       fileExists: (f) => kind(f) === 'file',
-      readFile: (f) => {
-        if (relative(f) === undefined) {
-          note(
-            'tsconfig-outside',
-            'warning',
-            'tsconfig extends a file outside the repository; ignored',
-            path,
-          );
-          return undefined;
-        }
-        return read(f);
-      },
+      readFile: read,
       // Root files come from Discover, so `include` / `files` never list the file system.
       readDirectory: () => [],
     };
@@ -144,8 +176,26 @@ export function createRepoProgram(
       );
       return {};
     }
+    const configDir = posix.dirname(configName);
+    const outside = (target: string) => {
+      if (relative(target) !== undefined) return false;
+      note('tsconfig-outside', 'warning', 'tsconfig points outside the repository; ignored', path);
+      return true;
+    };
+    // `extends` by path is checked here, so each outside entry gets one clear diagnostic; package names are left to TypeScript.
+    const raw = (typeof config === 'object' && config !== null ? config : {}) as {
+      extends?: unknown;
+    };
+    if (raw.extends !== undefined) {
+      const entries = (Array.isArray(raw.extends) ? raw.extends : [raw.extends]).filter(
+        (e): e is string => typeof e === 'string',
+      );
+      raw.extends = entries.filter(
+        (e) => !((e.startsWith('.') || e.startsWith('/')) && outside(posix.resolve(configDir, e))),
+      );
+    }
     const parsed = ts.parseJsonConfigFileContent(
-      config,
+      raw,
       parseHost,
       posix.dirname(configName),
       undefined,
@@ -160,24 +210,15 @@ export function createRepoProgram(
       note('tsconfig-error', 'warning', message, path);
     }
     // Never resolved outside (the host refuses), but each rejected path gets a diagnostic.
-    const configDir = posix.dirname(configName);
     const pathsBase = parsed.options.baseUrl ?? configDir;
-    const targets = [
+    [
+      ...(parsed.options.baseUrl === undefined ? [] : [parsed.options.baseUrl]),
+      ...(parsed.options.rootDirs ?? []),
       ...Object.values(parsed.options.paths ?? {})
         .flat()
         .map((target) => posix.resolve(pathsBase, target)),
       ...includes(parsed.raw).map((include) => posix.resolve(configDir, include)),
-    ];
-    for (const target of targets) {
-      if (relative(target) === undefined) {
-        note(
-          'tsconfig-outside',
-          'warning',
-          'tsconfig points outside the repository; ignored',
-          path,
-        );
-      }
-    }
+    ].forEach(outside);
     return parsed.options;
   }
 }

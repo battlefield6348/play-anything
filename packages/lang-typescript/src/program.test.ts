@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
-import { expect, test } from 'vitest';
+import ts from 'typescript';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { createSafeFs, discover, SafeFsError, type SafeFs } from '@play-anything/analyzer-core';
 import { createRepoProgram } from './program.js';
 
@@ -29,14 +30,39 @@ function build(name: string) {
   return { ...result, asked, files };
 }
 
+// Every file must come through SafeFs, including TypeScript's lib: ts.sys is never used.
+const SYS = [
+  'readFile',
+  'fileExists',
+  'directoryExists',
+  'realpath',
+  'getDirectories',
+  'readDirectory',
+] as const;
+let spies: [string, ReturnType<typeof vi.fn>][] = [];
+beforeEach(() => {
+  spies = SYS.filter((m) => m in ts.sys).map((m) => [
+    m,
+    vi.spyOn(ts.sys, m) as ReturnType<typeof vi.fn>,
+  ]);
+});
+afterEach(() => {
+  for (const [method, spy] of spies) expect(spy, method).not.toHaveBeenCalled();
+  vi.restoreAllMocks();
+});
+
 const leaks = (text: string) => text.includes('CANARY-OUTSIDE-REPO');
 
 test('tsconfig extends outside the repository: nothing outside is read', () => {
   const { files, asked, diagnostics, program } = build('malicious/tsconfig-extends');
   expect(files).toEqual(['src/index.ts']);
   expect(asked.filter((p) => p.startsWith('..') || p.startsWith('/'))).toEqual([]);
-  // One diagnostic per rejected extends entry.
-  expect(diagnostics.filter((d) => d.code === 'tsconfig-error')).toHaveLength(3);
+  // One diagnostic per rejected extends entry, and no confusing follow-up error from TypeScript.
+  expect(diagnostics.map((d) => d.code)).toEqual([
+    'tsconfig-outside',
+    'tsconfig-outside',
+    'tsconfig-outside',
+  ]);
   expect(program.getCompilerOptions().paths).toBeUndefined();
   for (const f of program.getSourceFiles())
     expect(leaks(f.text) && !f.fileName.includes('/lib.')).toBe(false);
@@ -57,6 +83,8 @@ test('plugins and type packages are switched off', () => {
   const options = program.getCompilerOptions();
   expect(options.plugins).toEqual([]);
   expect(options.types).toEqual([]);
+  expect(options.typeRoots).toEqual([]);
+  expect(options.allowJs).toBe(true);
   expect(options.noEmit).toBe(true);
   expect(options.strict).toBe(true);
 });
@@ -85,7 +113,7 @@ test('an import by absolute path does not reach the real file system', () => {
     'a.ts': `import { outsideCanary } from '${canary}';\nexport const b = outsideCanary;\n`,
     'tsconfig.json': JSON.stringify({ compilerOptions: { paths: { '*': [`${canary}`] } } }),
   };
-  const memory: SafeFs = {
+  const memoryFs: SafeFs = {
     root: '/memory',
     readText: (p) => {
       const text = files[p];
@@ -95,10 +123,99 @@ test('an import by absolute path does not reach the real file system', () => {
     readDir: () => [],
     kindOf: (p) => (p in files ? 'file' : undefined),
   };
-  const result = createRepoProgram(memory, ['a.ts']);
+  const result = createRepoProgram(memoryFs, ['a.ts']);
   const names = result.program
     .getSourceFiles()
     .filter((f) => !result.program.isSourceFileDefaultLibrary(f))
     .map((f) => f.fileName);
   expect(names).toEqual(['/__repo__/a.ts']);
+});
+
+function memory(files: Record<string, string>, limit = 1000): SafeFs {
+  return {
+    root: '/memory',
+    readText: (p) => {
+      const text = files[p];
+      if (text === undefined) throw new SafeFsError('not-found', p);
+      if (text.length > limit) throw new SafeFsError('too-large', p);
+      return text;
+    },
+    readDir: () => [],
+    kindOf: (p) =>
+      p in files
+        ? 'file'
+        : Object.keys(files).some((f) => f.startsWith(`${p}/`))
+          ? 'directory'
+          : undefined,
+  };
+}
+
+const programFiles = (result: ReturnType<typeof createRepoProgram>) =>
+  result.program
+    .getSourceFiles()
+    .filter((f) => !result.program.isSourceFileDefaultLibrary(f))
+    .map((f) => result.relative(f.fileName) ?? f.fileName);
+
+test('only lib.*.d.ts is read from the TypeScript package', () => {
+  const libDir = ts.getDefaultLibFilePath({}).replace(/\/[^/]*$/, '');
+  const result = createRepoProgram(
+    memory({
+      // _tsserver.js is small enough for the lib size limit, so only the lib.*.d.ts name rule stops it.
+      'a.ts': `/// <reference path="${libDir}/typescript.js" />\n/// <reference path="${libDir}/_tsserver.js" />\nexport const a = 1;\n`,
+    }),
+    ['a.ts'],
+  );
+  expect(programFiles(result)).toEqual(['a.ts']);
+  expect(() => result.program.getSemanticDiagnostics()).not.toThrow();
+});
+
+test('imports cannot pull in files Discover left out; refused files get a diagnostic', () => {
+  const result = createRepoProgram(
+    memory({
+      'a.ts': "import { b } from './dist/b';\nexport const a = b;\n",
+      'dist/b.ts': 'export const b = 1;\n',
+      'big.ts': `export const big = '${'x'.repeat(2000)}';\n`,
+    }),
+    ['a.ts', 'big.ts'],
+  );
+  expect(programFiles(result)).toEqual(['a.ts']);
+  expect(result.diagnostics.map((d) => [d.code, d.location?.file])).toEqual([
+    ['tsconfig-missing', undefined],
+    ['file-too-large', 'big.ts'],
+  ]);
+});
+
+test('output and trace paths are dropped from the options', () => {
+  const result = createRepoProgram(
+    memory({
+      'a.ts': 'export {};\n',
+      'tsconfig.json': JSON.stringify({
+        compilerOptions: {
+          outDir: '/tmp/x',
+          rootDirs: ['/etc'],
+          generateTrace: '/tmp/t',
+          baseUrl: '/etc',
+        },
+      }),
+    }),
+    ['a.ts'],
+  );
+  const options = result.program.getCompilerOptions();
+  for (const key of ['outDir', 'rootDirs', 'generateTrace', 'rootDir', 'tsBuildInfoFile'])
+    expect(options[key], key).toBeUndefined();
+  // baseUrl and the rootDirs entry are reported as outside.
+  expect(result.diagnostics.filter((d) => d.code === 'tsconfig-outside')).toHaveLength(2);
+});
+
+test('extends a package config inside the repository', () => {
+  const result = createRepoProgram(
+    memory({
+      'a.ts': 'export {};\n',
+      'tsconfig.json': JSON.stringify({ extends: 'base/tsconfig.json' }),
+      'node_modules/base/tsconfig.json': JSON.stringify({ compilerOptions: { strict: true } }),
+    }),
+    ['a.ts'],
+  );
+  expect(result.program.getCompilerOptions().strict).toBe(true);
+  expect(result.diagnostics).toEqual([]);
 });
