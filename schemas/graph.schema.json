@@ -16,13 +16,13 @@
           "properties": {
             "exclude": {
               "items": {
-                "type": "string"
+                "$ref": "#/definitions/Glob"
               },
               "type": "array"
             },
             "include": {
               "items": {
-                "type": "string"
+                "$ref": "#/definitions/Glob"
               },
               "type": "array"
             }
@@ -53,8 +53,8 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "description": "Referenced by `Evidence.analyzer`.",
-          "type": "string"
+          "$ref": "#/definitions/Id",
+          "description": "Referenced by `Evidence.analyzer`."
         },
         "version": {
           "type": "string"
@@ -71,8 +71,8 @@
       "additionalProperties": false,
       "properties": {
         "code": {
-          "description": "Stable machine-readable code, such as `unresolved-call` or `file-too-large`.",
-          "type": "string"
+          "$ref": "#/definitions/Label",
+          "description": "Stable machine-readable code, such as `unresolved-call` or `file-too-large`."
         },
         "location": {
           "$ref": "#/definitions/Location"
@@ -114,7 +114,7 @@
           "type": "string"
         },
         "id": {
-          "type": "string"
+          "$ref": "#/definitions/Id"
         },
         "kind": {
           "$ref": "#/definitions/EdgeKind"
@@ -167,8 +167,8 @@
           "type": "array"
         },
         "id": {
-          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`.",
-          "type": "string"
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
         },
         "kind": {
           "const": "entrypoint",
@@ -228,8 +228,8 @@
           "type": "array"
         },
         "id": {
-          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`.",
-          "type": "string"
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
         },
         "kind": {
           "const": "external",
@@ -259,8 +259,8 @@
           "type": "array"
         },
         "id": {
-          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`.",
-          "type": "string"
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
         },
         "kind": {
           "const": "file",
@@ -285,7 +285,7 @@
           "type": "string"
         },
         "id": {
-          "type": "string"
+          "$ref": "#/definitions/Id"
         },
         "steps": {
           "items": {
@@ -338,6 +338,10 @@
       "required": ["node", "depth"],
       "type": "object"
     },
+    "Glob": {
+      "maxLength": 1024,
+      "type": "string"
+    },
     "Graph": {
       "additionalProperties": false,
       "description": "The whole analysis result, stored as `.play-anything/graph.json`.",
@@ -388,6 +392,11 @@
       ],
       "type": "object"
     },
+    "Id": {
+      "description": "A node, edge or flow id.",
+      "maxLength": 1500,
+      "type": "string"
+    },
     "Label": {
       "description": "A short identifier or label; the IR never stores source text (security-design §4 rule 4).",
       "maxLength": 200,
@@ -437,8 +446,8 @@
           "type": "array"
         },
         "id": {
-          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`.",
-          "type": "string"
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
         },
         "kind": {
           "const": "module",
@@ -481,6 +490,7 @@
       "properties": {
         "commit": {
           "description": "HEAD at analysis time; absent outside git.",
+          "maxLength": 64,
           "type": "string"
         },
         "dirty": {
@@ -513,8 +523,8 @@
           "type": "array"
         },
         "id": {
-          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`.",
-          "type": "string"
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
         },
         "kind": {
           "const": "repository",
@@ -544,8 +554,8 @@
           "type": "array"
         },
         "id": {
-          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`.",
-          "type": "string"
+          "$ref": "#/definitions/Id",
+          "description": "`<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`."
         },
         "kind": {
           "const": "symbol",

@@ -31,6 +31,8 @@ test('the schema keeps source text and absolute paths out of the IR', () => {
     (g) => (g.nodes[0]!.evidence[0]!.location.file = 'C:/repo/app.ts'),
     (g) => (g.nodes[0]!.evidence[0]!.location.file = 'src/../../etc/passwd'),
     (g) => Object.assign(g.nodes[7]!, { method: 'post' }),
+    (g) => (g.diagnostics[0]!.code = 'x'.repeat(201)),
+    (g) => (g.edges[0]!.id = 'x'.repeat(1501)),
   ];
   for (const change of variants) {
     const graph = exampleGraph();

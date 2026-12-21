@@ -86,6 +86,16 @@ const violations: [string, (g: Graph) => void, string][] = [
     (g) => (g.flows[0]!.unresolved[0]!.at = 'ext:pg'),
     'which is not a symbol or file',
   ],
+  [
+    'a node created by an LLM',
+    (g) => (g.nodes[6]!.evidence[0]!.type = 'llm'),
+    'an LLM cannot create a node',
+  ],
+  [
+    'a reason on another diagnostic',
+    (g) => Object.assign(g.diagnostics[0]!, { code: 'file-too-large', reason: 'callback' }),
+    'reason belongs to unresolved-call only',
+  ],
 ];
 
 test.each(violations)('reports %s', (_, break_, message) => {

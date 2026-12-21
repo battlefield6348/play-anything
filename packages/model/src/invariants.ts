@@ -87,7 +87,10 @@ export function invariantErrors(graph: Graph): string[] {
     if (!node.id.startsWith(`${ID_PREFIX[node.kind]}:`))
       errors.push(`node ${node.id}: a ${node.kind} id must start with ${ID_PREFIX[node.kind]}:`);
     if (node.location) checkLocation(`node ${node.id}`, node.location);
-    checkFact(`node ${node.id}`, node);
+    // Rule 1: LLM output may only describe a node, and v0 has no description field.
+    if (node.confidence === 'generated' || node.evidence.some((e) => e.type === 'llm'))
+      errors.push(`node ${node.id}: an LLM cannot create a node`);
+    else checkFact(`node ${node.id}`, node);
   }
 
   const middlewareOrder = new Set<string>();
@@ -149,6 +152,8 @@ export function invariantErrors(graph: Graph): string[] {
     if (d.node !== undefined && !nodes.has(d.node))
       errors.push(`diagnostic ${d.code}: node ${d.node} is not a node`);
     if (d.location) checkLocation(`diagnostic ${d.code}`, d.location);
+    if (d.reason !== undefined && d.code !== 'unresolved-call')
+      errors.push(`diagnostic ${d.code}: reason belongs to unresolved-call only`);
   }
   return errors;
 }

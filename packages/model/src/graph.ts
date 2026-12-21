@@ -19,9 +19,12 @@ export interface Graph {
 /** A short identifier or label; the IR never stores source text (security-design §4 rule 4). @maxLength 200 */
 export type Label = string;
 
+/** A node, edge or flow id. @maxLength 1500 */
+export type Id = string;
+
 export interface Repository {
   name: Label;
-  /** HEAD at analysis time; absent outside git. */
+  /** HEAD at analysis time; absent outside git. @maxLength 64 */
   commit?: string;
   /** True when the working tree had uncommitted changes. */
   dirty: boolean;
@@ -35,14 +38,17 @@ export interface Analysis {
   /** @format date-time */
   startedAt: string;
   analyzers: AnalyzerInfo[];
-  config: { include: string[]; exclude: string[] };
+  config: { include: Glob[]; exclude: Glob[] };
   /** True when a resource limit stopped analysis early (system-design.md, resource limits). */
   partial?: boolean;
 }
 
+/** @maxLength 1024 */
+export type Glob = string;
+
 export interface AnalyzerInfo {
   /** Referenced by `Evidence.analyzer`. */
-  id: string;
+  id: Id;
   version: string;
 }
 
@@ -82,7 +88,7 @@ interface Fact {
 
 interface NodeBase extends Fact {
   /** `<prefix>:<repo-relative path>#<qualified name>[@<disambiguator>]`; see `ID_PREFIX`. */
-  id: string;
+  id: Id;
   name: Label;
   location?: Location;
 }
@@ -141,7 +147,7 @@ export type EdgeKind =
   | 'extends';
 
 export interface Edge extends Fact {
-  id: string;
+  id: Id;
   kind: EdgeKind;
   /** Node id. */
   from: string;
@@ -153,7 +159,7 @@ export interface Edge extends Fact {
 
 /** An ordered walk from one entrypoint, computed by the Flow Builder. */
 export interface Flow {
-  id: string;
+  id: Id;
   /** Entrypoint node id. */
   entry: string;
   steps: FlowStep[];
@@ -184,7 +190,7 @@ export type UnresolvedReason =
 
 export interface Diagnostic {
   /** Stable machine-readable code, such as `unresolved-call` or `file-too-large`. */
-  code: string;
+  code: Label;
   severity: 'info' | 'warning' | 'error';
   message: Label;
   /** For `unresolved-call`: why, so flows can be rebuilt from graph.json alone. */
