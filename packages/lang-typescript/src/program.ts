@@ -26,7 +26,7 @@ const DROPPED: (keyof ts.CompilerOptions)[] = [
 export interface RepoProgram {
   program: ts.Program;
   /** Repo-relative path of a program file, or undefined for TypeScript's own lib files. */
-  relative(fileName: string): string | undefined;
+  relative: (fileName: string) => string | undefined;
   diagnostics: Diagnostic[];
 }
 
