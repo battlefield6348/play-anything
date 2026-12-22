@@ -1,0 +1,27 @@
+T-P5-13 臨時地圖（CR-021、CR-022）驗證報告
+RESULT: PASS
+
+commit : 1b1867bacbaa7405180d18b0d827a277bf4dbf2c
+環境   : Linux 6.6.87.2-microsoft-standard-WSL2，Node v24.13.0
+時間   : 2026-12-22T10:44+08:00
+執行者 : validator subagent（內容由主 Session 精簡存檔）
+
+驗收標準
+1. 所有 node 與非 contains edge 都畫出                         PASS
+   E2E 通過；獨立檢查：地圖與 graph.json 皆為 nodes=1071、非 contains edges=793
+2. 檔案方框互不重疊（CR-022）                                  PASS
+   E2E 通過；獨立檢查：195 個檔案兩兩比對（含標籤）overlaps=0，最小間距 18.75
+3. 點擊地圖上的節點，Inspect 顯示該節點而非其外層檔案（E2E）   PASS
+   證據只有 E2E，獨立檢查沒有另做點擊測試
+4. CSP 下無錯誤                                                PASS
+   E2E 通過；獨立檢查 consoleErrors=[]
+
+命令（全部 exit=0）
+pnpm build / lint / typecheck / format:check / check:deps
+pnpm test           ai 1、model 22、layout 1、eval 47、viewer 10、analyzer-core 71、lang-typescript 28、cli 29
+pnpm test:security  2 passed
+pnpm test:e2e       14 passed
+
+獨立檢查：對 worktree 自身 analyze --out <暫存> 後 serve --graph <暫存>，以 Playwright（Chromium）量測。
+未對 ClickStack、verdaccio、Actual 執行擷取器（保留測試集規則）。
+未檢查：Chromium 以外的瀏覽器。
