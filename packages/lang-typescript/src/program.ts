@@ -10,6 +10,9 @@ const CODE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
 const LIB = /^lib\.[\w.-]+\.d\.ts$/;
 // lib.dom.d.ts is about 2.3 MB.
 const MAX_LIB_SIZE = 4 * 1024 * 1024;
+// Syntax or JSON nested deeper than this is not analyzed: TypeScript recurses over both, and
+// runs out of stack somewhere above 1000 levels.
+const MAX_DEPTH = 500;
 // Settings that name output or trace paths; nothing is written, so they are dropped.
 const DROPPED: (keyof ts.CompilerOptions)[] = [
   'outDir',
@@ -72,12 +75,34 @@ export function createRepoProgram(
       : fileName.startsWith(`${VIRTUAL_ROOT}/`)
         ? fileName.slice(VIRTUAL_ROOT.length + 1)
         : undefined;
+  // One hostile file must not end the analysis: TypeScript and the extractor recurse over the
+  // syntax tree, so a file nested too deeply is treated as missing.
+  const parse = <T extends ts.SourceFile>(create: () => T, path: string): T | undefined => {
+    try {
+      const file = create();
+      if (!deeperThan(file, MAX_DEPTH)) return file;
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error; // the parser itself ran out of stack
+    }
+    note('file-too-deep', 'warning', 'Not analyzed: nested too deeply', path);
+    return undefined;
+  };
+  const checked = new Set<string>();
   const refused = new Set<string>();
   const read = (fileName: string): string | undefined => {
     const path = relative(fileName);
     if (path === undefined) return undefined;
     try {
-      return fs.readText(path);
+      const text = fs.readText(path);
+      // Code is checked in getSourceFile; the rest (tsconfig, package.json, imported JSON) here,
+      // because TypeScript parses it in several places.
+      if (CODE.test(path) || checked.has(path)) return text;
+      if (!refused.has(path) && parse(() => ts.parseJsonText(fileName, text), path)) {
+        checked.add(path);
+        return text;
+      }
+      refused.add(path);
+      return undefined;
     } catch (error) {
       if (!(error instanceof SafeFsError)) throw error;
       if (error.code !== 'not-found' && !refused.has(path)) {
@@ -155,7 +180,10 @@ export function createRepoProgram(
     realpath: (f) => f,
     getSourceFile: (f, language) => {
       const text = readAny(f);
-      return text === undefined ? undefined : ts.createSourceFile(f, text, language, true);
+      if (text === undefined) return undefined;
+      const create = () => ts.createSourceFile(f, text, language, true);
+      const path = relative(f);
+      return path === undefined ? create() : parse(create, path); // no path: TypeScript's own lib
     },
     writeFile: () => {},
   };
@@ -354,6 +382,18 @@ export function createRepoProgram(
     ].forEach(outside);
     return parsed.options;
   }
+}
+
+/** Iterative: the tree may be too deep to recurse over. */
+function deeperThan(root: ts.Node, limit: number): boolean {
+  let level: ts.Node[] = [root];
+  for (let depth = 0; level.length > 0; depth++) {
+    if (depth > limit) return true;
+    const next: ts.Node[] = [];
+    for (const node of level) ts.forEachChild(node, (child) => void next.push(child));
+    level = next;
+  }
+  return false;
 }
 
 function includes(raw: unknown): string[] {

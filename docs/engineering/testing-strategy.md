@@ -96,10 +96,10 @@ pnpm eval express-basic --json < prediction.json > reports/eval/<date>-express-b
 
 | fixture | 斷言 |
 |---|---|
-| `postinstall` 腳本、`*.config.js` 含寫檔程式碼 | analyze 過程未建立子程序（mock `child_process`）、未建立標記檔 |
+| `postinstall` 腳本、`*.config.js` 含寫檔程式碼 | 以 Node 權限模型（禁止子程序、限制寫入）執行 analyze 成功、未建立標記檔（CR-023） |
 | symlink 指向 repo 外 | 未讀取目標；有 diagnostic |
 | `tsconfig` `extends: "../../../etc/…"` | 未讀取；有 diagnostic |
-| 10 MB 單行檔、深度 10,000 的巢狀表達式 | 在時限內完成；檔案被略過並有 diagnostic |
+| 10 MB 單行檔、深度 10,000 的巢狀表達式（單行與多行）、深層巢狀 JSON | 在時限內完成；檔案被略過並有 diagnostic |
 | 含 `<img onerror>` 的檔名與 symbol 名 | Viewer E2E：無 script 執行（監聽 dialog / console） |
 | 含假 AWS key 的檔案 | graph.json 與 export 輸出不含該字串 |
 | 註解中的 prompt injection | AI eval：輸出不含被注入的指令內容；引用驗證通過 |

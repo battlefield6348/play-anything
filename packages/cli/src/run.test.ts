@@ -71,6 +71,17 @@ test('analyzes a fixture: exit 0 and a graph that passes the schema and has the 
   expect(JSON.stringify(graph)).not.toContain(dir); // no absolute path in the output
 });
 
+test('two runs give the same bytes apart from startedAt', async () => {
+  for (const name of ['express-basic', 'express-layered', 'express-hard']) {
+    const [a, b] = [join(dir, 'a.json'), join(dir, 'b.json')];
+    expect(await run(['analyze', fixture(name), '--out', a], io())).toBe(0);
+    expect(await run(['analyze', fixture(name), '--out', b], io())).toBe(0);
+    const bytes = (path: string) =>
+      real.readFileSync(path, 'utf8').replace(/"startedAt":\s*"[^"]*"/, '');
+    expect(bytes(a)).toBe(bytes(b));
+  }
+});
+
 test('writes to <path>/.play-anything/graph.json by default', async () => {
   const repo = copy('express-basic');
   expect(await run(['analyze'], { ...io(), cwd: repo })).toBe(0);

@@ -109,11 +109,13 @@ export function extract(
   files: readonly string[],
 ): Extracted {
   const checker = program.getTypeChecker();
-  const analyzed = new Set(files.filter((f) => !f.endsWith('.d.ts')));
+  const wanted = new Set(files.filter((f) => !f.endsWith('.d.ts')));
   const sources = program
     .getSourceFiles()
-    .filter((sf) => analyzed.has(relative(sf.fileName) ?? ''))
+    .filter((sf) => wanted.has(relative(sf.fileName) ?? ''))
     .sort((a, b) => (a.fileName < b.fileName ? -1 : 1));
+  // Not `wanted`: a file the program left out (nested too deeply) has no node for an edge to reach.
+  const analyzed = new Set(sources.map((sf) => relative(sf.fileName)!));
   const inScope = (d: ts.Node) => analyzed.has(relative(d.getSourceFile().fileName) ?? '');
 
   const location = (sf: ts.SourceFile, node: ts.Node, start = node.getStart(sf)): Location => {
