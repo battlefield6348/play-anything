@@ -1,12 +1,10 @@
-// Interim map (T-P5-13): files contain their symbols (Cytoscape compound nodes), laid out by
-// Cytoscape's own cose. shortcut: replaced by the map view of T-P5-03, which uses the elkjs
-// layout and module areas from P4.
+// Interim map (T-P5-13): files contain their symbols (Cytoscape compound nodes), placed by
+// packLayout. shortcut: replaced by the map view of T-P5-03, which uses the elkjs layout and
+// module areas from P4.
 import cytoscape, { type Core } from 'cytoscape';
 import { useEffect, useRef } from 'react';
 import type { Element } from './graphIndex.js';
-
-// cose takes seconds beyond a few thousand nodes; larger graphs get a grid until T-P5-03.
-const COSE_LIMIT = 2000;
+import type { Position } from './packLayout.js';
 
 const STYLE: cytoscape.StylesheetJson = [
   {
@@ -50,10 +48,12 @@ const STYLE: cytoscape.StylesheetJson = [
 
 export function GraphView({
   elements,
+  positions,
   selected,
   onSelect,
 }: {
   elements: Element[];
+  positions: Map<string, Position>;
   selected: string | undefined;
   onSelect: (id: string) => void;
 }) {
@@ -63,12 +63,11 @@ export function GraphView({
   select.current = onSelect;
 
   useEffect(() => {
-    const nodes = elements.filter((e) => e.group === 'nodes').length;
     const cy = cytoscape({
       container: container.current,
       elements,
       style: STYLE,
-      layout: nodes <= COSE_LIMIT ? { name: 'cose', animate: false } : { name: 'grid' },
+      layout: { name: 'preset', positions: Object.fromEntries(positions) },
       selectionType: 'single',
       boxSelectionEnabled: false,
     });
@@ -82,7 +81,7 @@ export function GraphView({
       core.current = undefined;
       cy.destroy();
     };
-  }, [elements]);
+  }, [elements, positions]);
 
   useEffect(() => {
     const cy = core.current;

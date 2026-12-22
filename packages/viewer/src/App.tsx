@@ -5,6 +5,7 @@ import { indexGraph, toElements } from './graphIndex.js';
 import { Inspect } from './Inspect.js';
 import { loadGraph, type LoadResult } from './load.js';
 import { Outline } from './Outline.js';
+import { packLayout } from './packLayout.js';
 
 export function App({ load = loadGraph }: { load?: () => Promise<LoadResult> }) {
   const [result, setResult] = useState<LoadResult | undefined>();
@@ -60,13 +61,19 @@ class Fallback extends Component<{ children: ReactNode }, { failed: boolean }> {
 function Explorer({ graph }: { graph: Graph }) {
   const index = useMemo(() => indexGraph(graph), [graph]);
   const elements = useMemo(() => toElements(graph, index), [graph, index]);
+  const positions = useMemo(() => packLayout(index), [index]);
   const [selected, setSelected] = useState<string | undefined>();
   return (
     <div className="explorer">
       <Summary graph={graph} />
       <div className="panes">
         <Outline index={index} selected={selected} onSelect={setSelected} />
-        <GraphView elements={elements} selected={selected} onSelect={setSelected} />
+        <GraphView
+          elements={elements}
+          positions={positions}
+          selected={selected}
+          onSelect={setSelected}
+        />
         <Inspect index={index} id={selected} onSelect={setSelected} />
       </div>
     </div>

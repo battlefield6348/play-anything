@@ -99,6 +99,26 @@ test('the map draws every node and every edge other than contains', async () => 
   expect(edges).toBe(graph.edges.filter((e) => e.kind !== 'contains').length);
 });
 
+test('no two files overlap on the map', async () => {
+  const files = graph.nodes.filter((n) => n.kind === 'file').map((n) => n.id);
+  expect(files.length).toBeGreaterThan(10);
+  const overlaps = await page.getByTestId('graph').evaluate((el, ids) => {
+    const c = (el as unknown as { _cyreg: { cy: CyLike } })._cyreg.cy;
+    const boxes = ids.map((id) => c.getElementById(id).renderedBoundingBox({}));
+    return ids.flatMap((id, i) =>
+      ids
+        .slice(i + 1)
+        .filter((_, k) => {
+          const a = boxes[i]!;
+          const b = boxes[i + 1 + k]!;
+          return a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+        })
+        .map((other) => `${id} / ${other}`),
+    );
+  }, files);
+  expect(overlaps).toEqual([]);
+});
+
 test('the panel shows each sampled node exactly as the IR says, source lines included', async () => {
   const where = (l: { file: string; startLine: number; endLine: number }) =>
     `${l.file}:${l.startLine}–${l.endLine}`;
