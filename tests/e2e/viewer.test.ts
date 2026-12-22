@@ -97,7 +97,7 @@ test('a damaged graph.json shows an error instead of a blank page', async () => 
   await page.close();
 });
 
-test('a graph over the cose limit is laid out as a grid without errors', async () => {
+test('a graph of over 2000 nodes opens without errors', async () => {
   // 2 × 1100 generated nodes (files, each containing one function) on top of a fixture graph.
   const graph = JSON.parse(graphs.get('express-basic')!) as Graph;
   const evidence = graph.nodes[0]!.evidence;

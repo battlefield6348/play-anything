@@ -4,7 +4,7 @@
 > 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
 > **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
 
-最後更新：2026-12-21
+最後更新：2026-12-22
 
 ## 1. 授權狀態
 
@@ -74,6 +74,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-22 | P5 Session | T-P5-13 重做排版（CR-022）：cose 使檔案方框重疊到無法使用，改為確定性的巢狀列排版，E2E 新增不重疊檢查；中文標籤以兩倍寬計。Reviewer 兩輪 APPROVE，Validator PASS。待負責人：抽查 T-P3-11、同意 PR #31、#33（安全邊界） | 1b1867b |
 | 2026-12-21 | P5 Session | T-P5-13 + T-P5-05 COMPLETED（CR-021）：臨時地圖（Cytoscape compound、cose，> 2000 節點用 grid）、鍵盤可用的檔案清單、Inspect（evidence、呼叫者／被呼叫者、經 /api/source 的原始碼行）；預先佔位 Cytoscape 的 inline style 以維持 CSP。**第一版可試用**：analyze → serve。 |
 | 2026-12-21 | P5 Session | T-P5-08 COMPLETED（CR-020）：`play-anything serve`，只綁 127.0.0.1；graph.json 與 /api/source 需 token；檢查 Host／Origin；CSP；/api/source 只給 graph 中的檔案並經 SafeFs；`pnpm test:security` 跑 serve-requests.json。 |
 | 2026-12-21 | P5 Session | T-P5-02 COMPLETED（CR-019）：React + Vite Viewer 骨架，從同源載入 graph.json，schema major 不同時提示重新分析；E2E 以 Playwright 開啟 3 個 fixture 的 analyze 輸出，並斷言沒有對外請求；vite 固定 8.4.2（不放寬 pnpm 的 minimumReleaseAge）。 |

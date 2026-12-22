@@ -111,7 +111,7 @@
 | T-P5-10 | E2E 與效能測試 | 首次使用流程 E2E；效能門檻 | T-P5-03..09 | P0 | Playwright 套件 | 首次使用流程 E2E 通過；5k 節點初次可互動 ≤ 3 秒、fps ≥ 30（或 D7 修改後的值） | CI | 1 | NOT_STARTED | |
 | T-P5-11 | 人工驗收腳本 | 負責人執行 `phases/P5-viewer-prototype.md` 的腳本 | T-P5-10 | P0 | 簽核紀錄 | 腳本所有步驟在時限內完成 | 簽核 | 0.5 | NOT_STARTED | |
 | T-P5-12 | CodeTour 匯出 | Quest → `.tour` | T-P5-06 | P2 | | 匯出檔符合 CodeTour schema；每步 file/line 與 IR 一致 | 單元 | 0.5 | NOT_STARTED | |
-| T-P5-13 | 臨時地圖（CR-021） | Cytoscape compound：file 包含 symbol；巢狀列排版（CR-022）；檔案清單可用鍵盤選取；點擊節點開 Inspect | T-P5-02 | P0 | `packages/viewer` | 所有 node 與非 contains edge 都畫出；檔案方框互不重疊（CR-022）；在地圖上點擊節點，Inspect 顯示該節點而非其外層檔案（E2E）；CSP 下無錯誤 | Playwright | 0.5 | IN_VALIDATION | 72c36d7, 2aa11c1；`reports/validation/T-P5-05_T-P5-13-2026-12-21.txt`；Reviewer 第二輪 APPROVE；T-P5-03 完成時取代 |
+| T-P5-13 | 臨時地圖（CR-021） | Cytoscape compound：file 包含 symbol；巢狀列排版（CR-022）；檔案清單可用鍵盤選取；點擊節點開 Inspect | T-P5-02 | P0 | `packages/viewer` | 所有 node 與非 contains edge 都畫出；檔案方框互不重疊（CR-022）；在地圖上點擊節點，Inspect 顯示該節點而非其外層檔案（E2E）；CSP 下無錯誤 | Playwright | 0.5 | COMPLETED | 72c36d7, 2aa11c1, 580a946, 1b1867b；`reports/validation/T-P5-05_T-P5-13-2026-12-21.txt`；`reports/validation/T-P5-13-2026-12-22.txt`；CR-022 修正經 Reviewer 第二輪 APPROVE；T-P5-03 完成時取代 |
 
 ## P6 理解成效 Pilot（Gate G-B）
 
