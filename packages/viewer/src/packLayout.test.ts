@@ -28,3 +28,20 @@ test('places every node without children, the same way each time, with no two on
     for (const b of all.slice(i + 1))
       expect(Math.abs(a.x - b.x) >= 40 || Math.abs(a.y - b.y) >= 48).toBe(true);
 });
+
+test('leaves room for Chinese labels, and a name that is not text does not break the map', () => {
+  const name = '使用者帳號管理服務模組訂單處理功能';
+  const nodes: object[] = [
+    { id: 'f', name: 'f.ts', kind: 'file' },
+    { id: 'bad', name: 5, kind: 'symbol' },
+  ];
+  const edges = [{ id: 'c', kind: 'contains', from: 'f', to: 'bad' }];
+  for (let i = 0; i < 12; i++) nodes.push({ id: `n${i}`, name, kind: 'symbol' });
+  const at = packLayout(indexGraph({ nodes, edges } as unknown as Graph));
+  expect([...at.values()].every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))).toBe(true);
+  const all = [...at].filter(([id]) => id !== 'bad').map(([, p]) => p);
+  for (const [i, a] of all.entries())
+    for (const b of all.slice(i + 1))
+      // 10 px font: a Chinese character is 10 px wide
+      expect(Math.abs(a.x - b.x) >= name.length * 10 || Math.abs(a.y - b.y) >= 48).toBe(true);
+});

@@ -19,6 +19,10 @@ interface Box {
   at: [string, Position][];
 }
 
+/** Label width; CJK and other non-Latin characters count as two. String(): a hand-edited graph may
+ * have a name that is not text, and one NaN would put every box in the same place. */
+const textWidth = (text: string) => String(text).replace(/[^ -ÿ]/g, 'xx').length * CHAR;
+
 /** Rows of boxes, left to right, about as wide as they are high. */
 function pack(boxes: Box[]): Box {
   const area = boxes.reduce((sum, b) => sum + (b.w + GAP) * (b.h + GAP), 0);
@@ -42,7 +46,7 @@ function pack(boxes: Box[]): Box {
 /** Positions of the nodes without children; Cytoscape sizes the boxes around them. */
 export function packLayout(index: GraphIndex): Map<string, Position> {
   const box = (id: string): Box => {
-    const text = label(index.byId.get(id)!).length * CHAR;
+    const text = textWidth(label(index.byId.get(id)!));
     const children = index.children.get(id);
     if (!children) {
       const w = Math.max(40, text);
