@@ -94,7 +94,28 @@ it('keeps long quests when there are too many', () => {
 });
 
 it('reads a route only from the call the handler is in', () => {
-  expect(routeTitle(`app.get('/a', b);\nconst f = () => {`, 2, 11)).toBeUndefined();
+  const title = (before: string) => {
+    const lines = `${before}() => {`.split('\n');
+    return routeTitle(lines.join('\n'), lines.length, lines.at(-1)!.indexOf('() => {') + 1);
+  };
+  expect(title(`app.get('/a', b);\nconst f = `)).toBeUndefined();
+  expect(title(`app.get('/a', b)\nlist.forEach(`)).toBeUndefined();
+  expect(title(`cache.get('user', `)).toBeUndefined();
+  expect(title(`app.get(\n  '/a',\n  can('read'),\n  wrap(`)).toBe('GET /a');
+});
+
+it('knows every function a line calls, also when an earlier line called it first', () => {
+  const twice = call('src/b.ts#create', 'src/b.ts#check', 5);
+  twice.evidence.push({ type: 'semantic', location: at('src/b.ts', 9), analyzer: 't' });
+  const { npcs } = buildWorld(
+    { ...graph, edges: [twice, call('src/b.ts#create', 'src/lib/c.ts#token', 9)] },
+    {},
+  );
+  const calls = npcs.find((n) => n.label === 'create')!.calls;
+  expect(calls.filter((c) => c.lines.includes(9)).map((c) => c.to.split('#')[1])).toEqual([
+    'check',
+    'token',
+  ]);
 });
 
 it('keeps repository text inside its script element', () => {

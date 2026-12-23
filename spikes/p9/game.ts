@@ -134,6 +134,12 @@ function deliver() {
     return;
   }
   if (to.id !== next.npc) {
+    // One line can call several functions: that answer is right too, only not the one we want now.
+    const { calls } = npcs.get(next.from!)!;
+    if (calls.some((c) => c.to === to.id && c.lines.includes(next.line!))) {
+      toast(`這一行也會呼叫 ${to.label}，但現在要找的是另一位（不扣心）`);
+      return;
+    }
     quest.hearts--;
     if (quest.hearts > 0) {
       toast(`✗ ${npcs.get(next.from!)!.label} 這一行呼叫的不是 ${to.label}`);

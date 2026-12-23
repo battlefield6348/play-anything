@@ -5,6 +5,8 @@ export interface Call {
   to: string;
   file: string;
   line: number;
+  /** Every line that makes this call; `line` is the first. */
+  lines: number[];
 }
 export interface Npc {
   id: string;
@@ -74,7 +76,11 @@ export function routeTitle(source: string, startLine: number, startCol: number) 
     ...lines.slice(Math.max(0, startLine - 4), startLine - 1),
     (lines[startLine - 1] ?? '').slice(0, startCol - 1),
   ].join('\n');
-  const m = /\.(get|post|put|patch|delete)\(\s*(['"`])([^'"`\n]*)\2[^;{}]*$/.exec(before);
+  // An unmatched `)` means that call ended before the handler.
+  const m =
+    /\.(get|post|put|patch|delete)\(\s*(['"`])(\/[^'"`\n]*)\2(?:[^;{}()]|\([^()]*\)|\()*$/.exec(
+      before,
+    );
   return m ? `${m[1]!.toUpperCase()} ${m[3]}` : undefined;
 }
 
@@ -138,20 +144,22 @@ export function buildWorld(graph: Graph, sources: Record<string, string>): World
       if (e.to.startsWith('file:')) imports.get(from)!.add(e.to.slice(5));
     }
     if (e.kind !== 'calls' || e.from === e.to || !npcs.has(e.from) || !npcs.has(e.to)) continue;
-    const site = e.evidence
+    const sites = e.evidence
       .map((v) => v.location)
-      .sort((a, b) => a.startLine - b.startLine || a.startCol - b.startCol)[0]!;
+      .sort((a, b) => a.startLine - b.startLine || a.startCol - b.startCol);
+    const site = sites[0]!;
     callSites.push({
       from: e.from,
       to: e.to,
       file: site.file,
       line: site.startLine,
+      lines: sites.map((s) => s.startLine),
       col: site.startCol,
     });
   }
   callSites.sort((a, b) => a.line - b.line || a.col - b.col || byText(a.to, b.to));
-  for (const { from, to, file, line } of callSites) {
-    npcs.get(from)!.calls.push({ to, file, line });
+  for (const { from, to, file, line, lines } of callSites) {
+    npcs.get(from)!.calls.push({ to, file, line, lines });
     npcs.get(to)!.callers++;
   }
 

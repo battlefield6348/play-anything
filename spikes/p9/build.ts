@@ -3,6 +3,7 @@
 import { createSafeFs, SafeFsError } from '@play-anything/analyzer-core';
 import type { Graph } from '@play-anything/model';
 import { build } from 'esbuild';
+import { fileURLToPath } from 'node:url';
 import { page } from './page.ts';
 import { buildWorld, isTest } from './world.ts';
 
@@ -24,9 +25,11 @@ for (const node of graph.nodes) {
     process.stderr.write(`Skipped ${error.message}\n`);
   }
 }
+// A stop whose code cannot be shown cannot be solved, so it does not enter the world.
+graph.nodes = graph.nodes.filter((n) => !n.location || n.location.file in sources);
 const world = buildWorld(graph, sources);
 const bundle = await build({
-  entryPoints: [new URL('game.ts', import.meta.url).pathname],
+  entryPoints: [fileURLToPath(new URL('game.ts', import.meta.url))],
   bundle: true,
   minify: true,
   write: false,

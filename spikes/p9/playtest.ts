@@ -80,10 +80,12 @@ await page.waitForFunction(() => game.quest()?.at === 0);
 await page.waitForTimeout(300);
 await shot('2-start');
 
-const wrong = world.npcs.find(
-  (n) => n.file === npc(quest.steps[0]!.npc).file && !quest.steps.some((s) => s.npc === n.id),
+const first = npc(quest.steps[0]!.npc);
+const others = world.npcs.filter(
+  (n) => !quest.steps.some((s) => s.npc === n.id) && !first.calls.some((c) => c.to === n.id),
 );
-assert(wrong, 'no wrong character to try in the first room');
+const wrong = others.find((n) => n.file === first.file) ?? others[0];
+assert(wrong, 'no wrong character to try');
 await page.keyboard.press('Escape');
 await walkTo(wrong);
 await page.keyboard.press('KeyF');
