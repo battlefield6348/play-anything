@@ -4,7 +4,7 @@
 > 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
 > **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
 
-最後更新：2026-12-21
+最後更新：2026-12-23
 
 ## 1. 授權狀態
 
@@ -64,7 +64,11 @@
 - Pipeline（T-P3-04）：分析階段多為同步，SIGINT handler 在同步階段執行中無法執行；T-P3-07 的 handler 須設旗標，由 `ctx.checkpoint()` 讀取（或改由 checkpoint 檢查），Ctrl-C 才會在下一個 checkpoint 生效。`writeFileAtomic` 的輸出路徑必須來自使用者（T-P3-07 審查須確認）。
 - `writeFileAtomic`：被強制終止的執行會留下 `.<檔名>.<pid>.<hex>.tmp`，不會阻擋之後的寫入，但沒有清理；T-P3-07 可在寫入前清除同目錄中舊的暫存檔（只刪符合此格式且非本程序者）。
 
+- 分析器（#29 的 `extract`）把同一檔案中同名的巢狀函式併成一個 ID（例：`spikes/p2/express/routes.ts` 的兩個 `walk`），位置與呼叫會對不上；T-P9-01 審查發現，待另開 Task。
+
 ## 6. 下一個 Task
+
+**P9 原型**：負責人試玩 `spikes/p9`（T-P9-01 標準 3），決定遊戲方向與 P9 是否提前。
 
 **P3**：T-P3-11（等負責人抽查 `eval/gt-holdout-review.md` §3，之後打 tag `gt-holdout-v1` 並量測）∥ T-P3-06（擷取，移植 spike）→ T-P3-07（CLI）。
 
@@ -72,6 +76,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-23 | P9 Session | T-P9-01 IN_VALIDATION（CR-023）：可玩原型 `spikes/p9`，檔案 = 房間、函式 = 角色、呼叫鏈 = 任務；3 個 repo 自動試玩通過。Reviewer 兩輪（第一輪 major：同一行多個呼叫會誤扣心）APPROVE，Validator 標準 1、2 PASS；標準 3 待負責人試玩 | e5737d3 |
 | 2026-12-21 | P5 Session | T-P5-01 COMPLETED：5k 節點合成 graph，原生 Windows Chrome（Intel 內顯）下 Cytoscape.js canvas 2.7 秒／45.7 fps、Sigma.js 2.0 秒／60 fps，兩者都達標，依 ADR-0003 維持 Cytoscape.js；WSL2 經 Mesa D3D12 的 GPU 路徑會讓 canvas 2D 慢到 11 fps，不作判定依據（第一版報告曾因此誤選 Sigma.js，審查後更正）。風險：可互動時間接近 3 秒，T-P5-10 重量。 |
 | 2026-12-21 | P3 Session | T-P3-04 COMPLETED：`runPipeline`（依序執行；取消時 reject 不寫檔；以時鐘判定總時間上限，各階段呼叫 `ctx.checkpoint()`，逾時回傳最後完成的狀態並標 partial + diagnostic）；`writeFileAtomic`（隨機暫存檔名 + `O_EXCL` + fsync + rename）。Reviewer 三輪（第一輪 blocker：計時器在同步階段永不觸發）APPROVE，Validator PASS（SIGKILL 測試）。屬安全邊界，PR 待負責人同意 | 72ac3fc |
 | 2026-12-21 | P3 Session | T-P3-05 COMPLETED：TS Program 經虛擬根目錄 `/__repo__` 建立，repo 與 TypeScript lib 都只經 SafeFs 讀取（不使用 `ts.sys`）；extends／paths／include／baseUrl／rootDirs 指向外部時拒絕並寫 diagnostic；import 不能載入 Discover 排除的檔案；plugins／types 關閉。Reviewer 兩輪（第一輪 3 major）APPROVE，Validator 以權限模型與 fs 追蹤確認 0 次外部讀取。屬安全邊界，PR 待負責人同意 | a3f7827 |

@@ -1,0 +1,68 @@
+T-P9-01 可玩原型 — Validator 報告（2026-12-23）
+結果：標準 (1) PASS、標準 (2) PASS、標準 (3) 待負責人
+對象：feat/p9-game-spike @ e5737d3b1cd71d90aa9a94326b66dfa203b5d677；Linux 6.6.87.2-microsoft-standard-WSL2；Node v24.13.0；執行前 git status 乾淨
+試玩 repo：realworld @ 30b68e1e881462b2f4164ea09ab4c4f5699c7b0b（只讀，未執行）；HTML 由本次重新產生
+以下為完整命令輸出
+
+=== build
+$ node build.ts /tmp/claude-1000/s/948253611668/scratchpad/repos/realworld < /tmp/claude-1000/s/948253611668/scratchpad/realworld-graph.json > /tmp/claude-1000/s/948253611668/scratchpad/validation/game.html
+27 rooms, 76 characters, 20 quests
+exit=0
+
+=== test
+$ pnpm --filter @play-anything/spike-p9 test
+2026-12-23T11:47:11+08:00
+$ vitest run
+
+ RUN  v5.1.2 /home/ryan/projects/play-anything/spikes/p9
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  11:47:12
+   Duration  191ms (tests 41%, import 30%, transform 21%, worker 8%)
+
+exit=0
+2026-12-23T11:47:12+08:00
+
+=== typecheck
+$ pnpm --filter @play-anything/spike-p9 typecheck
+2026-12-23T11:47:11+08:00
+$ tsc -p tsconfig.json
+exit=0
+2026-12-23T11:47:13+08:00
+
+=== lint
+$ pnpm lint
+2026-12-23T11:47:11+08:00
+$ eslint .
+exit=0
+2026-12-23T11:47:16+08:00
+
+=== format
+$ pnpm format:check
+2026-12-23T11:47:11+08:00
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+2026-12-23T11:47:13+08:00
+
+=== deps
+$ pnpm check:deps
+2026-12-23T11:47:11+08:00
+$ depcruise packages --config .dependency-cruiser.cjs
+
+✔ no dependency violations found (38 modules, 51 dependencies cruised)
+
+exit=0
+2026-12-23T11:47:12+08:00
+
+=== playtest
+$ pnpm --filter @play-anything/spike-p9 playtest /tmp/claude-1000/s/948253611668/scratchpad/validation/game.html /tmp/claude-1000/s/948253611668/scratchpad/validation/shots
+2026-12-23T11:47:11+08:00
+$ node playtest.ts /tmp/claude-1000/s/948253611668/scratchpad/validation/game.html /tmp/claude-1000/s/948253611668/scratchpad/validation/shots
+PASS: main, 8 stops, keyboard only
+exit=0
+2026-12-23T11:48:05+08:00
+

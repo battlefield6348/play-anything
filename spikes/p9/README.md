@@ -24,7 +24,7 @@ node playtest.ts dist/game.html [截圖資料夾]                               
 
 ## 已知限制
 
-- route 名稱（例如 `POST /users`）是用正規表示式從原始碼讀出的猜測，不含 mount 前綴（實際可能是 `/api/users`）；正式做法等 P4 的 route 偵測。
+- route 名稱（例如 `POST /users`）是用正規表示式從原始碼讀出的猜測，不含 mount 前綴（實際可能是 `/api/users`）；正式做法等 P4 的 route 偵測。middleware 有兩層以上括號時（`auth(can('read'))`）會漏抓，顯示為 `anonymous @行號`；單行極長的檔案（壓縮過的程式碼）會讓產生變慢。
 - 不含外部呼叫（資料庫、套件）、middleware 和無法解析的呼叫；目前不會提示玩家有缺漏。
 - 測試檔不會出現在世界中。每個任務最多 8 站，最多列出 20 個任務。
 - 一行呼叫多個函式時，任務只認其中一位；交給同一行的其他人不扣心，但會請你再找。

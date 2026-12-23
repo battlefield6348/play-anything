@@ -152,4 +152,4 @@
 
 | ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T-P9-01 | 可玩原型（spike） | graph.json → 可走動的 2D 世界；檔案 = 房間、函式 = 角色、呼叫鏈 = 任務。拋棄式程式碼 | T-P3-01、T-P3-02；graph 由 #31 的 `analyze` 產生 | P0 | `spikes/p9/` + README | (1) 單元測試：任務順序與呼叫位置一致、每個角色都走得到、repo 內容不能跳出 `<script>`；(2) 自動試玩只用鍵盤完成一個真實 repo 的任務，且交錯對象會扣愛心，無 console error、無對外請求；(3) 負責人試玩並決定方向 | `pnpm --filter @play-anything/spike-p9 test`；`pnpm --filter @play-anything/spike-p9 playtest <html>`；負責人試玩 | 1 | IN_PROGRESS | |
+| T-P9-01 | 可玩原型（spike） | graph.json → 可走動的 2D 世界；檔案 = 房間、函式 = 角色、呼叫鏈 = 任務。拋棄式程式碼 | T-P3-01、T-P3-02；graph 由 #31 的 `analyze` 產生 | P0 | `spikes/p9/` + README | (1) 單元測試：任務順序與呼叫位置一致、每個角色都走得到、repo 內容不能跳出 `<script>`；(2) 自動試玩只用鍵盤完成一個真實 repo 的任務，且交錯對象會扣愛心，無 console error、無對外請求；(3) 負責人試玩並決定方向 | `pnpm --filter @play-anything/spike-p9 test`；`pnpm --filter @play-anything/spike-p9 playtest <html>`；負責人試玩 | 1 | IN_VALIDATION | e17c0cf、e5737d3；`reports/validation/T-P9-01-2026-12-23.txt`（標準 1、2 PASS）；Reviewer 第二輪 APPROVE；標準 3 待負責人試玩 |
