@@ -60,6 +60,11 @@ for (const skill of ['good', 'bad', 'idle'] as const) {
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('request', (r) => r.url() === pathToFileURL(html).href || problems.push(r.url()));
   await page.clock.install();
+  // Same dice every run, so a check cannot pass or fail by luck.
+  await page.addInitScript(() => {
+    let seed = 1;
+    Math.random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  });
   await page.goto(pathToFileURL(html).href);
   const state = () => page.evaluate(() => game.state());
   const shot = async (name: string) => {
@@ -71,9 +76,12 @@ for (const skill of ['good', 'bad', 'idle'] as const) {
   let now = await state();
   for (let second = 0; second < MINUTES * 60 && now.phase === 'playing'; second++) {
     await page.clock.runFor(1000);
+    const before = now.seen.length;
     now = await state();
     if (second === 20 || second === 60) await shot(`${second}s`);
+    if (now.seen.length > before) await shot(`rule-${now.seen.length}`);
   }
+  await page.clock.runFor(3000);
   await shot('end');
   played[skill] = now;
   now.seen.forEach((name) => seen.add(name));
