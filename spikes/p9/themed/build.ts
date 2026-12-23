@@ -1,4 +1,6 @@
 // node themed/build.ts <repo> <graph.json> <folder with design.json, game.js, game.css> [screenshots]
+// Use - as the graph for a language the analyzer does not read yet: quotes are then checked against
+// the source files only.
 // Checks the design against the source, writes <folder>/game.html, then plays it in a browser.
 // The page embeds parts of the repository's source: do not share it for private code.
 import { createSafeFs, SafeFsError, writeFileAtomic } from '@play-anything/analyzer-core';
@@ -13,13 +15,15 @@ const [repo, graphFile, folder, shots] = process.argv.slice(2);
 if (!repo || !graphFile || !folder)
   throw new Error('Usage: node themed/build.ts <repo> <graph.json> <folder> [screenshots]');
 
-const graph = JSON.parse(
-  createSafeFs(dirname(resolve(graphFile))).readText(basename(graphFile)),
-) as Graph;
-const files = new Set(graph.nodes.filter((n) => n.kind === 'file').map((n) => n.id.slice(5)));
+const SOURCE = /\.(ts|tsx|js|mjs|go|py|java|kt|cs|rb|php|rs|sql)$/;
+function graphFiles(path: string) {
+  const graph = JSON.parse(createSafeFs(dirname(resolve(path))).readText(basename(path))) as Graph;
+  return new Set(graph.nodes.filter((n) => n.kind === 'file').map((n) => n.id.slice(5)));
+}
+const files = graphFile === '-' ? undefined : graphFiles(graphFile);
 const fs = createSafeFs(repo);
 const read = (file: string) => {
-  if (!files.has(file)) return undefined;
+  if (!(files ? files.has(file) : SOURCE.test(file))) return undefined;
   try {
     return fs.readText(file);
   } catch (error) {
