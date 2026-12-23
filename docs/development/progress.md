@@ -13,7 +13,7 @@
 | 前期研究與規劃 | 完成，負責人已確認 D1–D6、D8 | 負責人 / 2026-12-15 |
 | P0–P2 開發 | **已授權**（D8） | 負責人 / 2026-12-15 |
 | P3–P5 開發 | **已授權**（P2 Gate G-A 簽核後） | 負責人 / 2026-12-21 |
-| P9 可玩原型（只有 T-P9-01、T-P9-02，CR-023、CR-024） | **已授權** | 負責人 / 2026-12-23 |
+| P9 可玩原型（只有 T-P9-01、T-P9-02，CR-023–CR-025） | **已授權** | 負責人 / 2026-12-23 |
 | P6 以後（其餘） | 未授權 | — |
 
 ## 2. 目前階段
@@ -68,7 +68,7 @@
 
 ## 6. 下一個 Task
 
-**P9 原型**：負責人試玩三個生成的遊戲（T-P9-02 標準 3），決定方向與 P9 是否提前；採用時須先修 ADR-0008 與安全設計。T-P9-02 尚待 Reviewer / Validator。
+**P9 原型**：等負責人對改版（CR-025，一次一個問題）的評語，決定 P9 是否提前；採用時須先修 ADR-0008 與安全設計。
 
 **P3**：T-P3-11（等負責人抽查 `eval/gt-holdout-review.md` §3，之後打 tag `gt-holdout-v1` 並量測）∥ T-P3-06（擷取，移植 spike）→ T-P3-07（CLI）。
 
@@ -76,6 +76,7 @@
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-23 | P9 Session | T-P9-02 改版（CR-025）：內容必須是 repo 的邏輯、一次一個問題；以兩個私有 Go 專案產生並通過 `build.ts` 與只點發亮處的操作測試（產物不納入版本控制）。負責人指示將 P9 spike 合併至 `main` | 見本 PR |
 | 2026-12-23 | P9 Session | T-P9-02 IN_REVIEW（CR-024）：負責人要求依 repo 領域生成遊戲。`spikes/p9/themed` 的指南 + 檢查工具；三個獨立 agent 做出倉庫（堆高機對帳）、醫院（醫師調度）、使用者指定的太空射擊，都通過 `build.ts`。遊戲含第三方原始碼片段，不納入版本控制 | 見分支 `feat/p9-themed-games` |
 | 2026-12-23 | P9 Session | T-P9-01 IN_VALIDATION（CR-023）：可玩原型 `spikes/p9`，檔案 = 房間、函式 = 角色、呼叫鏈 = 任務；3 個 repo 自動試玩通過。Reviewer 兩輪（第一輪 major：同一行多個呼叫會誤扣心）APPROVE，Validator 標準 1、2 PASS；標準 3 待負責人試玩 | e5737d3 |
 | 2026-12-21 | P5 Session | T-P5-01 COMPLETED：5k 節點合成 graph，原生 Windows Chrome（Intel 內顯）下 Cytoscape.js canvas 2.7 秒／45.7 fps、Sigma.js 2.0 秒／60 fps，兩者都達標，依 ADR-0003 維持 Cytoscape.js；WSL2 經 Mesa D3D12 的 GPU 路徑會讓 canvas 2D 慢到 11 fps，不作判定依據（第一版報告曾因此誤選 Sigma.js，審查後更正）。風險：可互動時間接近 3 秒，T-P5-10 重量。 |

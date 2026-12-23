@@ -34,10 +34,10 @@ node playtest.ts dist/game.html [截圖資料夾]                               
 
 ## `themed/`：依 repo 的領域生成遊戲（T-P9-02）
 
-上面的原型不論什麼 repo 都是同一個遊戲。`themed/` 換一種做法：讓使用者自己的 coding agent 依 [`GUIDE.md`](themed/GUIDE.md) 讀懂 repo、設計並寫出屬於它的遊戲；使用者也可以直接指定想要的遊戲。`themed/build.ts` 負責查核：每條規則引用的程式碼必須真的存在，遊戲必須「懂規則會贏、不懂會輸、不動不會贏」。
+上面的原型不論什麼 repo 都是同一個遊戲。`themed/` 換一種做法：讓使用者自己的 coding agent 依 [`GUIDE.md`](themed/GUIDE.md) 讀懂 repo，把它的規則做成一題一題的問題；使用者也可以直接指定想要的遊戲（CR-025）。`themed/build.ts` 負責查核：每條規則引用的程式碼必須真的存在，遊戲必須「懂規則會贏、不懂會輸、不動不會贏」。
 
 ```sh
-node themed/build.ts <repo> <graph.json> <含 design.json、game.js、game.css 的資料夾> [截圖資料夾]
+node themed/build.ts <repo> <graph.json 或 -> <含 design.json、game.js、game.css 的資料夾> [截圖資料夾]
 ```
 
 已知限制：引用存在不代表解讀正確；CSP 擋不住頁面跳轉，生成的遊戲還沒有放進 sandbox。`game.html` 含部分原始碼，私有 repo 的不要外流。
