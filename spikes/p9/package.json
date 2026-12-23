@@ -1,0 +1,22 @@
+{
+  "name": "@play-anything/spike-p9",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "P9 playable prototype (T-P9-01): throwaway code, not a product package.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "game": "node build.ts",
+    "playtest": "node playtest.ts"
+  },
+  "dependencies": {
+    "@play-anything/analyzer-core": "workspace:*",
+    "@play-anything/model": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}

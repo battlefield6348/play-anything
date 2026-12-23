@@ -145,3 +145,12 @@
 | T-P8-06 | 發布流程 | release-please、npm provenance、dry-run | T-P8-01 | P0 | | `npm publish --dry-run` 成功；安裝後 `npx play-anything --version` 正確（乾淨環境） | CI | 1 | NOT_STARTED | |
 | T-P8-07 | 獨立安全審查 | 對照 threat model 全面檢查；更新 threat model | T-P8-02..04 | P0 | 審查報告 | 無未解決的 high / critical 發現；`pnpm audit --prod` 無 high 以上 | 報告 + 命令 | 1 | NOT_STARTED | |
 | T-P8-08 | Release candidate 驗收 | 對照 Release Criteria | 全部 | P0 | `acceptance-reports/P8-report.md` | `mvp-scope.md` §5 每一條 PASS；**負責人核准公開發布** | Validator + 負責人 | 0.5 | NOT_STARTED | |
+
+## P9 遊戲世界層
+
+只有 T-P9-01（CR-023）與 T-P9-02（CR-024）已授權；其餘 Task 待負責人試玩後規劃。
+
+| ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T-P9-01 | 可玩原型（spike） | graph.json → 可走動的 2D 世界；檔案 = 房間、函式 = 角色、呼叫鏈 = 任務。拋棄式程式碼 | T-P3-01、T-P3-02；graph 由 #31 的 `analyze` 產生 | P0 | `spikes/p9/` + README | (1) 單元測試：任務順序與呼叫位置一致、每個角色都走得到、repo 內容不能跳出 `<script>`；(2) 自動試玩只用鍵盤完成一個真實 repo 的任務，且交錯對象會扣愛心，無 console error、無對外請求；(3) 負責人試玩並決定方向 | `pnpm --filter @play-anything/spike-p9 test`；`pnpm --filter @play-anything/spike-p9 playtest <html>`；負責人試玩 | 1 | IN_VALIDATION | e17c0cf、e5737d3；`reports/validation/T-P9-01-2026-12-23.txt`（標準 1、2 PASS）；Reviewer 第二輪 APPROVE；標準 3：負責人試玩結論為「不太好玩」，改走 T-P9-02 的方向（CR-024） |
+| T-P9-02 | 依 repo 領域生成遊戲（spike） | repo → 看懂領域 → 設計對應的遊戲 → 生成 → 查核；使用者可指定要什麼遊戲（CR-024）。拋棄式程式碼 | T-P9-01 | P0 | `spikes/p9/themed/`（`GUIDE.md`、檢查工具） | (1) 單元測試：引用不存在的程式碼會被擋下、repo 內容不能跳出 `<script>`；(2) 兩個不同領域的真實 repo 由獨立 agent 只依 `GUIDE.md` 做出不同主題與玩法的遊戲，再加一個由使用者指定主題的遊戲；三個都通過 `build.ts`（懂規則會贏、不懂會輸、不動不會贏、每條規則都出現、無 console error、無對外請求）；(3) 負責人試玩並決定方向 | `pnpm --filter @play-anything/spike-p9 test`；`node themed/build.ts <repo> <graph> <資料夾>`；負責人試玩 | 1 | IN_REVIEW | 三個遊戲皆 `PASS`（2026-12-23，本機 `spikes/p9/dist/themed/`）；標準 3：負責人試玩後兩次調整方向（CR-025），改版後以兩個私有 Go 專案產生並通過 `build.ts`，負責人指示合併至 `main`；對改版的最後評語待補 |
