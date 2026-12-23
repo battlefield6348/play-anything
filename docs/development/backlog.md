@@ -145,3 +145,11 @@
 | T-P8-06 | 發布流程 | release-please、npm provenance、dry-run | T-P8-01 | P0 | | `npm publish --dry-run` 成功；安裝後 `npx play-anything --version` 正確（乾淨環境） | CI | 1 | NOT_STARTED | |
 | T-P8-07 | 獨立安全審查 | 對照 threat model 全面檢查；更新 threat model | T-P8-02..04 | P0 | 審查報告 | 無未解決的 high / critical 發現；`pnpm audit --prod` 無 high 以上 | 報告 + 命令 | 1 | NOT_STARTED | |
 | T-P8-08 | Release candidate 驗收 | 對照 Release Criteria | 全部 | P0 | `acceptance-reports/P8-report.md` | `mvp-scope.md` §5 每一條 PASS；**負責人核准公開發布** | Validator + 負責人 | 0.5 | NOT_STARTED | |
+
+## P9 遊戲世界層
+
+只有 T-P9-01 已授權（CR-023）；其餘 Task 待負責人試玩後規劃。
+
+| ID | Title | Objective / Scope | Deps | Pri | Deliverables | Acceptance Criteria | Verification | Effort | Status | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T-P9-01 | 可玩原型（spike） | graph.json → 可走動的 2D 世界；檔案 = 房間、函式 = 角色、呼叫鏈 = 任務。拋棄式程式碼 | T-P3-01、T-P3-02；graph 由 #31 的 `analyze` 產生 | P0 | `spikes/p9/` + README | (1) 單元測試：任務順序與呼叫位置一致、每個角色都走得到、repo 內容不能跳出 `<script>`；(2) 自動試玩只用鍵盤完成一個真實 repo 的任務，且交錯對象會扣愛心，無 console error、無對外請求；(3) 負責人試玩並決定方向 | `pnpm --filter @play-anything/spike-p9 test`；`pnpm --filter @play-anything/spike-p9 playtest <html>`；負責人試玩 | 1 | IN_PROGRESS | |

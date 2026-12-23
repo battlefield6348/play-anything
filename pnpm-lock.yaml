@@ -278,6 +278,22 @@ importers:
         specifier: 4.1.2
         version: 4.1.2(graphology-types@0.24.8)
 
+  spikes/p9:
+    dependencies:
+      '@play-anything/analyzer-core':
+        specifier: workspace:*
+        version: link:../../packages/analyzer-core
+      '@play-anything/model':
+        specifier: workspace:*
+        version: link:../../packages/model
+    devDependencies:
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright:
+        specifier: 1.66.1
+        version: 1.66.1
+
 packages:
 
   '@cacheable/memory@2.2.0':
