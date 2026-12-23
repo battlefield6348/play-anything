@@ -48,6 +48,17 @@ function toast(text: string, ms = 2200) {
 }
 const line = (file: string, n: number) => (sources[file] ?? '').split('\n')[n - 1]?.trim() ?? '';
 const nextStep = () => quest?.def.steps[quest.at + 1];
+/** Where to go now. The room is always shown; the character only in short quests or after a hint. */
+function goal() {
+  const next = nextStep();
+  if (!quest || !next) return undefined;
+  const npc = npcs.get(next.npc)!;
+  const room = world.rooms.find((r) => r.file === npc.file)!;
+  const here = inside(room, player.x, player.y);
+  const exact = quest.def.steps.length <= 3 || hint.length > 0;
+  const door = { x: room.x + Math.floor(room.w / 2), y: room.y + room.h - 0.5 };
+  return { npc, room, here, exact, target: here ? npc : door };
+}
 
 function showHud() {
   $('hud').hidden = !quest;
@@ -230,7 +241,7 @@ function update(dt: number) {
   dx = Math.sign(dx);
   dy = Math.sign(dy);
   const running = keys.has('ShiftLeft') || keys.has('ShiftRight');
-  const step = ((running ? 12 : 7) * dt) / (dx && dy ? Math.SQRT2 : 1);
+  const step = ((running ? 14 : 9) * dt) / (dx && dy ? Math.SQRT2 : 1);
   if (!blocked(player.x + dx * step, player.y)) player.x += dx * step;
   if (!blocked(player.x, player.y + dy * step)) player.y += dy * step;
   if (dx) player.facing = dx;
@@ -246,6 +257,17 @@ function update(dt: number) {
     }
   }
   if (open && Math.hypot(open.x - player.x, open.y - player.y) > 2.5) showPanel(undefined);
+  const g = goal();
+  if (g) {
+    const name = g.room.file.split('/').at(-1)!;
+    const steps = Math.round(Math.hypot(g.target.x - player.x, g.target.y - player.y));
+    const guide = !g.here
+      ? `➜ 跟著藍色箭頭到 ${name}（約 ${steps} 步）`
+      : g.exact
+        ? `➜ 走到 ▼ 下面的 ${g.npc.label}，按 F 交付`
+        : '➜ 就在這個房間！找出這一行呼叫的人，按 F 交付';
+    if ($('guide').textContent !== guide) $('guide').textContent = guide;
+  }
   camera.x += (player.x - camera.x) * Math.min(1, dt * 8);
   camera.y += (player.y - camera.y) * Math.min(1, dt * 8);
 
@@ -434,8 +456,45 @@ function draw(time: number) {
     const label = n.label.length > 19 ? `${n.label.slice(0, 18)}…` : n.label;
     text(label, n.x * TILE, n.y * TILE + 20, 11, n === near ? '#ffd23f' : '#fff', 'center');
   }
-  if (near && !open) text('E', near.x * TILE, near.y * TILE - 38, 18, '#ffd23f', 'center');
+  if (near && !open)
+    text(
+      quest ? 'F 交付　E 查看' : 'E 查看',
+      near.x * TILE,
+      near.y * TILE - 38,
+      15,
+      '#ffd23f',
+      'center',
+    );
+  drawGuide(time);
   drawMap();
+}
+
+function drawGuide(time: number) {
+  const g = goal();
+  if (!g) return;
+  const bounce = Math.sin(time / 180) * 6;
+  if (!g.here) {
+    ctx.strokeStyle = '#8ff5ff';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(g.room.x * TILE, g.room.y * TILE - 6, g.room.w * TILE, g.room.h * TILE + 6);
+    const angle = Math.atan2(g.target.y - player.y, g.target.x - player.x);
+    ctx.save();
+    ctx.translate(player.x * TILE, player.y * TILE - 12);
+    ctx.rotate(angle);
+    ctx.translate(58 + bounce, 0);
+    ctx.beginPath();
+    ctx.moveTo(26, 0);
+    ctx.lineTo(0, -17);
+    ctx.lineTo(7, 0);
+    ctx.lineTo(0, 17);
+    ctx.closePath();
+    ctx.fillStyle = '#8ff5ff';
+    ctx.strokeStyle = '#141a26';
+    ctx.stroke();
+    ctx.fill();
+    ctx.restore();
+  } else if (g.exact)
+    text('▼', g.npc.x * TILE, g.npc.y * TILE - 56 + bounce, 30, '#8ff5ff', 'center');
 }
 
 const map = $<HTMLCanvasElement>('map').getContext('2d')!;
@@ -449,10 +508,8 @@ function drawMap() {
   };
   for (const d of world.districts) fill('#b59b6d', d);
   for (const r of world.rooms) fill(`hsl(${hash(r.file) % 360} 30% 35%)`, r);
-  if (hint.length) {
-    const t = hint.at(-1)!;
-    fill('#8ff5ff', { x: (t % world.w) - 2, y: Math.floor(t / world.w) - 2, w: 4, h: 4 });
-  }
+  const target = goal()?.room;
+  if (target) fill('#8ff5ff', target);
   fill('#ffd23f', { x: player.x - 2, y: player.y - 2, w: 4, h: 4 });
 }
 

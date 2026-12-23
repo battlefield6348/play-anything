@@ -9,6 +9,7 @@ canvas#game{position:fixed;inset:0;width:100%;height:100%}
 #hud{left:16px;top:16px;width:min(430px,calc(100vw - 32px))}
 #hud h1{font-size:16px;margin:0 0 4px;color:#ffd97a}
 #hud p{margin:4px 0}
+#guide{color:#8ff5ff;font-weight:600}
 #hearts{color:#ff7272;font-size:20px;letter-spacing:3px}
 .clue{display:block;margin:6px 0;padding:8px;background:#0d1119;color:#bdf5c9;font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 #where{left:50%;top:16px;transform:translateX(-50%);font-size:13px;padding:5px 12px}
@@ -36,14 +37,15 @@ button:focus-visible{outline:3px solid #7fd4ff}
 const BODY = `
 <canvas id="game"></canvas>
 <div id="where" class="box" hidden></div>
-<div id="hud" class="box" hidden><h1 id="title"></h1><span id="hearts"></span> <span id="progress"></span><p id="goal"></p><code id="clue" class="clue"></code></div>
+<div id="hud" class="box" hidden><h1 id="title"></h1><span id="hearts"></span> <span id="progress"></span><p id="goal"></p><code id="clue" class="clue"></code><p id="guide"></p></div>
 <canvas id="map" width="230" height="170"></canvas>
-<div id="keys" class="box"><kbd>WASD</kbd>／<kbd>方向鍵</kbd> 移動　<kbd>Shift</kbd> 跑步　<kbd>E</kbd> 查看　<kbd>F</kbd> 交付請求　<kbd>H</kbd> 提示　<kbd>Q</kbd> 任務</div>
+<div id="keys" class="box"><kbd>WASD</kbd>／<kbd>方向鍵</kbd> 移動　<kbd>Shift</kbd> 跑步　<kbd>E</kbd> 查看　<kbd>F</kbd> 交付請求　<kbd>H</kbd> 顯示答案　<kbd>Q</kbd> 任務</div>
 <div id="panel" class="box" hidden><h2 id="who"></h2><p id="meta"></p><p id="says"></p><div id="code" tabindex="0"></div><p id="imports"></p><p><button id="deliver">交付請求 (F)</button> <button id="close">離開 (Esc)</button></p></div>
 <div id="toast" class="box" role="status" hidden></div>
 <div id="menu" class="box"><h1 id="repo"></h1>
 <p>你是一個剛抵達這個系統的<b>請求</b>。每個檔案是一間房間，每個函式是住在裡面的角色。</p>
-<p>看目前這位角色的程式碼，找出<b>下一個被呼叫的函式</b>，走到它所在的房間，把請求交給它。交錯人會失去一顆心，用提示會少一顆星。</p>
+<p>看目前這位角色的程式碼，找出<b>下一個被呼叫的函式</b>，走到它所在的房間，把請求交給它。交錯人會失去一顆心，按 <kbd>H</kbd> 直接顯示答案，但會少一顆星。</p>
+<p><b>跟著藍色箭頭走</b>就會到下一站的房間。前幾個短任務會連要找的人都標出來。</p>
 <div id="quests"></div><button id="free">自由探索</button></div>
 `;
 
