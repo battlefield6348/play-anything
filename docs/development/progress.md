@@ -4,7 +4,7 @@
 > 負責角色：PM。更新時機：每個 Session 結束、每個 Task 狀態改變、每個 Phase Gate。
 > **以 Git commit、CI 結果與驗收報告為準**；本文件與它們不一致時，以它們為準並修正本文件。
 
-最後更新：2026-12-22
+最後更新：2026-12-28
 
 ## 1. 授權狀態
 
@@ -68,12 +68,13 @@
 
 ## 6. 下一個 Task
 
-**P3**：T-P3-11（等負責人抽查 `eval/gt-holdout-review.md` §3，之後打 tag `gt-holdout-v1` 並量測）∥ T-P3-06（擷取，移植 spike）→ T-P3-07（CLI）。
+**P3**：T-P3-11（等負責人抽查 `eval/gt-holdout-review.md` §3，之後打 tag `gt-holdout-v1` 並量測）∥ T-P3-06（擷取，移植 spike）→ T-P3-08（golden + eval 進 CI）。T-P3-07、T-P3-09、T-P3-10 已完成，合併待 #29 與負責人同意（CR-006）。
 
 ## 7. 交接紀錄（新的在上，每筆 ≤ 5 行）
 
 | 日期 | Session / Agent | 內容 | Commit |
 |---|---|---|---|
+| 2026-12-28 | P3 Session | T-P3-09、T-P3-10 COMPLETED（CR-027，疊在 #34 上）：安全測試進 CI；巢狀過深的檔案與型別不再讓分析當掉（`file-too-deep`、`types-too-deep` + partial）。Reviewer 第一輪 major：錯誤被 catch 時測試仍會通過，已修；第二輪 APPROVE，Validator PASS。限制：`types-too-deep` 後，用到相同宣告的其他檔案也可能缺呼叫。bfc22af（警告文字、partial）在第二輪審查之後 | bfc22af |
 | 2026-12-22 | P5 Session | T-P5-13 重做排版（CR-022）：cose 使檔案方框重疊到無法使用，改為確定性的巢狀列排版，E2E 新增不重疊檢查；中文標籤以兩倍寬計。Reviewer 兩輪 APPROVE，Validator PASS。待負責人：抽查 T-P3-11、同意 PR #31、#33（安全邊界） | 1b1867b |
 | 2026-12-21 | P5 Session | T-P5-13 + T-P5-05 COMPLETED（CR-021）：臨時地圖（Cytoscape compound、cose，> 2000 節點用 grid）、鍵盤可用的檔案清單、Inspect（evidence、呼叫者／被呼叫者、經 /api/source 的原始碼行）；預先佔位 Cytoscape 的 inline style 以維持 CSP。**第一版可試用**：analyze → serve。 |
 | 2026-12-21 | P5 Session | T-P5-08 COMPLETED（CR-020）：`play-anything serve`，只綁 127.0.0.1；graph.json 與 /api/source 需 token；檢查 Host／Origin；CSP；/api/source 只給 graph 中的檔案並經 SafeFs；`pnpm test:security` 跑 serve-requests.json。 |

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import ts from 'typescript';
 import type {
   Confidence,
+  Diagnostic,
   Edge,
   Evidence,
   Location,
@@ -19,6 +20,7 @@ export const ANALYZER_VERSION = ts.version;
 export interface Extracted {
   nodes: (FileNode | SymbolNode)[];
   edges: Edge[];
+  diagnostics: Diagnostic[];
 }
 
 type SymbolKind = SymbolNode['symbolKind'];
@@ -109,11 +111,13 @@ export function extract(
   files: readonly string[],
 ): Extracted {
   const checker = program.getTypeChecker();
-  const analyzed = new Set(files.filter((f) => !f.endsWith('.d.ts')));
+  const wanted = new Set(files.filter((f) => !f.endsWith('.d.ts')));
   const sources = program
     .getSourceFiles()
-    .filter((sf) => analyzed.has(relative(sf.fileName) ?? ''))
+    .filter((sf) => wanted.has(relative(sf.fileName) ?? ''))
     .sort((a, b) => (a.fileName < b.fileName ? -1 : 1));
+  // Not `wanted`: a file the program left out (nested too deeply) has no node for an edge to reach.
+  const analyzed = new Set(sources.map((sf) => relative(sf.fileName)!));
   const inScope = (d: ts.Node) => analyzed.has(relative(d.getSourceFile().fileName) ?? '');
 
   const location = (sf: ts.SourceFile, node: ts.Node, start = node.getStart(sf)): Location => {
@@ -135,6 +139,7 @@ export function extract(
 
   const nodes: (FileNode | SymbolNode)[] = [];
   const edges = new Map<string, Edge>();
+  const diagnostics: Diagnostic[] = [];
   const addEdge = (
     kind: Edge['kind'],
     from: string,
@@ -449,6 +454,32 @@ export function extract(
   }
 
   // ---- calls and imports
+  const tooDeep = new Set<string>();
+  // shortcut: after an overflow the checker may give no type for the same declarations elsewhere, so
+  // the graph is marked partial; rebuild the program if real repositories hit this.
+  /** The checker recurses across declarations (`const a1 = a0; const a2 = a1; …`), which no syntax limit bounds. */
+  const safeTargets = (
+    call: ts.CallExpression | ts.NewExpression,
+    callee: ts.Node,
+    at: Location,
+  ) => {
+    try {
+      return targets(call, callee);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      if (!tooDeep.has(at.file)) {
+        tooDeep.add(at.file);
+        diagnostics.push({
+          code: 'types-too-deep',
+          severity: 'warning',
+          message:
+            'Some calls are missing, here and in files that use the same declarations: types nested too deeply',
+          location: at,
+        });
+      }
+      return [];
+    }
+  };
   const loads = (c: ts.CallExpression) =>
     (c.expression.kind === ts.SyntaxKind.ImportKeyword ||
       (ts.isIdentifier(c.expression) && c.expression.text === 'require')) &&
@@ -487,17 +518,16 @@ export function extract(
       else if (ts.isCallExpression(n) || ts.isNewExpression(n)) {
         const e = unwrap(n.expression);
         const callee = ts.isPropertyAccessExpression(e) ? e.name : e;
-        const site = isFn(e) ? e : callee;
+        const loc = location(sf, isFn(e) ? e : callee);
         const found: [string, 'confirmed' | 'inferred'][] =
           isFn(e) && idOf.has(e)
             ? [[idOf.get(e)!, 'confirmed']]
             : ts.isIdentifier(callee) ||
                 ts.isPrivateIdentifier(callee) ||
                 callee.kind === ts.SyntaxKind.SuperKeyword
-              ? targets(n, callee)
+              ? safeTargets(n, callee, loc)
               : [];
         const from = owner(n);
-        const loc = location(sf, site);
         for (const [to, confidence] of found) {
           // Inferred targets are candidates from declared implementations: heuristic evidence.
           addEdge(
@@ -514,5 +544,5 @@ export function extract(
     walk(sf);
   }
 
-  return { nodes, edges: [...edges.values()] };
+  return { nodes, edges: [...edges.values()], diagnostics };
 }

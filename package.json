@@ -28,7 +28,7 @@
     "schema:generate": "ts-json-schema-generator --path packages/model/src/graph.ts --type Graph --tsconfig packages/model/tsconfig.json --no-type-check --out schemas/graph.schema.json && prettier --write schemas/graph.schema.json",
     "schema:check": "pnpm schema:generate && git diff --exit-code -- schemas && test -z \"$(git ls-files --others --exclude-standard -- schemas)\" && vitest run tests/graph-schema.test.ts",
     "test:e2e": "vitest run tests/e2e",
-    "test:security": "vitest run tests/security"
+    "test:security": "sh tests/security/no-subprocess.sh && vitest run tests/security"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

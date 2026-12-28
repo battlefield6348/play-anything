@@ -232,3 +232,21 @@ test('the largest lib file loads, so DOM types resolve', () => {
   expect(result.diagnostics).toEqual([]);
   expect(result.program.getSemanticDiagnostics()).toEqual([]);
 });
+
+test('a deep but realistic file is kept; past the limit it is left out with a diagnostic', () => {
+  const chain = (n: number) => `export const x = 1${'\n+ 1'.repeat(n)};\n`;
+  const files: Record<string, string> = { 'ok.ts': chain(400), 'deep.ts': chain(600) };
+  const fs: SafeFs = {
+    root: '/',
+    readText: (p) => files[p]!,
+    readDir: () => [],
+    kindOf: (p) => (p in files ? 'file' : undefined),
+  };
+  const { program, relative, diagnostics } = createRepoProgram(fs, Object.keys(files));
+  const names = program.getSourceFiles().map((f) => relative(f.fileName));
+  expect(names).toContain('ok.ts');
+  expect(names).not.toContain('deep.ts');
+  expect(
+    diagnostics.filter((d) => d.code === 'file-too-deep').map((d) => d.location?.file),
+  ).toEqual(['deep.ts']);
+});
