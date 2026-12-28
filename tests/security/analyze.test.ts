@@ -94,6 +94,24 @@ test('oversized and deeply nested files are skipped with a diagnostic, the rest 
   expect(imports(graph)).toEqual([]); // the skipped file has no node to point at
 }, 60_000);
 
+test('a long chain of inferred types does not end the analysis', async () => {
+  const chain = Array.from({ length: 10_000 }, (_, i) => `export const a${i + 1} = a${i};`);
+  const { graph, reported, ids } = await analyze(
+    repoOf({
+      'src/chain.ts': ['export const a0 = 1;', ...chain, 'a10000.toFixed();'].join('\n'),
+      'src/ok.ts': 'function helper() {}\nexport function ok() { helper(); }\n',
+    }),
+  );
+  expect(reported.filter((d) => d.startsWith('types-too-deep'))).toEqual([
+    'types-too-deep src/chain.ts',
+  ]);
+  expect(ids).toContain('sym:src/ok.ts#ok');
+  // The file after it is still resolved.
+  expect(graph.edges.filter((e) => e.kind === 'calls').map((e) => `${e.from} ${e.to}`)).toEqual([
+    'sym:src/ok.ts#ok sym:src/ok.ts#helper',
+  ]);
+}, 60_000);
+
 test('deeply nested JSON does not end the analysis', async () => {
   // The strings hold closing brackets, so counting brackets would not see the depth.
   const deep = `{"x":${'["]",\n'.repeat(20_000)}1${']'.repeat(20_000)}}`;

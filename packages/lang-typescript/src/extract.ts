@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import ts from 'typescript';
 import type {
   Confidence,
+  Diagnostic,
   Edge,
   Evidence,
   Location,
@@ -19,6 +20,7 @@ export const ANALYZER_VERSION = ts.version;
 export interface Extracted {
   nodes: (FileNode | SymbolNode)[];
   edges: Edge[];
+  diagnostics: Diagnostic[];
 }
 
 type SymbolKind = SymbolNode['symbolKind'];
@@ -137,6 +139,7 @@ export function extract(
 
   const nodes: (FileNode | SymbolNode)[] = [];
   const edges = new Map<string, Edge>();
+  const diagnostics: Diagnostic[] = [];
   const addEdge = (
     kind: Edge['kind'],
     from: string,
@@ -451,6 +454,29 @@ export function extract(
   }
 
   // ---- calls and imports
+  const tooDeep = new Set<string>();
+  /** The checker recurses across declarations (`const a1 = a0; const a2 = a1; …`), which no syntax limit bounds. */
+  const safeTargets = (
+    call: ts.CallExpression | ts.NewExpression,
+    callee: ts.Node,
+    at: Location,
+  ) => {
+    try {
+      return targets(call, callee);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      if (!tooDeep.has(at.file)) {
+        tooDeep.add(at.file);
+        diagnostics.push({
+          code: 'types-too-deep',
+          severity: 'warning',
+          message: 'Some calls in this file are missing: their types are nested too deeply',
+          location: at,
+        });
+      }
+      return [];
+    }
+  };
   const loads = (c: ts.CallExpression) =>
     (c.expression.kind === ts.SyntaxKind.ImportKeyword ||
       (ts.isIdentifier(c.expression) && c.expression.text === 'require')) &&
@@ -489,17 +515,16 @@ export function extract(
       else if (ts.isCallExpression(n) || ts.isNewExpression(n)) {
         const e = unwrap(n.expression);
         const callee = ts.isPropertyAccessExpression(e) ? e.name : e;
-        const site = isFn(e) ? e : callee;
+        const loc = location(sf, isFn(e) ? e : callee);
         const found: [string, 'confirmed' | 'inferred'][] =
           isFn(e) && idOf.has(e)
             ? [[idOf.get(e)!, 'confirmed']]
             : ts.isIdentifier(callee) ||
                 ts.isPrivateIdentifier(callee) ||
                 callee.kind === ts.SyntaxKind.SuperKeyword
-              ? targets(n, callee)
+              ? safeTargets(n, callee, loc)
               : [];
         const from = owner(n);
-        const loc = location(sf, site);
         for (const [to, confidence] of found) {
           // Inferred targets are candidates from declared implementations: heuristic evidence.
           addEdge(
@@ -516,5 +541,5 @@ export function extract(
     walk(sf);
   }
 
-  return { nodes, edges: [...edges.values()] };
+  return { nodes, edges: [...edges.values()], diagnostics };
 }

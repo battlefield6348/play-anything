@@ -75,8 +75,8 @@ export function createRepoProgram(
       : fileName.startsWith(`${VIRTUAL_ROOT}/`)
         ? fileName.slice(VIRTUAL_ROOT.length + 1)
         : undefined;
-  // One hostile file must not end the analysis: TypeScript and the extractor recurse over the
-  // syntax tree, so a file nested too deeply is treated as missing.
+  // A file nested too deeply must not end the analysis: TypeScript and the extractor recurse over the
+  // syntax tree, so such a file is treated as missing.
   const parse = <T extends ts.SourceFile>(create: () => T, path: string): T | undefined => {
     try {
       const file = create();

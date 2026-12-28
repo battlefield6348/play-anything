@@ -99,8 +99,9 @@ export async function analyze(options: AnalyzeOptions): Promise<Graph> {
       ctx.diagnostics.push(...program.diagnostics);
       return { ...state, program, ...(tsconfig === undefined ? {} : { tsconfig }) };
     }),
-    stage('extract', (state) => {
+    stage('extract', (state, ctx) => {
       const extracted = extract(state.program!, state.files);
+      ctx.diagnostics.push(...extracted.diagnostics);
       progress(`  ${extracted.nodes.length} nodes, ${extracted.edges.length} edges`);
       return { ...state, extracted };
     }),
