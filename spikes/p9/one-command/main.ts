@@ -7,7 +7,15 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { build } from 'esbuild';
-import { DEFAULT_MAX_TOKENS, generate, listFiles, MAX_FILES, reader } from './generate.ts';
+import {
+  DEFAULT_MAX_TOKENS,
+  generate,
+  MAX_FILES,
+  nothingSent,
+  sourceOf,
+  type Sent,
+  type Source,
+} from './generate.ts';
 import { findClients, type Env, type Kind, type LlmClient } from './llm.ts';
 import { page } from './page.ts';
 import { questionErrors, QUIZ_SCHEMA, shapeErrors, withLines } from './quiz.ts';
@@ -32,13 +40,22 @@ interface Saved {
   sent: string[];
 }
 
+/** Text from the AI or the repository must not steer the terminal (T14). */
+export const plain = (text: string) => text.replace(/[^\P{C}\n]/gu, '\uFFFD');
+
 const NO_AI = `找不到可用的 AI。請選一種：
   1. 安裝並登入 Claude Code
   2. 設定 OPENAI_API_KEY 與 OPENAI_MODEL（其他 OpenAI 相容服務再加 OPENAI_BASE_URL）
   3. 在這台電腦執行 Ollama，或把 OPENAI_BASE_URL 指向本機的 OpenAI 相容伺服器
 Codex 與 Gemini CLI 目前不支援：無法確認能關閉它們的全部工具。`;
 
-export async function main(args: string[], io: Io): Promise<number> {
+export async function main(args: string[], raw: Io): Promise<number> {
+  const { question } = raw;
+  const io: Io = {
+    ...raw,
+    out: (line) => raw.out(plain(line)),
+    ...(question ? { question: (text) => question(plain(text)) } : {}),
+  };
   const { values, positionals } = parseArgs({
     args,
     allowPositionals: true,
@@ -58,13 +75,13 @@ export async function main(args: string[], io: Io): Promise<number> {
 
   const repo = resolve(positionals[0] ?? '.');
   const fs = createSafeFs(repo);
-  const files = listFiles(fs);
-  const read = reader(fs, files);
+  const source = sourceOf(fs);
+  const { files, read } = source;
   const kind = fs.kindOf(FOLDER);
   // The repository may ship this folder: a link would make us write somewhere else.
   if (kind !== undefined && kind !== 'directory') throw new Error(`${FOLDER} is not a folder`);
 
-  let saved = values.again ? undefined : load(fs, files, read);
+  let saved = values.again ? undefined : load(fs, source);
   if (saved) io.out('內容沒有改變，直接開啟上次的遊戲（要重新出題請加 --again）。');
   else {
     const client = await choose(values.ai as Kind | undefined, values.model, io);
@@ -89,29 +106,28 @@ export async function main(args: string[], io: Io): Promise<number> {
       }
     }
     const started = Date.now();
-    const made = await generate(fs, client, { maxTokens, log: (l) => io.out(l) });
+    const sent = nothingSent();
+    const made = await generate(source, client, {
+      maxTokens,
+      log: (l) => io.out(l),
+      sent,
+    }).finally(() => report(sent, started, io));
     saved = {
-      key: keyOf(files, read),
+      key: keyOf(source),
       quiz: made.quiz,
       made: {
         ai: client.name,
-        model: made.usage.model ?? client.model,
+        model: sent.usage.model ?? client.model,
         when: new Date().toISOString(),
       },
-      sent: made.sent,
+      sent: sent.files,
     };
     makeFolder(join(fs.root, FOLDER));
-    writeFileAtomic(join(fs.root, FOLDER, '.gitignore'), '*\n');
     writeFileAtomic(join(fs.root, FOLDER, 'quiz.json'), `${JSON.stringify(saved, null, 1)}\n`);
-    const { tokens, usd, calls } = made.usage;
-    io.out(`送出的檔案（${made.sent.length} 個）：\n${made.sent.map((f) => `  ${f}`).join('\n')}`);
-    io.out(
-      `完成 ${made.quiz.questions.length} 題，捨棄的問題：${made.dropped.length}。` +
-        `${calls} 次請求，約 ${tokens} tokens${usd === undefined ? '' : `，US$${usd.toFixed(2)}`}，` +
-        `${Math.round((Date.now() - started) / 1000)} 秒，模型 ${saved.made.model}。`,
-    );
+    io.out(`完成 ${made.quiz.questions.length} 題，捨棄 ${made.dropped} 題。`);
   }
 
+  writeFileAtomic(join(fs.root, FOLDER, '.gitignore'), '*\n');
   // Always drawn again from the checked data: a game.html that came with the repository is never opened.
   const built = await build({
     entryPoints: [fileURLToPath(new URL('game.ts', import.meta.url))],
@@ -131,23 +147,34 @@ export async function main(args: string[], io: Io): Promise<number> {
   return 0;
 }
 
+/** What left this machine; also after a failure, which has sent and cost just as much. */
+function report({ files, usage }: Sent, started: number, io: Io) {
+  if (usage.calls === 0) return;
+  io.out(`送出的檔案（${files.length} 個）：\n${files.map((f) => `  ${f}`).join('\n')}`);
+  io.out(
+    `${usage.calls} 次請求，約 ${usage.tokens} tokens` +
+      `${usage.usd === undefined ? '' : `，US$${usage.usd.toFixed(2)}`}，` +
+      `${Math.round((Date.now() - started) / 1000)} 秒，模型 ${usage.model ?? '未回報'}。`,
+  );
+}
+
 /** Changes when any file the AI could have seen does. */
-function keyOf(files: string[], read: (file: string) => string | undefined) {
+function keyOf({ files, read }: Source) {
   const hash = createHash('sha256').update('quiz-1');
   for (const f of files) hash.update(JSON.stringify([f, read(f) ?? null]));
   return hash.digest('hex');
 }
 
 /** The last result, checked like a new one: the repository may have shipped it. */
-function load(fs: SafeFs, files: string[], read: (file: string) => string | undefined) {
+function load(fs: SafeFs, source: Source) {
   try {
     const saved = JSON.parse(fs.readText(`${FOLDER}/quiz.json`)) as Saved;
     const text = (v: unknown) => typeof v === 'string' && v.length < 200;
-    if (saved.key !== keyOf(files, read)) return undefined;
+    if (saved.key !== keyOf(source)) return undefined;
     if (![saved.made.ai, saved.made.model, saved.made.when].every(text)) return undefined;
     if (shapeErrors(QUIZ_SCHEMA, saved.quiz).length > 0) return undefined;
     if (saved.quiz.questions.length === 0) return undefined;
-    return saved.quiz.questions.every((q) => questionErrors(q, read).length === 0)
+    return saved.quiz.questions.every((q) => questionErrors(q, source.read).length === 0)
       ? saved
       : undefined;
   } catch {
@@ -192,20 +219,24 @@ async function choose(asked: Kind | undefined, model: string | undefined, io: Io
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const lines = process.stdin.isTTY
-    ? createInterface({ input: process.stdin, output: process.stdout })
-    : undefined;
+  // Closed after each question: an open readline swallows Ctrl-C while the AI works.
+  const question = async (text: string) => {
+    const lines = createInterface({ input: process.stdin, output: process.stdout });
+    try {
+      return await lines.question(text);
+    } finally {
+      lines.close();
+    }
+  };
   try {
     process.exitCode = await main(process.argv.slice(2), {
       env: process.env,
       out: (line) => void process.stdout.write(`${line}\n`),
-      ...(lines ? { question: (text) => lines.question(text) } : {}),
+      ...(process.stdin.isTTY ? { question } : {}),
       open: (path) => openBrowser(path, process.env),
     });
   } catch (error) {
-    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.stderr.write(`${plain(error instanceof Error ? error.message : String(error))}\n`);
     process.exitCode = 1;
-  } finally {
-    lines?.close();
   }
 }

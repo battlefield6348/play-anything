@@ -29,6 +29,10 @@ export type Kind = 'claude' | 'api' | 'local';
 
 const TIMEOUT = 10 * 60_000;
 const MAX_ANSWER = 8 * 1024 * 1024;
+const GROUPS = process.platform !== 'win32';
+
+/** The AI answered, but not with what was asked for: worth asking again. */
+export class AnswerError extends Error {}
 
 export function parseJson(text: string): unknown {
   // Small models wrap JSON in a code fence even when told not to.
@@ -36,7 +40,7 @@ export function parseJson(text: string): unknown {
   try {
     return JSON.parse(body) as unknown;
   } catch {
-    throw new Error('The AI did not answer with JSON');
+    throw new AnswerError('The AI did not answer with JSON');
   }
 }
 
@@ -88,6 +92,7 @@ export function claudeCode(env: Env, model?: string, command = 'claude'): LlmCli
           {
             cwd: folder.path,
             shell: false,
+            detached: GROUPS, // its own process group, so stopping it stops what it started
             env: {
               ...Object.fromEntries(CLAUDE_ENV.filter((k) => env[k]).map((k) => [k, env[k]])),
               CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(maxOutput),
@@ -98,8 +103,22 @@ export function claudeCode(env: Env, model?: string, command = 'claude'): LlmCli
         let failure: Error | undefined;
         const stop = (message: string) => {
           failure ??= new Error(message);
-          child.kill('SIGKILL');
+          kill();
         };
+        const kill = () => {
+          try {
+            if (GROUPS && child.pid) process.kill(-child.pid, 'SIGKILL');
+            else child.kill('SIGKILL');
+          } catch {
+            // it has ended already
+          }
+        };
+        // Ctrl-C reaches only our own process group.
+        const interrupted = () => {
+          kill();
+          process.exit(130);
+        };
+        process.once('SIGINT', interrupted).once('SIGTERM', interrupted);
         const timer = setTimeout(() => stop('Claude Code took too long'), TIMEOUT);
         let result: ClaudeEvent | undefined;
         let ready = false;
@@ -141,6 +160,7 @@ export function claudeCode(env: Env, model?: string, command = 'claude'): LlmCli
         child.on('error', (error) => (failure ??= error));
         child.on('close', (code) => {
           clearTimeout(timer);
+          process.off('SIGINT', interrupted).off('SIGTERM', interrupted);
           folder.remove();
           onLine(rest);
           if (failure) return reject(failure);
@@ -178,6 +198,8 @@ export const isLocal = (url: string) => LOOPBACK.test(new URL(url).hostname);
 export function openAiCompatible(baseUrl: string, model: string, key?: string): LlmClient {
   const url = new URL(`${baseUrl.replace(/\/+$/, '')}/chat/completions`);
   const local = isLocal(baseUrl);
+  if (url.username || url.password)
+    throw new Error('Put the key in OPENAI_API_KEY, not in the address');
   if (url.protocol !== 'https:' && !local)
     throw new Error('An AI service that is not on this machine must use https');
   return {
@@ -185,6 +207,11 @@ export function openAiCompatible(baseUrl: string, model: string, key?: string): 
     model,
     destination: local ? `這台電腦（${url.host}）` : url.host,
     async ask({ system, prompt, schema, maxOutput }) {
+      // Its own message may quote the key or the address, so only the kind of error is told (rule 10).
+      const unreachable = (error: unknown): never => {
+        const { name, cause } = error as { name?: string; cause?: { code?: string } };
+        throw new Error(`Could not reach ${url.host}: ${cause?.code ?? name ?? 'unknown error'}`);
+      };
       const response = await fetch(url, {
         method: 'POST',
         redirect: 'error', // the user agreed to this host only
@@ -206,8 +233,8 @@ export function openAiCompatible(baseUrl: string, model: string, key?: string): 
             json_schema: { name: 'answer', strict: true, schema },
           },
         }),
-      });
-      const text = await response.text();
+      }).catch(unreachable);
+      const text = await response.text().catch(unreachable);
       if (!response.ok)
         throw new Error(
           `${url.host} answered ${response.status}: ${hideKeys(text, { key }).slice(0, 300)}`,
@@ -219,8 +246,9 @@ export function openAiCompatible(baseUrl: string, model: string, key?: string): 
       };
       const choice = body.choices?.[0];
       if (choice?.finish_reason === 'length')
-        throw new Error('The answer was cut off at its limit');
-      if (typeof choice?.message?.content !== 'string') throw new Error('The AI gave no answer');
+        throw new AnswerError('The answer was cut off at its limit');
+      if (typeof choice?.message?.content !== 'string')
+        throw new AnswerError('The AI gave no answer');
       return {
         data: parseJson(choice.message.content),
         ...(body.usage?.total_tokens === undefined ? {} : { tokens: body.usage.total_tokens }),

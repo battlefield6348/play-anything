@@ -11,16 +11,32 @@ const KNOWN = [
   /\b[rs]k_(?:live|test)_\w{16,}/g,
   /\bxox[abeoprs]-[\w-]{10,}/g,
   /\bAIza[\w-]{35}/g,
-  /\beyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]*/g,
+  /\beyJ[\w-]{8,1000}\.[\w-]{8,4000}\.[\w-]*/g,
 ];
-// `password: "…"`, `API_KEY=…`; a value that is code (a call, a property) is not a literal.
-const ASSIGNED =
-  /((?:passw(?:or)?d|passphrase|secret|token|api_?key|access_?key|private_?key|credential|connection_?string|pwd)\w*["'`]?\s*(?::\s*\w+\s*)?[:=]{1,3}\s*)(["'`])((?:(?!\2)[^\\\n]|\\.){4,})\2/gi;
-const BARE =
-  /^(\s*(?:export\s+)?[A-Z][A-Z0-9_]*(?:PASSWORD|SECRET|TOKEN|KEY|PWD)\s*=\s*)([^\s"'`;(]{4,})\s*$/gm;
-const IN_URL = /(\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@"'`]*:)([^\s@/"'`]+)(@)/gi;
+// Every repetition is bounded: the text is hostile, and an open one takes quadratic time (rule 7).
+const NAME =
+  '(?:passw(?:or)?d|passphrase|_pass(?![a-z])|secret|token|api_?key|access_?key|private_?key|credential|connection_?string|pwd)';
+const VALUE = String.raw`(["'\`])((?:(?!\2)[^\\\n]|\\.){4,500})\2`;
+const QUOTED = [
+  // password: "…", secret = '…', const token: string = "…"
+  String.raw`(${NAME}\w{0,40}["'\`]?\s{0,20}(?::\s{0,5}\w{1,40}\s{0,5})?[:=]{1,3}\s{0,20})`,
+  // process.env.JWT_SECRET || "…"
+  String.raw`(${NAME}\w{0,40}["'\`]?\]?\s{0,20}(?:\|\||\?\?)\s{0,20})`,
+  // os.environ.get("DB_PASSWORD", "…")
+  String.raw`((?:env|environ|config)\w{0,10}(?:\.get)?\(\s{0,5}["'\`]\w{0,40}${NAME}\w{0,40}["'\`]\s{0,5},\s{0,5})`,
+].map((before) => new RegExp(before + VALUE, 'gi'));
+const PLAIN = [
+  // DB_PASSWORD=…
+  /^([ \t]{0,40}(?:export[ \t]{1,5})?[A-Z][A-Z0-9_]{0,60}(?:PASSWORD|PASS|SECRET|TOKEN|KEY|PWD)[ \t]{0,5}=[ \t]{0,5})([^\s"'`;(]{4,500})(?=[ \t]{0,40}$)/gm,
+  // "Server=db;Password=…;"
+  /([;"'`][ \t]{0,3}(?:password|pwd)[ \t]{0,3}=[ \t]{0,3})([^;"'`\s]{3,200})/gi,
+  // password: hunter22 in prose; a digit tells it from a type
+  /(\b(?:password|passwd|secret|token)[ \t]{0,3}:[ \t]{0,3})(?=\S{0,60}\d)([^\s"'`,;(){}<>[\]]{6,200})(?=[ \t]{0,40}$)/gim,
+];
+const IN_URL = /(\b[a-z][a-z0-9+.-]{0,30}:\/\/[^\s:/@"'`]{0,200}:)([^\s@/"'`]{1,500})(@)/gi;
 const LONG = /[A-Za-z0-9+/_=-]{24,}/g;
-const PEM = /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g;
+const PEM =
+  /-----BEGIN [A-Z ]{0,40}PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]{0,40}PRIVATE KEY-----|$)/g;
 
 function entropy(s: string) {
   const counts = new Map<string, number>();
@@ -41,9 +57,8 @@ const random = (s: string) =>
 export function redact(text: string): string {
   let out = text.replace(PEM, (m) => m.replace(/[^\n]+/g, MASK));
   for (const pattern of KNOWN) out = out.replace(pattern, MASK);
-  return out
-    .replace(IN_URL, `$1${MASK}$3`)
-    .replace(ASSIGNED, (_, before: string, quote: string) => `${before}${quote}${MASK}${quote}`)
-    .replace(BARE, `$1${MASK}`)
-    .replace(LONG, (m) => (random(m) ? MASK : m));
+  out = out.replace(IN_URL, `$1${MASK}$3`);
+  for (const pattern of PLAIN) out = out.replace(pattern, `$1${MASK}`);
+  for (const pattern of QUOTED) out = out.replace(pattern, `$1$2${MASK}$2`);
+  return out.replace(LONG, (m) => (random(m) ? MASK : m));
 }

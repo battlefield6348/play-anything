@@ -30,7 +30,7 @@ export function openBrowser(path: string, env: Record<string, string | undefined
     process.platform === 'darwin'
       ? ['open', path]
       : process.platform === 'win32'
-        ? ['explorer.exe', path]
+        ? [join(env.SYSTEMROOT ?? 'C:\\Windows', 'explorer.exe'), path] // not one in the current folder
         : wsl
           ? [
               'explorer.exe',
