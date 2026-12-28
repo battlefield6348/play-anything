@@ -41,3 +41,15 @@ node themed/build.ts <repo> <graph.json 或 -> <含 design.json、game.js、game
 ```
 
 已知限制：引用存在不代表解讀正確；CSP 擋不住頁面跳轉，生成的遊戲還沒有放進 sandbox。`game.html` 含部分原始碼，私有 repo 的不要外流。
+
+## `architecture/`：在程式架構裡攔截與搶修（T-P9-04，CR-029）
+
+五個房間就是專案的分層（大門 = 路由、警衛室 = 登入憑證、檢查站 = 驗證、辦公室 = controller、倉庫 = model 與資料庫）。申請一間一間往裡走，**你站在哪一間，那一間的規則才生效**。規則第一次出現不扣分；第二晚的客訴要把一項檢查裝到對的房間；第三晚不再列出規則。
+
+```sh
+git clone https://github.com/ChuyGonzalezDev/BK_HospitalApi <clone> && git -C <clone> checkout 7112e6b
+node architecture/build.ts <clone> > dist/architecture.html   # 會核對每條規則引用的行
+node architecture/playtest.ts dist/architecture.html [截圖資料夾]
+```
+
+規則與說明是手工寫的，只適用這一個專案；頁面含該專案的原始碼片段，不要公開。只支援桌面寬度。

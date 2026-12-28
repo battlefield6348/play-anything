@@ -44,14 +44,14 @@ ul{margin:0;padding-left:24px}
 footer{padding:12px 16px;text-align:center;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
 `;
 
-export function page(data: PageData, script: string) {
+export function page(data: object, script: string, css = CSS) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const code = script.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
   return (
     '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>Play Anything</title>' +
     '<meta name="viewport" content="width=device-width">' +
     `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">` +
-    `<style>${CSS}</style></head><body><main id="app"></main><footer id="foot"></footer>` +
+    `<style>${css}</style></head><body><main id="app"></main><footer id="foot"></footer>` +
     `<script type="application/json" id="data">${json}</script><script>${code}</script></body></html>\n`
   );
 }
