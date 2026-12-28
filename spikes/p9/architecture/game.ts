@@ -1,5 +1,14 @@
 // T-P9-04: the building is the architecture. A rule works only while you stand in the room it lives in.
-import { CASES, caseOf, REPAIR, ROOMS, SAMPLE, type CaseId, type Ref } from './cases.ts';
+import {
+  CASES,
+  caseOf,
+  ROOMS,
+  SAMPLE,
+  tryRepair,
+  type CaseId,
+  type Ref,
+  type RoomId,
+} from './cases.ts';
 import { DAYS, HEARTS, isOver, newDay, placeOf, step, stopOf, type Game } from './sim.ts';
 
 const code = JSON.parse(document.getElementById('data')!.textContent) as Record<
@@ -27,7 +36,7 @@ function button(label: string, go: () => void, cls = 'go') {
 const at = (x: number) => `${((x + 0.5) / 6) * 100}%`;
 
 let known = new Set<CaseId>();
-let moved = false;
+let moved: RoomId | undefined;
 let retries = 0;
 let total = { caught: 0, missed: 0, best: 0 };
 let onKey: (key: string) => void = () => {};
@@ -104,6 +113,10 @@ function guard() {
   add('circle', { cx: 42, cy: 48, r: 4, fill: '#ffd66b' });
   return svg;
 }
+const LANE = 62;
+/** The bridge that sign-ins take over the guard's room; `up` is 1 on top of it. */
+const BRIDGE = 74;
+const up = (x: number) => Math.max(0, Math.min(1, (1.5 - Math.abs(x - 2)) * 2 - 1));
 const chip = (id: CaseId) => el('div', 'chip', caseOf(id).rule);
 const placeName = (id: CaseId) => {
   const stop = stopOf({ moved }, id);
@@ -112,7 +125,7 @@ const placeName = (id: CaseId) => {
 
 function menu() {
   known = new Set();
-  moved = false;
+  moved = undefined;
   retries = 0;
   total = { caught: 0, missed: 0, best: 0 };
   onKey = () => {};
@@ -157,7 +170,15 @@ function night(day: number) {
   const combo = el('span', 'combo');
   const you = guard();
   const list = rooms(day > 0, go);
-  const scene = el('div', 'scene', el('div', 'out', '外面'), ...list, you);
+  const hasBridge = [...plan.alone, ...plan.rush.map(([id]) => id)].some((id) => caseOf(id).skips);
+  const scene = el(
+    'div',
+    `scene${hasBridge ? ' tall' : ''}`,
+    el('div', 'out', '外面'),
+    ...list,
+    hasBridge && el('div', 'bridge', '天橋：登入免通行證'),
+    you,
+  );
   const columns = ROOMS.map(() => el('div'));
   const say = el('p');
   say.id = 'say';
@@ -225,10 +246,12 @@ function night(day: number) {
       if (!card) {
         const c = caseOf(r.kase);
         card = el('div', 'card', el('b', '', `${c.what} ${r.who}`), c.note);
-        card.style.top = `${94 + r.lane * 62}px`;
         cards.set(r.id, card);
         scene.append(card);
       }
+      const top = 94 + r.lane * LANE + (hasBridge ? BRIDGE : 0);
+      const rise = caseOf(r.kase).skips ? up(r.x) : 0;
+      card.style.top = `${top + (22 - top) * rise}px`;
       card.style.left = at(r.x);
       card.classList.toggle('leaked', r.state === 'leaked');
     }
@@ -326,7 +349,7 @@ function night(day: number) {
         ? '今晚會有新的申請。發現的規則會列在房間下面。'
         : book
           ? '這次慢一點，規則也列出來了。'
-          : '發現過的規則不再列出來。姓氏檢查已經搬到檢查站了。',
+          : '發現過的規則不再列出來。姓氏檢查在你裝的那一間。',
   );
   draw();
   frame = requestAnimationFrame(tick);
@@ -335,44 +358,127 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) onKey('p');
 });
 
+/** The player puts the check in a room and watches two requests go through the building. */
 function repair() {
-  const say = el('p', '', '點一個房間，把「姓氏檢查」裝進去。');
+  let you = 1;
+  let to = 1;
+  let running = false;
+  const figure = guard();
+  const say = el('p', '', '走到你想裝的房間，再按「裝在這裡」。裝好後會有兩張申請走過來。');
   say.id = 'say';
   say.setAttribute('role', 'status');
-  const below = el('div');
-  const list = rooms(true, (place) => {
-    const room = ROOMS[place - 1]!;
-    say.textContent = REPAIR[room.id];
-    say.className = room.id === 'check' ? 'yes' : '';
-    if (room.id !== 'check' || moved) return;
-    moved = true;
-    beep(520, 1040, 0.4);
-    list[place - 1]!.classList.add('hint');
-    const next = button('去值第三晚', () => night(2));
+  const go = (place: number) => {
+    if (running) return;
+    to = Math.min(5, Math.max(1, place));
+    install.focus();
+  };
+  const list = rooms(true, go);
+  const tool = el('div', 'tool', '姓氏檢查');
+  const scene = el('div', 'scene', el('div', 'out', '外面'), ...list, figure, tool);
+  const below = el('div', 'below');
+  const install = button('裝在這裡', () => {
+    if (!running) void run(to);
+  });
+  const place = () => {
+    figure.style.left = tool.style.left = at(you);
+    for (const [i, room] of list.entries())
+      room.classList.toggle('here', Math.abs(you - (i + 1)) <= 0.4);
+  };
+  let last = performance.now();
+  const walk = (now: number) => {
+    if (!figure.isConnected) return;
+    const most = ((now - last) / 1000) * 5 * FAST;
+    last = now;
+    you += Math.sign(to - you) * Math.min(Math.abs(to - you), most);
+    place();
+    requestAnimationFrame(walk);
+  };
+
+  async function run(target: number) {
+    running = true;
+    install.disabled = true;
+    const room = ROOMS[target - 1]!;
+    const { trials, why } = tryRepair(room.id);
+    say.textContent = `「姓氏檢查」裝在${room.name}了，看看會怎樣。`;
+    list[target - 1]!.classList.add('hint');
+    const cards: HTMLElement[] = [];
+    for (const [i, trial] of trials.entries()) {
+      const card = el('div', 'card trial', el('b', '', `${trial.what} ${trial.who}`), trial.note);
+      card.style.top = `${94 + i * 104}px`;
+      cards.push(card);
+      scene.append(card);
+      const end = trial.stop ? placeOf(trial.stop) : 5;
+      await new Promise<void>((done) => {
+        const start = performance.now();
+        const move = (now: number) => {
+          const x = Math.min(end, (((now - start) / 1000) * FAST) / 0.75);
+          card.style.left = at(x);
+          if (x < end && card.isConnected) requestAnimationFrame(move);
+          else done();
+        };
+        requestAnimationFrame(move);
+      });
+      card.classList.add(trial.good ? 'fine' : 'wrong');
+      card.append(el('span', '', `「${trial.reply}」`));
+      beep(trial.good ? 520 : 220, trial.good ? 880 : 90, 0.2);
+    }
+    const works = trials.every((t) => t.good);
+    const lines = trials.map((t) =>
+      el(
+        'li',
+        '',
+        `${t.good ? '✓' : '✗'} ${t.who}：${t.stop ? `在${ROOMS[placeOf(t.stop) - 1]!.name}被擋下` : '順利通過'}，看到「${t.reply}」`,
+      ),
+    );
+    const again = button(
+      '拆掉，換一間',
+      () => {
+        for (const card of cards) card.remove();
+        list[target - 1]!.classList.remove('hint');
+        below.replaceChildren();
+        running = false;
+        install.disabled = false;
+        say.textContent = '還有哪一間可以裝？';
+        install.focus();
+      },
+      works ? 'quiet' : 'go',
+    );
+    const next = button('就裝這裡，去值第三晚', () => {
+      moved = room.id;
+      night(2);
+    });
     below.replaceChildren(
       el(
         'div',
         'panel',
-        el('p', '', '注意：只搬了姓氏。名字重複還是要到倉庫才會被擋下。'),
-        el('p', 'soft', '這是遊戲裡的假設，真正的專案還沒有這樣改。'),
-        source([SAMPLE]),
-        next,
+        el('h2', '', works ? '客訴解決了！' : '還不行'),
+        el('ul', 'plain', ...lines),
+        el('p', '', why),
+        works && el('p', '', '名字重複還是要到倉庫才會被擋下，因為你只裝了姓氏的檢查。'),
+        works && el('p', 'soft', '這是遊戲裡的假設，真正的專案還沒有這樣改。'),
+        works && room.id === 'check' && source([SAMPLE]),
+        el('div', 'row', works && next, again),
       ),
     );
-    next.focus();
-  });
+    (works ? next : again).focus();
+  }
+
   onKey = (key) => {
-    if (/^[1-5]$/.test(key)) list[Number(key) - 1]!.click();
+    if (key === 'arrowleft' || key === 'a') go(to - 1);
+    if (key === 'arrowright' || key === 'd') go(to + 1);
+    if (/^[1-5]$/.test(key)) go(Number(key));
   };
   app.replaceChildren(
     el('h2', '', '客訴：「我新增 Luis García，畫面只叫我請找管理員。到底哪裡錯了？」'),
-    el('p', '', '你有一個「姓氏檢查」。裝在哪一間，才能讓他馬上知道原因？'),
-    el('div', 'scene', el('div', 'out', '外面'), ...list),
+    el('p', '', '把「姓氏檢查」裝到對的房間：Luis 要看得到原因，Ana 修改自己的電話不能受影響。'),
+    scene,
     say,
+    install,
     below,
   );
-  (app.querySelector('.scene') as HTMLElement).style.height = '190px';
-  list[0]!.focus();
+  place();
+  requestAnimationFrame(walk);
+  install.focus();
 }
 
 function end() {
@@ -394,6 +500,7 @@ function end() {
           '',
           el('h2', '', `${i + 1} ${room.name}：${room.job}`),
           el('p', '', el('code', '', room.files.join('、'))),
+          room.id === 'guard' && el('p', 'soft', '登入不經過這裡，因為那時還沒有通行證。'),
           el('ul', '', ...here.map((id) => el('li', '', caseOf(id).rule))),
           source(here.flatMap((id) => caseOf(id).code)),
         );
@@ -408,7 +515,7 @@ function end() {
     el(
       'p',
       'soft',
-      '這張地圖有簡化：警衛室和檢查站為了查資料，也會先去倉庫看一眼；檢查站會收集全部錯誤，再一次回覆。姓氏檢查搬到檢查站是遊戲裡的假設。沒有介紹：查詢與分頁、停用、使用者管理、通行證怎麼產生。',
+      '這張地圖有簡化：警衛室和檢查站為了查資料，也會先去倉庫看一眼；檢查站會收集全部錯誤，再一次回覆。你裝的姓氏檢查是遊戲裡的假設。沒有介紹：查詢與分頁、停用、使用者管理、通行證怎麼產生。',
     ),
     again,
   );

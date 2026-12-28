@@ -93,8 +93,8 @@ export interface Game {
   day: number;
   /** Rules already met; meeting one for the first time costs nothing. */
   known: Set<CaseId>;
-  /** The player has moved the surname check forward. */
-  moved: boolean;
+  /** Where the player has put the surname check. */
+  moved: RoomId | undefined;
   you: number;
   to: number;
   requests: Request[];
@@ -114,12 +114,12 @@ export type Happened = { type: 'first' | 'caught' | 'missed' | 'passed'; request
 
 export const placeOf = (room: RoomId) => ROOMS.findIndex((r) => r.id === room) + 1;
 export const stopOf = (game: Pick<Game, 'moved'>, id: CaseId): RoomId | undefined =>
-  id === 'surname' && game.moved ? 'check' : caseOf(id).stop;
+  (id === 'surname' && game.moved) || caseOf(id).stop;
 
 const endOf = (id: CaseId) => placeOf(caseOf(id).end ?? 'store');
 
 /** When each request of the rush sets out, in seconds, so that the decisions are `gap` apart. */
-export function rushOf(day: number, moved: boolean) {
+export function rushOf(day: number, moved: RoomId | undefined) {
   const { rush, pace } = DAYS[day]!;
   let due = 0;
   const all = rush.map(([kase, gap]) => {
@@ -133,12 +133,12 @@ export function rushOf(day: number, moved: boolean) {
 export const newDay = (day: number, from?: Pick<Game, 'known' | 'moved'>, speed = 1): Game => ({
   day,
   known: from?.known ?? new Set(),
-  moved: from?.moved ?? false,
+  moved: from?.moved,
   you: 3,
   to: 3,
   requests: [],
   sent: 0,
-  rush: rushOf(day, from?.moved ?? false),
+  rush: rushOf(day, from?.moved),
   clock: 0,
   hearts: HEARTS,
   combo: 0,

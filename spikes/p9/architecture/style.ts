@@ -20,6 +20,13 @@ kbd{border:1px solid #55628f;border-radius:6px;padding:1px 8px;font:inherit;font
 .room code{font:12px/1.35 ui-monospace,Consolas,monospace;color:#bcd0ff;overflow-wrap:anywhere}
 .room.here{background:#55502f;border-color:var(--lit)}
 .room.hint{border-color:var(--ok);box-shadow:0 0 0 4px #5fd39a66}
+.scene.tall{height:504px;padding-top:74px}
+.bridge{position:absolute;top:0;left:25%;width:33.4%;height:74px;border:3px dashed #7fb2ff;border-bottom:0;border-radius:16px 16px 0 0;text-align:center;font-size:13px;line-height:20px;color:#bcd0ff}
+.tool{position:absolute;bottom:88px;transform:translateX(-50%);background:var(--lit);color:#2b2204;border-radius:8px;padding:2px 10px;font-size:14px;font-weight:700;pointer-events:none}
+.card.trial{height:auto;overflow:visible}.card.trial span{display:block;font-weight:700}
+.card.fine{outline:4px solid var(--ok)}.card.wrong{outline:4px solid var(--bad)}.card.fine span{color:#176b43}.card.wrong span{color:#a62c1f}
+.plain{list-style:none;padding:0}.row{display:flex;gap:12px;align-items:center}
+.go:disabled{opacity:.4}
 .you{position:absolute;bottom:4px;width:64px;margin-left:-32px;pointer-events:none}
 .card{position:absolute;width:15.4%;margin-left:-7.7%;height:58px;border-radius:9px;background:var(--paper);color:#2a2a2a;padding:3px 8px;font-size:14px;line-height:1.3;box-shadow:0 3px 9px #0007;pointer-events:none;overflow:hidden;text-align:left}
 .card b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

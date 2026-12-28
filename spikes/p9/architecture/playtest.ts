@@ -31,11 +31,12 @@ async function play(knows: boolean) {
       path: join(shots, `${String(shot++).padStart(2, '0')}.png`),
       fullPage: true,
     }));
+  let bridge = false;
   const lines: string[] = [];
   for (let i = 0, crowded = 0; i < 6000; i++) {
     const now = await page.evaluate(() => ({
       panel: document.querySelector('.panel h2')?.textContent,
-      repair: !!document.querySelector('.panel, .scene') && !document.querySelector('.you'),
+      repair: !!document.querySelector('.tool'),
       h1: document.querySelector('h1')?.textContent,
       game: (window as unknown as { game: Game }).game,
     }));
@@ -47,10 +48,21 @@ async function play(knows: boolean) {
       return lines;
     }
     if (now.repair) {
-      await page.keyboard.press('4');
-      await snap();
-      await page.keyboard.press('3');
-      await snap();
+      // Wrong rooms first: the complaint must stay open.
+      for (const [room, title] of [
+        [2, '還不行'],
+        [5, '還不行'],
+        [4, '客訴解決了！'],
+        [3, '客訴解決了！'],
+      ] as const) {
+        await page.keyboard.press(String(room));
+        await page.waitForTimeout(400);
+        await page.keyboard.press('Enter');
+        await page.locator('.panel h2').waitFor();
+        assert.equal(await page.locator('.panel h2').textContent(), title);
+        await snap();
+        if (room !== 3) await page.getByText('拆掉，換一間').press('Enter');
+      }
       await page.keyboard.press('Enter');
     } else if (now.panel) {
       lines.push(now.panel);
@@ -62,6 +74,13 @@ async function play(knows: boolean) {
       await page.keyboard.press('Enter');
     } else {
       if (knows) await page.keyboard.press(String(expert(now.game)));
+      if (knows && now.game.day === 2 && !bridge) {
+        const x = now.game.requests.find((r) => r.kase === 'offLogin')?.x ?? 0;
+        if (x > 1.9) {
+          bridge = true;
+          await snap();
+        }
+      }
       if (now.game.requests.length > 3 && now.game.day >= crowded) {
         crowded = now.game.day + 1;
         await snap();

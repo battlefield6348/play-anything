@@ -29,6 +29,8 @@ export interface Case {
   stop?: RoomId;
   /** The last room it visits when nothing stops it. */
   end?: RoomId;
+  /** A room it goes around. */
+  skips?: RoomId;
   /** Short name in the handbook. */
   rule: string;
   /** What the sender gets to read. */
@@ -198,9 +200,10 @@ export const CASES = {
     note: '帳號已停用',
     stop: 'office',
     end: 'office',
+    skips: 'guard',
     rule: '停用的帳號不能登入',
     reply: '帳號或密碼不正確',
-    lesson: '登入的人還沒有通行證，所以不經過警衛室的檢查。帳號能不能用，是辦公室自己看的。',
+    lesson: '登入的人還沒有通行證，所以走天橋，直接繞過警衛室。帳號能不能用，是辦公室自己看的。',
     code: [
       { file: 'routes/Auth.ts', line: 10, has: 'post', why: '登入的檢查清單裡沒有警衛室' },
       {
@@ -217,6 +220,7 @@ export const CASES = {
     note: '密碼打錯',
     stop: 'office',
     end: 'office',
+    skips: 'guard',
     rule: '密碼要正確',
     reply: '帳號或密碼不正確',
     lesson: '檢查站只看密碼有沒有填。密碼對不對，要到辦公室才會核對。',
@@ -258,12 +262,39 @@ export const SAMPLE: Ref = {
   has: 'findOne({ email })',
   why: '檢查站現在這樣查信箱。照著寫一個查姓氏的，再列進 routes/Doctor.ts 的檢查清單',
 };
-/** What the player hears when the surname check is put in each room. */
-export const REPAIR: Record<RoomId, string> = {
-  gate: '大門只看申請要去哪個單位，還沒有看裡面寫了什麼。換一間試試。',
-  guard: '警衛室只看通行證，不看醫師的資料。換一間試試。',
-  check: '裝好了！現在同姓的人在檢查站就會被擋下，並且看得到原因。信箱本來就是這樣檢查的。',
-  office:
-    '這裡也做得到。不過這個專案把「有沒有重複」都放在另一間查，例如信箱。跟著同樣的做法，以後比較好找。',
-  store: '倉庫本來就會擋。問題是它擋下時，辦公室說不出原因。要在更早的地方查。',
-};
+export interface Trial {
+  what: string;
+  who: string;
+  note: string;
+  stop?: RoomId;
+  reply: string;
+  /** It ended the way it should. */
+  good: boolean;
+}
+/**
+ * What happens to two requests when the surname check is put in a room. The gate and the guard see every
+ * doctor request, and an edit must send the surname again (routes/Doctor.ts:46), so Ana meets herself.
+ */
+export function tryRepair(room: RoomId): { trials: Trial[]; why: string } {
+  const early = room === 'gate' || room === 'guard';
+  const luis = { what: '新增醫師', who: 'Luis García', note: '和 Ana García 同姓' };
+  const ana = { what: '修改醫師', who: 'Ana García', note: '只換自己的電話' };
+  return {
+    trials: [
+      room === 'store'
+        ? { ...luis, stop: room, reply: '請找管理員', good: false }
+        : { ...luis, stop: room, reply: '姓氏 García 已經登記過', good: true },
+      early
+        ? { ...ana, stop: room, reply: '姓氏 García 已經登記過', good: false }
+        : { ...ana, reply: '修改成功', good: true },
+    ],
+    why: {
+      gate: '大門不分新增還是修改，醫師的申請全都會查。Ana 修改時也要填姓氏，結果被自己的姓氏擋住。',
+      guard: '警衛室是大家共用的，新增和修改都會經過。Ana 修改時也要填姓氏，結果被自己的姓氏擋住。',
+      check: '檢查站的清單是每種申請各有一份，所以可以只查「新增醫師」。信箱本來就是這樣查的。',
+      office:
+        '新增和修改由不同的人處理，所以可以只查「新增」。不過這個專案把「有沒有重複」都放在檢查站，放那裡以後比較好找。',
+      store: '倉庫本來就會擋。問題是它擋下時，辦公室說不出原因，對方看到的還是同一句話。',
+    }[room],
+  };
+}
