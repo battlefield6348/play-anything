@@ -28,8 +28,8 @@ const QUOTED = [
 const PLAIN = [
   // DB_PASSWORD=…
   /^([ \t]{0,40}(?:export[ \t]{1,5})?[A-Z][A-Z0-9_]{0,60}(?:PASSWORD|PASS|SECRET|TOKEN|KEY|PWD)[ \t]{0,5}=[ \t]{0,5})([^\s"'`;(]{4,500})(?=[ \t]{0,40}$)/gm,
-  // "Server=db;Password=…;"
-  /([;"'`][ \t]{0,3}(?:password|pwd)[ \t]{0,3}=[ \t]{0,3})([^;"'`\s]{3,200})/gi,
+  // "Server=db;Password=…;" with no spaces around the sign, unlike an assignment in code
+  /([;"'`][ \t]{0,3}(?:password|pwd)=)([^;"'`\s()]{3,200})(?=[;"'`])/gi,
   // password: hunter22 in prose; a digit tells it from a type
   /(\b(?:password|passwd|secret|token)[ \t]{0,3}:[ \t]{0,3})(?=\S{0,60}\d)([^\s"'`,;(){}<>[\]]{6,200})(?=[ \t]{0,40}$)/gim,
 ];

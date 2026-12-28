@@ -90,7 +90,11 @@ export function limited(
     usage.calls++;
     // Counted before the answer: a request that fails has been sent all the same.
     usage.tokens += input;
-    const answer = await client.ask(request);
+    const answer = await client.ask(request).catch((error: unknown) => {
+      // What it cost is unknown, so the most it can have cost is counted.
+      usage.tokens += request.maxOutput;
+      throw error;
+    });
     usage.tokens += (answer.tokens ?? input + estimate(JSON.stringify(answer.data))) - input;
     if (answer.usd !== undefined) usage.usd = (usage.usd ?? 0) + answer.usd;
     if (answer.model !== undefined) usage.model = answer.model;
@@ -143,18 +147,21 @@ export async function generate(
     maxTokens = DEFAULT_MAX_TOKENS,
     log = () => {},
     sent = nothingSent(),
+    signal,
   }: {
     maxTokens?: number;
     log?: (line: string) => void;
     sent?: Sent;
+    signal?: AbortSignal;
   } = {},
 ): Promise<Generated> {
   if (files.length === 0) throw new Error('No source files found');
   const recorded: LlmClient = {
     ...client,
     ask: (request) => {
+      signal?.throwIfAborted();
       sent.files = [...texts.keys()];
-      return client.ask(request);
+      return client.ask({ ...request, signal });
     },
   };
   const { ask } = limited(recorded, maxTokens, sent.usage);
@@ -233,7 +240,7 @@ export async function generate(
         log(`AI 的回答無法使用：${why}`);
         continue;
       }
-      if (good.length < MIN_QUESTIONS) throw error;
+      if (signal?.aborted || good.length < MIN_QUESTIONS) throw error;
       log(`停止重做，保留已通過的題目：${why}`);
       break;
     }

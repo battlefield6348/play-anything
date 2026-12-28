@@ -265,6 +265,7 @@ describe('T13 secrets', () => {
     'this.password = password; user.token = createToken(user);',
     "check('password', 'La contraseña es obligatoria.').not().isEmpty(),",
     'const _passed = "yes, it did";',
+    'a("x"); password = hashPassword(req.body.pw); pwd = await hash(pwd, 10);',
     'import x from "../../modules/movement/useCases/createMovement";',
     STOCK,
   ])('leaves code alone: %s', (text) => expect(redact(text)).toBe(text));
@@ -352,6 +353,23 @@ describe('T16 limits', () => {
     expect(ai.sent).toHaveLength(1);
     expect(usage.tokens).toBe(900);
   });
+  test('an answer that cannot be used counts in full, so asking again stops at the limit', async () => {
+    let calls = 0;
+    const client: LlmClient = {
+      ...fake([]).client,
+      ask: async () => {
+        if (++calls <= 2) return { data: calls === 1 ? PICK : NONE, tokens: 1000 };
+        throw new AnswerError('cut off');
+      },
+    };
+    const sent = nothingSent();
+    const source = sourceOf(createSafeFs(repo()));
+    await expect(generate(source, client, { maxTokens: 45_000, sent })).rejects.toThrow(
+      /Token limit/,
+    );
+    expect(calls).toBe(3);
+    expect(sent.usage.tokens).toBeGreaterThan(34_000);
+  });
   test('retries count: a low limit stops them, and good questions are kept', async () => {
     const broken = question('壞', { goal: [] });
     const ai = fake([PICK, NONE, quiz([question('一'), question('二'), question('三'), broken])], {
@@ -424,6 +442,22 @@ describe('the command', () => {
     await expect(main([repo(), '--yes'], io)).rejects.toThrow(/Only 1 questions/);
     expect(out.join('\n')).toMatch(/送出的檔案（2 個）：\n {2}README.md\n {2}src\/stock.ts/);
     expect(out.join('\n')).toContain('tokens');
+  });
+  test('T12 an interrupted run stops, lists what was sent and saves nothing', async () => {
+    const path = repo();
+    const ai = fake([PICK, NONE, quiz()]);
+    const ask = ai.client.ask;
+    ai.client.ask = async (request) => {
+      if (ai.sent.length < 2) return ask(request);
+      process.emit('SIGHUP');
+      expect(request.signal?.aborted).toBe(true);
+      throw new Error('Interrupted');
+    };
+    const { code, out } = await run(path, ai.client, ['--yes']);
+    expect(code).toBe(130);
+    expect(out).toContain('送出的檔案（2 個）');
+    expect(real.existsSync(join(path, '.play-anything'))).toBe(false);
+    expect(process.listenerCount('SIGHUP')).toBe(0);
   });
   test('T14 text from the AI cannot steer the terminal', async () => {
     const evil = 'z\x1b]52;c;cm0gLXJm\x07\u202e\x9b';
@@ -619,6 +653,8 @@ describe('OpenAI-compatible services', () => {
         body: { model: 'm', max_tokens: 50 },
       });
       fail = true;
+      const windows = openAiCompatible(base, 'm', 'sk-very-secret\r\n');
+      expect(await windows.ask(request).catch((e: Error) => e.message)).not.toContain('sk-very');
       const error = await client.ask(request).catch((e: Error) => e.message);
       expect(error).toContain('401');
       expect(error).not.toContain('sk-very-secret');

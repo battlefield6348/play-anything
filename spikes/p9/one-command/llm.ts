@@ -9,6 +9,8 @@ export interface Request {
   schema: Schema;
   /** Upper limit for the answer, in tokens. */
   maxOutput: number;
+  /** Aborted when the user stops the run. */
+  signal?: AbortSignal | undefined;
 }
 export interface Answer {
   data: unknown;
@@ -79,7 +81,7 @@ export function claudeCode(env: Env, model?: string, command = 'claude'): LlmCli
     name: 'Claude Code',
     model: model ?? '工具預設',
     destination: host ? hostOf(host) : 'Anthropic 雲端（用你登入 Claude Code 的帳號）',
-    ask: ({ system, prompt, schema, maxOutput }) =>
+    ask: ({ system, prompt, schema, maxOutput, signal }) =>
       new Promise((resolve, reject) => {
         const folder = emptyFolder();
         const child = spawn(
@@ -113,12 +115,9 @@ export function claudeCode(env: Env, model?: string, command = 'claude'): LlmCli
             // it has ended already
           }
         };
-        // Ctrl-C reaches only our own process group.
-        const interrupted = () => {
-          kill();
-          process.exit(130);
-        };
-        process.once('SIGINT', interrupted).once('SIGTERM', interrupted);
+        // Ctrl-C reaches only our own process group, so the tool is stopped from here.
+        const interrupted = () => stop('Interrupted');
+        signal?.addEventListener('abort', interrupted);
         const timer = setTimeout(() => stop('Claude Code took too long'), TIMEOUT);
         let result: ClaudeEvent | undefined;
         let ready = false;
@@ -160,7 +159,7 @@ export function claudeCode(env: Env, model?: string, command = 'claude'): LlmCli
         child.on('error', (error) => (failure ??= error));
         child.on('close', (code) => {
           clearTimeout(timer);
-          process.off('SIGINT', interrupted).off('SIGTERM', interrupted);
+          signal?.removeEventListener('abort', interrupted);
           folder.remove();
           onLine(rest);
           if (failure) return reject(failure);
@@ -195,7 +194,8 @@ const LOOPBACK = /^(localhost|127(\.\d{1,3}){3}|\[::1\])$/;
 const hostOf = (url: string) => new URL(url).host;
 export const isLocal = (url: string) => LOOPBACK.test(new URL(url).hostname);
 
-export function openAiCompatible(baseUrl: string, model: string, key?: string): LlmClient {
+export function openAiCompatible(baseUrl: string, model: string, rawKey?: string): LlmClient {
+  const key = rawKey?.trim(); // fetch trims it too, and hideKeys must look for what was sent
   const url = new URL(`${baseUrl.replace(/\/+$/, '')}/chat/completions`);
   const local = isLocal(baseUrl);
   if (url.username || url.password)
@@ -206,7 +206,7 @@ export function openAiCompatible(baseUrl: string, model: string, key?: string): 
     name: local ? '本機模型' : 'OpenAI 相容 API',
     model,
     destination: local ? `這台電腦（${url.host}）` : url.host,
-    async ask({ system, prompt, schema, maxOutput }) {
+    async ask({ system, prompt, schema, maxOutput, signal }) {
       // Its own message may quote the key or the address, so only the kind of error is told (rule 10).
       const unreachable = (error: unknown): never => {
         const { name, cause } = error as { name?: string; cause?: { code?: string } };
@@ -215,7 +215,7 @@ export function openAiCompatible(baseUrl: string, model: string, key?: string): 
       const response = await fetch(url, {
         method: 'POST',
         redirect: 'error', // the user agreed to this host only
-        signal: AbortSignal.timeout(TIMEOUT),
+        signal: AbortSignal.any([AbortSignal.timeout(TIMEOUT), ...(signal ? [signal] : [])]),
         headers: {
           'content-type': 'application/json',
           ...(key ? { authorization: `Bearer ${key}` } : {}),

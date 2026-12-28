@@ -23,6 +23,7 @@ import type { Quiz } from './rules.ts';
 import { makeFolder, openBrowser } from './system.ts';
 
 const FOLDER = '.play-anything';
+const SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const;
 
 export interface Io {
   env: Env;
@@ -107,11 +108,25 @@ export async function main(args: string[], raw: Io): Promise<number> {
     }
     const started = Date.now();
     const sent = nothingSent();
-    const made = await generate(source, client, {
-      maxTokens,
-      log: (l) => io.out(l),
-      sent,
-    }).finally(() => report(sent, started, io));
+    const stop = new AbortController();
+    const onSignal = () => stop.abort();
+    for (const name of SIGNALS) process.on(name, onSignal);
+    let made;
+    try {
+      made = await generate(source, client, {
+        maxTokens,
+        log: (l) => io.out(l),
+        sent,
+        signal: stop.signal,
+      });
+    } catch (error) {
+      if (!stop.signal.aborted) throw error;
+      io.out('已中止。');
+      return 130;
+    } finally {
+      for (const name of SIGNALS) process.off(name, onSignal);
+      report(sent, started, io);
+    }
     saved = {
       key: keyOf(source),
       quiz: made.quiz,
