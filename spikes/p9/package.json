@@ -9,7 +9,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "game": "node build.ts",
-    "playtest": "node playtest.ts"
+    "playtest": "node playtest.ts",
+    "play": "node one-command/main.ts"
   },
   "dependencies": {
     "@play-anything/analyzer-core": "workspace:*",
