@@ -96,7 +96,7 @@ pnpm eval express-basic --json < prediction.json > reports/eval/<date>-express-b
 
 | fixture | 斷言 |
 |---|---|
-| `postinstall` 腳本、`*.config.js` 含寫檔程式碼 | 以 Node 權限模型（禁止子程序、限制寫入）執行 analyze 成功、未建立標記檔（CR-023） |
+| `postinstall` 腳本、`*.config.js` 含寫檔程式碼 | 以 Node 權限模型（禁止子程序、限制寫入）執行 analyze 成功、未建立標記檔（CR-027） |
 | symlink 指向 repo 外 | 未讀取目標；有 diagnostic |
 | `tsconfig` `extends: "../../../etc/…"` | 未讀取；有 diagnostic |
 | 10 MB 單行檔、深度 10,000 的巢狀表達式（單行與多行）、深層巢狀 JSON | 在時限內完成；檔案被略過並有 diagnostic |
