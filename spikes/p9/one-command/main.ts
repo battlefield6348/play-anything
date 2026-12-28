@@ -109,7 +109,7 @@ export async function main(args: string[], raw: Io): Promise<number> {
     const started = Date.now();
     const sent = nothingSent();
     const stop = new AbortController();
-    const onSignal = () => stop.abort();
+    const onSignal = () => (stop.signal.aborted ? process.exit(130) : stop.abort());
     for (const name of SIGNALS) process.on(name, onSignal);
     let made;
     try {
@@ -165,6 +165,7 @@ export async function main(args: string[], raw: Io): Promise<number> {
 /** What left this machine; also after a failure, which has sent and cost just as much. */
 function report({ files, usage }: Sent, started: number, io: Io) {
   if (usage.calls === 0) return;
+  io.out('已送出檔案清單（只有檔名）。');
   io.out(`送出的檔案（${files.length} 個）：\n${files.map((f) => `  ${f}`).join('\n')}`);
   io.out(
     `${usage.calls} 次請求，約 ${usage.tokens} tokens` +

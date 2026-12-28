@@ -207,6 +207,13 @@ describe('generate, when the AI fails', () => {
     expect(made.quiz.questions).toHaveLength(3);
     expect(made.dropped).toBe(1);
   });
+  test('an abort during a retry does not keep the good questions', async () => {
+    const stop = new AbortController();
+    const ai = steps(PICK, NONE, mostlyGood, new Error('Interrupted'));
+    const log = (line: string) => void (line.includes('沒有通過檢查') && stop.abort());
+    await expect(generate(source(), ai.client, { signal: stop.signal, log })).rejects.toThrow();
+    expect(ai.calls()).toBe(3); // and nothing more is sent
+  });
   test('an answer that is not JSON is asked for again, at most twice', async () => {
     const no = () => new AnswerError('no JSON');
     expect((await generate(source(), steps(no(), PICK, NONE, no(), quiz()).client)).dropped).toBe(
@@ -584,6 +591,15 @@ wait
     await new Promise((done) => setTimeout(done, 900));
     expect(real.existsSync(mark)).toBe(false);
   });
+  test('an abort stops the tool', async () => {
+    const folder = real.mkdtempSync(join(dir, 'bin-'));
+    const path = join(folder, 'claude');
+    real.writeFileSync(path, '#!/bin/sh\nsleep 20\n', { mode: 0o755 });
+    const signal = AbortSignal.timeout(100);
+    await expect(claudeCode(env, undefined, path).ask({ ...request, signal })).rejects.toThrow(
+      'Interrupted',
+    );
+  });
   // Needs a signed-in Claude Code and costs a few cents: LIVE_AI=1 pnpm test
   test.runIf(process.env.LIVE_AI)(
     'the real one can neither read a file nor run a command',
@@ -673,6 +689,18 @@ describe('OpenAI-compatible services', () => {
     expect(() => openAiCompatible('https://u:sk-very-secret@example.com/v1', 'm')).toThrow(
       /^Put the key in OPENAI_API_KEY, not in the address$/,
     );
+  });
+  test('an abort ends the request', async () => {
+    const silent = createServer(() => {});
+    await new Promise<void>((done) => silent.listen(0, '127.0.0.1', done));
+    try {
+      const base = `http://127.0.0.1:${(silent.address() as AddressInfo).port}/v1`;
+      const signal = AbortSignal.timeout(100);
+      await expect(openAiCompatible(base, 'm').ask({ ...ask, signal })).rejects.toThrow(/reach/);
+    } finally {
+      silent.closeAllConnections();
+      silent.close();
+    }
   });
   test('T12 a redirect to another place is not followed', async () => {
     let reached = 0;
