@@ -56,7 +56,7 @@ Refs: T-P2-03
 - TypeScript `strict: true`、`noUncheckedIndexedAccess: true`；ESM。
 - ESLint（typescript-eslint recommended-type-checked）+ 自訂規則：
   - `no-restricted-imports`：除 `analyzer-core/src/safe-fs` 外禁止 `node:fs`、`fs`。
-  - 禁止 `child_process`（除 `cli/src/git.ts`）。
+  - 禁止 `child_process`（除 `cli/src/git.ts`，以及 CR-028 的 `spikes/p9/one-command/llm.ts`、`system.ts`）。
   - Viewer 禁止 `dangerouslySetInnerHTML`、`innerHTML`。
 - Prettier 格式化；`pnpm lint`、`pnpm typecheck`、`pnpm format:check` 在 CI 執行。
 - 依賴方向：`pnpm check:deps`（dependency-cruiser，規則見 `architecture/system-design.md` §5）。

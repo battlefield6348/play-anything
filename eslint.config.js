@@ -135,5 +135,19 @@ export default tseslint.config(
   // Tools that read third-party repositories must use SafeFs or get their own CR.
   { files: ['eval/src/gt-*.ts'], rules: rulesFor({ fs: false, child: true }) },
   { files: [GIT], rules: rulesFor({ fs: true, child: false }) },
+  // T-P9-03 spike (CR-028, security-design §6 rule 9): the AI adapters start the user's AI tool and
+  // send requests; system.ts makes our own folders and opens our own page. Repository files: SafeFs only.
+  {
+    files: ['spikes/p9/one-command/llm.ts'],
+    rules: {
+      ...rulesFor({ fs: true, child: false }),
+      'no-restricted-globals': 'off',
+      'no-restricted-properties': 'off',
+    },
+  },
+  {
+    files: ['spikes/p9/one-command/system.ts'],
+    rules: rulesFor({ fs: false, child: false }),
+  },
   { files: VIEWER, rules: rulesFor({ fs: true, child: true, viewer: true }) },
 );
