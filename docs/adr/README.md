@@ -18,6 +18,7 @@
 | [0008](0008-ai-optional-narration-only.md) | AI 為可選敘述層，不產生結構事實 | Proposed | P7 |
 | [0009](0009-gt-first-stage-gated-process.md) | GT 優先、Stage Gate、開發與驗收分離的流程 | Proposed | P0/P1 |
 | [0010](0010-apache-2-license.md) | Apache-2.0 授權 | Accepted（D5） | P0 |
+| [0011](0011-ai-writes-quiz-data.md) | 一個指令產生遊戲，AI 只寫題目資料，不寫程式 | Accepted（CR-026） | T-P9-03 |
 
 ## 範本
 
