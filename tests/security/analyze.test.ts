@@ -106,7 +106,8 @@ test('a long chain of inferred types does not end the analysis', async () => {
     'types-too-deep src/chain.ts',
   ]);
   expect(ids).toContain('sym:src/ok.ts#ok');
-  // The file after it is still resolved.
+  expect(graph.analysis.partial).toBe(true);
+  // A file that does not use the chain is still resolved.
   expect(graph.edges.filter((e) => e.kind === 'calls').map((e) => `${e.from} ${e.to}`)).toEqual([
     'sym:src/ok.ts#ok sym:src/ok.ts#helper',
   ]);

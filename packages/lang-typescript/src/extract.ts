@@ -455,6 +455,8 @@ export function extract(
 
   // ---- calls and imports
   const tooDeep = new Set<string>();
+  // shortcut: after an overflow the checker may give no type for the same declarations elsewhere, so
+  // the graph is marked partial; rebuild the program if real repositories hit this.
   /** The checker recurses across declarations (`const a1 = a0; const a2 = a1; …`), which no syntax limit bounds. */
   const safeTargets = (
     call: ts.CallExpression | ts.NewExpression,
@@ -470,7 +472,8 @@ export function extract(
         diagnostics.push({
           code: 'types-too-deep',
           severity: 'warning',
-          message: 'Some calls in this file are missing: their types are nested too deeply',
+          message:
+            'Some calls are missing, here and in files that use the same declarations: types nested too deeply',
           location: at,
         });
       }
