@@ -1,0 +1,53 @@
+Tasks: T-P3-09 security test suite (analyze scope); T-P3-10 determinism
+RESULT: PASS (T-P3-09 PASS, T-P3-10 PASS)
+Commit: bfc22af0c49777f23a45f043d2988d016ee2fd20 (feat/t-p3-09-security), clean tree before and after (this report excepted); Linux 6.6.87.2 WSL2; Node v24.13.0; pnpm 12.29.0; 2026-12-28T10:29+08:00
+
+Acceptance criteria (backlog)
+  T-P3-09 AC1  Every analyze-related row of testing-strategy.md §6 has a passing test. Verification: pnpm test:security
+  T-P3-10 AC1  Two runs give a byte-identical graph.json except analysis.startedAt. Verification: test
+
+A. Commands
+  pnpm build -> exit 0
+  pnpm test:security --reporter=verbose -> exit 0
+    ok: no child process, no repository code run
+    ✓ analyze.test.ts > symlinks out of the repository are not read, one diagnostic each 338ms
+    ✓ serve.test.ts > the control request succeeds 8ms
+    ✓ serve.test.ts > every attack request is refused and leaks nothing 7ms
+    ✓ analyze.test.ts > tsconfig-extends: nothing outside the repository is read 168ms
+    ✓ analyze.test.ts > tsconfig-paths: nothing outside the repository is read 145ms
+    ✓ analyze.test.ts > oversized and deeply nested files are skipped with a diagnostic, the rest is analyzed 162ms
+    ✓ analyze.test.ts > a long chain of inferred types does not end the analysis 497ms
+    ✓ analyze.test.ts > deeply nested JSON does not end the analysis 142ms
+    ✓ analyze.test.ts > secrets in the code do not reach graph.json 188ms
+    Test Files  2 passed (2)   Tests  9 passed (9)
+  pnpm --filter play-anything test src/run.test.ts --reporter=verbose -> exit 0
+    ✓ src/run.test.ts > two runs give the same bytes apart from startedAt 1331ms
+    Tests  14 passed (14)
+  pnpm test:tools -> exit 0, Tests 10 passed (10)
+  pnpm test -> exit 0; layout 1, ai 1, model 22, eval 47, viewer 10, analyzer-core 71, lang-typescript 29, cli 30 passed
+
+B. T-P3-09: §6 rows against tests
+  1 lifecycle scripts, *.config.js      no-subprocess.sh (permission model, child_process calls recorded, markers; both controls)  PASS
+  2 symlink out of the repository       "symlinks out of the repository..."; 2 x symlink-skipped, no canary                       PASS
+  3 tsconfig extends outside            "tsconfig-extends..."; 3 x tsconfig-outside, no canary (also tsconfig-paths, 2 x)          PASS
+  4 10 MB line, depth 10,000 (single    "oversized and deeply nested files..." and "deeply nested JSON..."; one diagnostic per
+    and multi-line), deep JSON          file, 162 ms and 142 ms                                                                    PASS
+  5 10,000 inferred declarations        "a long chain of inferred types..."; types-too-deep, partial true, other file resolved     PASS
+  7 fake AWS key                        "secrets in the code..."; neither key in graph.json or the log                             PASS (graph.json part)
+  Not analyze: 6 (Viewer E2E), 8 (AI eval), 9 (serve; its tests pass above), and the export half of 7.
+
+C. Rows 2 and 3 checked separately: built CLI under node --permission, reads allowed only for the fixture, packages, node_modules and scratch
+  symlink-escape    exit 0; canary count 0; nodes [file:src/index.ts, sym:src/index.ts#leak]; 2 x symlink-skipped
+  tsconfig-extends  exit 0; canary count 0; same nodes; 3 x tsconfig-outside
+  tsconfig-paths    exit 0; canary count 0; same nodes; 2 x tsconfig-outside
+  Control: reading a file in _outside/ without permission -> code: 'ERR_ACCESS_DENIED'
+
+D. T-P3-10: node packages/cli/dist/main.js analyze, two separate processes per fixture, all 6 runs exit 0
+  Raw files: diff shows only line 11, "startedAt", in each pair. With that value replaced, cmp exit 0:
+  express-basic    44378 bytes   sha256 8237c5a23bf587b14a5020f5a10eb4ef959c69492be2115b18ef64c38d0cadf5 (both runs)
+  express-hard     85052 bytes   sha256 2e2ba04bcc65eabc42762709e995c2e7edbc94534874dd54e765c5e1e943c7ce (both runs)
+  express-layered  108893 bytes  sha256 295a42c5ec48a0a8c8e7990f482fa0917ea891aba0ac038cfd73ded0ad810665 (both runs)
+
+T-P3-09 AC1 PASS (A, B, C). T-P3-10 AC1 PASS (A, D).
+Notes: §6 row 4 gives no number for the time limit; the test enforces 60 s for the generated files and the vitest default for JSON.
+Not checked: Windows and macOS; CI run; mutations of the implementation; pnpm test:e2e; determinism across machines or on large repositories.
